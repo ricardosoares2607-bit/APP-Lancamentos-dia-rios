@@ -8777,6 +8777,9 @@
         salvarSelecaoLiraa();
 
         garantirEstruturaBoletins();
+        if (typeof ordenarTodosBoletinsPorNumero === "function") {
+          ordenarTodosBoletinsPorNumero({ salvar: false, syncTimestamps: true, atualizarDom: false, preservarFoco: false });
+        }
         if (typeof sanitizarBoletinsLiraaSemComplemento === "function") {
           sanitizarBoletinsLiraaSemComplemento();
         }

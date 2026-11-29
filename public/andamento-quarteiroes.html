@@ -9380,6 +9380,9 @@
     });
 
     garantirEstruturaBoletins();
+    if (typeof ordenarTodosBoletinsPorNumero === "function") {
+      ordenarTodosBoletinsPorNumero({ salvar: false, syncTimestamps: true, atualizarDom: false, preservarFoco: false });
+    }
 
     ultimoTimestampLocal = agoraImp;
     try { localStorage.setItem(STORAGE_ULTIMO_TS, String(agoraImp)); } catch (e) {}
