@@ -4114,6 +4114,9 @@
     if ((nome === "boletins" || nome === "resumo") && typeof sincronizarBoletinsDoCicloLocal === "function") {
       sincronizarBoletinsDoCicloLocal({ salvarNuvem: true });
     }
+    if ((nome === "boletins" || nome === "resumo") && typeof sincronizarQuarteiroesInformados === "function") {
+      sincronizarQuarteiroesInformados();
+    }
     if (nome === "semanal") atualizarResumoSemanal();
     if (nome === "total") atualizarTotalImoveis();
     if (nome === "informados") atualizarInformados();
@@ -4620,7 +4623,9 @@
     });
   }
 
-  function coletarQuarteiroesAgrupados() {
+  function coletarQuarteiroesAgrupados(opcoes = {}) {
+    const ignorarEmEdicao = Boolean(opcoes && opcoes.ignorarEmEdicao);
+    const ativoEl = ignorarEmEdicao ? document.activeElement : null;
     const mapa = {};
     document.querySelectorAll("#semanas .semana").forEach(semana => {
       const idSemana = parseInt(semana.dataset.semana);
@@ -4629,6 +4634,7 @@
         for (let i = 0; i < linhas; i++) {
           const qEl = document.getElementById(`q-${idSemana}-${dIdx}-${i}`);
           if (!qEl) continue;
+          if (ignorarEmEdicao && ativoEl === qEl) continue;
           const quart = qEl.value.trim();
           if (!quart) continue;
           if (!mapa[quart]) mapa[quart] = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
@@ -5361,6 +5367,7 @@
     const reg = dadosFormularios.resumo || {};
     Object.keys(reg).forEach(rowKey => {
       const l = reg[rowKey] || {};
+      if (l._deleted) return;
       const q = String(l.q || "").trim();
       if (!q) return;
       if (setQ.has(q)) return;
@@ -5690,9 +5697,21 @@
         return r && ((parseInt(r.total, 10) || 0) > 0 || (parseInt(r.residencia, 10) || 0) > 0 || (parseInt(r.comercio, 10) || 0) > 0 || (parseInt(r.terreno, 10) || 0) > 0 || (parseInt(r.ponto, 10) || 0) > 0 || (parseInt(r.outros, 10) || 0) > 0);
       })) return true;
     }
-    if (cabQ && Object.values(cabQ).some(v => v && String(v).trim() !== "")) return true;
+    if (cabQ && Object.keys(cabQ).some(ck => ck !== "quarteirao" && cabQ[ck] && String(cabQ[ck]).trim() !== "")) return true;
     if (rodQ && Object.values(rodQ).some(v => v && String(v).trim() !== "")) return true;
     return false;
+  }
+
+  function boletimQuarteiraoTemConteudoReal(qKey) {
+    const form = dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao && dadosFormularios.boletins.porQuarteirao[qKey];
+    if (!form || form._deleted) return false;
+    const cab = (cabecalhos.boletins && cabecalhos.boletins.porQuarteirao && cabecalhos.boletins.porQuarteirao[qKey]) || null;
+    const rod = (rodapes.boletins && rodapes.boletins.porQuarteirao && rodapes.boletins.porQuarteirao[qKey]) || null;
+    return boletimQuarteiraoTemConteudo({
+      paginas: 1,
+      imoveis: form.imoveis,
+      resumo: form.resumo
+    }, cab, rod);
   }
 
   function hashBoletimQuarteirao(formQ, cabQ, rodQ) {
@@ -5855,6 +5874,11 @@
       const lRodRaw = rodapes.boletins.porQuarteirao[qKey];
       const existeNoLiraa = Boolean(lFormRaw);
       const lTem = existeNoLiraa && boletimQuarteiraoTemConteudo(lFormRaw, lCabRaw, lRodRaw);
+
+      if (!existeNoLiraa && !cBrutoTem) {
+        nextHashes[qKey] = cHash;
+        return;
+      }
 
       let deveAplicar = false;
 
@@ -6036,19 +6060,33 @@
 
   function sincronizarQuarteiroesInformados() {
     garantirEstruturaBoletins();
-    const mapa = coletarQuarteiroesAgrupados();
+    const mapaTodos = coletarQuarteiroesAgrupados();
+    const mapaEstaveis = coletarQuarteiroesAgrupados({ ignorarEmEdicao: true });
     const porQuart = dadosFormularios.boletins.porQuarteirao;
     let criados = 0;
     let atualizados = 0;
+    let removidos = 0;
+    const orfaosRemovidosKeys = [];
 
-    Object.keys(mapa).forEach(q => {
-      const v = mapa[q];
+    Object.keys(porQuart).forEach(q => {
+      if (porQuart[q] && porQuart[q]._deleted) {
+        const tsDel = Number(porQuart[q]._deletedAtMs || porQuart[q]._ts) || agoraSyncMs();
+        if (!_v2Meta.boletinsTombstones) _v2Meta.boletinsTombstones = {};
+        _v2Meta.boletinsTombstones[q] = { _ts: tsDel, _deleted: true, _deletedAtMs: tsDel, imoveis: {}, _imoveisTs: {} };
+        delete porQuart[q];
+        removidos++;
+      }
+    });
+
+    Object.keys(mapaEstaveis).forEach(q => {
+      const v = mapaEstaveis[q];
       const totalImoveis = v.R + v.C + v.TB + v.PE + v.O;
       const paginasNecessarias = Math.max(1, Math.ceil(totalImoveis / 50));
 
       if (!porQuart[q]) {
         const agoraInf = agoraSyncMs();
         porQuart[q] = { paginas: paginasNecessarias, paginasExtra: paginasNecessarias, _paginasTs: agoraInf, _ts: agoraInf, imoveis: {}, _imoveisTs: {}, resumo: {} };
+        if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[q];
         criados++;
       } else {
         if ((porQuart[q].paginas || 1) < paginasNecessarias) {
@@ -6062,12 +6100,64 @@
       }
     });
 
-    if (criados > 0 || atualizados > 0) salvarFormularios();
+    const podePodarOrfaos = Object.keys(mapaTodos).length > 0 || !_v2ApplyingRemote;
+    if (podePodarOrfaos) {
+      Object.keys(porQuart).forEach(q => {
+        if (Object.prototype.hasOwnProperty.call(mapaTodos, q)) return;
+        if (boletimQuarteiraoTemConteudoReal(q)) return;
+
+        const oldForm = porQuart[q] || {};
+        const agoraOrf = agoraSyncMs(Math.max(Number(oldForm._ts) || 0, Number(ultimoTimestampLocal) || 0));
+        delete porQuart[q];
+        if (cabecalhos.boletins && cabecalhos.boletins.porQuarteirao) {
+          delete cabecalhos.boletins.porQuarteirao[q];
+        }
+        if (rodapes.boletins && rodapes.boletins.porQuarteirao) {
+          delete rodapes.boletins.porQuarteirao[q];
+        }
+        if (!_v2Meta.boletinsTombstones) _v2Meta.boletinsTombstones = {};
+        _v2Meta.boletinsTombstones[q] = {
+          _ts: agoraOrf,
+          _deleted: true,
+          _deletedAtMs: agoraOrf,
+          imoveis: {},
+          _imoveisTs: {}
+        };
+        if (quarteiraoBoletinsSelecionado === q) {
+          quarteiraoBoletinsSelecionado = "";
+          try { localStorage.removeItem(STORAGE_SELECAO_BOLETINS); } catch (e) {}
+        }
+        orfaosRemovidosKeys.push(q);
+        removidos++;
+      });
+    }
+
+    if (criados > 0 || atualizados > 0 || removidos > 0) {
+      salvarFormularios();
+      if (removidos > 0) {
+        salvarV2Meta();
+        salvarCabecalhos();
+        salvarRodapes();
+        if (orfaosRemovidosKeys.length > 0) {
+          if (_v2ApplyingRemote) {
+            setTimeout(() => {
+              if (!_v2ApplyingRemote) salvar(true, { scope: "bucket", qKeys: orfaosRemovidosKeys, resumo: true });
+            }, 150);
+          } else {
+            salvarComAtraso({ scope: "bucket", qKeys: orfaosRemovidosKeys, resumo: true });
+          }
+        }
+      }
+    }
 
     const avisoEl = document.getElementById("avisoSincronizacao");
     if (avisoEl) {
-      if (criados > 0 || atualizados > 0) {
-        avisoEl.textContent = `🔄 Sincronização: ${criados} formulário(s) criado(s), ${atualizados} atualizado(s)`;
+      if (criados > 0 || atualizados > 0 || removidos > 0) {
+        const partes = [];
+        if (criados > 0) partes.push(`${criados} formulário(s) criado(s)`);
+        if (atualizados > 0) partes.push(`${atualizados} atualizado(s)`);
+        if (removidos > 0) partes.push(`${removidos} vazio(s) removido(s)`);
+        avisoEl.textContent = `🔄 Sincronização: ${partes.join(", ")}`;
       } else {
         avisoEl.textContent = "";
       }
@@ -6921,6 +7011,7 @@
         <button class="acao info" onclick="ordenarBoletinsPorNumeroBotao('${escapeAttr(q)}')" title="Organizar as linhas em ordem crescente pelo Nº do imóvel">🔢 Ordenar por Nº</button>
         <button class="acao sucesso" onclick="gerarPDFQuarteirao('${escapeAttr(q)}')">📄 PDF deste Quarteirão</button>
         <button class="acao" onclick="imprimirQuarteirao('${escapeAttr(q)}')">🖨️ Imprimir este Quarteirão</button>
+        <button class="acao perigo" onclick="excluirQuarteiraoBoletim('${escapeAttr(q)}')" title="Excluir este quarteirão dos Boletins e do Resumo de Reconhecimento">🗑️ Excluir Quarteirão</button>
       `;
       divQuarteirao.appendChild(barraQ);
 
@@ -7587,6 +7678,95 @@
     salvar(true, { scope: "bucket", qKey, resumo: true });
     renderizarFormularioBoletins();
     mostrarAviso(`🗑️ Página removida do quarteirão ${qKey === "_legacy" ? "(legado)" : qKey}`);
+  }
+
+  function excluirQuarteiraoBoletim(qKey) {
+    if (!qKey) return;
+    const porQuart = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const form = porQuart[qKey];
+    const resumoQ = form ? calcularResumoQuarteiraoBoletins(qKey) : { preenchidos: 0, totalResumo: 0 };
+    const mapaDiario = coletarQuarteiroesAgrupados();
+    const existeNoDiario = qKey !== "_legacy" && Object.prototype.hasOwnProperty.call(mapaDiario, qKey);
+    const rotulo = qKey === "_legacy" ? "(legado)" : formatarIdentificador2Digitos(qKey);
+
+    let msg = `Excluir definitivamente o Quarteirão ${rotulo} de Boletins de Reconhecimento e Resumo de Reconhecimento?`;
+    if (resumoQ.preenchidos > 0 || resumoQ.totalResumo > 0) {
+      msg += `\n\n⚠️ Este quarteirão possui ${resumoQ.preenchidos} linha(s) preenchida(s) no boletim.`;
+    }
+    if (existeNoDiario) {
+      msg += `\n\n📌 Ele também será removido dos lançamentos da aba Diário para não ser recriado automaticamente.`;
+    }
+    if (!confirm(msg)) return;
+
+    const agoraExcl = agoraSyncMs(Math.max(Number(form?._ts) || 0, ultimoTimestampLocal));
+
+    if (existeNoDiario) {
+      document.querySelectorAll("#semanas .semana").forEach(semana => {
+        const idSemana = parseInt(semana.dataset.semana, 10);
+        const diasBlocos = semana.querySelectorAll(".dia");
+        diasBlocos.forEach((blocoDia, dIdx) => {
+          for (let i = 0; i < linhas; i++) {
+            const qEl = document.getElementById(`q-${idSemana}-${dIdx}-${i}`);
+            if (qEl && qEl.value.trim() === qKey) {
+              qEl.value = "";
+              marcarCarimboDiario(idSemana, "valor", qEl.id, agoraExcl);
+            }
+          }
+        });
+      });
+      recalcular();
+    }
+
+    delete porQuart[qKey];
+    if (cabecalhos.boletins && cabecalhos.boletins.porQuarteirao) {
+      delete cabecalhos.boletins.porQuarteirao[qKey];
+    }
+    if (rodapes.boletins && rodapes.boletins.porQuarteirao) {
+      delete rodapes.boletins.porQuarteirao[qKey];
+    }
+    if (!_v2Meta.boletinsTombstones) _v2Meta.boletinsTombstones = {};
+    _v2Meta.boletinsTombstones[qKey] = {
+      _ts: agoraExcl,
+      _deleted: true,
+      _deletedAtMs: agoraExcl,
+      imoveis: {},
+      _imoveisTs: {}
+    };
+
+    const regRes = dadosFormularios.resumo || {};
+    Object.keys(regRes).forEach(rk => {
+      const row = regRes[rk];
+      if (row && String(row.q || "").trim() === qKey) {
+        regRes[rk] = { q: "", r: "", c: "", tb: "", pe: "", o: "", _ts: agoraExcl, _clearedAtMs: agoraExcl };
+        if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, coflagrados: {} };
+        if (!_v2Meta.secoesTs.resumo) _v2Meta.secoesTs.resumo = {};
+        _v2Meta.secoesTs.resumo[rk] = agoraExcl;
+      }
+    });
+
+    if (Object.prototype.hasOwnProperty.call(statusQuarteiroes, qKey)) {
+      statusQuarteiroes[qKey] = "";
+      if (!_v2Meta.statusTs) _v2Meta.statusTs = {};
+      _v2Meta.statusTs[qKey] = agoraExcl;
+    }
+
+    if (quarteiraoBoletinsSelecionado === qKey) {
+      quarteiraoBoletinsSelecionado = "";
+      try { localStorage.removeItem(STORAGE_SELECAO_BOLETINS); } catch (e) {}
+    }
+
+    clearTimeout(timeoutSalvar);
+    salvar(true, { scope: "bucket", qKey, meta: true, resumo: true });
+
+    atualizarResumoSemanal();
+    atualizarTotalImoveis();
+    atualizarInformados();
+    atualizarAndamento();
+    atualizarConcluidos();
+    renderizarFormularioBoletins();
+    renderizarResumoIntegrado();
+
+    mostrarAviso(`🗑️ Quarteirão ${rotulo} excluído.`);
   }
 
   function vincularEventosCabecalhoRodapeBoletins() {
@@ -8337,6 +8517,7 @@
     if (opcoes) acumularEscopoSalvar(opcoes);
     clearTimeout(timeoutSalvar);
     timeoutSalvar = setTimeout(() => {
+      if (typeof sincronizarQuarteiroesInformados === "function") sincronizarQuarteiroesInformados();
       salvar(true);
       if (!document.getElementById("painel-semanal").classList.contains("oculto")) atualizarResumoSemanal();
       if (!document.getElementById("painel-total").classList.contains("oculto")) atualizarTotalImoveis();
@@ -10116,6 +10297,9 @@
           recalcular();
           salvarComAtraso({ scope: "meta" });
         }
+      }
+      if (typeof sincronizarQuarteiroesInformados === "function") {
+        setTimeout(() => sincronizarQuarteiroesInformados(), 0);
       }
     } else if (e.target.dataset && e.target.dataset.campo === "q") {
       const raw = e.target.value.trim();
