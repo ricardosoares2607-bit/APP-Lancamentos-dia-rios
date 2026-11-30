@@ -696,9 +696,162 @@
   .tabela-boletins-imoveis .col-comp   { width: 24%; }
   .tabela-boletins-imoveis .col-seq    { width: 16%; }
   .tabela-boletins-imoveis .col-tipo   { width: 16%; }
+  .tabela-boletins-imoveis td.col-rua { position: relative; }
   .tabela-boletins-imoveis td.col-rua input { text-align: left; padding-left: 3px; }
+  .tabela-boletins-imoveis td.col-rua:hover input,
+  .tabela-boletins-imoveis tr:focus-within td.col-rua input { padding-right: 20px; }
   .tabela-boletins-imoveis td.col-comp input { text-align: center; padding-left: 0; }
   .tabela-boletins-imoveis td input { width: 100%; height: 100%; display: block; padding: 2px 3px; font-size: 11px; box-sizing: border-box; touch-action: manipulation; }
+
+  .btn-inserir-linha-inline {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border: 1px solid #0284c7;
+    border-radius: 3px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease, background 0.14s ease, color 0.14s ease;
+    z-index: 6;
+  }
+  .tabela-boletins-imoveis tbody tr:hover .btn-inserir-linha-inline,
+  .tabela-boletins-imoveis tbody tr:focus-within .btn-inserir-linha-inline {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .btn-inserir-linha-inline:hover {
+    background: #0284c7;
+    color: #fff;
+  }
+
+  @keyframes flashLinhaInserida {
+    0% { background-color: #bbf7d0; }
+    65% { background-color: #dcfce7; }
+    100% { background-color: transparent; }
+  }
+  .tabela-boletins-imoveis tbody tr.linha-recem-inserida td {
+    animation: flashLinhaInserida 1.5s ease-out;
+  }
+
+  .barra-insercao-rapida-boletim {
+    background: #ffffff;
+    border: 1.5px solid #0284c7;
+    border-radius: 7px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(2, 119, 189, 0.08);
+  }
+  .barra-insercao-rapida-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }
+  .barra-insercao-rapida-titulo {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0369a1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .barra-insercao-rapida-dica {
+    font-size: 11px;
+    color: #475569;
+  }
+  .barra-insercao-rapida-campos {
+    display: grid;
+    grid-template-columns: minmax(160px, 2.2fr) minmax(70px, 0.8fr) minmax(110px, 1.3fr) minmax(72px, 0.75fr) minmax(66px, 0.7fr) auto;
+    gap: 8px;
+    align-items: end;
+  }
+  .campo-insercao-rapida {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .campo-insercao-rapida label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .campo-insercao-rapida input[type="text"] {
+    width: 100%;
+    height: 32px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    background: #f8fafc;
+    color: #0f172a;
+    box-sizing: border-box;
+    font-family: inherit;
+    text-align: left;
+  }
+  .campo-insercao-rapida input[type="text"]:focus {
+    outline: none;
+    border-color: #0284c7;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+  }
+  .campo-insercao-rapida input[data-campo="tipo"] {
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .campo-insercao-rapida input[data-campo="tipo"].invalido {
+    background: #ffebee;
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+  .campo-insercao-rapida input[data-campo="seq"],
+  .campo-insercao-rapida input[data-campo="numero"] {
+    text-align: center;
+    font-weight: 600;
+  }
+  .chk-manter-rua {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #0369a1;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chk-manter-rua input {
+    width: auto;
+    height: auto;
+    margin: 0;
+    cursor: pointer;
+  }
+  .btn-inserir-rapido {
+    height: 32px;
+    padding: 0 14px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap;
+  }
 
   .legenda-codigos { text-align: center; font-size: 10px; color: #555; margin-bottom: 6px; padding: 4px 6px; background: #fff8e1; border: 1px dashed #ffb300; border-radius: 3px; line-height: 1.4; }
   .legenda-codigos b { color: #333; }
@@ -1409,6 +1562,23 @@
       padding: 2px 3px !important;
     }
 
+    .barra-insercao-rapida-campos {
+      grid-template-columns: 1fr 1fr;
+    }
+    .barra-insercao-rapida-campos .campo-rua-rapida {
+      grid-column: span 2;
+    }
+    .barra-insercao-rapida-campos .btn-inserir-rapido {
+      grid-column: span 2;
+      width: 100%;
+      height: 36px;
+    }
+    .tabela-boletins-imoveis tbody tr:focus-within .btn-inserir-linha-inline {
+      width: 22px;
+      height: 22px;
+      font-size: 14px;
+    }
+
     /* Otimização de colunas específicas para não espremer textos */
     #painel-andamento .tabela-dupla .col-num-linha,
     #painel-concluidos .tabela-dupla .col-num-linha,
@@ -1790,6 +1960,8 @@
   .pdf-export-wrapper .bloco-quarteirao { border: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
   .pdf-export-wrapper .titulo-bloco-quarteirao,
   .pdf-export-wrapper .barra-botoes-quarteirao,
+  .pdf-export-wrapper .barra-insercao-rapida-boletim,
+  .pdf-export-wrapper .btn-inserir-linha-inline,
   .pdf-export-wrapper .legenda-codigos,
   .pdf-export-wrapper .legenda-colagem,
   .pdf-export-wrapper .titulo-pagina,
@@ -2042,7 +2214,7 @@
     .btn-status-mini, .status-semana, .aviso-bloqueio-dia, .legenda-codigos, .legenda-colagem, .badge-auto, .badge-legado { display: none !important; }
 
     .bloco-quarteirao { border: none; padding: 0; margin: 0; background: transparent; }
-    .titulo-bloco-quarteirao, .barra-botoes-quarteirao { display: none !important; }
+    .titulo-bloco-quarteirao, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline { display: none !important; }
     .bloco-quarteirao.oculto-por-selecao { display: none !important; }
     .aviso-sincronizacao { display: none !important; }
     .cabecalho-tabelas .campo-quarteirao-fixo input { background: #fff; }
@@ -7184,7 +7356,9 @@
   }
 
   let _reconstrucaoBoletinsPendente = false;
-  function renderizarFormularioBoletins() {
+  const _estadoBarraRapidaBoletins = {};
+
+  function renderizarFormularioBoletins(forcarReconstrucao = false) {
     const container = document.getElementById("tabelaBoletins");
     if (!container) return;
 
@@ -7198,7 +7372,7 @@
       return a.localeCompare(b, "pt-BR", { numeric: true });
     });
 
-    if (quarteiroes.length > 0) {
+    if (!forcarReconstrucao && quarteiroes.length > 0) {
       const blocosAtuais = Array.from(container.querySelectorAll(".bloco-quarteirao"));
       const mesmaEstruturaBoletins = blocosAtuais.length === quarteiroes.length && blocosAtuais.every((b, idx) => {
         const q = quarteiroes[idx];
@@ -7250,7 +7424,7 @@
       }
     }
 
-    if (container.contains(document.activeElement)) {
+    if (!forcarReconstrucao && container.contains(document.activeElement)) {
       _reconstrucaoBoletinsPendente = true;
       if (!container.dataset.boundDeferRebuild) {
         container.dataset.boundDeferRebuild = "1";
@@ -7302,6 +7476,8 @@
         <button class="acao perigo" onclick="excluirQuarteiraoBoletim('${escapeAttr(q)}')" title="Excluir este quarteirão dos Boletins e do Resumo de Reconhecimento">🗑️ Excluir Quarteirão</button>
       `;
       divQuarteirao.appendChild(barraQ);
+
+      divQuarteirao.appendChild(criarBarraInsercaoRapidaBoletim(q));
 
       for (let p = 0; p < numPaginas; p++) {
         divQuarteirao.appendChild(criarPaginaBoletim(q, p, numPaginas));
@@ -7628,12 +7804,22 @@
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td class="col-rua"><input type="text" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="rua" value="${escapeHtmlAttr(dadosLinha.rua || "")}" placeholder=""></td>
+        <td class="col-rua"><input type="text" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="rua" value="${escapeHtmlAttr(dadosLinha.rua || "")}" placeholder=""><button type="button" class="btn-inserir-linha-inline no-print" tabindex="-1" data-row-key="${rowKey}" title="Inserir linha abaixo desta (Alt+Enter)" aria-label="Inserir linha abaixo">+</button></td>
         <td class="col-numero"><input type="text" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="numero" value="${escapeHtmlAttr(dadosLinha.numero || "")}" placeholder=""></td>
         <td class="col-comp"><input type="text" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="comp" value="${escapeHtmlAttr(dadosLinha.comp || "")}" placeholder=""></td>
         <td class="col-seq"><input type="text" inputmode="numeric" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="seq" value="${escapeHtmlAttr(formatarSeq2Digitos(dadosLinha.seq || ""))}" placeholder=""></td>
         <td class="col-tipo"><input type="text" maxlength="2" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="tipo" value="${escapeHtmlAttr(tipoVal)}" placeholder="" class="${tipoInvalido ? 'invalido' : ''}"></td>
       `;
+      const btnInline = tr.querySelector(".btn-inserir-linha-inline");
+      if (btnInline) {
+        btnInline.addEventListener("mousedown", (ev) => { ev.stopPropagation(); });
+        btnInline.addEventListener("touchstart", (ev) => { ev.stopPropagation(); }, { passive: true });
+        btnInline.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          inserirLinhaNaPosicaoBoletim(qKey, rowKey, "abaixo");
+        });
+      }
       tbody.appendChild(tr);
     }
     table.appendChild(tbody);
@@ -7820,11 +8006,21 @@
       });
     }
 
-    if (slots.every(s => s.vazia)) return false;
+    if (slots.every(s => s.vazia)) {
+      if (typeof opcoes.aoConcluir === "function" && opcoes.rastrearOrigIdx != null) {
+        opcoes.aoConcluir(opcoes.rastrearOrigIdx);
+      }
+      return false;
+    }
 
     const ordenadas = slots.slice().sort(compararNumeroImovelBoletim);
     const mudouOrdem = ordenadas.some((item, idx) => item.origIdx !== idx);
-    if (!mudouOrdem) return false;
+    if (!mudouOrdem) {
+      if (typeof opcoes.aoConcluir === "function" && opcoes.rastrearOrigIdx != null) {
+        opcoes.aoConcluir(opcoes.rastrearOrigIdx);
+      }
+      return false;
+    }
 
     const bloco = obterBlocoQuarteiraoBoletim(qKey);
     const preservarFoco = opcoes.preservarFoco !== false;
@@ -7956,6 +8152,10 @@
     if (opcoes.mostrarFeedback) {
       mostrarAviso(`🔢 Quarteirão ${qKey === "_legacy" ? "(legado)" : qKey} ordenado por Nº!`);
     }
+    if (typeof opcoes.aoConcluir === "function" && opcoes.rastrearOrigIdx != null) {
+      const novoIdx = ordenadas.findIndex(item => item.origIdx === opcoes.rastrearOrigIdx);
+      opcoes.aoConcluir(novoIdx);
+    }
     return true;
   }
 
@@ -7995,8 +8195,448 @@
       clearTimeout(_timerOrdenacaoBoletim);
       _timerOrdenacaoBoletim = null;
       if (tr) delete tr.dataset.numeroAlterado;
-      if (qKey) ordenarBoletinsPorNumero(qKey, { preservarFoco: false });
+      if (qKey) ordenarBoletinsPorNumero(qKey, { preservarFoco: true });
     }
+  }
+
+  function obterRowKeyPorIndiceBoletim(idx) {
+    const porPagina = 2 * LINHAS_IMOVEIS_BOLETINS;
+    const p = Math.floor(idx / porPagina);
+    const rem = idx % porPagina;
+    const t = Math.floor(rem / LINHAS_IMOVEIS_BOLETINS) + 1;
+    const i = rem % LINHAS_IMOVEIS_BOLETINS;
+    return `${p}_${t}_${i}`;
+  }
+
+  function destacarLinhaBoletim(bloco, rowKey) {
+    if (!bloco || !rowKey) return;
+    const inpNum = bloco.querySelector(`input[data-boletins-imovel="1"][data-key="${rowKey}"][data-campo="numero"]`);
+    const tr = inpNum ? inpNum.closest("tr") : null;
+    if (!tr) return;
+    tr.classList.remove("linha-recem-inserida");
+    void tr.offsetWidth;
+    tr.classList.add("linha-recem-inserida");
+    try { tr.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+    setTimeout(() => {
+      if (tr && tr.classList) tr.classList.remove("linha-recem-inserida");
+    }, 1600);
+  }
+
+  function criarBarraInsercaoRapidaBoletim(qKey) {
+    const estado = _estadoBarraRapidaBoletins[qKey] || { manterRua: false, rua: "" };
+    _estadoBarraRapidaBoletins[qKey] = estado;
+
+    const barra = document.createElement("div");
+    barra.className = "barra-insercao-rapida-boletim no-print";
+    barra.dataset.quarteirao = qKey;
+    barra.innerHTML = `
+      <div class="barra-insercao-rapida-topo">
+        <span class="barra-insercao-rapida-titulo">➕ Inserir imóvel direto na sequência</span>
+        <span class="barra-insercao-rapida-dica">Ou passe o mouse na linha e clique em <b>+</b> / pressione <b>Alt+Enter</b></span>
+      </div>
+      <div class="barra-insercao-rapida-campos">
+        <div class="campo-insercao-rapida campo-rua-rapida">
+          <label>
+            <span>Rua / Logradouro</span>
+            <label class="chk-manter-rua" title="Manter o nome da rua após inserir para lançar vários imóveis seguidos">
+              <input type="checkbox" data-boletins-quick="1" data-quick-campo="manterRua" ${estado.manterRua ? "checked" : ""}>
+              Manter rua
+            </label>
+          </label>
+          <input type="text" data-boletins-quick="1" data-quick-campo="rua" placeholder="Opcional" value="${escapeHtmlAttr(estado.manterRua ? (estado.rua || "") : "")}">
+        </div>
+        <div class="campo-insercao-rapida">
+          <label for="quickNum-${escapeHtmlAttr(qKey)}">Nº *</label>
+          <input id="quickNum-${escapeHtmlAttr(qKey)}" type="text" data-boletins-quick="1" data-quick-campo="numero" placeholder="Ex: 105">
+        </div>
+        <div class="campo-insercao-rapida">
+          <label>Complemento</label>
+          <input type="text" data-boletins-quick="1" data-quick-campo="comp" placeholder="Opcional">
+        </div>
+        <div class="campo-insercao-rapida">
+          <label>Seq.</label>
+          <input type="text" inputmode="numeric" data-boletins-quick="1" data-quick-campo="seq" placeholder="01">
+        </div>
+        <div class="campo-insercao-rapida">
+          <label>Tipo</label>
+          <input type="text" maxlength="2" data-boletins-quick="1" data-quick-campo="tipo" placeholder="R/C/TB">
+        </div>
+        <button type="button" class="acao sucesso btn-inserir-rapido">➕ Inserir na sequência</button>
+      </div>
+    `;
+
+    const inpRua = barra.querySelector('input[data-quick-campo="rua"]');
+    const chkManter = barra.querySelector('input[data-quick-campo="manterRua"]');
+    const inpNum = barra.querySelector('input[data-quick-campo="numero"]');
+    const inpComp = barra.querySelector('input[data-quick-campo="comp"]');
+    const inpSeq = barra.querySelector('input[data-quick-campo="seq"]');
+    const inpTipo = barra.querySelector('input[data-quick-campo="tipo"]');
+    const btnInserir = barra.querySelector(".btn-inserir-rapido");
+
+    if (chkManter) {
+      chkManter.addEventListener("change", () => {
+        _estadoBarraRapidaBoletins[qKey].manterRua = chkManter.checked;
+        if (chkManter.checked && inpRua) {
+          _estadoBarraRapidaBoletins[qKey].rua = inpRua.value;
+        }
+      });
+    }
+
+    if (inpRua) {
+      inpRua.addEventListener("input", () => {
+        if (chkManter && chkManter.checked) {
+          _estadoBarraRapidaBoletins[qKey].rua = inpRua.value;
+        }
+      });
+    }
+
+    if (inpTipo) {
+      inpTipo.addEventListener("input", () => {
+        const pos = inpTipo.selectionStart;
+        const norm = normalizarTipoBoletim(inpTipo.value);
+        if (inpTipo.value !== norm) {
+          inpTipo.value = norm;
+          try { inpTipo.setSelectionRange(Math.min(pos, norm.length), Math.min(pos, norm.length)); } catch (e) {}
+        }
+        if (inpTipo.value.trim() !== "" && !isTipoBoletimValido(inpTipo.value)) inpTipo.classList.add("invalido");
+        else inpTipo.classList.remove("invalido");
+      });
+    }
+
+    const enviarRapido = () => {
+      const ruaVal = inpRua ? inpRua.value : "";
+      const numVal = inpNum ? inpNum.value : "";
+      const compVal = inpComp ? inpComp.value : "";
+      const seqVal = inpSeq ? inpSeq.value : "";
+      const tipoVal = inpTipo ? inpTipo.value : "";
+
+      if (chkManter) {
+        _estadoBarraRapidaBoletins[qKey] = {
+          manterRua: chkManter.checked,
+          rua: chkManter.checked ? ruaVal : ""
+        };
+      }
+
+      const inseriu = inserirImovelNaSequenciaBoletim(qKey, {
+        rua: ruaVal,
+        numero: numVal,
+        comp: compVal,
+        seq: seqVal,
+        tipo: tipoVal
+      });
+
+      if (inseriu) {
+        const blocoAtual = obterBlocoQuarteiraoBoletim(qKey);
+        const barraAtual = blocoAtual ? blocoAtual.querySelector(".barra-insercao-rapida-boletim") : barra;
+        if (barraAtual) {
+          const bRua = barraAtual.querySelector('input[data-quick-campo="rua"]');
+          const bChk = barraAtual.querySelector('input[data-quick-campo="manterRua"]');
+          const bNum = barraAtual.querySelector('input[data-quick-campo="numero"]');
+          const bComp = barraAtual.querySelector('input[data-quick-campo="comp"]');
+          const bSeq = barraAtual.querySelector('input[data-quick-campo="seq"]');
+          const bTipo = barraAtual.querySelector('input[data-quick-campo="tipo"]');
+          if (bRua && !(bChk && bChk.checked)) bRua.value = "";
+          if (bNum) bNum.value = "";
+          if (bComp) bComp.value = "";
+          if (bSeq) bSeq.value = "";
+          if (bTipo) { bTipo.value = ""; bTipo.classList.remove("invalido"); }
+          if (bNum) {
+            try { bNum.focus({ preventScroll: true }); } catch (e) {}
+          }
+        }
+      }
+    };
+
+    if (btnInserir) {
+      btnInserir.addEventListener("click", (e) => {
+        e.preventDefault();
+        enviarRapido();
+      });
+    }
+
+    barra.querySelectorAll('input[type="text"][data-boletins-quick="1"]').forEach(inp => {
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          e.stopPropagation();
+          enviarRapido();
+        }
+      });
+    });
+
+    return barra;
+  }
+
+  function inserirImovelNaSequenciaBoletim(qKey, dadosNovo = {}) {
+    const form = dadosFormularios.boletins &&
+                 dadosFormularios.boletins.porQuarteirao &&
+                 dadosFormularios.boletins.porQuarteirao[qKey];
+    if (!form) return false;
+    if (!form.imoveis) form.imoveis = {};
+
+    const rua = String(dadosNovo.rua || "").trim();
+    const numero = String(dadosNovo.numero || "").trim();
+    const comp = String(dadosNovo.comp || "").trim();
+    const seqRaw = String(dadosNovo.seq || "").trim();
+    const seq = seqRaw ? formatarSeq2Digitos(seqRaw) : "";
+    const tipo = normalizarTipoBoletim(dadosNovo.tipo || "").trim();
+
+    if (!numero) {
+      mostrarAviso("⚠️ Informe o Nº do imóvel para inseri-lo na sequência.");
+      const blocoTmp = obterBlocoQuarteiraoBoletim(qKey);
+      const numInp = blocoTmp && blocoTmp.querySelector('.barra-insercao-rapida-boletim input[data-quick-campo="numero"]');
+      if (numInp) try { numInp.focus({ preventScroll: true }); } catch (e) {}
+      return false;
+    }
+
+    if (tipo !== "" && !isTipoBoletimValido(tipo)) {
+      mostrarAviso("⚠️ Tipo inválido. Use R, C, TB, PE ou O.");
+      const blocoTmp = obterBlocoQuarteiraoBoletim(qKey);
+      const tipoInp = blocoTmp && blocoTmp.querySelector('.barra-insercao-rapida-boletim input[data-quick-campo="tipo"]');
+      if (tipoInp) {
+        tipoInp.classList.add("invalido");
+        try { tipoInp.focus({ preventScroll: true }); } catch (e) {}
+      }
+      return false;
+    }
+
+    flushOrdenacoesPendentesBoletins();
+
+    const porPagina = 2 * LINHAS_IMOVEIS_BOLETINS;
+    let numPaginas = Math.max(1, form.paginas || 1);
+    let totalSlots = numPaginas * porPagina;
+    let emptyIdx = -1;
+
+    for (let idx = 0; idx < totalSlots; idx++) {
+      const rk = obterRowKeyPorIndiceBoletim(idx);
+      const reg = form.imoveis[rk] || {};
+      const vazia = !String(reg.rua || "").trim() &&
+                    !String(reg.numero || "").trim() &&
+                    !String(reg.comp || "").trim() &&
+                    !String(reg.seq || "").trim() &&
+                    !String(reg.tipo || "").trim();
+      if (vazia) {
+        emptyIdx = idx;
+        break;
+      }
+    }
+
+    const agoraIns = agoraSyncMs();
+    let precisaReconstruirDom = false;
+    if (emptyIdx === -1) {
+      emptyIdx = totalSlots;
+      numPaginas += 1;
+      form.paginas = numPaginas;
+      form.paginasExtra = numPaginas;
+      form._paginasTs = agoraIns;
+      precisaReconstruirDom = true;
+    }
+
+    const emptyRowKey = obterRowKeyPorIndiceBoletim(emptyIdx);
+    form.imoveis[emptyRowKey] = { rua, numero, comp, seq, tipo };
+    if (!form._imoveisTs) form._imoveisTs = {};
+    form._imoveisTs[emptyRowKey] = agoraIns;
+    form._resumoTs = agoraIns;
+    form._ts = agoraIns;
+    if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[qKey];
+
+    let destIdx = emptyIdx;
+    const ordenou = ordenarBoletinsPorNumero(qKey, {
+      salvar: false,
+      atualizarDom: !precisaReconstruirDom,
+      preservarFoco: false,
+      rastrearOrigIdx: emptyIdx,
+      aoConcluir: (idxFinal) => {
+        if (typeof idxFinal === "number" && idxFinal >= 0) destIdx = idxFinal;
+      }
+    });
+
+    if (precisaReconstruirDom) {
+      const scrollY = window.scrollY;
+      renderizarFormularioBoletins(true);
+      window.scrollTo(0, scrollY);
+    } else if (!ordenou) {
+      const bloco = obterBlocoQuarteiraoBoletim(qKey);
+      if (bloco) {
+        ["rua", "numero", "comp", "seq", "tipo"].forEach(campo => {
+          const inp = bloco.querySelector(`input[data-boletins-imovel="1"][data-key="${emptyRowKey}"][data-campo="${campo}"]`);
+          if (inp) {
+            const val = campo === "seq" ? formatarSeq2Digitos(seq) : (form.imoveis[emptyRowKey][campo] || "");
+            inp.value = val;
+            if (campo === "tipo") {
+              if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
+              else inp.classList.remove("invalido");
+            }
+          }
+        });
+        const pg = Math.floor(emptyIdx / porPagina);
+        recalcularResumoBoletins(qKey, pg);
+        atualizarTotaisQuarteirao(qKey);
+        atualizarContadorBoletins();
+      }
+    }
+
+    const destRowKey = obterRowKeyPorIndiceBoletim(destIdx);
+    const blocoFinal = obterBlocoQuarteiraoBoletim(qKey);
+    destacarLinhaBoletim(blocoFinal, destRowKey);
+
+    salvarFormularios();
+    salvarComAtraso({ scope: "bucket", qKey, resumo: true });
+
+    const pagDest = Math.floor(destIdx / porPagina) + 1;
+    const remDest = destIdx % porPagina;
+    const tabDest = Math.floor(remDest / LINHAS_IMOVEIS_BOLETINS) + 1;
+    const linDest = (remDest % LINHAS_IMOVEIS_BOLETINS) + 1;
+    mostrarAviso(`➕ Imóvel Nº ${numero} inserido na sequência (Pág. ${pagDest}, Tab. ${tabDest}, Linha ${linDest}).`);
+    return true;
+  }
+
+  function inserirLinhaNaPosicaoBoletim(qKey, targetRowKey, posicao = "abaixo", opcoes = {}) {
+    const form = dadosFormularios.boletins &&
+                 dadosFormularios.boletins.porQuarteirao &&
+                 dadosFormularios.boletins.porQuarteirao[qKey];
+    if (!form || !targetRowKey) return false;
+    if (!form.imoveis) form.imoveis = {};
+
+    const mantendoAtiva = Boolean(opcoes && opcoes.manterPosicaoAtiva);
+    flushOrdenacoesPendentesBoletins();
+
+    let effectiveKey = targetRowKey;
+    if (mantendoAtiva && document.activeElement instanceof HTMLInputElement &&
+        document.activeElement.dataset.boletinsImovel === "1" &&
+        document.activeElement.dataset.quarteirao === qKey &&
+        document.activeElement.dataset.key) {
+      effectiveKey = document.activeElement.dataset.key;
+    }
+
+    const porPagina = 2 * LINHAS_IMOVEIS_BOLETINS;
+    let numPaginas = Math.max(1, form.paginas || 1);
+    let totalSlots = numPaginas * porPagina;
+
+    const lerSlots = (total) => {
+      const lista = [];
+      for (let idx = 0; idx < total; idx++) {
+        const rk = obterRowKeyPorIndiceBoletim(idx);
+        const reg = form.imoveis[rk] || {};
+        const rua = String(reg.rua || "");
+        const numero = String(reg.numero || "");
+        const comp = String(reg.comp || "");
+        const seq = String(reg.seq || "");
+        const tipo = String(reg.tipo || "");
+        const vazia = !rua.trim() && !numero.trim() && !comp.trim() && !seq.trim() && !tipo.trim();
+        lista.push({ rowKey: rk, rua, numero, comp, seq, tipo, vazia, tinhaObj: Boolean(form.imoveis[rk]) });
+      }
+      return lista;
+    };
+
+    let slots = lerSlots(totalSlots);
+    const targetIdx = slots.findIndex(s => s.rowKey === effectiveKey);
+    if (targetIdx === -1) return false;
+
+    const insertIdx = Math.max(0, posicao === "acima" ? targetIdx : (targetIdx + 1));
+    const agoraIns = agoraSyncMs();
+    let precisaReconstruirDom = false;
+
+    const ultimoSlot = slots[totalSlots - 1];
+    if (!ultimoSlot.vazia || insertIdx >= totalSlots) {
+      numPaginas += 1;
+      totalSlots = numPaginas * porPagina;
+      form.paginas = numPaginas;
+      form.paginasExtra = numPaginas;
+      form._paginasTs = agoraIns;
+      precisaReconstruirDom = true;
+      slots = lerSlots(totalSlots);
+    }
+
+    if (!form._imoveisTs) form._imoveisTs = {};
+    for (let k = totalSlots - 2; k >= insertIdx; k--) {
+      const origem = slots[k];
+      const destino = slots[k + 1];
+      const rkDest = destino.rowKey;
+      const mudou = destino.rua !== origem.rua || destino.numero !== origem.numero ||
+                    destino.comp !== origem.comp || destino.seq !== origem.seq || destino.tipo !== origem.tipo;
+      if (origem.vazia) {
+        if (!destino.vazia || destino.tinhaObj) {
+          form.imoveis[rkDest] = { rua: "", numero: "", comp: "", seq: "", tipo: "", _clearedAtMs: agoraIns };
+          form._imoveisTs[rkDest] = agoraIns;
+        }
+      } else {
+        form.imoveis[rkDest] = {
+          rua: origem.rua,
+          numero: origem.numero,
+          comp: origem.comp,
+          seq: origem.seq,
+          tipo: origem.tipo
+        };
+        if (mudou) form._imoveisTs[rkDest] = agoraIns;
+      }
+    }
+
+    const insertRowKey = slots[insertIdx].rowKey;
+    form.imoveis[insertRowKey] = { rua: "", numero: "", comp: "", seq: "", tipo: "", _clearedAtMs: agoraIns };
+    form._imoveisTs[insertRowKey] = agoraIns;
+    form._resumoTs = agoraIns;
+    form._ts = agoraIns;
+    if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[qKey];
+
+    if (typeof limparSelecaoCelulas === "function") limparSelecaoCelulas();
+
+    if (precisaReconstruirDom) {
+      const scrollY = window.scrollY;
+      renderizarFormularioBoletins(true);
+      window.scrollTo(0, scrollY);
+    } else {
+      const bloco = obterBlocoQuarteiraoBoletim(qKey);
+      if (bloco) {
+        bloco.querySelectorAll('input[data-boletins-imovel="1"]').forEach(inp => {
+          const k = inp.dataset.key;
+          const campo = inp.dataset.campo;
+          const dadosLinha = (form.imoveis && form.imoveis[k]) || {};
+          const val = campo === "seq" ? formatarSeq2Digitos(dadosLinha.seq || "") : String(dadosLinha[campo] || "");
+          if (inp.value !== val) inp.value = val;
+          if (campo === "tipo") {
+            if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
+            else inp.classList.remove("invalido");
+          }
+        });
+        for (let p = 0; p < numPaginas; p++) {
+          recalcularResumoBoletins(qKey, p);
+        }
+        atualizarTotaisQuarteirao(qKey);
+        atualizarContadorBoletins();
+      }
+    }
+
+    const blocoFinal = obterBlocoQuarteiraoBoletim(qKey);
+    destacarLinhaBoletim(blocoFinal, insertRowKey);
+    if (blocoFinal) {
+      const inpFoco = blocoFinal.querySelector(`input[data-boletins-imovel="1"][data-key="${insertRowKey}"][data-campo="numero"]`);
+      if (inpFoco) {
+        try {
+          inpFoco.focus({ preventScroll: true });
+          if (typeof obterInfoCelula === "function") {
+            const infoFoco = obterInfoCelula(inpFoco);
+            if (infoFoco) {
+              celulaFocoAtual = infoFoco;
+              celulaAncora = infoFoco;
+              infoFoco.td.classList.add("celula-selecionada");
+              celulasSelecionadas.add(infoFoco.td);
+              if (typeof atualizarBarraFlutuanteSelecao === "function") atualizarBarraFlutuanteSelecao();
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    salvarFormularios();
+    salvarComAtraso({ scope: "bucket", qKey, resumo: true });
+
+    const pagIns = Math.floor(insertIdx / porPagina) + 1;
+    const remIns = insertIdx % porPagina;
+    const tabIns = Math.floor(remIns / LINHAS_IMOVEIS_BOLETINS) + 1;
+    const linIns = (remIns % LINHAS_IMOVEIS_BOLETINS) + 1;
+    mostrarAviso(`➕ Linha em branco inserida (Pág. ${pagIns}, Tab. ${tabIns}, Linha ${linIns}). Digite o Nº do imóvel.`);
+    return true;
   }
 
   function criarResumoBoletins(qKey, paginaIdx, campos) {
@@ -8050,7 +8690,7 @@
     form._ts = agoraPg;
     salvarFormularios();
     salvarComAtraso({ scope: "bucket", qKey, resumo: true });
-    renderizarFormularioBoletins();
+    renderizarFormularioBoletins(true);
     mostrarAviso(`➕ Página adicionada ao quarteirão ${qKey === "_legacy" ? "(legado)" : qKey}`);
   }
 
@@ -9125,7 +9765,7 @@
 
     const limparNoClone = (alvo) => {
       alvo.querySelectorAll(".bloco-quarteirao").forEach(b => b.classList.remove("oculto-por-selecao"));
-      alvo.querySelectorAll(".btn-status-mini, .barra-botoes-quarteirao, .titulo-bloco-quarteirao, .barra-botoes-tabelas, .barra-filtro, .aviso-sincronizacao, .barra-selecao-quarteirao, .legenda-codigos, .legenda-colagem, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .dica-scroll-tabela, .badge-auto, .badge-legado, .rodape-dia").forEach(el => el.remove());
+      alvo.querySelectorAll(".btn-status-mini, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline, .titulo-bloco-quarteirao, .barra-botoes-tabelas, .barra-filtro, .aviso-sincronizacao, .barra-selecao-quarteirao, .legenda-codigos, .legenda-colagem, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .dica-scroll-tabela, .badge-auto, .badge-legado, .rodape-dia, .modal-divergencia-overlay").forEach(el => el.remove());
       substituirInputsPorTextoNoClone(alvo);
     };
 
@@ -9412,6 +10052,7 @@
 
   function obterInfoCelula(target) {
     if (!target) return null;
+    if (target.closest && target.closest(".btn-inserir-linha-inline")) return null;
     const td = target.closest ? target.closest("td") : null;
     if (!td) return null;
     const tr = td.parentElement;
@@ -10245,11 +10886,30 @@
     }
 
     const qtd = celulasSelecionadas.size;
+    const infoRef = celulaAncora || celulaFocoAtual;
+    const ehBoletim = Boolean(infoRef && infoRef.aba === "boletins" && infoRef.inp && infoRef.inp.dataset.boletinsImovel === "1");
+    const qCtx = ehBoletim ? infoRef.inp.dataset.quarteirao : "";
+    const kCtx = ehBoletim ? infoRef.inp.dataset.key : "";
+
+    const blocoInserir = ehBoletim ? `
+      <button type="button" class="menu-item" onclick="inserirLinhaNaPosicaoBoletim('${escapeAttr(qCtx)}', '${escapeAttr(kCtx)}', 'abaixo'); fecharMenuContextoPlanilha();">
+        <span class="menu-icone">➕</span>
+        <span class="menu-label">Inserir linha abaixo</span>
+        <kbd class="menu-atalho">Alt+Enter</kbd>
+      </button>
+      <button type="button" class="menu-item" onclick="inserirLinhaNaPosicaoBoletim('${escapeAttr(qCtx)}', '${escapeAttr(kCtx)}', 'acima'); fecharMenuContextoPlanilha();">
+        <span class="menu-icone">⬆️</span>
+        <span class="menu-label">Inserir linha acima</span>
+      </button>
+      <div class="menu-divisor"></div>
+    ` : "";
+
     menu.innerHTML = `
       <div class="menu-item-titulo">
         <span>${qtd} célula${qtd > 1 ? "s" : ""} selecionada${qtd > 1 ? "s" : ""}</span>
       </div>
       <div class="menu-divisor"></div>
+      ${blocoInserir}
       <button type="button" class="menu-item" onclick="copiarCelulasSelecionadas(); fecharMenuContextoPlanilha();">
         <span class="menu-icone">📋</span>
         <span class="menu-label">Copiar</span>
@@ -10284,8 +10944,8 @@
     `;
 
     menu.style.display = "block";
-    const menuWidth = 220;
-    const menuHeight = 250;
+    const menuWidth = 235;
+    const menuHeight = ehBoletim ? 330 : 250;
     let left = x;
     let top = y;
     if (left + menuWidth > window.innerWidth - 10) {
@@ -10324,8 +10984,15 @@
       document.body.appendChild(barra);
     }
 
+    const infoRef = celulaAncora || celulaFocoAtual;
+    const ehBoletim = Boolean(infoRef && infoRef.aba === "boletins" && infoRef.inp && infoRef.inp.dataset.boletinsImovel === "1");
+    const btnInserirLinha = ehBoletim
+      ? `<button type="button" class="btn-primario" onclick="inserirLinhaNaPosicaoBoletim('${escapeAttr(infoRef.inp.dataset.quarteirao)}', '${escapeAttr(infoRef.inp.dataset.key)}', 'abaixo')" title="Inserir linha abaixo (Alt+Enter)">➕ Inserir linha</button>`
+      : "";
+
     barra.innerHTML = `
       <span class="badge-contador" id="qtdCelulasSelecionadas">${qtd} célula${qtd > 1 ? "s" : ""}</span>
+      ${btnInserirLinha}
       <button type="button" class="btn-copiar" onclick="copiarCelulasSelecionadas()" title="Copiar (Ctrl+C)">📋 Copiar</button>
       <button type="button" class="btn-cortar" onclick="cortarCelulasSelecionadas()" title="Cortar (Ctrl+X)">✂️ Cortar</button>
       <button type="button" class="btn-primario btn-colar" onclick="colarEmCelulasSelecionadas()" title="Colar (Ctrl+V)">📥 Colar</button>
@@ -10342,6 +11009,7 @@
     if (e.target.closest("#barraFlutuanteSelecao")) return;
     if (e.target.closest("#menuContextoPlanilha")) return;
     if (e.target.closest(".btn-toggle-selecao")) return;
+    if (e.target.closest(".btn-inserir-linha-inline")) return;
 
     fecharMenuContextoPlanilha();
 
@@ -10463,6 +11131,7 @@
     if (e.target.closest("#barraFlutuanteSelecao")) return;
     if (e.target.closest("#menuContextoPlanilha")) return;
     if (e.target.closest(".btn-toggle-selecao")) return;
+    if (e.target.closest(".btn-inserir-linha-inline")) return;
 
     fecharMenuContextoPlanilha();
 
@@ -10561,6 +11230,10 @@
 
       if (e.key === "Enter") {
         e.preventDefault();
+        if (e.altKey && !e.ctrlKey && !e.metaKey && infoAtual.aba === "boletins" && infoAtual.inp && infoAtual.inp.dataset.boletinsImovel === "1") {
+          inserirLinhaNaPosicaoBoletim(infoAtual.inp.dataset.quarteirao, infoAtual.inp.dataset.key, "abaixo", { manterPosicaoAtiva: true });
+          return;
+        }
         if (e.shiftKey) navegarParaCelula("up");
         else navegarParaCelula("down");
         return;
