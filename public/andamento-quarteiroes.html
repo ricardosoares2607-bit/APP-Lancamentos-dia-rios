@@ -629,6 +629,66 @@
   .rodape-pagina .campo-rodape { display: flex; align-items: center; gap: 6px; font-size: 12px; flex: 1 1 40%; min-width: 200px; }
   .rodape-pagina .campo-rodape label { font-weight: bold; white-space: nowrap; }
   .rodape-pagina .campo-rodape input { border: none; border-bottom: 1px solid #666; background: #fff; padding: 3px 4px; font-size: 12px; text-align: left; flex: 1; }
+  .rodape-pagina.rodape-boletim { flex-direction: column; align-items: stretch; gap: 10px; justify-content: flex-start; }
+  .rodape-info-quarteirao { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 7px 10px; box-sizing: border-box; }
+  .campo-rodape-info { display: flex; align-items: baseline; gap: 5px; font-size: 12px; color: #0f172a; min-width: 0; }
+  .campo-rodape-info label { font-weight: 700; color: #334155; white-space: nowrap; }
+  .campo-rodape-info .valor-rodape-info { font-weight: 600; color: #0f172a; word-break: break-word; }
+  .campo-rodape-agentes { flex: 1 1 220px; }
+  .rodape-assinaturas { display: flex; justify-content: space-around; gap: 20px; flex-wrap: wrap; width: 100%; }
+  .modal-divergencia-overlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: rgba(15, 23, 42, 0.62);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; box-sizing: border-box;
+    backdrop-filter: blur(2px);
+  }
+  .modal-divergencia-card {
+    background: #ffffff;
+    border: 3px solid #16a34a;
+    border-radius: 14px;
+    max-width: 480px;
+    width: 100%;
+    padding: 24px 22px 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    text-align: center;
+    box-sizing: border-box;
+    animation: modalDivergenciaPop 0.18s ease-out;
+  }
+  @keyframes modalDivergenciaPop {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal-divergencia-icone {
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .modal-divergencia-card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.3;
+    color: #14532d;
+    font-weight: 800;
+  }
+  .modal-divergencia-texto {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #334155;
+  }
+  .modal-divergencia-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .modal-divergencia-acoes button {
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 700;
+  }
   #painel-andamento .rodape-pagina,
   #painel-concluidos .rodape-pagina,
   #painel-resumo .rodape-pagina,
@@ -1600,6 +1660,17 @@
     #painel-resumogeral .rodape-pagina .campo-rodape {
       flex: 1 1 100% !important;
     }
+    #painel-boletins .rodape-info-quarteirao {
+      flex-direction: column !important;
+      gap: 5px !important;
+      padding: 7px 9px !important;
+    }
+    #painel-boletins .campo-rodape-agentes {
+      flex: 1 1 auto !important;
+    }
+    #painel-boletins .rodape-assinaturas {
+      gap: 10px !important;
+    }
 
     /* Rolagem horizontal nas tabelas Semanal, Total e Informados */
     .tabela-semanal,
@@ -1950,6 +2021,11 @@
   .pdf-export-wrapper .rodape-pagina .campo-rodape { font-size: 10px !important; min-width: 0 !important; }
   .pdf-export-wrapper .rodape-pagina .campo-rodape input,
   .pdf-export-wrapper .rodape-pagina .campo-rodape .pdf-text-mirror { font-size: 10px !important; border-bottom: 1px solid #0f172a !important; padding: 2px 4px !important; flex: 1 1 0 !important; white-space: normal !important; word-break: break-word !important; }
+  .pdf-export-wrapper .rodape-pagina.rodape-boletim { gap: 5px !important; }
+  .pdf-export-wrapper .rodape-info-quarteirao { gap: 4px 12px !important; padding: 4px 8px !important; background: #f8fafc !important; border: 1px solid #64748b !important; border-radius: 3px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-export-wrapper .campo-rodape-info { font-size: 9.5px !important; }
+  .pdf-export-wrapper .rodape-assinaturas { gap: 14px !important; }
+  .pdf-export-wrapper .modal-divergencia-overlay { display: none !important; }
 
   .pdf-export-wrapper .tabela-boletins-imoveis td.col-tipo input.invalido { background: #fff !important; color: inherit !important; }
   .pdf-export-wrapper .tabela-boletins-resumo td input[readonly] { background: #fff !important; }
@@ -1959,7 +2035,7 @@
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
     body { background: #fff; margin: 0; padding: 0; font-size: 9.5px; }
-    h1, .status-nuvem-container, .abas, .barra-topo, .barra-botoes-tabelas, .barra-filtro, .contador, .aviso, .barra-selecao-quarteirao, .info-regra-bases, .dica-scroll-tabela, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .pdf-export-wrapper { display: none !important; }
+    h1, .status-nuvem-container, .abas, .barra-topo, .barra-botoes-tabelas, .barra-filtro, .contador, .aviso, .barra-selecao-quarteirao, .info-regra-bases, .dica-scroll-tabela, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .pdf-export-wrapper, .modal-divergencia-overlay { display: none !important; }
     .painel { border: none; padding: 0; box-shadow: none; }
     .painel.oculto { display: none !important; }
 
@@ -2063,6 +2139,10 @@
     .tabela-boletins-resumo tr.linha-total input[readonly] { background: transparent; color: #fff; }
 
     .rodape-pagina { margin-top: 5px !important; padding-top: 4px !important; }
+    .rodape-pagina.rodape-boletim { gap: 4px !important; margin-top: 4px !important; padding-top: 3px !important; }
+    .rodape-info-quarteirao { gap: 3px 10px !important; padding: 3px 6px !important; background: #f8fafc !important; border: 1px solid #64748b !important; border-radius: 3px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .campo-rodape-info { font-size: 8.5px !important; }
+    .rodape-assinaturas { gap: 12px !important; }
     .rodape-pagina .campo-rodape,
     .rodape-pagina .campo-rodape input { font-size: 9px !important; }
 
@@ -2430,6 +2510,17 @@
   <div class="aviso-sincronizacao" id="avisoSincronizacao"></div>
   <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
   <div id="tabelaBoletins"></div>
+  <div id="modalDivergenciasResolvidas" class="modal-divergencia-overlay no-print" role="dialog" aria-modal="true" aria-labelledby="tituloModalDivResolvida" style="display: none;">
+    <div class="modal-divergencia-card">
+      <div class="modal-divergencia-icone">✅</div>
+      <h3 id="tituloModalDivResolvida">Todas as divergências deste quarteirão foram resolvidas!</h3>
+      <p id="textoModalDivResolvida" class="modal-divergencia-texto"></p>
+      <div class="modal-divergencia-acoes">
+        <button type="button" class="acao" id="btnPermanecerQuarteirao" onclick="confirmarResolucaoDivergencias(false)">OK, confirmar</button>
+        <button type="button" class="acao sucesso" id="btnAvancarProximoDivergente" onclick="confirmarResolucaoDivergencias(true)" style="display: none;">➡️ Avançar para o próximo</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="painel oculto" id="painel-resumo">
@@ -4287,6 +4378,7 @@
   function trocarAba(nome) {
     flushOrdenacoesPendentesDia();
     flushOrdenacoesPendentesBoletins();
+    if (typeof fecharModalDivergenciasResolvidas === "function") fecharModalDivergenciasResolvidas();
     if (typeof limparSelecaoCelulas === "function") limparSelecaoCelulas();
     if (typeof desativarModoSelecao === "function") desativarModoSelecao();
     document.querySelectorAll(".aba").forEach(b => b.classList.toggle("ativa", b.dataset.aba === nome));
@@ -4302,7 +4394,15 @@
     if (nome === "informados") atualizarInformados();
     if (nome === "andamento") atualizarAndamento();
     if (nome === "concluidos") atualizarConcluidos();
-    if (nome === "boletins") renderizarFormularioBoletins();
+    if (nome === "boletins") {
+      _suprimirAvisoDivergenciaTransicao = true;
+      try {
+        renderizarFormularioBoletins();
+      } finally {
+        _suprimirAvisoDivergenciaTransicao = false;
+        sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
+      }
+    }
     if (nome === "resumo") renderizarResumoIntegrado();
     if (nome === "bases") renderizarBasesIntegrado();
     if (nome === "basesliraa") renderizarBasesLiraaIntegrado();
@@ -7138,8 +7238,165 @@
     }
   }
 
+  let _estadoDivergenciaObservado = { qKey: "", temDivergencia: false };
+  let _timerAvisoDivergenciaResolvida = null;
+  let _suprimirAvisoDivergenciaTransicao = false;
+  let _modalDivResolvidaAbertoEmMs = 0;
+
+  function sincronizarEstadoDivergenciaObservado(qKey) {
+    clearTimeout(_timerAvisoDivergenciaResolvida);
+    _timerAvisoDivergenciaResolvida = null;
+    if (!qKey) {
+      _estadoDivergenciaObservado = { qKey: "", temDivergencia: false };
+      return;
+    }
+    const comp = compararBoletimComConcluidos(qKey);
+    _estadoDivergenciaObservado = {
+      qKey: String(qKey),
+      temDivergencia: Boolean(comp && comp.temDivergencia)
+    };
+  }
+
+  function obterProximoQuarteiraoDivergente(qAtual) {
+    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const todasChaves = Object.keys(pQ).sort((a, b) => {
+      if (a === "_legacy") return 1;
+      if (b === "_legacy") return -1;
+      return a.localeCompare(b, "pt-BR", { numeric: true });
+    });
+    const divergentes = todasChaves.filter(q => {
+      if (q === qAtual) return false;
+      const comp = compararBoletimComConcluidos(q);
+      return Boolean(comp && comp.temDivergencia);
+    });
+    if (divergentes.length === 0) return { proximo: "", totalRestantes: 0 };
+    const idxAtual = todasChaves.indexOf(qAtual);
+    const aposAtual = divergentes.find(q => todasChaves.indexOf(q) > idxAtual);
+    return { proximo: aposAtual || divergentes[0], totalRestantes: divergentes.length };
+  }
+
+  function fecharModalDivergenciasResolvidas() {
+    const modal = document.getElementById("modalDivergenciasResolvidas");
+    if (modal) modal.style.display = "none";
+  }
+
+  function abrirModalDivergenciasResolvidas(qKey, comp) {
+    const modal = document.getElementById("modalDivergenciasResolvidas");
+    if (!modal) return;
+    const nomeQ = qKey === "_legacy" ? "Sem quarteirão (legado)" : `Quarteirão ${formatarIdentificador2Digitos(qKey)}`;
+    const totalImoveis = comp && comp.dadosBoletim ? comp.dadosBoletim.total : 0;
+    const { proximo, totalRestantes } = obterProximoQuarteiraoDivergente(qKey);
+    const nomeProx = proximo ? (proximo === "_legacy" ? "Sem quarteirão (legado)" : `Quarteirão ${formatarIdentificador2Digitos(proximo)}`) : "";
+
+    const textoEl = document.getElementById("textoModalDivResolvida");
+    if (textoEl) {
+      let texto = `O <b>${escapeHtmlAttr(nomeQ)}</b> agora está 100% conferido com a aba Concluídos (<b>${totalImoveis}</b> imóvel(is)).`;
+      if (totalRestantes > 0) {
+        texto += `<br><br>Ainda restam <b>${totalRestantes}</b> quarteirão(ões) com divergência. Após confirmar esta mensagem, você poderá permanecer neste quarteirão ou avançar manualmente para o próximo (<b>${escapeHtmlAttr(nomeProx)}</b>).`;
+      } else {
+        texto += `<br><br>🎉 Todos os quarteirões com registro em Concluídos estão conferidos!`;
+      }
+      textoEl.innerHTML = texto;
+    }
+
+    const btnPermanecer = document.getElementById("btnPermanecerQuarteirao");
+    if (btnPermanecer) {
+      btnPermanecer.textContent = `✅ Confirmar e permanecer no ${nomeQ}`;
+    }
+
+    const btnAvancar = document.getElementById("btnAvancarProximoDivergente");
+    if (btnAvancar) {
+      if (proximo) {
+        btnAvancar.dataset.proximo = proximo;
+        btnAvancar.textContent = `➡️ Avançar para o ${nomeProx}`;
+        btnAvancar.style.display = "inline-flex";
+      } else {
+        btnAvancar.dataset.proximo = "";
+        btnAvancar.style.display = "none";
+      }
+    }
+
+    _modalDivResolvidaAbertoEmMs = Date.now();
+    modal.style.display = "flex";
+    requestAnimationFrame(() => {
+      try { if (btnPermanecer) btnPermanecer.focus(); } catch (e) {}
+    });
+  }
+
+  function confirmarResolucaoDivergencias(irParaProximo) {
+    const btnAvancar = document.getElementById("btnAvancarProximoDivergente");
+    const proximo = btnAvancar ? String(btnAvancar.dataset.proximo || "") : "";
+    fecharModalDivergenciasResolvidas();
+
+    if (irParaProximo && proximo) {
+      const sel = document.getElementById("selectQuarteiraoBoletins");
+      if (sel) sel.value = proximo;
+      selecionarQuarteiraoBoletins(proximo);
+    }
+  }
+
+  function agendarModalDivergenciasResolvidas(qKey) {
+    clearTimeout(_timerAvisoDivergenciaResolvida);
+    _timerAvisoDivergenciaResolvida = setTimeout(() => {
+      _timerAvisoDivergenciaResolvida = null;
+      if (_suprimirAvisoDivergenciaTransicao) return;
+      if (typeof _v2ApplyingRemote !== "undefined" && _v2ApplyingRemote) return;
+      if (!qKey || qKey !== quarteiraoBoletinsSelecionado) return;
+      const painelBoletins = document.getElementById("painel-boletins");
+      if (!painelBoletins || painelBoletins.classList.contains("oculto")) return;
+      const comp = compararBoletimComConcluidos(qKey);
+      if (comp && !comp.temDivergencia && comp.temConcluidos && comp.conferido) {
+        abrirModalDivergenciasResolvidas(qKey, comp);
+      }
+    }, 120);
+  }
+
+  function verificarTransicaoDivergenciaResolvida(qKey) {
+    if (!qKey || qKey !== quarteiraoBoletinsSelecionado) return;
+    if (_suprimirAvisoDivergenciaTransicao || (typeof _v2ApplyingRemote !== "undefined" && _v2ApplyingRemote)) {
+      sincronizarEstadoDivergenciaObservado(qKey);
+      return;
+    }
+    const painelBoletins = document.getElementById("painel-boletins");
+    if (!painelBoletins || painelBoletins.classList.contains("oculto")) {
+      sincronizarEstadoDivergenciaObservado(qKey);
+      return;
+    }
+    const comp = compararBoletimComConcluidos(qKey);
+    const temDivAgora = Boolean(comp && comp.temDivergencia);
+
+    if (_estadoDivergenciaObservado.qKey !== qKey) {
+      _estadoDivergenciaObservado = { qKey: String(qKey), temDivergencia: temDivAgora };
+      return;
+    }
+
+    const tinhaDivAntes = Boolean(_estadoDivergenciaObservado.temDivergencia);
+    if (tinhaDivAntes && !temDivAgora && comp && comp.temConcluidos && comp.conferido) {
+      _estadoDivergenciaObservado.temDivergencia = false;
+      agendarModalDivergenciasResolvidas(qKey);
+    } else {
+      _estadoDivergenciaObservado.temDivergencia = temDivAgora;
+      if (temDivAgora) {
+        clearTimeout(_timerAvisoDivergenciaResolvida);
+        _timerAvisoDivergenciaResolvida = null;
+      }
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const modal = document.getElementById("modalDivergenciasResolvidas");
+    if (!modal || modal.style.display === "none") return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      confirmarResolucaoDivergencias(false);
+    } else if (e.key === "Enter" && (Date.now() - _modalDivResolvidaAbertoEmMs) < 350) {
+      e.preventDefault();
+    }
+  });
+
   function popularSelectQuarteiroes(filtro = null) {
-    if (filtro !== null) {
+    const filtroExplicitamenteAlterado = (filtro !== null);
+    if (filtroExplicitamenteAlterado) {
       filtroQuarteiroesBoletinsAtivo = filtro;
     }
     const sel = document.getElementById("selectQuarteiraoBoletins");
@@ -7222,14 +7479,25 @@
       return true;
     });
 
+    const manterSelecionadoForaDoFiltro = (
+      !filtroExplicitamenteAlterado &&
+      Boolean(quarteiraoBoletinsSelecionado) &&
+      todasChaves.indexOf(quarteiraoBoletinsSelecionado) !== -1 &&
+      chavesFiltradas.indexOf(quarteiraoBoletinsSelecionado) === -1
+    );
+
+    const chavesParaExibir = manterSelecionadoForaDoFiltro
+      ? todasChaves.filter(q => q === quarteiraoBoletinsSelecionado || chavesFiltradas.indexOf(q) !== -1)
+      : chavesFiltradas;
+
     sel.innerHTML = `<option value="">-- Selecione um quarteirão --</option>`;
-    if (chavesFiltradas.length === 0 && filtroQuarteiroesBoletinsAtivo === "divergentes") {
+    if (chavesParaExibir.length === 0 && filtroQuarteiroesBoletinsAtivo === "divergentes") {
       const optVazio = document.createElement("option");
       optVazio.value = "";
       optVazio.textContent = "🎉 Nenhuma divergência encontrada entre Boletins e Concluídos!";
       sel.appendChild(optVazio);
     } else {
-      chavesFiltradas.forEach(q => {
+      chavesParaExibir.forEach(q => {
         const opt = document.createElement("option");
         opt.value = q;
         const r = resumos[q];
@@ -7260,18 +7528,25 @@
         }
         sel.appendChild(opt);
       });
+      if (manterSelecionadoForaDoFiltro && filtroQuarteiroesBoletinsAtivo === "divergentes" && chavesFiltradas.length === 0) {
+        const optInfo = document.createElement("option");
+        optInfo.value = "";
+        optInfo.disabled = true;
+        optInfo.textContent = "🎉 Nenhuma divergência restante entre Boletins e Concluídos!";
+        sel.appendChild(optInfo);
+      }
     }
 
-    if (quarteiraoBoletinsSelecionado && chavesFiltradas.indexOf(quarteiraoBoletinsSelecionado) !== -1) {
+    if (quarteiraoBoletinsSelecionado && chavesParaExibir.indexOf(quarteiraoBoletinsSelecionado) !== -1) {
       sel.value = quarteiraoBoletinsSelecionado;
     } else {
       let saved = null;
       try { saved = localStorage.getItem(STORAGE_SELECAO_BOLETINS); } catch (e) {}
-      if (saved && chavesFiltradas.indexOf(saved) !== -1) {
+      if (saved && chavesParaExibir.indexOf(saved) !== -1) {
         quarteiraoBoletinsSelecionado = saved;
         sel.value = saved;
-      } else if (chavesFiltradas.length > 0) {
-        const primeiro = chavesFiltradas.find(q => q !== "_legacy") || chavesFiltradas[0];
+      } else if (chavesParaExibir.length > 0) {
+        const primeiro = chavesParaExibir.find(q => q !== "_legacy") || chavesParaExibir[0];
         quarteiraoBoletinsSelecionado = primeiro;
         sel.value = primeiro;
         try { localStorage.setItem(STORAGE_SELECAO_BOLETINS, primeiro); } catch (e) {}
@@ -7279,21 +7554,32 @@
         quarteiraoBoletinsSelecionado = "";
         sel.value = "";
       }
+      sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
       aplicarVisibilidadeQuarteirao();
     }
 
     atualizarBadgeResumoQuarteiraoSelecionado(quarteiraoBoletinsSelecionado);
+    if (quarteiraoBoletinsSelecionado) {
+      verificarTransicaoDivergenciaResolvida(quarteiraoBoletinsSelecionado);
+    }
   }
 
   function filtrarListaQuarteiroes(filtro) {
+    fecharModalDivergenciasResolvidas();
     popularSelectQuarteiroes(filtro);
+    sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
   }
 
   function selecionarQuarteiraoBoletins(qKey) {
+    fecharModalDivergenciasResolvidas();
     quarteiraoBoletinsSelecionado = String(qKey || "");
     try { localStorage.setItem(STORAGE_SELECAO_BOLETINS, quarteiraoBoletinsSelecionado); } catch (e) {}
+    sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
     aplicarVisibilidadeQuarteirao();
     atualizarBadgeResumoQuarteiraoSelecionado(quarteiraoBoletinsSelecionado);
+    if (quarteiraoBoletinsSelecionado && filtroQuarteiroesBoletinsAtivo !== "todos") {
+      popularSelectQuarteiroes();
+    }
   }
 
   function aplicarVisibilidadeQuarteirao() {
@@ -7394,6 +7680,7 @@
     atualizarOptionQuarteirao(qKey);
     if (quarteiraoBoletinsSelecionado === qKey) {
       atualizarBadgeResumoQuarteiraoSelecionado(qKey);
+      verificarTransicaoDivergenciaResolvida(qKey);
     }
   }
 
@@ -7455,6 +7742,7 @@
           for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(q, p);
           atualizarTotaisQuarteirao(q);
         });
+        atualizarInfoRodapeBoletins();
         atualizarContadorBoletins();
         popularSelectQuarteiroes();
         aplicarVisibilidadeQuarteirao();
@@ -7662,10 +7950,119 @@
     return divCab;
   }
 
+  function formatarDataRodapeBR(iso) {
+    if (!iso || typeof iso !== "string") return "—";
+    const partes = iso.trim().split("-");
+    if (partes.length !== 3) return "—";
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+  }
+
+  function coletarInfoRodapeQuarteirao(qKey) {
+    if (!qKey || qKey === "_legacy") {
+      return { dataInicio: "—", dataConclusao: "—", agentes: "—" };
+    }
+    const normTarget = normalizarChaveQuarteirao(qKey);
+    const registros = coletarRegistrosDetalhados();
+    const agentesSet = new Set();
+    let primeiraData = "";
+    let ultimaData = "";
+
+    registros.forEach(r => {
+      if (!r || !r.quart) return;
+      if (normalizarChaveQuarteirao(r.quart) !== normTarget) return;
+      if (r.agente && r.agente.trim()) {
+        agentesSet.add(r.agente.trim());
+      }
+      if (r.data && r.data.trim()) {
+        const d = r.data.trim();
+        if (!primeiraData || d < primeiraData) primeiraData = d;
+        if (!ultimaData || d > ultimaData) ultimaData = d;
+      }
+    });
+
+    const estaConcluido = Object.keys(statusQuarteiroes || {}).some(
+      k => normalizarChaveQuarteirao(k) === normTarget && statusQuarteiroes[k] === "concluido"
+    );
+
+    const agentesList = Array.from(agentesSet).sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const dataInicio = formatarDataRodapeBR(primeiraData);
+    let dataConclusao = "—";
+    if (estaConcluido) {
+      dataConclusao = ultimaData ? formatarDataRodapeBR(ultimaData) : "Concluído (sem data)";
+    } else if (primeiraData) {
+      dataConclusao = "Em andamento";
+    }
+
+    return {
+      dataInicio,
+      dataConclusao,
+      agentes: agentesList.length > 0 ? agentesList.join(", ") : "—"
+    };
+  }
+
+  function atualizarInfoRodapeBoletins(qKeyFiltro = null) {
+    const blocos = qKeyFiltro
+      ? [obterBlocoQuarteiraoBoletim(qKeyFiltro)].filter(Boolean)
+      : Array.from(document.querySelectorAll("#tabelaBoletins .bloco-quarteirao"));
+    blocos.forEach(bloco => {
+      const qKey = bloco.dataset.quarteirao;
+      if (!qKey) return;
+      const info = coletarInfoRodapeQuarteirao(qKey);
+      bloco.querySelectorAll('[data-rodape-info="inicio"]').forEach(el => {
+        if (el.textContent !== info.dataInicio) el.textContent = info.dataInicio;
+      });
+      bloco.querySelectorAll('[data-rodape-info="conclusao"]').forEach(el => {
+        if (el.textContent !== info.dataConclusao) el.textContent = info.dataConclusao;
+      });
+      bloco.querySelectorAll('[data-rodape-info="agentes"]').forEach(el => {
+        if (el.textContent !== info.agentes) el.textContent = info.agentes;
+      });
+    });
+  }
+
   function criarRodapeBoletins(qKey) {
     const divRod = document.createElement("div");
-    divRod.className = "rodape-pagina";
+    divRod.className = "rodape-pagina rodape-boletim";
     const dadosRod = (rodapes.boletins && rodapes.boletins.porQuarteirao && rodapes.boletins.porQuarteirao[qKey]) || {};
+    const infoQ = coletarInfoRodapeQuarteirao(qKey);
+
+    const divInfo = document.createElement("div");
+    divInfo.className = "rodape-info-quarteirao";
+
+    const divInicio = document.createElement("div");
+    divInicio.className = "campo-rodape-info";
+    divInicio.innerHTML = `<label>Data de início:</label>`;
+    const spanInicio = document.createElement("span");
+    spanInicio.className = "valor-rodape-info";
+    spanInicio.dataset.rodapeInfo = "inicio";
+    spanInicio.textContent = infoQ.dataInicio;
+    divInicio.appendChild(spanInicio);
+    divInfo.appendChild(divInicio);
+
+    const divConclusao = document.createElement("div");
+    divConclusao.className = "campo-rodape-info";
+    divConclusao.innerHTML = `<label>Data de conclusão:</label>`;
+    const spanConclusao = document.createElement("span");
+    spanConclusao.className = "valor-rodape-info";
+    spanConclusao.dataset.rodapeInfo = "conclusao";
+    spanConclusao.textContent = infoQ.dataConclusao;
+    divConclusao.appendChild(spanConclusao);
+    divInfo.appendChild(divConclusao);
+
+    const divAgentes = document.createElement("div");
+    divAgentes.className = "campo-rodape-info campo-rodape-agentes";
+    divAgentes.innerHTML = `<label>Agente(s):</label>`;
+    const spanAgentes = document.createElement("span");
+    spanAgentes.className = "valor-rodape-info";
+    spanAgentes.dataset.rodapeInfo = "agentes";
+    spanAgentes.textContent = infoQ.agentes;
+    divAgentes.appendChild(spanAgentes);
+    divInfo.appendChild(divAgentes);
+
+    divRod.appendChild(divInfo);
+
+    const divAssinaturas = document.createElement("div");
+    divAssinaturas.className = "rodape-assinaturas";
 
     const divNome = document.createElement("div");
     divNome.className = "campo-rodape";
@@ -7678,7 +8075,7 @@
     inpNome.value = dadosRod.nome || "";
     inpNome.placeholder = "_________________________";
     divNome.appendChild(inpNome);
-    divRod.appendChild(divNome);
+    divAssinaturas.appendChild(divNome);
 
     const divAss = document.createElement("div");
     divAss.className = "campo-rodape";
@@ -7691,7 +8088,9 @@
     inpAss.value = dadosRod.assinatura || "";
     inpAss.placeholder = "_________________________";
     divAss.appendChild(inpAss);
-    divRod.appendChild(divAss);
+    divAssinaturas.appendChild(divAss);
+
+    divRod.appendChild(divAssinaturas);
 
     return divRod;
   }
@@ -9004,6 +9403,7 @@
         _v2Meta.statusTs[quart] = agoraSyncMs();
         salvarV2Meta();
         salvarStatus(); salvar(false, { scope: "meta" }); atualizarAndamento(); atualizarConcluidos();
+        if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
         if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
       }
     } else {
@@ -9014,6 +9414,7 @@
           _v2Meta.statusTs[quart] = agoraSyncMs();
           salvarV2Meta();
           salvarStatus(); salvar(true, { scope: "meta" }); atualizarAndamento(); atualizarConcluidos();
+          if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
           if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
         }
       } else { mostrarAviso(`"${quart}" permanece em andamento`); }
@@ -9179,6 +9580,7 @@
       if (!document.getElementById("painel-basesliraa").classList.contains("oculto")) renderizarBasesLiraaIntegrado();
       if (!document.getElementById("painel-resumogeral").classList.contains("oculto")) renderizarResumoGeral();
       if (!document.getElementById("painel-boletins").classList.contains("oculto") || document.getElementById("selectQuarteiraoBoletins")) {
+        if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
         if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
       }
     }, 400);
