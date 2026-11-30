@@ -882,6 +882,61 @@
       }
     });
 
+    // Mesclar cabecalhos por página (usado pelo espelho de Andamento)
+    if ((locRec.cabecalhos && typeof locRec.cabecalhos === 'object') || (remRec.cabecalhos && typeof remRec.cabecalhos === 'object')) {
+      const outCabs = cloneDeep(remRec.cabecalhos && typeof remRec.cabecalhos === 'object' ? remRec.cabecalhos : {});
+      const locCabs = (locRec.cabecalhos && typeof locRec.cabecalhos === 'object') ? locRec.cabecalhos : {};
+      Object.keys(locCabs).forEach((pKey) => {
+        if (!outCabs[pKey] || typeof outCabs[pKey] !== 'object') {
+          outCabs[pKey] = cloneDeep(locCabs[pKey]);
+          return;
+        }
+        Object.keys(locCabs[pKey] || {}).forEach((ck) => {
+          const valL = locCabs[pKey][ck];
+          const valR = outCabs[pKey][ck];
+          const fL = pKey === '0' ? toMs(locCabTs[ck], tLBase) : tLBase;
+          const fR = pKey === '0' ? toMs((remRec._cabTs || {})[ck], tRBase) : tRBase;
+          if (fL > fR || (fL === fR && hasNonEmptyValue(valL) && !hasNonEmptyValue(valR))) {
+            outCabs[pKey][ck] = valL;
+          }
+        });
+      });
+      res.cabecalhos = outCabs;
+      if (res.cabecalhos['0'] && typeof res.cabecalhos['0'] === 'object') {
+        Object.keys(res.cabecalho).forEach((ck) => {
+          if (hasNonEmptyValue(res.cabecalho[ck])) res.cabecalhos['0'][ck] = res.cabecalho[ck];
+        });
+      }
+    }
+
+    // Mesclar rodape e rodapes por página
+    if ((locRec.rodape && typeof locRec.rodape === 'object') || (remRec.rodape && typeof remRec.rodape === 'object')) {
+      const outRod = cloneDeep(remRec.rodape && typeof remRec.rodape === 'object' ? remRec.rodape : {});
+      const locRod = (locRec.rodape && typeof locRec.rodape === 'object') ? locRec.rodape : {};
+      Object.keys(locRod).forEach((rk) => {
+        if (tLBase > tRBase || (tLBase === tRBase && hasNonEmptyValue(locRod[rk]) && !hasNonEmptyValue(outRod[rk]))) {
+          outRod[rk] = locRod[rk];
+        }
+      });
+      res.rodape = outRod;
+    }
+    if ((locRec.rodapes && typeof locRec.rodapes === 'object') || (remRec.rodapes && typeof remRec.rodapes === 'object')) {
+      const outRods = cloneDeep(remRec.rodapes && typeof remRec.rodapes === 'object' ? remRec.rodapes : {});
+      const locRods = (locRec.rodapes && typeof locRec.rodapes === 'object') ? locRec.rodapes : {};
+      Object.keys(locRods).forEach((pKey) => {
+        if (!outRods[pKey] || typeof outRods[pKey] !== 'object') {
+          outRods[pKey] = cloneDeep(locRods[pKey]);
+          return;
+        }
+        Object.keys(locRods[pKey] || {}).forEach((rk) => {
+          if (tLBase > tRBase || (tLBase === tRBase && hasNonEmptyValue(locRods[pKey][rk]) && !hasNonEmptyValue(outRods[pKey][rk]))) {
+            outRods[pKey][rk] = locRods[pKey][rk];
+          }
+        });
+      });
+      res.rodapes = outRods;
+    }
+
     if (Array.isArray(locRec.tabela1) || Array.isArray(remRec.tabela1)) {
       res.tabela1 = mergeResumoTabela(locRec.tabela1, remRec.tabela1, tLBase, tRBase);
     }
@@ -921,9 +976,37 @@
       });
     }
 
-    // Quarteirões e demais metadados do resumo de reconhecimento
+    // Mesclar array quarteiroes (espelho de Andamento dos Quarteirões)
+    const locHasQ = Array.isArray(locRec.quarteiroes);
+    const remHasQ = Array.isArray(remRec.quarteiroes);
+    if (locHasQ || remHasQ) {
+      const qLTs = toMs(locRec._quarteiroesTs || locRec.atualizadoEmMs || locRec.timestamp || locRec._ts, 0);
+      const qRTs = toMs(remRec._quarteiroesTs || remRec.atualizadoEmMs || remRec.timestamp || remRec._ts, 0);
+      const clrL = toMs(locRec._clearedAtMs, 0);
+      const clrR = toMs(remRec._clearedAtMs, 0);
+      const locLen = locHasQ ? locRec.quarteiroes.length : 0;
+      const remLen = remHasQ ? remRec.quarteiroes.length : 0;
+      let usarLocQ = false;
+      if (!remHasQ && locHasQ) usarLocQ = true;
+      else if (locHasQ && remHasQ) {
+        if (locLen > 0 && remLen === 0 && !clrR && remRec.origem !== 'andamento_quarteiroes') usarLocQ = true;
+        else if (remLen > 0 && locLen === 0 && !clrL && locRec.origem !== 'andamento_quarteiroes') usarLocQ = false;
+        else if (qLTs > qRTs) usarLocQ = true;
+        else if (qRTs > qLTs) usarLocQ = false;
+        else usarLocQ = locLen > remLen;
+      }
+      const fonteQ = usarLocQ ? locRec : remRec;
+      res.quarteiroes = cloneDeep(fonteQ.quarteiroes || []);
+      res._quarteiroesTs = Math.max(qLTs, qRTs);
+      if (fonteQ.totais && typeof fonteQ.totais === 'object') res.totais = cloneDeep(fonteQ.totais);
+      if (fonteQ.totalQuarteiroes !== undefined) res.totalQuarteiroes = fonteQ.totalQuarteiroes;
+      if (fonteQ.origem) res.origem = fonteQ.origem;
+      if (fonteQ.paginas !== undefined) res.paginas = Math.max(Number(locRec.paginas) || 1, Number(remRec.paginas) || 1);
+    }
+
+    // Demais metadados do resumo de reconhecimento
     Object.keys(locRec).forEach((k) => {
-      if (['cabecalho', '_cabTs', 'tabela1', 'tabela2', 'dadosFormulariosResumo', 'mapaQuarteiroes', 'atualizadoEmMs', 'timestamp', '_ts'].includes(k)) return;
+      if (['cabecalho', '_cabTs', 'cabecalhos', 'rodape', 'rodapes', 'tabela1', 'tabela2', 'quarteiroes', '_quarteiroesTs', 'totais', 'totalQuarteiroes', 'origem', 'paginas', 'dadosFormulariosResumo', 'mapaQuarteiroes', 'atualizadoEmMs', 'timestamp', '_ts'].includes(k)) return;
       const vL = locRec[k];
       const vR = res[k];
       if (vR === undefined || vR === null) {

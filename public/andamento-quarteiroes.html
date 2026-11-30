@@ -2873,6 +2873,7 @@
     const reg = dadosFormularios.resumo || {};
     Object.keys(reg).forEach(rowKey => {
       const l = reg[rowKey] || {};
+      if (l._deleted) return;
       const q = String(l.q || "").trim();
       if (!q || setQ.has(q) || seen.has(q)) return;
       seen.add(q);
@@ -2962,11 +2963,14 @@
       _cabTs: cabTsMap,
       cabecalhos: cabecalhos.resumo || {},
       rodape: {
+        nome: rodapeResumo.nome || "",
+        assinatura: rodapeResumo.assinatura || "",
         supervisor: rodapeResumo.supervisor || "",
         responsavel: rodapeResumo.responsavel || ""
       },
       rodapes: rodapes.resumo || {},
       quarteiroes: listaQuarteiroes,
+      _quarteiroesTs: agora,
       mapaQuarteiroes: mapaQuarteiroes,
       totais: totais,
       dadosFormulariosResumo: dadosFormularios.resumo || {},
@@ -5400,7 +5404,7 @@
     const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
     Object.keys(pQ).forEach(q => {
       const form = pQ[q];
-      if (!form) return;
+      if (!form || form._deleted) return;
       const counts = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
       const numPag = form.paginas || 1;
       for (let p = 0; p < numPag; p++) {
@@ -5716,6 +5720,11 @@
     }
 
     vincularEventosCabecalhoRodape();
+    try {
+      if (window.parent && window.parent !== window && typeof window.parent._notificarAtualizacaoResumoAndamento === "function") {
+        window.parent._notificarAtualizacaoResumoAndamento();
+      }
+    } catch (e) {}
   }
 
   function renderizarBasesIntegrado() {
@@ -9139,9 +9148,14 @@
         atualizarBadgeNuvem(false);
         mostrarAviso("💾 Salvo na fila do aparelho (offline)");
       }
-      if (escopo.resumo || !temAlteracaoExplicita) {
+      if (escopo.resumo || escopo.allBuckets || escopo.buckets.length > 0 || !temAlteracaoExplicita) {
         salvarResumoReconhecimentoPMCD(permitirVazio);
       }
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent._notificarAtualizacaoResumoAndamento === "function") {
+          window.parent._notificarAtualizacaoResumoAndamento();
+        }
+      } catch (e) {}
     } catch (e) {
       console.error("Erro ao salvar:", e);
       mostrarAviso("⚠️ Erro ao salvar");
