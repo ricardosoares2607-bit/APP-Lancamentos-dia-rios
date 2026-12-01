@@ -2064,12 +2064,15 @@
   .pdf-export-wrapper .info-regra-bases,
   .pdf-export-wrapper .badge-auto,
   .pdf-export-wrapper .badge-legado,
+  .pdf-export-wrapper .qd-badge-auto,
+  .pdf-export-wrapper .tabela-resumo-integrada td.auto .badge-auto,
+  .pdf-export-wrapper .tabela-resumo-integrada td .badge-auto,
   .pdf-export-wrapper .aviso-sincronizacao,
   .pdf-export-wrapper .dica-scroll-tabela,
   .pdf-export-wrapper .seletor-visualizacao-liraa,
   .pdf-export-wrapper .card-resumo-liraa,
   .pdf-export-wrapper .titulo-secao-liraa,
-  .pdf-export-wrapper .rodape-dia { display: none !important; }
+  .pdf-export-wrapper .rodape-dia { display: none !important; visibility: hidden !important; }
 
   .pdf-export-wrapper .pagina-a4 {
     width: 100% !important;
@@ -2318,7 +2321,7 @@
     .rodape-pagina .campo-rodape,
     .rodape-pagina .campo-rodape input { font-size: 9px !important; }
 
-    .btn-status-mini, .status-semana, .aviso-bloqueio-dia, .legenda-codigos, .legenda-colagem, .badge-auto, .badge-legado { display: none !important; }
+    .btn-status-mini, .status-semana, .aviso-bloqueio-dia, .legenda-codigos, .legenda-colagem, .badge-auto, .badge-legado, .qd-badge-auto, .tabela-resumo-integrada td.auto .badge-auto, .tabela-resumo-integrada td .badge-auto { display: none !important; visibility: hidden !important; }
 
     .bloco-quarteirao { border: none; padding: 0; margin: 0; background: transparent; }
     .titulo-bloco-quarteirao, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline { display: none !important; }
@@ -5620,9 +5623,65 @@
     return divRod;
   }
 
+  const _reconstrucoesPendentesPorContainer = new Map();
+
+  function sincronizarCabecalhosRodapesEmLugar(scopeEl, tipo) {
+    if (!scopeEl) return;
+    scopeEl.querySelectorAll(".cabecalho-tabelas input:not([readonly])").forEach(inp => {
+      const t = inp.dataset.tipo || tipo;
+      const p = parseInt(inp.dataset.pagina, 10);
+      const c = inp.dataset.campo;
+      if (!t || isNaN(p) || !c) return;
+      if (document.activeElement === inp) return;
+      const val = (cabecalhos[t] && cabecalhos[t][p] && cabecalhos[t][p][c]) || "";
+      if (inp.value !== val) inp.value = val;
+    });
+    scopeEl.querySelectorAll(".rodape-pagina input").forEach(inp => {
+      const t = inp.dataset.tipo || tipo;
+      const p = parseInt(inp.dataset.pagina, 10);
+      const c = inp.dataset.campo;
+      if (!t || isNaN(p) || !c) return;
+      if (document.activeElement === inp) return;
+      const val = (rodapes[t] && rodapes[t][p] && rodapes[t][p][c]) || "";
+      if (inp.value !== val) inp.value = val;
+    });
+  }
+
+  function containerTemFocoEditavel(container) {
+    if (!container) return false;
+    const ae = document.activeElement;
+    if (!ae || !container.contains(ae)) return false;
+    return ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT";
+  }
+
+  function adiarReconstrucaoSeFocoAtivo(container, fnReconstruir, tipoCabRod = null) {
+    if (!container) return false;
+    if (!containerTemFocoEditavel(container)) {
+      _reconstrucoesPendentesPorContainer.delete(container);
+      return false;
+    }
+    if (tipoCabRod) sincronizarCabecalhosRodapesEmLugar(container, tipoCabRod);
+    _reconstrucoesPendentesPorContainer.set(container, fnReconstruir);
+    if (!container.dataset.boundDeferRebuild) {
+      container.dataset.boundDeferRebuild = "1";
+      container.addEventListener("focusout", () => {
+        setTimeout(() => {
+          const fn = _reconstrucoesPendentesPorContainer.get(container);
+          if (fn && !containerTemFocoEditavel(container)) {
+            _reconstrucoesPendentesPorContainer.delete(container);
+            fn();
+          }
+        }, 60);
+      });
+    }
+    return true;
+  }
+
   function renderizarPaginas(tipo) {
     const containerId = tipo === "andamento" ? "tabelaAndamento" : "tabelaConcluidos";
     const container = document.getElementById(containerId);
+    if (!container) return;
+    if (adiarReconstrucaoSeFocoAtivo(container, () => renderizarPaginas(tipo), tipo)) return;
     container.innerHTML = "";
     const mapa = coletarQuarteiroesAgrupados();
     let quarteiroes = Object.keys(mapa)
@@ -5884,6 +5943,7 @@
   function renderizarResumoIntegrado() {
     const container = document.getElementById("tabelaResumo");
     if (!container) return;
+    if (adiarReconstrucaoSeFocoAtivo(container, () => renderizarResumoIntegrado(), "resumo")) return;
     container.innerHTML = "";
 
     const resumosBoletins = coletarResumosBoletins();
@@ -6002,6 +6062,7 @@
   function renderizarBasesIntegrado() {
     const container = document.getElementById("tabelaBases");
     if (!container) return;
+    if (adiarReconstrucaoSeFocoAtivo(container, () => renderizarBasesIntegrado(), "bases")) return;
     container.innerHTML = "";
 
     const basesBoletins = coletarBasesBoletins();
@@ -6115,6 +6176,9 @@
   function renderizarBasesLiraaIntegrado() {
     const container = document.getElementById("tabelaBasesLiraa");
     if (!container) return;
+    if (adiarReconstrucaoSeFocoAtivo(container, () => renderizarBasesLiraaIntegrado(), "basesliraa")) return;
+    const containerSel = document.getElementById("tabelaLiraaSelecionados");
+    if (adiarReconstrucaoSeFocoAtivo(containerSel, () => renderizarBasesLiraaIntegrado(), "basesliraa")) return;
     container.innerHTML = "";
 
     const basesBoletins = coletarBasesBoletins();
@@ -6357,6 +6421,7 @@
   function renderizarTabelaLiraaSelecionados(todasLinhas) {
     const container = document.getElementById("tabelaLiraaSelecionados");
     if (!container) return;
+    if (adiarReconstrucaoSeFocoAtivo(container, () => renderizarTabelaLiraaSelecionados(todasLinhas), "basesliraa")) return;
     container.innerHTML = "";
 
     const lista = todasLinhas || todasLinhasCacheBasesLiraa || [];
@@ -6476,11 +6541,13 @@
 
       container.appendChild(divPagina);
     }
+    vincularEventosCabecalhoRodape();
   }
 
   function renderizarResumoGeral() {
     const container = document.getElementById("tabelaResumoGeral");
     if (!container) return;
+    if (adiarReconstrucaoSeFocoAtivo(container, () => renderizarResumoGeral(), "resumogeral")) return;
     container.innerHTML = "";
 
     const resumosGerais = coletarResumosGerais();
@@ -9329,6 +9396,12 @@
         if (!cabecalhos.boletins.porQuarteirao) cabecalhos.boletins.porQuarteirao = {};
         if (!cabecalhos.boletins.porQuarteirao[q]) cabecalhos.boletins.porQuarteirao[q] = {};
         cabecalhos.boletins.porQuarteirao[q][campo] = inp.value;
+        const bloco = typeof obterBlocoQuarteiraoBoletim === "function" ? obterBlocoQuarteiraoBoletim(q) : null;
+        if (bloco) {
+          bloco.querySelectorAll(`.cabecalho-tabelas input[data-campo="${campo}"]:not([readonly])`).forEach(outro => {
+            if (outro !== inp && outro.value !== inp.value) outro.value = inp.value;
+          });
+        }
         const f = dadosFormularios.boletins?.porQuarteirao?.[q];
         if (f) {
           const agoraC = agoraSyncMs();
@@ -9336,7 +9409,7 @@
           f._ts = agoraC;
         }
         salvarCabecalhos();
-        salvarComAtraso({ scope: "bucket", qKey: q });
+        salvarComAtraso({ scope: "bucket", qKey: q, somenteCabRod: true });
       };
     });
     document.querySelectorAll('#tabelaBoletins .rodape-pagina input').forEach(inp => {
@@ -9347,6 +9420,12 @@
         if (!rodapes.boletins.porQuarteirao) rodapes.boletins.porQuarteirao = {};
         if (!rodapes.boletins.porQuarteirao[q]) rodapes.boletins.porQuarteirao[q] = {};
         rodapes.boletins.porQuarteirao[q][campo] = inp.value;
+        const bloco = typeof obterBlocoQuarteiraoBoletim === "function" ? obterBlocoQuarteiraoBoletim(q) : null;
+        if (bloco) {
+          bloco.querySelectorAll(`.rodape-pagina input[data-campo="${campo}"]`).forEach(outro => {
+            if (outro !== inp && outro.value !== inp.value) outro.value = inp.value;
+          });
+        }
         const f = dadosFormularios.boletins?.porQuarteirao?.[q];
         if (f) {
           const agoraR = agoraSyncMs();
@@ -9354,7 +9433,7 @@
           f._ts = agoraR;
         }
         salvarRodapes();
-        salvarComAtraso({ scope: "bucket", qKey: q });
+        salvarComAtraso({ scope: "bucket", qKey: q, somenteCabRod: true });
       };
     });
   }
@@ -9936,6 +10015,9 @@
         if (!cabecalhos[tipoInp]) cabecalhos[tipoInp] = {};
         if (!cabecalhos[tipoInp][paginaInp]) cabecalhos[tipoInp][paginaInp] = {};
         cabecalhos[tipoInp][paginaInp][campoInp] = inp.value;
+        document.querySelectorAll(`.cabecalho-tabelas input[data-tipo="${tipoInp}"][data-pagina="${paginaInp}"][data-campo="${campoInp}"]`).forEach(outro => {
+          if (outro !== inp && outro.value !== inp.value) outro.value = inp.value;
+        });
         if (!_v2Meta.cabecalhosTs) _v2Meta.cabecalhosTs = {};
         _v2Meta.cabecalhosTs[tipoInp] = agoraC;
         if (tipoInp === "resumo") {
@@ -9944,7 +10026,7 @@
         }
         salvarV2Meta();
         salvarCabecalhos();
-        salvarComAtraso({ scope: "meta", resumo: tipoInp === "resumo" });
+        salvarComAtraso({ scope: "meta", resumo: tipoInp === "resumo", somenteCabRod: true });
         if (tipoInp === "resumo") salvarResumoReconhecimentoPMCDComAtraso();
       };
     });
@@ -9958,11 +10040,14 @@
         if (!rodapes[tipoInp]) rodapes[tipoInp] = {};
         if (!rodapes[tipoInp][paginaInp]) rodapes[tipoInp][paginaInp] = {};
         rodapes[tipoInp][paginaInp][campoInp] = inp.value;
+        document.querySelectorAll(`.rodape-pagina input[data-tipo="${tipoInp}"][data-pagina="${paginaInp}"][data-campo="${campoInp}"]`).forEach(outro => {
+          if (outro !== inp && outro.value !== inp.value) outro.value = inp.value;
+        });
         if (!_v2Meta.rodapesTs) _v2Meta.rodapesTs = {};
         _v2Meta.rodapesTs[tipoInp] = agoraR;
         salvarV2Meta();
         salvarRodapes();
-        salvarComAtraso({ scope: "meta", resumo: tipoInp === "resumo" });
+        salvarComAtraso({ scope: "meta", resumo: tipoInp === "resumo", somenteCabRod: true });
         if (tipoInp === "resumo") salvarResumoReconhecimentoPMCDComAtraso();
       };
     });
@@ -10113,9 +10198,14 @@
     return semanas;
   }
 
-  let _salvarScopePendente = { meta: false, buckets: new Set(), allBuckets: false, resumo: false };
+  let _salvarScopePendente = { meta: false, buckets: new Set(), allBuckets: false, resumo: false, somenteCabRod: null };
 
   function acumularEscopoSalvar(opcoes) {
+    if (opcoes && opcoes.somenteCabRod === true) {
+      if (_salvarScopePendente.somenteCabRod === null) _salvarScopePendente.somenteCabRod = true;
+    } else {
+      _salvarScopePendente.somenteCabRod = false;
+    }
     if (!opcoes || opcoes.scope === "all") {
       _salvarScopePendente.meta = true;
       _salvarScopePendente.allBuckets = true;
@@ -10133,7 +10223,7 @@
     try {
       if (opcoes) acumularEscopoSalvar(opcoes);
       const escopo = Object.assign({}, _salvarScopePendente, { buckets: Array.from(_salvarScopePendente.buckets) });
-      _salvarScopePendente = { meta: false, buckets: new Set(), allBuckets: false, resumo: false };
+      _salvarScopePendente = { meta: false, buckets: new Set(), allBuckets: false, resumo: false, somenteCabRod: null };
 
       const semanas = coletarDados();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(semanas));
@@ -10206,8 +10296,14 @@
   function salvarComAtraso(opcoes = null) {
     if (_v2ApplyingRemote) return;
     if (opcoes) acumularEscopoSalvar(opcoes);
+    else _salvarScopePendente.somenteCabRod = false;
     clearTimeout(timeoutSalvar);
     timeoutSalvar = setTimeout(() => {
+      const apenasCabRod = _salvarScopePendente.somenteCabRod === true;
+      if (apenasCabRod) {
+        salvar(true);
+        return;
+      }
       if (typeof sincronizarQuarteiroesInformados === "function") sincronizarQuarteiroesInformados();
       salvar(true);
       if (!document.getElementById("painel-semanal").classList.contains("oculto")) atualizarResumoSemanal();
@@ -10414,7 +10510,7 @@
 
     const limparNoClone = (alvo) => {
       alvo.querySelectorAll(".bloco-quarteirao").forEach(b => b.classList.remove("oculto-por-selecao"));
-      alvo.querySelectorAll(".btn-status-mini, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline, .titulo-bloco-quarteirao, .barra-botoes-tabelas, .barra-filtro, .aviso-sincronizacao, .barra-selecao-quarteirao, .legenda-codigos, .legenda-colagem, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .dica-scroll-tabela, .badge-auto, .badge-legado, .rodape-dia, .modal-divergencia-overlay").forEach(el => el.remove());
+      alvo.querySelectorAll(".btn-status-mini, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline, .titulo-bloco-quarteirao, .barra-botoes-tabelas, .barra-filtro, .aviso-sincronizacao, .barra-selecao-quarteirao, .legenda-codigos, .legenda-colagem, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .dica-scroll-tabela, .badge-auto, .badge-legado, .qd-badge-auto, .rodape-dia, .modal-divergencia-overlay").forEach(el => el.remove());
       substituirInputsPorTextoNoClone(alvo);
     };
 
@@ -10800,6 +10896,7 @@
     if (target.closest && target.closest(".btn-inserir-linha-inline")) return null;
     const td = target.closest ? target.closest("td") : null;
     if (!td) return null;
+    if (td.closest(".cabecalho-tabelas, .rodape-pagina")) return null;
     const tr = td.parentElement;
     if (!tr) return null;
     const tbody = tr.parentElement;
