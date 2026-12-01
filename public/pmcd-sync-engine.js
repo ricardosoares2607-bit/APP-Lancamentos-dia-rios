@@ -786,12 +786,19 @@
       }
     });
 
-    // 7. indicesLiraaForm & quarteiroesLiraaTabela por timestamp
+    // 7. indicesLiraaForm, indicesCicloForm & quarteiroesLiraaTabela por timestamp
     if (localCfg.indicesLiraaForm) {
       const tL = toMs(localCfg.indicesLiraaForm.atualizadoEm, tsL);
       const tR = toMs(res.indicesLiraaForm?.atualizadoEm, tsR);
       if (!res.indicesLiraaForm || tL > tR) {
         res.indicesLiraaForm = cloneDeep(localCfg.indicesLiraaForm);
+      }
+    }
+    if (localCfg.indicesCicloForm) {
+      const tL = toMs(localCfg.indicesCicloForm.atualizadoEm, tsL);
+      const tR = toMs(res.indicesCicloForm?.atualizadoEm, tsR);
+      if (!res.indicesCicloForm || tL > tR) {
+        res.indicesCicloForm = cloneDeep(localCfg.indicesCicloForm);
       }
     }
     if (localCfg.quarteiroesLiraaTabela) {
