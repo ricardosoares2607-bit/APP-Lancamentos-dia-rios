@@ -148,8 +148,8 @@
       .seletor-fonte-box label { font-size: 0.78rem; font-weight: 700; color: #fff; }
       .seletor-fonte-box select { background: #fff; color: #14532d; font-weight: 700; font-size: 0.78rem; border: none; border-radius: 4px; padding: 3px 6px; outline: none; }
       .font-assinatura-select { background: #f8fafc; color: #166534; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 4px; font-size: 0.68rem; cursor: pointer; margin-left: 4px; vertical-align: middle; max-width: 118px; font-weight: 600; }
-      @media print { .font-assinatura-select, .qd-badge-auto, .badge-auto, .badge-legado, #formularioDiario .btn-adicionar, #formularioDiario .btn-remover { display: none !important; visibility: hidden !important; } }
-      .capturando-pdf .font-assinatura-select, .capturando-pdf .qd-badge-auto, .capturando-pdf .badge-auto, .capturando-pdf .badge-legado, .capturando-pdf .btn-adicionar, .capturando-pdf .btn-remover { display: none !important; visibility: hidden !important; }
+      @media print { .font-assinatura-select, .qd-badge-auto, .qd-btn-regularizar, .qd-aviso-revisao-topo, .badge-auto, .badge-legado, #formularioDiario .btn-adicionar, #formularioDiario .btn-remover { display: none !important; visibility: hidden !important; } }
+      .capturando-pdf .font-assinatura-select, .capturando-pdf .qd-badge-auto, .capturando-pdf .qd-btn-regularizar, .capturando-pdf .qd-aviso-revisao-topo, .capturando-pdf .badge-auto, .capturando-pdf .badge-legado, .capturando-pdf .btn-adicionar, .capturando-pdf .btn-remover { display: none !important; visibility: hidden !important; }
       .campo-rodape .data-geracao { flex: 1; border-bottom: 1px solid #94a3b8; padding: 2px 4px; font-size: 0.8rem; font-style: italic; color: #166534; font-weight: 700; display: inline-block; min-height: 1.2em; line-height: 1.4; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       #aba-resumo .campo-rodape .data-geracao { border-bottom: 1.5px solid #475569; padding: 4px 6px; font-size: 0.86rem; }
       .capturando-pdf .campo-rodape .data-geracao { font-size: 0.86rem !important; }
@@ -796,6 +796,10 @@
       .qd-linha-concluida td { background: #dcfce7 !important; }
       .qd-linha-revisao td { background: #fef3c7 !important; }
       .qd-badge-revisao { display: inline-flex; align-items: center; gap: 3px; font-size: 0.68rem; font-weight: 800; color: #92400e; background: #fef3c7; border: 1px solid #fde047; border-radius: 9999px; padding: 1px 6px; margin-left: 4px; }
+      .qd-btn-regularizar { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 3px 9px; font-size: 0.72rem; font-weight: 800; color: #ffffff; background: #15803d; border: 1px solid #166534; border-radius: 5px; cursor: pointer; transition: background 0.15s ease; }
+      .qd-btn-regularizar:hover { background: #166534; }
+      .qd-badge-regularizado { display: inline-block; font-size: 0.68rem; font-weight: 700; color: #166534; background: #dcfce7; border: 1px solid #86efac; border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+      .qd-aviso-revisao-topo { background: #fffbeb; border: 1.5px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .qd-total-card { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
       .qd-total-card .qd-total-item { display: flex; flex-direction: column; align-items: flex-start; }
       .qd-total-card .qd-total-item .qd-total-label { font-size: 0.72rem; font-weight: 700; color: #475569; text-transform: uppercase; }
@@ -4942,6 +4946,20 @@
         <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;"><button type="button" class="btn btn-cinza" onclick="fecharModalExclusaoProg()">Cancelar</button><button type="button" class="btn btn-pdf" onclick="executarExclusaoProgramacaoConfirmada()" style="background: #dc2626;">🗑️ Sim, Excluir</button></div>
       </div>
     </div>
+    <div class="modal-overlay" id="modalRegularizarQuarteirao">
+      <div class="modal-conteudo" style="max-width: 480px;">
+        <div class="modal-header"><h3 style="color: #166534;">✓ Regularizar Quarteirão Concluído</h3><button type="button" class="btn-fechar-modal" onclick="fecharModalRegularizarQuarteirao()">&times;</button></div>
+        <p style="font-size: 0.85rem; color: #334155; font-weight: 600; margin: 0;">Confirma que os imóveis pendentes deste quarteirão já foram devidamente lançados e deseja regularizar a revisão?</p>
+        <div id="detalhesRegularizarQuarteirao" class="confirmacao-detalhes" style="font-size: 0.82rem;"></div>
+        <div style="background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; padding: 8px 10px; font-size: 0.78rem; color: #166534; font-weight: 600;">
+          ℹ️ A data do primeiro lançamento, a data original de conclusão e todos os registros históricos serão preservados.
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
+          <button type="button" class="btn btn-cinza" onclick="fecharModalRegularizarQuarteirao()">Cancelar</button>
+          <button type="button" class="btn btn-verde" id="btnConfirmarRegularizacaoQuarteirao" onclick="confirmarRegularizacaoQuarteirao()">✓ Confirmar Regularização</button>
+        </div>
+      </div>
+    </div>
     <div class="modal-overlay" id="modalConfirmacaoData">
       <div class="modal-conteudo" style="max-width: 520px;">
         <div class="modal-header"><h3>📅 Confirmar data</h3><button type="button" class="btn-fechar-modal" id="btnFecharModalConfirmacaoData">&times;</button></div>
@@ -6604,7 +6622,7 @@
             }
             const cont = c || cd;
             const ehFormDiario = elementoId === "formularioDiario";
-            cont.querySelectorAll('.qd-badge-auto, .badge-auto, .badge-legado, .btn-adicionar, .btn-remover, .font-assinatura-select').forEach(rm => rm.remove());
+            cont.querySelectorAll('.qd-badge-auto, .qd-btn-regularizar, .qd-aviso-revisao-topo, .badge-auto, .badge-legado, .btn-adicionar, .btn-remover, .font-assinatura-select').forEach(rm => rm.remove());
             cont.querySelectorAll('input').forEach(inp => {
               if (inp.type === "checkbox") {
                 const rep = cd.createElement('div');
@@ -6725,7 +6743,7 @@
             host.className = "rec-pdf-host-page";
             host.style.cssText = "position:fixed;left:-12000px;top:0;width:750px;background:#ffffff;z-index:-1;pointer-events:none;";
             const clonePg = paginasRec[pIdx].cloneNode(true);
-            clonePg.querySelectorAll(".badge-auto, .badge-legado, .qd-badge-auto, .dica-scroll-rec").forEach(rm => rm.remove());
+            clonePg.querySelectorAll(".badge-auto, .badge-legado, .qd-badge-auto, .qd-btn-regularizar, .qd-aviso-revisao-topo, .dica-scroll-rec").forEach(rm => rm.remove());
             clonePg.querySelectorAll("input").forEach(inp => {
               const rep = document.createElement("div");
               rep.className = "pdf-text-mirror";
@@ -9788,12 +9806,25 @@
                   const nome = (ag.nome || "").trim(); if (!nome) return;
                   const estaConcluido = concluidosSet.has(q);
                   const atual = mapa.get(q);
-                  if (!atual) mapa.set(q, { quarteirao: q, agentes: new Set([nome]), primeira: iso, ultima: iso, temConcluido: estaConcluido });
-                  else {
+                  if (!atual) {
+                    mapa.set(q, {
+                      quarteirao: q,
+                      agentes: new Set([nome]),
+                      primeira: iso,
+                      ultima: iso,
+                      temConcluido: estaConcluido,
+                      ultimaConclusao: estaConcluido ? iso : "",
+                      ocorrenciasDatas: [iso]
+                    });
+                  } else {
                     atual.agentes.add(nome);
                     if (iso < atual.primeira) atual.primeira = iso;
                     if (iso > atual.ultima) atual.ultima = iso;
-                    if (estaConcluido) atual.temConcluido = true;
+                    if (estaConcluido) {
+                      atual.temConcluido = true;
+                      if (!atual.ultimaConclusao || iso > atual.ultimaConclusao) atual.ultimaConclusao = iso;
+                    }
+                    atual.ocorrenciasDatas.push(iso);
                   }
                 });
               }
@@ -9821,17 +9852,53 @@
           const foiDesmarcadoManual = !!reg._desmarcadoManual;
           const concluido = foiDesmarcadoManual ? false : (marcadoManual || marcadoAuto);
           const ultimaOcorrencia = info.ultima;
-          let revisao = false;
-          if (concluido && reg.dataConclusao && ultimaOcorrencia && ultimaOcorrencia > reg.dataConclusao) revisao = true;
+          const dataConclusaoEfetiva = concluido
+            ? (reg.dataConclusao || info.ultimaConclusao || ultimaOcorrencia || hojeISO())
+            : "";
+          const qtdPosConclusao = dataConclusaoEfetiva
+            ? (info.ocorrenciasDatas || []).filter(d => d && d > dataConclusaoEfetiva).length
+            : 0;
+          const temOcorrenciaPosterior = Boolean(
+            concluido && dataConclusaoEfetiva && ultimaOcorrencia && ultimaOcorrencia > dataConclusaoEfetiva
+          );
+          const regAte = String(reg.revisaoRegularizadaAte || "");
+          const temPosQtdSalva = reg.revisaoRegularizadaPosQtd !== undefined && reg.revisaoRegularizadaPosQtd !== null;
+          const jaRegularizado = Boolean(
+            temOcorrenciaPosterior &&
+            regAte &&
+            regAte >= dataConclusaoEfetiva &&
+            ultimaOcorrencia <= regAte &&
+            (!temPosQtdSalva || qtdPosConclusao <= Number(reg.revisaoRegularizadaPosQtd))
+          );
+          const revisao = Boolean(temOcorrenciaPosterior && !jaRegularizado);
+          const regularizado = Boolean(concluido && !revisao && temOcorrenciaPosterior && jaRegularizado);
           if (concluido) {
             concluidos++;
             if (revisao) precisaRevisao++;
-            estado.quarteiroesConcluidos[chave] = { ...reg, concluido: true, _desmarcadoManual: false, dataConclusao: reg.dataConclusao || ultimaOcorrencia || hojeISO(), ultimaOcorrencia, precisaRevisao: revisao };
+            estado.quarteiroesConcluidos[chave] = {
+              ...reg,
+              concluido: true,
+              _desmarcadoManual: false,
+              dataConclusao: dataConclusaoEfetiva,
+              ultimaOcorrencia,
+              precisaRevisao: revisao
+            };
           } else {
             emAndamento++;
             estado.quarteiroesConcluidos[chave] = { ...reg, concluido: false, ultimaOcorrencia, precisaRevisao: false };
           }
-          detalhes.push({ quarteirao: q, agentes: Array.from(info.agentes), primeira: info.primeira, ultima: ultimaOcorrencia, concluido, revisao, auto: marcadoAuto });
+          detalhes.push({
+            quarteirao: q,
+            agentes: Array.from(info.agentes),
+            primeira: info.primeira,
+            ultima: ultimaOcorrencia,
+            dataConclusao: dataConclusaoEfetiva,
+            qtdPosConclusao,
+            concluido,
+            revisao,
+            regularizado,
+            auto: marcadoAuto
+          });
         });
         const restantes = Math.max(0, programados - concluidos);
         return { programados, concluidos, emAndamento, restantes, precisaRevisao, detalhes, totalTrabalhados: mapa.size };
@@ -9843,13 +9910,107 @@
         const info = extrairQuarteiroesCiclo().get(q) || {};
         const agora = agoraSyncMs();
         if (marcado) {
-          estado.quarteiroesConcluidos[chave] = { ...reg, concluido: true, _desmarcadoManual: false, dataConclusao: hojeISO(), ultimaOcorrencia: info.ultima || hojeISO(), precisaRevisao: false, atualizadoEm: agora, _ts: agora };
+          const dataConc = info.ultimaConclusao || info.ultima || hojeISO();
+          estado.quarteiroesConcluidos[chave] = {
+            ...reg,
+            concluido: true,
+            _desmarcadoManual: false,
+            dataConclusao: dataConc,
+            ultimaOcorrencia: info.ultima || dataConc,
+            precisaRevisao: false,
+            revisaoRegularizadaAte: "",
+            revisaoRegularizadaPosQtd: 0,
+            revisaoRegularizadaEm: 0,
+            atualizadoEm: agora,
+            _ts: agora
+          };
         } else {
-          estado.quarteiroesConcluidos[chave] = { ...reg, concluido: false, _desmarcadoManual: true, dataConclusao: "", precisaRevisao: false, atualizadoEm: agora, _ts: agora };
+          estado.quarteiroesConcluidos[chave] = {
+            ...reg,
+            concluido: false,
+            _desmarcadoManual: true,
+            dataConclusao: "",
+            precisaRevisao: false,
+            revisaoRegularizadaAte: "",
+            revisaoRegularizadaPosQtd: 0,
+            revisaoRegularizadaEm: 0,
+            atualizadoEm: agora,
+            _ts: agora
+          };
         }
         salvar("relatorios_e_resumo", { dirtyKeys: ["quarteiroesConcluidos"] });
         renderizarQuarteiroesDesignados();
         renderizarDashboard();
+      }
+      function regularizarQuarteiraoConcluido(q) {
+        if (!estado.quarteiroesConcluidos) estado.quarteiroesConcluidos = {};
+        const chave = chaveQuarteiraoConcluido(q);
+        const reg = estado.quarteiroesConcluidos[chave] || {};
+        const info = extrairQuarteiroesCiclo().get(q);
+        if (!info) return;
+        const dataConclusaoOriginal = reg.dataConclusao || info.ultimaConclusao || info.ultima || hojeISO();
+        const ultimaOcorrencia = info.ultima || dataConclusaoOriginal;
+        const qtdPosConclusao = (info.ocorrenciasDatas || []).filter(d => d && dataConclusaoOriginal && d > dataConclusaoOriginal).length;
+        const agora = agoraSyncMs();
+        estado.quarteiroesConcluidos[chave] = {
+          ...reg,
+          concluido: true,
+          _desmarcadoManual: false,
+          dataConclusao: dataConclusaoOriginal,
+          ultimaOcorrencia,
+          precisaRevisao: false,
+          revisaoRegularizadaAte: ultimaOcorrencia,
+          revisaoRegularizadaPosQtd: qtdPosConclusao,
+          revisaoRegularizadaEm: agora,
+          atualizadoEm: agora,
+          _ts: agora
+        };
+        salvar("relatorios_e_resumo", { dirtyKeys: ["quarteiroesConcluidos"], imediato: true });
+        renderizarQuarteiroesDesignados();
+        renderizarDashboard();
+      }
+      let _quarteiraoParaRegularizar = null;
+      function abrirModalRegularizarQuarteirao(detalhe) {
+        if (!detalhe || !detalhe.quarteirao) return;
+        _quarteiraoParaRegularizar = String(detalhe.quarteirao);
+        const modal = document.getElementById("modalRegularizarQuarteirao");
+        const box = document.getElementById("detalhesRegularizarQuarteirao");
+        if (box) {
+          const agentesTxt = Array.isArray(detalhe.agentes) && detalhe.agentes.length ? detalhe.agentes.join(", ") : "—";
+          box.innerHTML = "";
+          const linhas = [
+            { label: "🧱 Quarteirão:", valor: String(detalhe.quarteirao || "—"), cor: "" },
+            { label: "👷 Agente(s):", valor: agentesTxt, cor: "" },
+            { label: "📅 1º Lançamento:", valor: formatarDataBR(detalhe.primeira) || "—", cor: "" },
+            { label: "✅ Conclusão Original:", valor: formatarDataBR(detalhe.dataConclusao) || "—", cor: "#166534" },
+            { label: "📝 Lançamento Adicional:", valor: formatarDataBR(detalhe.ultima) || "—", cor: "#b45309" }
+          ];
+          linhas.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "confirmacao-linha";
+            const lbl = document.createElement("span");
+            lbl.className = "confirmacao-label";
+            lbl.textContent = item.label;
+            const val = document.createElement("span");
+            val.className = "confirmacao-valor";
+            if (item.cor) val.style.color = item.cor;
+            val.textContent = item.valor;
+            row.appendChild(lbl);
+            row.appendChild(val);
+            box.appendChild(row);
+          });
+        }
+        if (modal) modal.classList.add("ativo");
+      }
+      function fecharModalRegularizarQuarteirao() {
+        _quarteiraoParaRegularizar = null;
+        const modal = document.getElementById("modalRegularizarQuarteirao");
+        if (modal) modal.classList.remove("ativo");
+      }
+      function confirmarRegularizacaoQuarteirao() {
+        const q = _quarteiraoParaRegularizar;
+        fecharModalRegularizarQuarteirao();
+        if (q) regularizarQuarteiraoConcluido(q);
       }
       // Total de quarteirões = Livres + Parciais + Conflagrados
       function calcularTotalQuarteiroes() {
@@ -10033,9 +10194,9 @@
         const st = calcularStatusQuarteiroes();
         const concluidos = (st.detalhes || []).filter(d => d && d.concluido === true);
         concluidos.forEach(item => {
-          const dUltima = item.ultima;
-          if (!dUltima) return;
-          const sem = identificarSemanaDaData(dUltima, y, c);
+          const dConclusao = item.dataConclusao || item.ultima;
+          if (!dConclusao) return;
+          const sem = identificarSemanaDaData(dConclusao, y, c);
           if (!sem) return;
           if (!mapa.has(sem)) mapa.set(sem, new Set());
           mapa.get(sem).add(item.quarteirao);
@@ -14111,19 +14272,19 @@
         }
         const t = document.createElement("table");
         t.className = "resumo-tabela";
-        t.style.minWidth = "920px";
+        t.style.minWidth = "960px";
         t.style.width = "100%";
         t.style.tableLayout = "fixed";
         const cg = document.createElement("colgroup");
-        ["80px","130px","240px","175px","175px","120px"].forEach(x => { const c = document.createElement("col"); c.style.width = x; cg.appendChild(c); });
+        ["70px","90px","200px","135px","130px","135px","200px"].forEach(x => { const c = document.createElement("col"); c.style.width = x; cg.appendChild(c); });
         t.appendChild(cg);
         const th = document.createElement("thead");
         const trH = document.createElement("tr");
-        ["Concluído","Quarteirão","Agente(s)","Data do Primeiro Lançamento","Data do Último Lançamento","Status"].forEach(x => { const e = document.createElement("th"); e.className = "cabecalho-titulo"; e.textContent = x; trH.appendChild(e); });
+        ["Concluído","Quarteirão","Agente(s)","Data do Primeiro Lançamento","Data de Conclusão","Data do Último Lançamento","Status"].forEach(x => { const e = document.createElement("th"); e.className = "cabecalho-titulo"; e.textContent = x; trH.appendChild(e); });
         th.appendChild(trH); t.appendChild(th);
         const tb = document.createElement("tbody");
         if (st.detalhes.length === 0) {
-          tb.innerHTML = `<tr><td colspan="6" style="padding:18px;color:#64748b;font-weight:600;text-align:center;">Nenhum quarteirão identificado no ciclo vigente com os lançamentos atuais.</td></tr>`;
+          tb.innerHTML = `<tr><td colspan="7" style="padding:18px;color:#64748b;font-weight:600;text-align:center;">Nenhum quarteirão identificado no ciclo vigente com os lançamentos atuais.</td></tr>`;
         } else {
           st.detalhes.sort((a, b) => {
             const qa = isNaN(Number(a.quarteirao)) ? Infinity : Number(a.quarteirao);
@@ -14150,14 +14311,34 @@
             const tdQ = document.createElement("td"); tdQ.style.fontWeight = "800"; tdQ.style.color = "#14532d"; tdQ.textContent = l.quarteirao; tr.appendChild(tdQ);
             const tdA = document.createElement("td"); tdA.style.textAlign = "left"; tdA.style.paddingLeft = "10px"; tdA.textContent = l.agentes.join(", "); tr.appendChild(tdA);
             const tdP = document.createElement("td"); tdP.textContent = formatarDataBR(l.primeira); tr.appendChild(tdP);
+            const tdConc = document.createElement("td");
+            if (l.concluido && l.dataConclusao) {
+              tdConc.textContent = formatarDataBR(l.dataConclusao);
+              tdConc.style.fontWeight = "700";
+              tdConc.style.color = "#166534";
+              if (l.ultima && l.ultima > l.dataConclusao) {
+                tdConc.title = `Data original de conclusão preservada (${formatarDataBR(l.dataConclusao)}), mantendo o histórico mesmo após lançamento adicional em ${formatarDataBR(l.ultima)}.`;
+              }
+            } else {
+              tdConc.textContent = "—";
+              tdConc.style.color = "#94a3b8";
+            }
+            tr.appendChild(tdConc);
             const tdU = document.createElement("td"); tdU.textContent = formatarDataBR(l.ultima); tr.appendChild(tdU);
             const tdS = document.createElement("td");
             if (l.concluido && l.revisao) {
-              tdS.innerHTML = `<span style="color:#92400e; font-weight:800">⚠️ Revisar</span><span class="qd-badge-revisao">nova ocorrência</span>`;
+              tdS.innerHTML = `<div><span style="color:#92400e; font-weight:800">⚠️ Revisar</span><span class="qd-badge-revisao">nova ocorrência</span></div>`;
+              const btnReg = document.createElement("button");
+              btnReg.type = "button";
+              btnReg.className = "qd-btn-regularizar";
+              btnReg.textContent = "✓ Regularizar";
+              btnReg.title = "Confirmar que os imóveis pendentes foram lançados e remover o destaque amarelo preservando a data original de conclusão";
+              btnReg.addEventListener("click", () => abrirModalRegularizarQuarteirao(l));
+              tdS.appendChild(btnReg);
             } else if (l.concluido && l.auto) {
-              tdS.innerHTML = `<span style="color:#166534; font-weight:800">✓ Concluído</span> <small class="qd-badge-auto" style="color:#64748b">(auto)</small>`;
+              tdS.innerHTML = `<span style="color:#166534; font-weight:800">✓ Concluído</span> <small class="qd-badge-auto" style="color:#64748b">(auto)</small>${l.regularizado ? ` <small class="qd-badge-regularizado" title="Lançamentos adicionais regularizados mantendo a data original de conclusão">regularizado</small>` : ""}`;
             } else if (l.concluido) {
-              tdS.innerHTML = `<span style="color:#166534; font-weight:800">✓ Concluído</span>`;
+              tdS.innerHTML = `<span style="color:#166534; font-weight:800">✓ Concluído</span>${l.regularizado ? ` <small class="qd-badge-regularizado" title="Lançamentos adicionais regularizados mantendo a data original de conclusão">regularizado</small>` : ""}`;
             } else {
               tdS.innerHTML = `<span style="color:#b45309; font-weight:700">⏳ Em andamento</span>`;
             }
@@ -14167,6 +14348,12 @@
         }
         t.appendChild(tb);
         w.innerHTML = "";
+        if (st.precisaRevisao > 0) {
+          const avisoRev = document.createElement("div");
+          avisoRev.className = "qd-aviso-revisao-topo";
+          avisoRev.innerHTML = `<span>⚠️ <strong>${fmtIntCell(st.precisaRevisao)}</strong> quarteirão(ões) concluído(s) recebeu(ram) lançamento(s) adicional(is) após a conclusão. Confira se os imóveis pendentes foram lançados e clique em <strong>✓ Regularizar</strong> na linha correspondente para remover o aviso mantendo as datas originais.</span>`;
+          w.appendChild(avisoRev);
+        }
         w.appendChild(t);
       }
       function autoCompletarConfigEquipeEEstrato(est) {
