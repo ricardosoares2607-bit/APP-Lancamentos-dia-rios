@@ -4212,23 +4212,24 @@
         <!-- CONTEÚDO -->
         <div class="main-content">
           <div class="barra-semanas" style="margin: 4px 4px 8px;">
-            <div class="nav-semana">
-              <button type="button" class="btn-semana" id="btnSemanaAnteriorIndicesCiclo">◀</button>
-              <span class="label-semana" id="labelSemanaIndicesCiclo">Semana 01</span>
-              <button type="button" class="btn-semana" id="btnSemanaProximaIndicesCiclo">▶</button>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="font-weight: 700; color: #166534;">🔄 Ciclo:</span>
+              <select id="filtroCicloIndicesCiclo" class="filtro-livre" style="padding: 5px 9px; border-radius: 5px; border: 1.5px solid #16a34a; font-weight: 700; color: #14532d;">
+                <option value="1">01º Ciclo</option><option value="2">02º Ciclo</option><option value="3">03º Ciclo</option><option value="4">04º Ciclo</option><option value="5">05º Ciclo</option><option value="6">06º Ciclo</option>
+              </select>
+              <span id="badgeCicloIndicesCiclo" class="badge-aviso-atividade ciclo" style="font-size: 0.8rem;">📅 Carregando...</span>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
-              <span class="badge-aviso-atividade ciclo">🏡 Ciclo de Visita</span>
               <button type="button" class="btn btn-pdf" id="btnImprimirPDFIndicesCiclo">🖨️ Baixar PDF</button>
             </div>
           </div>
           <div id="aba-lancamento-ciclo" class="aba ativa">
             <div class="max-w-7xl mx-auto px-3 py-3">
 
-              <!-- FORMULÁRIO SEMANAL CICLO DE VISITA -->
+              <!-- FORMULÁRIO CICLO DE VISITA -->
               <div class="relatorio-container" id="formularioDiarioCiclo">
                 <div class="titulo-principal">RESUMO SEMANAL DO SERVIÇO ANTIVETORIAL</div>
-                <div class="subtitulo-producao">Resumo da semana do Ciclo de Visita</div>
+                <div class="subtitulo-producao">Resumo do Ciclo de Visita</div>
 
                 <!-- CABEÇALHO DE IDENTIFICAÇÃO (todos editáveis) -->
                 <div class="cabecalho-identificacao" id="cabecalhoIdentificacaoCiclo">
@@ -4485,7 +4486,7 @@
                   </div>
                 </div>
 
-                <div class="titulo-secundario">OCORRÊNCIAS DA SEMANA</div>
+                <div class="titulo-secundario">OCORRÊNCIAS DO CICLO</div>
                 <div class="ocorrencias" id="campoOcorrenciasCiclo">
                   <div class="ocorrencias-item"><input type="checkbox" value="Chuva"> Chuva</div>
                   <div class="ocorrencias-item"><input type="checkbox" value="Feriado"> Feriado</div>
@@ -14316,30 +14317,48 @@
         window.atualizarPainelConcluidos = atualizarPainelConcluidos;
       }
 
-      /* ===== ABA ÍNDICES DO CICLO: RESUMO SEMANAL DO SERVIÇO ANTIVETORIAL ===== */
+      /* ===== ABA ÍNDICES DO CICLO: RESUMO DO CICLO INTEIRO DO SERVIÇO ANTIVETORIAL ===== */
       const STORAGE_CICLO_INDICES_FORM = "pmcd_ciclo_indices_formulario_v1";
       let _consolidandoIndicesCiclo = false;
 
-      function obterSemanaCicloAtiva() {
-        const repo = (estado && estado.semanas) || {};
-        let sk = "";
-        if (estado && estado.atividadeAtiva === "ciclo" && estado.semanaAtiva && repo[String(estado.semanaAtiva)]) {
-          sk = String(estado.semanaAtiva);
-        } else if (estado?._ultimaSemanaPorAtividade?.ciclo && repo[String(estado._ultimaSemanaPorAtividade.ciclo)]) {
-          sk = String(estado._ultimaSemanaPorAtividade.ciclo);
-        } else if (estado?.semanaAtiva && repo[String(estado.semanaAtiva)]) {
-          sk = String(estado.semanaAtiva);
+      function obterCicloAtivoIndicesCiclo() {
+        const col = (estado && estado.semanas) || {};
+        const cI = normalizarNumeroCiclo(estado?.cicloFiltroConsolidado || (typeof identificarCicloAtivo === "function" ? identificarCicloAtivo() : "1") || "1");
+        const sRef = (estado?.semanaAtiva && col[String(estado.semanaAtiva)]) || Object.values(col).find(s => s && !s._deleted) || null;
+        let an = sRef ? obterAnoSemana(sRef) : new Date().getFullYear();
+        const progCiclo = (estado.programacao || []).find(p => p && !p._deleted && normalizarNumeroCiclo(p.ciclo) === cI && progCorrespondeAtividade(p, "ciclo"));
+        if (progCiclo && progCiclo.ano) an = Number(progCiclo.ano);
+
+        const dC = obterDatasCicloEfetivas(an, cI, "ciclo");
+        const si = Number(dC.semanaInicio) || 0;
+        const st = Number(dC.semanaTermino) || 0;
+
+        let ksTodos = [];
+        if (si && st && si <= st) {
+          for (let s = si; s <= st; s++) ksTodos.push(s);
         } else {
-          const keys = Object.keys(repo).sort((a, b) => Number(a) - Number(b));
-          if (keys.length > 0) sk = keys[keys.length - 1];
+          ksTodos = Object.keys(col)
+            .map(Number)
+            .filter(n => !isNaN(n) && col[String(n)] && !col[String(n)]._deleted && normalizarNumeroCiclo(col[String(n)]?.cabecalho?.ciclo) === cI)
+            .sort((a, b) => a - b);
         }
-        return { sk, sem: sk ? repo[sk] : null, repo };
+        const ks = ksTodos.filter(s => !semanaEstaInativa(s, an, "ciclo"));
+        const qtdInativas = ksTodos.length - ks.length;
+        const chaveCiclo = `${an}_C${cI}`;
+
+        return { cI, an, dC, si, st, ksTodos, ks, qtdInativas, col, chaveCiclo };
       }
 
-      function consolidarDadosSemanaCiclo(sk, sem) {
+      function consolidarDadosCicloCompleto(info) {
+        const { cI, an, dC, si, st, ks, col, chaveCiclo } = info || obterCicloAtivoIndicesCiclo();
         const res = {
-          sk: sk || "",
-          temSemana: Boolean(sem),
+          cI,
+          an,
+          si,
+          st,
+          ks,
+          chaveCiclo,
+          temDados: false,
           R: 0, C: 0, TB: 0, PE: 0, O: 0,
           imoveisFocados: 0,
           imoveisTratados: 0,
@@ -14360,176 +14379,230 @@
         TIPOS_DEPOSITOS.forEach(t => {
           res.depositos[t] = { encontrados: 0, naoInspecionados: 0, inspecionados: 0, focados: 0, tratados: 0 };
         });
-        if (!sem) return res;
-
-        const cab = sem.cabecalho || {};
-        const anoS = obterAnoSemana(sem);
-        const cN = normalizarNumeroCiclo(cab.ciclo || "1");
-        const pS = obterPeriodoDaSemana(sk, anoS, cN, "ciclo");
 
         const estCiclo = estratoAtivo("ciclo");
-        res.cabecalho = {
-          municipio: (estCiclo?.cidade || "Salvador").trim() || "Salvador",
-          bairro: cab.bairro || estCiclo?.bairro || estado.configEquipe?.bairro || "",
-          estrato: cab.estrato || estCiclo?.estrato || estado.configEquipe?.estrato || "",
-          equipe: cab.equipe || estado.configEquipe?.equipe || "",
-          agentes: (sem?._cabAgentesManual && cab.agentesEquipe) ? cab.agentesEquipe : obterAgentesQueTrabalharamNaSemana(sem).join(", "),
-          supervisor: cab.supervisor || estado.configEquipe?.supervisor || "",
-          atividade: "Ciclo de Visita",
-          ciclo: formatarCicloTexto(cN, "ciclo"),
-          mes: cab.mes || obterNomeMesDeData(pS.inicioISO),
-          semanaEpi: pad2(sk || cab.semana || ""),
-          inicioISO: pS.inicioISO || converterDataBRparaISO(cab.semanaInicio) || "",
-          terminoISO: pS.terminoISO || converterDataBRparaISO(cab.semanaTermino) || ""
-        };
-        res.rodape = {
-          responsavel: sem.rodape?.responsavel || estCiclo?.responsavel || estado.configEquipe?.responsavel || "",
-          data: sem.rodape?.data || pS.terminoISO || hojeISO()
-        };
+        const consObj = (estado && estado.ciclo) || { cabecalho: {}, rodape: {} };
+        const consCab = consObj.cabecalho || {};
+        const mapaAgentes = new Map();
+        const semanasValidas = [];
+        let primeiraInicioISO = "";
+        let ultimaTerminoISO = "";
 
-        obterTodosDiasSemanaOrdenados(sem).forEach(({ dia }) => {
-          if (!dia || !Array.isArray(dia.agentes)) return;
-          const ativos = dia.agentes.filter(a => a && !a._deleted && a.ativo);
-          ativos.forEach(ag => {
-            const v = ag.valores || {};
-            let sA = 0, peAgente = 0;
-            for (let c = 1; c <= 7; c++) {
-              const r = num(v[`b1-r2-c${c}`]), cc = num(v[`b1-r3-c${c}`]), tb = num(v[`b1-r4-c${c}`]), o = num(v[`b1-r6-c${c}`]);
-              const pe = num(v[`b1-r5-c${c}`]);
-              res.R += r; res.C += cc; res.TB += tb; res.PE += pe; res.O += o;
-              sA += r + cc + tb + o;
-              peAgente += pe;
+        ks.forEach(sN => {
+          const pS = obterPeriodoDaSemana(sN, an, cI, "ciclo");
+          if (!primeiraInicioISO && pS?.inicioISO) primeiraInicioISO = pS.inicioISO;
+          if (pS?.terminoISO) ultimaTerminoISO = pS.terminoISO;
 
-              const rawQ = v[`b1-r0-c${c}`];
-              const rawConc = v[`b1-r1-c${c}`];
-              const isColPE = (pe > 0 && r === 0 && cc === 0 && tb === 0 && o === 0) || /\bPE\b|^PE[-_\s0-9]/i.test(String(rawQ || "").trim());
+          const sem = col[String(sN)];
+          if (!sem || sem._deleted) return;
+          semanasValidas.push({ sk: String(sN), sem });
 
-              const qtdFocCol = num(v[`bFocados-r0-c${c}`]);
-              const qtdTratCol = num(v[`bTratados-r0-c${c}`]);
-              const detFoc = lerDetalheTipoColuna(v, "bFocados", c);
-              const detTrat = lerDetalheTipoColuna(v, "bTratados", c);
-              const prodsCol = obterTiposProducaoColuna(v, c);
+          obterAgentesQueTrabalharamNaSemana(sem).forEach(nome => {
+            const ch = String(nome || "").trim().toLowerCase();
+            if (ch && !mapaAgentes.has(ch)) mapaAgentes.set(ch, String(nome).trim());
+          });
 
-              if (!isColPE || qtdFocCol > 0 || detFoc.soma > 0) {
-                res.imoveisFocados += qtdFocCol > 0 ? qtdFocCol : detFoc.soma;
-                if (detFoc.soma > 0) {
-                  TIPOS_IMOVEIS_DETALHE.forEach(t => { res.focadosPorTipo[t] += detFoc[t]; });
-                } else if (qtdFocCol > 0 && prodsCol.length === 1) {
-                  res.focadosPorTipo[prodsCol[0].tipo] += qtdFocCol;
+          obterTodosDiasSemanaOrdenados(sem).forEach(({ dia }) => {
+            if (!dia || !Array.isArray(dia.agentes)) return;
+            const ativos = dia.agentes.filter(a => a && !a._deleted && a.ativo);
+            if (ativos.length > 0) res.temDados = true;
+            ativos.forEach(ag => {
+              const v = ag.valores || {};
+              let sA = 0, peAgente = 0;
+              for (let c = 1; c <= 7; c++) {
+                const r = num(v[`b1-r2-c${c}`]), cc = num(v[`b1-r3-c${c}`]), tb = num(v[`b1-r4-c${c}`]), o = num(v[`b1-r6-c${c}`]);
+                const pe = num(v[`b1-r5-c${c}`]);
+                res.R += r; res.C += cc; res.TB += tb; res.PE += pe; res.O += o;
+                sA += r + cc + tb + o;
+                peAgente += pe;
+
+                const rawQ = v[`b1-r0-c${c}`];
+                const rawConc = v[`b1-r1-c${c}`];
+                const isColPE = (pe > 0 && r === 0 && cc === 0 && tb === 0 && o === 0) || /\bPE\b|^PE[-_\s0-9]/i.test(String(rawQ || "").trim());
+
+                const qtdFocCol = num(v[`bFocados-r0-c${c}`]);
+                const qtdTratCol = num(v[`bTratados-r0-c${c}`]);
+                const detFoc = lerDetalheTipoColuna(v, "bFocados", c);
+                const detTrat = lerDetalheTipoColuna(v, "bTratados", c);
+                const prodsCol = obterTiposProducaoColuna(v, c);
+
+                if (!isColPE || qtdFocCol > 0 || detFoc.soma > 0) {
+                  res.imoveisFocados += qtdFocCol > 0 ? qtdFocCol : detFoc.soma;
+                  if (detFoc.soma > 0) {
+                    TIPOS_IMOVEIS_DETALHE.forEach(t => { res.focadosPorTipo[t] += detFoc[t]; });
+                  } else if (qtdFocCol > 0 && prodsCol.length === 1) {
+                    res.focadosPorTipo[prodsCol[0].tipo] += qtdFocCol;
+                  }
+                }
+                if (!isColPE || qtdTratCol > 0 || detTrat.soma > 0) {
+                  res.imoveisTratados += qtdTratCol > 0 ? qtdTratCol : detTrat.soma;
+                  if (detTrat.soma > 0) {
+                    TIPOS_IMOVEIS_DETALHE.forEach(t => { res.tratadosPorTipo[t] += detTrat[t]; });
+                  } else if (qtdTratCol > 0 && prodsCol.length === 1) {
+                    res.tratadosPorTipo[prodsCol[0].tipo] += qtdTratCol;
+                  }
+                }
+
+                if (!isColPE) {
+                  res.eliminados += num(v[`b4-r0-c${c}`]);
+                  const todosQ = extrairQuarteiroesDeTexto(rawQ).map(normalizarQuarteirao).filter(Boolean);
+                  const concQ = new Set(extrairQuarteiroesConcluidosColuna(rawQ, rawConc));
+                  todosQ.forEach(q => {
+                    const prev = res.quarteiroes.get(q) || false;
+                    res.quarteiroes.set(q, prev || concQ.has(q));
+                  });
                 }
               }
-              if (!isColPE || qtdTratCol > 0 || detTrat.soma > 0) {
-                res.imoveisTratados += qtdTratCol > 0 ? qtdTratCol : detTrat.soma;
-                if (detTrat.soma > 0) {
-                  TIPOS_IMOVEIS_DETALHE.forEach(t => { res.tratadosPorTipo[t] += detTrat[t]; });
-                } else if (qtdTratCol > 0 && prodsCol.length === 1) {
-                  res.tratadosPorTipo[prodsCol[0].tipo] += qtdTratCol;
-                }
+
+              const supResp = String(v["supSimNao"] || "").trim().toLowerCase();
+              if (supResp === "sim") {
+                res.supSim = true;
+                res.supDireta += num(v["supDireta"]);
+                res.supIndireta += num(v["supIndireta"]);
+              } else if (!supResp && num(v["supTotal"]) > 0) {
+                const d = num(v["supDireta"]), i = num(v["supIndireta"]);
+                res.supSim = true;
+                res.supDireta += d > 0 || i > 0 ? d : num(v["supTotal"]);
+                res.supIndireta += i;
               }
 
-              if (!isColPE) {
-                res.eliminados += num(v[`b4-r0-c${c}`]);
-                const todosQ = extrairQuarteiroesDeTexto(rawQ).map(normalizarQuarteirao).filter(Boolean);
-                const concQ = new Set(extrairQuarteiroesConcluidosColuna(rawQ, rawConc));
-                todosQ.forEach(q => {
-                  const prev = res.quarteiroes.get(q) || false;
-                  res.quarteiroes.set(q, prev || concQ.has(q));
+              const agExclusivoPE = (sA === 0 && peAgente > 0);
+              if (!agExclusivoPE) {
+                TIPOS_DEPOSITOS.forEach((tipo, idx) => {
+                  const e = num(v[`b5-r${idx}-c${COL_ENCONTRADO}`]);
+                  const ni = num(v[`b5-r${idx}-c${COL_NAO_INSP}`]);
+                  const foc = num(v[`b5-r${idx}-c${COL_FOCADOS}`]);
+                  const trat = num(v[`b5-r${idx}-c${COL_TRATADOS}`]);
+                  const lit = num(v[`b5-r${idx}-c${COL_LITROS}`]);
+                  const g = num(v[`b5-r${idx}-c${COL_GRAMAS}`]);
+                  const am = num(v[`b5-r${idx}-c${COL_TOTAL_DEP}`]);
+
+                  res.depositos[tipo].encontrados += e;
+                  res.depositos[tipo].naoInspecionados += ni;
+                  res.depositos[tipo].inspecionados += Math.max(0, e - ni);
+                  res.depositos[tipo].focados += foc;
+                  res.depositos[tipo].tratados += trat;
+                  res.litrosTratados += lit;
+                  res.gramasLarvicida += g;
+                  res.amostrasColetadas += am;
                 });
               }
-            }
-
-            const supResp = String(v["supSimNao"] || "").trim().toLowerCase();
-            if (supResp === "sim") {
-              res.supSim = true;
-              res.supDireta += num(v["supDireta"]);
-              res.supIndireta += num(v["supIndireta"]);
-            } else if (!supResp && num(v["supTotal"]) > 0) {
-              const d = num(v["supDireta"]), i = num(v["supIndireta"]);
-              res.supSim = true;
-              res.supDireta += d > 0 || i > 0 ? d : num(v["supTotal"]);
-              res.supIndireta += i;
-            }
-
-            const agExclusivoPE = (sA === 0 && peAgente > 0);
-            if (!agExclusivoPE) {
-              TIPOS_DEPOSITOS.forEach((tipo, idx) => {
-                const e = num(v[`b5-r${idx}-c${COL_ENCONTRADO}`]);
-                const ni = num(v[`b5-r${idx}-c${COL_NAO_INSP}`]);
-                const foc = num(v[`b5-r${idx}-c${COL_FOCADOS}`]);
-                const trat = num(v[`b5-r${idx}-c${COL_TRATADOS}`]);
-                const lit = num(v[`b5-r${idx}-c${COL_LITROS}`]);
-                const g = num(v[`b5-r${idx}-c${COL_GRAMAS}`]);
-                const am = num(v[`b5-r${idx}-c${COL_TOTAL_DEP}`]);
-
-                res.depositos[tipo].encontrados += e;
-                res.depositos[tipo].naoInspecionados += ni;
-                res.depositos[tipo].inspecionados += Math.max(0, e - ni);
-                res.depositos[tipo].focados += foc;
-                res.depositos[tipo].tratados += trat;
-                res.litrosTratados += lit;
-                res.gramasLarvicida += g;
-                res.amostrasColetadas += am;
-              });
-            }
+            });
           });
         });
+
+        let agentesTexto = "";
+        if (mapaAgentes.size > 0) {
+          const ord = [];
+          const usados = new Set();
+          if (Array.isArray(estado.configEquipe?.agentes)) {
+            estado.configEquipe.agentes.forEach(cfgAg => {
+              if (!cfgAg || cfgAg._deleted) return;
+              const ch = String(cfgAg.nome || "").trim().toLowerCase();
+              if (ch && mapaAgentes.has(ch) && !usados.has(ch)) {
+                ord.push(mapaAgentes.get(ch));
+                usados.add(ch);
+              }
+            });
+          }
+          mapaAgentes.forEach((nm, ch) => {
+            if (!usados.has(ch)) {
+              ord.push(nm);
+              usados.add(ch);
+            }
+          });
+          agentesTexto = ord.join(", ");
+        } else {
+          agentesTexto = consCab.agentesEquipe || (semanasValidas[0]?.sem?.cabecalho?.agentesEquipe) || (typeof obterTextoAgentesEquipe === "function" ? obterTextoAgentesEquipe() : "") || "";
+        }
+
+        const primeiraCab = semanasValidas[0]?.sem?.cabecalho || {};
+        const ultimaRod = semanasValidas.length > 0 ? (semanasValidas[semanasValidas.length - 1].sem?.rodape || {}) : {};
+        const inicioISO = dC.inicio || primeiraInicioISO || converterDataBRparaISO(consCab.cicloInicio) || "";
+        const terminoISO = dC.termino || ultimaTerminoISO || converterDataBRparaISO(consCab.cicloTermino) || "";
+        const mIni = obterNomeMesDeData(inicioISO);
+        const mFim = obterNomeMesDeData(terminoISO);
+        const mesTexto = (mIni && mFim && mIni !== mFim) ? `${mIni} / ${mFim}` : (mIni || mFim || consCab.mes || primeiraCab.mes || "");
+        const semanaEpiTexto = (si && st)
+          ? (si === st ? `SE ${pad2(si)}` : `SE ${pad2(si)} a SE ${pad2(st)}`)
+          : (ks.length > 0 ? (ks.length === 1 ? `SE ${pad2(ks[0])}` : `SE ${pad2(ks[0])} a SE ${pad2(ks[ks.length - 1])}`) : "");
+
+        res.cabecalho = {
+          municipio: (estCiclo?.cidade || "Salvador").trim() || "Salvador",
+          bairro: consCab.bairro || primeiraCab.bairro || estCiclo?.bairro || estado.configEquipe?.bairro || "",
+          estrato: consCab.estrato || primeiraCab.estrato || estCiclo?.estrato || estado.configEquipe?.estrato || "",
+          equipe: consCab.equipe || primeiraCab.equipe || estado.configEquipe?.equipe || "",
+          agentes: (consObj?._cabAgentesManual && consCab.agentesEquipe) ? consCab.agentesEquipe : agentesTexto,
+          supervisor: consCab.supervisor || primeiraCab.supervisor || estado.configEquipe?.supervisor || "",
+          atividade: "Ciclo de Visita",
+          ciclo: formatarCicloTexto(cI, "ciclo"),
+          mes: mesTexto,
+          semanaEpi: semanaEpiTexto,
+          inicioISO,
+          terminoISO
+        };
+        res.rodape = {
+          responsavel: consObj?.rodape?.responsavel || ultimaRod.responsavel || estCiclo?.responsavel || estado.configEquipe?.responsavel || "",
+          data: terminoISO || ultimaRod.data || hojeISO()
+        };
 
         return res;
       }
 
-      function consolidarSemanaCicloNoFormulario() {
+      function consolidarCicloNoFormulario() {
         const form = document.getElementById("formularioDiarioCiclo");
         if (!form) return;
 
-        const { sk, sem } = obterSemanaCicloAtiva();
-        const dados = consolidarDadosSemanaCiclo(sk, sem);
+        const info = obterCicloAtivoIndicesCiclo();
+        const { cI, dC, si, st, ks, qtdInativas, chaveCiclo } = info;
+        const dados = consolidarDadosCicloCompleto(info);
 
-        const lblSem = document.getElementById("labelSemanaIndicesCiclo");
-        if (lblSem) lblSem.textContent = sk ? `Semana ${pad2(sk)}` : "Semana —";
+        const selCiclo = document.getElementById("filtroCicloIndicesCiclo");
+        if (selCiclo && selCiclo.value !== String(cI)) selCiclo.value = String(cI);
+
+        const bdg = document.getElementById("badgeCicloIndicesCiclo");
+        if (bdg) {
+          if (si && st) {
+            bdg.className = "badge-aviso-atividade ciclo";
+            bdg.textContent = qtdInativas > 0
+              ? `📋 SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} ativas, ${qtdInativas} inativa${qtdInativas > 1 ? "s" : ""})`
+              : `📋 SE ${pad2(si)} a SE ${pad2(st)} (${formatarDataBR(dC.inicio)} a ${formatarDataBR(dC.termino)})`;
+          } else if (ks.length > 0) {
+            bdg.className = "badge-aviso-atividade ciclo";
+            bdg.textContent = `📋 ${ks.map(k => "SE " + pad2(k)).join(", ")} (${ks.length} semana${ks.length > 1 ? "s" : ""})`;
+          } else {
+            bdg.className = "badge-aviso-atividade alerta";
+            bdg.textContent = "ℹ️ Sem programação cadastrada";
+          }
+        }
 
         _consolidandoIndicesCiclo = true;
         try {
-          window._cicloConsolidadoSemana = dados;
+          window._cicloConsolidadoCompleto = dados;
           window._cicloConsolidadoImoveisFocados = dados.imoveisFocados;
           window._cicloConsolidadoImoveisTratados = dados.imoveisTratados;
           window._cicloConsolidadoLitros = dados.litrosTratados;
           window._cicloConsolidadoGramas = dados.gramasLarvicida;
 
           const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
-          const salvoSem = (sk && estado?.indicesCicloForm?.porSemana?.[sk]) || null;
+          const porCiclo = estado?.indicesCicloForm?.porCiclo;
+          const salvoCiclo = (porCiclo && (porCiclo[chaveCiclo] || porCiclo[cI])) || null;
 
-          if (dados.temSemana) {
-            setVal("cabMunicipioCiclo", dados.cabecalho.municipio);
-            setVal("cabBairroCiclo", dados.cabecalho.bairro);
-            setVal("cabEstratoCiclo", dados.cabecalho.estrato);
-            setVal("cabEquipeCiclo", dados.cabecalho.equipe);
-            setVal("cabAgentesCiclo", dados.cabecalho.agentes);
-            setVal("cabSupervisorCiclo", dados.cabecalho.supervisor);
-            setVal("cabAtividadeCiclo", dados.cabecalho.atividade);
-            setVal("cabCicloCiclo", dados.cabecalho.ciclo);
-            setVal("cabMesCiclo", dados.cabecalho.mes);
-            setVal("cabSemanaEpiCiclo", dados.cabecalho.semanaEpi);
-            setVal("cabInicioCiclo", dados.cabecalho.inicioISO);
-            setVal("cabTerminoCiclo", dados.cabecalho.terminoISO);
-            setVal("rodapeResponsavelCiclo", dados.rodape.responsavel);
-            const rodData = document.getElementById("rodapeDataCiclo");
-            if (rodData && document.activeElement !== rodData) rodData.value = salvoSem?.rodapeData || dados.rodape.data || "";
-          } else {
-            const estCiclo = estratoAtivo("ciclo");
-            setVal("cabMunicipioCiclo", (estCiclo?.cidade || "Salvador").trim() || "Salvador");
-            setVal("cabBairroCiclo", estCiclo?.bairro || estado.configEquipe?.bairro || "");
-            setVal("cabEstratoCiclo", estCiclo?.estrato || estado.configEquipe?.estrato || "");
-            setVal("cabEquipeCiclo", estado.configEquipe?.equipe || "");
-            setVal("cabAgentesCiclo", "");
-            setVal("cabSupervisorCiclo", estado.configEquipe?.supervisor || "");
-            setVal("cabAtividadeCiclo", "Ciclo de Visita");
-            setVal("cabCicloCiclo", "");
-            setVal("cabMesCiclo", "");
-            setVal("cabSemanaEpiCiclo", "");
-            setVal("cabInicioCiclo", "");
-            setVal("cabTerminoCiclo", "");
-            setVal("rodapeResponsavelCiclo", estCiclo?.responsavel || estado.configEquipe?.responsavel || "");
-          }
+          setVal("cabMunicipioCiclo", dados.cabecalho.municipio);
+          setVal("cabBairroCiclo", dados.cabecalho.bairro);
+          setVal("cabEstratoCiclo", dados.cabecalho.estrato);
+          setVal("cabEquipeCiclo", dados.cabecalho.equipe);
+          setVal("cabAgentesCiclo", dados.cabecalho.agentes);
+          setVal("cabSupervisorCiclo", dados.cabecalho.supervisor);
+          setVal("cabAtividadeCiclo", dados.cabecalho.atividade);
+          setVal("cabCicloCiclo", dados.cabecalho.ciclo);
+          setVal("cabMesCiclo", dados.cabecalho.mes);
+          setVal("cabSemanaEpiCiclo", dados.cabecalho.semanaEpi);
+          setVal("cabInicioCiclo", dados.cabecalho.inicioISO);
+          setVal("cabTerminoCiclo", dados.cabecalho.terminoISO);
+          setVal("rodapeResponsavelCiclo", dados.rodape.responsavel);
+          const rodData = document.getElementById("rodapeDataCiclo");
+          if (rodData && document.activeElement !== rodData) rodData.value = salvoCiclo?.rodapeData || dados.rodape.data || "";
 
           const supSel = document.getElementById("campoSupervisaoSimNaoCiclo");
           const supCampos = document.getElementById("camposSupervisaoDiarioCiclo");
@@ -14549,7 +14622,7 @@
 
           const tratPorTipo = dados.tratadosPorTipo || { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
           const somaTratDiario = num(tratPorTipo.R) + num(tratPorTipo.C) + num(tratPorTipo.TB) + num(tratPorTipo.PE) + num(tratPorTipo.O);
-          const tratMan = salvoSem?.tratadosManuais;
+          const tratMan = salvoCiclo?.tratadosManuais;
           const somaTratMan = tratMan ? (num(tratMan.R) + num(tratMan.C) + num(tratMan.TB) + num(tratMan.PE) + num(tratMan.O)) : 0;
           if (somaTratDiario > 0) {
             TIPOS_IMOVEIS_DETALHE.forEach(k => setVal(`campo${k}_TratCiclo`, formatarInteiroFormularioLiraa(tratPorTipo[k])));
@@ -14561,7 +14634,7 @@
 
           const focPorTipo = dados.focadosPorTipo || { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
           const somaFocDiario = num(focPorTipo.R) + num(focPorTipo.C) + num(focPorTipo.TB) + num(focPorTipo.PE) + num(focPorTipo.O);
-          const focMan = salvoSem?.focadosManuais;
+          const focMan = salvoCiclo?.focadosManuais;
           const somaFocMan = focMan ? (num(focMan.R) + num(focMan.C) + num(focMan.TB) + num(focMan.PE) + num(focMan.O)) : 0;
           if (somaFocDiario > 0) {
             TIPOS_IMOVEIS_DETALHE.forEach(k => setVal(`campo${k}_FocCiclo`, formatarInteiroFormularioLiraa(focPorTipo[k])));
@@ -14592,19 +14665,19 @@
             if (dados.quarteiroes.size > 0) {
               const todosConc = Array.from(dados.quarteiroes.values()).every(Boolean);
               selCabConc.value = todosConc ? "SIM" : "NAO";
-            } else if (salvoSem?.concluidoManual) {
-              selCabConc.value = salvoSem.concluidoManual;
+            } else if (salvoCiclo?.concluidoManual) {
+              selCabConc.value = salvoCiclo.concluidoManual;
             } else {
               selCabConc.value = "NAO";
             }
           }
 
-          const ehLegadoSemPorSemana = !estado?.indicesCicloForm?.porSemana || Object.keys(estado.indicesCicloForm.porSemana).length === 0;
+          const ehLegadoSemPorCiclo = !estado?.indicesCicloForm?.porCiclo || Object.keys(estado.indicesCicloForm.porCiclo).length === 0;
           const oCont = document.getElementById("campoOcorrenciasCiclo");
           if (oCont && !oCont.contains(document.activeElement)) {
-            const listaOcorrencias = Array.isArray(salvoSem?.ocorrencias)
-              ? salvoSem.ocorrencias
-              : (ehLegadoSemPorSemana && Array.isArray(estado?.indicesCicloForm?.ocorrencias) ? estado.indicesCicloForm.ocorrencias : []);
+            const listaOcorrencias = Array.isArray(salvoCiclo?.ocorrencias)
+              ? salvoCiclo.ocorrencias
+              : (ehLegadoSemPorCiclo && Array.isArray(estado?.indicesCicloForm?.ocorrencias) ? estado.indicesCicloForm.ocorrencias : []);
             oCont.querySelectorAll('input[type="checkbox"]').forEach(cb => {
               cb.checked = listaOcorrencias.includes(cb.value);
             });
@@ -14612,9 +14685,9 @@
 
           const detEl = document.getElementById("campoDetalhamentoCiclo");
           if (detEl && document.activeElement !== detEl) {
-            if (typeof salvoSem?.detalhamento === "string") {
-              detEl.innerHTML = salvoSem.detalhamento;
-            } else if (ehLegadoSemPorSemana && typeof estado?.indicesCicloForm?.detalhamento === "string") {
+            if (typeof salvoCiclo?.detalhamento === "string") {
+              detEl.innerHTML = salvoCiclo.detalhamento;
+            } else if (ehLegadoSemPorCiclo && typeof estado?.indicesCicloForm?.detalhamento === "string") {
               detEl.innerHTML = estado.indicesCicloForm.detalhamento;
             } else {
               detEl.innerHTML = "&nbsp;";
@@ -14649,13 +14722,14 @@
           form.querySelectorAll("input[id], select[id]").forEach(el => {
             campos[el.id] = el.value;
           });
-          const { sk } = obterSemanaCicloAtiva();
-          const porSemanaPrev = (estado?.indicesCicloForm?.porSemana && typeof estado.indicesCicloForm.porSemana === "object")
-            ? { ...estado.indicesCicloForm.porSemana }
+          const { cI, chaveCiclo } = obterCicloAtivoIndicesCiclo();
+          const porCicloPrev = (estado?.indicesCicloForm?.porCiclo && typeof estado.indicesCicloForm.porCiclo === "object")
+            ? { ...estado.indicesCicloForm.porCiclo }
             : {};
           const quarteiroes = [];
-          if (sk && Array.isArray(porSemanaPrev[sk]?.quarteiroesManuais)) {
-            quarteiroes.push(...porSemanaPrev[sk].quarteiroesManuais);
+          const salvoAnt = porCicloPrev[chaveCiclo] || porCicloPrev[cI];
+          if (Array.isArray(salvoAnt?.quarteiroesManuais)) {
+            quarteiroes.push(...salvoAnt.quarteiroesManuais);
           }
           const ocorrencias = [];
           const oCont = document.getElementById("campoOcorrenciasCiclo");
@@ -14666,8 +14740,8 @@
           }
           const detEl = document.getElementById("campoDetalhamentoCiclo");
           const detalhamento = detEl ? detEl.innerHTML : "";
-          if (sk) {
-            porSemanaPrev[sk] = {
+          if (chaveCiclo) {
+            porCicloPrev[chaveCiclo] = {
               ocorrencias,
               detalhamento,
               focadosManuais: {
@@ -14694,7 +14768,7 @@
             quarteiroes,
             ocorrencias,
             detalhamento,
-            porSemana: porSemanaPrev,
+            porCiclo: porCicloPrev,
             atualizadoEm: agoraSyncMs()
           };
           localStorage.setItem(STORAGE_CICLO_INDICES_FORM, JSON.stringify(objIndices));
@@ -14925,16 +14999,17 @@
         if (!painel || !total) return;
 
         const concluidosSet = new Set();
-        const consolidado = window._cicloConsolidadoSemana;
+        const consolidado = window._cicloConsolidadoCompleto;
         if (consolidado && consolidado.quarteiroes instanceof Map && consolidado.quarteiroes.size > 0) {
           consolidado.quarteiroes.forEach((conc, q) => {
             if (conc && q) concluidosSet.add(String(q));
           });
         } else {
-          const { sk } = obterSemanaCicloAtiva();
-          const salvoSem = (sk && estado?.indicesCicloForm?.porSemana?.[sk]) || null;
-          if (Array.isArray(salvoSem?.quarteiroesManuais)) {
-            salvoSem.quarteiroesManuais.forEach(item => {
+          const { cI, chaveCiclo } = obterCicloAtivoIndicesCiclo();
+          const porCiclo = estado?.indicesCicloForm?.porCiclo;
+          const salvoCiclo = (porCiclo && (porCiclo[chaveCiclo] || porCiclo[cI])) || null;
+          if (Array.isArray(salvoCiclo?.quarteiroesManuais)) {
+            salvoCiclo.quarteiroesManuais.forEach(item => {
               if (item?.q && item?.concluido === "SIM") concluidosSet.add(String(item.q));
             });
           }
@@ -15039,16 +15114,15 @@
         if (bPdfIC && !bPdfIC.dataset.boundPdf) {
           bPdfIC.dataset.boundPdf = "1";
           bPdfIC.addEventListener("click", () => {
-            const { sk } = obterSemanaCicloAtiva();
-            const sufSem = sk ? `_SE${pad2(sk)}` : "";
-            gerarPDF("formularioDiarioCiclo", `PMCD_Indices_Ciclo${sufSem}_${hojeISO()}.pdf`, { orientacao: "portrait" })
+            const { cI } = obterCicloAtivoIndicesCiclo();
+            gerarPDF("formularioDiarioCiclo", `PMCD_Indices_Ciclo_C${pad2(cI)}_${hojeISO()}.pdf`, { orientacao: "portrait" })
               .catch(e => alert("❌ " + (e?.message || e)));
           });
         }
       }
 
       function renderizarIndicesCiclo() {
-        consolidarSemanaCicloNoFormulario();
+        consolidarCicloNoFormulario();
       }
 
       if (typeof window !== "undefined") {
@@ -17432,7 +17506,7 @@
             if (id === "resumo") { renderizarResumo(); renderizarCabecalhoResumo(); renderizarRodape(); sincronizarFontesAssinatura(); atualizarTextoGeracao(); }
             if (id === "ciclo") { definirFiltroConsolidadoAtivo(identificarCicloAtivo()); sincronizarPeriodosSemanasCiclo(); renderizarCiclo(); sincronizarFontesAssinatura(); atualizarTextoGeracao(); }
             if (id === "indices-liraa") { renderizarIndicesLiraa(); }
-            if (id === "indices-ciclo") { renderizarIndicesCiclo(); }
+            if (id === "indices-ciclo") { if (!estado.cicloFiltroConsolidado) definirFiltroConsolidadoAtivo(identificarCicloAtivo()); sincronizarPeriodosSemanasCiclo(); renderizarIndicesCiclo(); }
             if (id === "sugarbo") { renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo(); }
             if (id === "lancamentos") { ajustarSemanaAtivaParaProgramacao(false); renderizar(); atualizarTotais(); }
             if (id === "config-equipe") { renderizarConfigEquipe(); }
@@ -17489,7 +17563,7 @@
           const bFC = document.getElementById("btnFecharModalConfirmacaoData"); if (bFC) bFC.addEventListener("click", fecharModalConfirmacaoData);
           const bCC = document.getElementById("btnCancelarConfirmacaoData"); if (bCC) bCC.addEventListener("click", fecharModalConfirmacaoData);
           const bEC = document.getElementById("btnExecutarConfirmacaoData"); if (bEC) bEC.addEventListener("click", confirmarDataDia);
-          const eFC = document.getElementById("filtroCicloConsolidado"); if (eFC) eFC.addEventListener("change", e => { definirFiltroConsolidadoAtivo(e.target.value); salvarPreferenciaLocal(); renderizarCiclo(); });
+          const eFC = document.getElementById("filtroCicloConsolidado"); if (eFC) eFC.addEventListener("change", e => { definirFiltroConsolidadoAtivo(e.target.value); salvarPreferenciaLocal(); renderizarCiclo(); renderizarIndicesCiclo(); });
           const bSP = document.getElementById("btnSalvarProg"); if (bSP) bSP.addEventListener("click", salvarNovaProgramacao);
           const fP = document.getElementById("formNovaProgramacao"); if (fP) fP.addEventListener("submit", salvarNovaProgramacao);
           const bCP = document.getElementById("btnCancelarEdicaoProg"); if (bCP) bCP.addEventListener("click", resetarFormularioProg);
@@ -17719,8 +17793,16 @@
           });
           inicializarFormularioIndicesLiraa();
           inicializarFormularioIndicesCiclo();
-          const bSAIC = document.getElementById("btnSemanaAnteriorIndicesCiclo"); if (bSAIC) bSAIC.addEventListener("click", () => { navegarSemana(-1); renderizarIndicesCiclo(); });
-          const bSPIC = document.getElementById("btnSemanaProximaIndicesCiclo"); if (bSPIC) bSPIC.addEventListener("click", () => { navegarSemana(1); renderizarIndicesCiclo(); });
+          const eFCIC = document.getElementById("filtroCicloIndicesCiclo");
+          if (eFCIC) eFCIC.addEventListener("change", e => {
+            const antAt = estado.atividadeAtiva;
+            estado.atividadeAtiva = "ciclo";
+            definirFiltroConsolidadoAtivo(e.target.value);
+            estado.atividadeAtiva = antAt || "ciclo";
+            salvarPreferenciaLocal();
+            renderizarIndicesCiclo();
+            renderizarCiclo();
+          });
           const bPA = document.getElementById("btnSemanaAnteriorProdInd"); if (bPA) bPA.addEventListener("click", () => { navegarSemana(-1); renderizarProducaoIndividual(); });
           const bPP = document.getElementById("btnSemanaProximaProdInd"); if (bPP) bPP.addEventListener("click", () => { navegarSemana(1); renderizarProducaoIndividual(); });
           const bPPI = document.getElementById("btnImprimirPDFProdInd");
