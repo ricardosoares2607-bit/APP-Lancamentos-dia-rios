@@ -161,11 +161,60 @@
       .barra-abas-horizontal { background: #14532d; border-bottom: 2px solid #166534; padding: 6px 14px 0 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; box-shadow: 0 2px 4px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
       .barra-abas-horizontal::-webkit-scrollbar { height: 5px; }
       .barra-abas-horizontal::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 9999px; }
-      .abas-navegacao-lista { display: flex; align-items: flex-end; gap: 4px; min-width: max-content; }
-      .btn-aba-nav { background: rgba(255, 255, 255, 0.12); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2); border-bottom: none; border-radius: 8px 8px 0 0; padding: 7px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease; user-select: none; white-space: nowrap; }
-      .btn-aba-nav:hover { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
-      .btn-aba-nav.ativa { background: #f4f6f5; color: #14532d; border-color: #f4f6f5; font-weight: 800; box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1); }
+      .abas-navegacao-lista { display: flex; align-items: flex-end; gap: 5px; min-width: max-content; }
+      .btn-aba-nav {
+        background: var(--tab-bg, rgba(255, 255, 255, 0.14));
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-top: 3px solid var(--tab-accent, rgba(255, 255, 255, 0.45));
+        border-bottom: none;
+        border-radius: 8px 8px 0 0;
+        padding: 7px 12px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.15s ease, opacity 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+        user-select: none;
+        white-space: nowrap;
+        opacity: 0.92;
+      }
+      .btn-aba-nav:not(.ativa):hover {
+        opacity: 1;
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+        color: #ffffff;
+      }
+      .btn-aba-nav.ativa,
+      .btn-aba-nav.ativa:hover {
+        background: linear-gradient(to bottom, var(--tab-active-bg, #ffffff) 0%, #f4f6f5 100%);
+        color: var(--tab-text-active, #14532d);
+        border-color: var(--tab-accent, #f4f6f5);
+        border-top: 4px solid var(--tab-bg, #14532d);
+        font-weight: 800;
+        opacity: 1;
+        filter: none;
+        transform: none;
+        box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.2);
+      }
       .btn-aba-nav .aba-icone { font-size: 0.95rem; }
+      .btn-aba-nav[data-aba="dashboard"] { --tab-bg: #1d4ed8; --tab-accent: #93c5fd; --tab-text-active: #1e40af; --tab-active-bg: #eff6ff; }
+      .btn-aba-nav[data-aba="sugarbo"] { --tab-bg: #a21caf; --tab-accent: #f0abfc; --tab-text-active: #86198f; --tab-active-bg: #fdf4ff; }
+      .btn-aba-nav[data-aba="config-equipe"] { --tab-bg: #475569; --tab-accent: #cbd5e1; --tab-text-active: #334155; --tab-active-bg: #f1f5f9; }
+      .btn-aba-nav[data-aba="config-estrato"] { --tab-bg: #b45309; --tab-accent: #fcd34d; --tab-text-active: #92400e; --tab-active-bg: #fffbeb; }
+      .btn-aba-nav[data-aba="quarteiroes-liraa"] { --tab-bg: #4338ca; --tab-accent: #a5b4fc; --tab-text-active: #3730a3; --tab-active-bg: #eef2ff; }
+      .btn-aba-nav[data-aba="lancamentos"] { --tab-bg: #047857; --tab-accent: #6ee7b7; --tab-text-active: #065f46; --tab-active-bg: #ecfdf5; }
+      .btn-aba-nav[data-aba="resumo"] { --tab-bg: #0369a1; --tab-accent: #7dd3fc; --tab-text-active: #075985; --tab-active-bg: #f0f9ff; }
+      .btn-aba-nav[data-aba="ciclo"] { --tab-bg: #0f766e; --tab-accent: #5eead4; --tab-text-active: #115e59; --tab-active-bg: #f0fdfa; }
+      .btn-aba-nav[data-aba="indices-liraa"] { --tab-bg: #6d28d9; --tab-accent: #c4b5fd; --tab-text-active: #5b21b6; --tab-active-bg: #f5f3ff; }
+      .btn-aba-nav[data-aba="indices-ciclo"] { --tab-bg: #4d7c0f; --tab-accent: #bef264; --tab-text-active: #3f6212; --tab-active-bg: #f7fee7; }
+      .btn-aba-nav[data-aba="producao-individual"] { --tab-bg: #c2410c; --tab-accent: #fdba74; --tab-text-active: #9a3412; --tab-active-bg: #fff7ed; }
+      .btn-aba-nav[data-aba="quarteiroes-designados"] { --tab-bg: #be123c; --tab-accent: #fda4af; --tab-text-active: #9f1239; --tab-active-bg: #fff1f2; }
+      .btn-aba-nav[data-aba="resumo-reconhecimento"] { --tab-bg: #7e22ce; --tab-accent: #d8b4fe; --tab-text-active: #6b21a8; --tab-active-bg: #faf5ff; }
+      .btn-aba-nav[data-aba="andamento-quarteiroes"] { --tab-bg: #0e7490; --tab-accent: #67e8f9; --tab-text-active: #155e75; --tab-active-bg: #ecfeff; }
+      .btn-aba-nav[data-aba="relatorio-campo"] { --tab-bg: #b91c1c; --tab-accent: #fca5a5; --tab-text-active: #991b1b; --tab-active-bg: #fef2f2; }
       main { padding: 14px 18px; }
       .conteudo-aba { display: none; }
       .conteudo-aba.ativo { display: block; }
@@ -7513,7 +7562,7 @@
       function consultarProgramacaoPorData(iso, at = null) {
         const atividade = at || (estado && estado.atividadeAtiva) || "ciclo";
         if (!iso || !estado.programacao) return [];
-        return estado.programacao.filter(p => p && progCorrespondeAtividade(p, atividade) && (p.cicloDataInicio || p.dataInicio) && (p.cicloDataTermino || p.dataTermino) && iso >= (p.cicloDataInicio || p.dataInicio) && iso <= (p.cicloDataTermino || p.dataTermino));
+        return estado.programacao.filter(p => p && !p._deleted && progCorrespondeAtividade(p, atividade) && (p.cicloDataInicio || p.dataInicio) && (p.cicloDataTermino || p.dataTermino) && iso >= (p.cicloDataInicio || p.dataInicio) && iso <= (p.cicloDataTermino || p.dataTermino));
       }
       function identificarCicloAtivo() { const s = semana(); const ph = consultarProgramacaoPorData(hojeISO()); if (ph.length > 0 && ph[0].ciclo) return normalizarNumeroCiclo(ph[0].ciclo); if (s?.cabecalho?.ciclo) return normalizarNumeroCiclo(s.cabecalho.ciclo); return obterFiltroConsolidadoAtivo() || "1"; }
       function chaveSemanaInativa(se, ano = null, at = null) {
@@ -10264,19 +10313,28 @@
 
       // ============ QUARTEIRÕES: MAPEAMENTO E STATUS ============
       function chaveQuarteiraoConcluido(q) { return `ciclo_${estado.atividadeAtiva}_${q}`; }
-      function extrairQuarteiroesCiclo() {
+      function extrairQuarteiroesCiclo(ctxParam = null) {
         const mapa = new Map();
-        const repo = repoAtivo();
-        const ctx = obterContextoCicloVigente();
-        const dc = obterDatasCicloEfetivas(ctx.ano, ctx.ciclo, ctx.atividade);
+        const ctx = ctxParam || obterContextoCicloVigente();
+        const at = ctx.atividade || (estado && estado.atividadeAtiva) || "ciclo";
+        const repo = (typeof repoAtividade === "function" ? repoAtividade(at) : repoAtivo(at)) || {};
+        const dc = obterDatasCicloEfetivas(ctx.ano, ctx.ciclo, at);
         const iniCiclo = dc.inicio || "";
         const fimCiclo = dc.termino || "";
-        Object.keys(repo).forEach(sk => {
+        const temSemanasFiltro = Array.isArray(ctxParam?.semanasFiltro) && ctxParam.semanasFiltro.length > 0;
+        const chavesSemanas = temSemanasFiltro
+          ? ctxParam.semanasFiltro.map(s => String(s)).filter(sk => repo[sk])
+          : Object.keys(repo);
+        chavesSemanas.forEach(sk => {
           const sem = repo[sk]; if (!sem || sem._deleted) return;
           const sCiclo = normalizarNumeroCiclo(sem.cabecalho?.ciclo || "1");
           const sAno = obterAnoSemana(sem);
-          if (sCiclo !== ctx.ciclo || sAno !== ctx.ano) return;
-          if (semanaEstaInativa(sk, sAno)) return;
+          if (temSemanasFiltro) {
+            if (sem.ano && Number(sAno) !== Number(ctx.ano)) return;
+          } else {
+            if (sCiclo !== ctx.ciclo || Number(sAno) !== Number(ctx.ano)) return;
+          }
+          if (semanaEstaInativa(sk, sAno, at)) return;
           obterTodosDiasSemanaOrdenados(sem).forEach(({ dia, isExtra }) => {
             if (!dia) return;
             const iso = dia.data || ""; if (!iso) return;
@@ -10308,17 +10366,25 @@
                       agentes: new Set([nome]),
                       primeira: iso,
                       ultima: iso,
+                      ultimaSemana: String(sk),
                       temConcluido: estaConcluido,
                       ultimaConclusao: estaConcluido ? iso : "",
+                      ultimaConclusaoSemana: estaConcluido ? String(sk) : "",
                       ocorrenciasDatas: [iso]
                     });
                   } else {
                     atual.agentes.add(nome);
                     if (iso < atual.primeira) atual.primeira = iso;
-                    if (iso > atual.ultima) atual.ultima = iso;
+                    if (iso > atual.ultima) {
+                      atual.ultima = iso;
+                      atual.ultimaSemana = String(sk);
+                    }
                     if (estaConcluido) {
                       atual.temConcluido = true;
-                      if (!atual.ultimaConclusao || iso > atual.ultimaConclusao) atual.ultimaConclusao = iso;
+                      if (!atual.ultimaConclusao || iso >= atual.ultimaConclusao) {
+                        atual.ultimaConclusao = iso;
+                        atual.ultimaConclusaoSemana = String(sk);
+                      }
                     }
                     atual.ocorrenciasDatas.push(iso);
                   }
@@ -10330,19 +10396,28 @@
         return mapa;
       }
       // Calcula status; respeita _desmarcadoManual (permite desmarcar quarteirões que vieram auto-concluídos)
-      function calcularStatusQuarteiroes() {
-        const mapa = extrairQuarteiroesCiclo();
-        if (!estado.quarteiroesConcluidos) estado.quarteiroesConcluidos = {};
-        const estAt = estratoAtivo();
-        const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
+      function calcularStatusQuarteiroes(ctxParam = null) {
+        const ctxVig = obterContextoCicloVigente();
+        const ctx = ctxParam ? {
+          ano: Number(ctxParam.ano) || ctxVig.ano,
+          ciclo: normalizarNumeroCiclo(ctxParam.ciclo || ctxVig.ciclo || "1"),
+          atividade: ctxParam.atividade || ctxVig.atividade || "ciclo",
+          semanasFiltro: ctxParam.semanasFiltro || null
+        } : ctxVig;
+        const somenteLeitura = Boolean(ctxParam?.somenteLeitura);
+        const ehCicloVigente = (Number(ctx.ano) === Number(ctxVig.ano)) && (ctx.ciclo === ctxVig.ciclo) && (ctx.atividade === ctxVig.atividade);
+        const mapa = extrairQuarteiroesCiclo(ctxParam ? ctx : null);
+        if (!estado.quarteiroesConcluidos && !somenteLeitura) estado.quarteiroesConcluidos = {};
+        const estAt = estratoAtivo(ctx.atividade);
+        const ehLiraa = (ctx.atividade || "ciclo") === "liraa";
         const programados = ehLiraa
           ? (num(estAt?.quarteiroesTotal) || num(estAt?.quarteiroesLivresQtd))
           : (num(estAt?.quarteiroesLivresQtd) + num(estAt?.quarteiroesParciaisQtd));
         let concluidos = 0, emAndamento = 0, precisaRevisao = 0;
         const detalhes = [];
         mapa.forEach((info, q) => {
-          const chave = chaveQuarteiraoConcluido(q);
-          const reg = estado.quarteiroesConcluidos[chave] || {};
+          const chave = `ciclo_${ctx.atividade}_${q}`;
+          const reg = (ehCicloVigente && estado.quarteiroesConcluidos && estado.quarteiroesConcluidos[chave]) || {};
           const marcadoManual = !!reg.concluido;
           const marcadoAuto = !!info.temConcluido;
           const foiDesmarcadoManual = !!reg._desmarcadoManual;
@@ -10371,24 +10446,30 @@
           if (concluido) {
             concluidos++;
             if (revisao) precisaRevisao++;
-            estado.quarteiroesConcluidos[chave] = {
-              ...reg,
-              concluido: true,
-              _desmarcadoManual: false,
-              dataConclusao: dataConclusaoEfetiva,
-              ultimaOcorrencia,
-              precisaRevisao: revisao
-            };
+            if (!somenteLeitura && ehCicloVigente) {
+              estado.quarteiroesConcluidos[chave] = {
+                ...reg,
+                concluido: true,
+                _desmarcadoManual: false,
+                dataConclusao: dataConclusaoEfetiva,
+                ultimaOcorrencia,
+                precisaRevisao: revisao
+              };
+            }
           } else {
             emAndamento++;
-            estado.quarteiroesConcluidos[chave] = { ...reg, concluido: false, ultimaOcorrencia, precisaRevisao: false };
+            if (!somenteLeitura && ehCicloVigente) {
+              estado.quarteiroesConcluidos[chave] = { ...reg, concluido: false, ultimaOcorrencia, precisaRevisao: false };
+            }
           }
           detalhes.push({
             quarteirao: q,
             agentes: Array.from(info.agentes),
             primeira: info.primeira,
             ultima: ultimaOcorrencia,
+            ultimaSemana: info.ultimaSemana || "",
             dataConclusao: dataConclusaoEfetiva,
+            ultimaConclusaoSemana: info.ultimaConclusaoSemana || "",
             qtdPosConclusao,
             concluido,
             revisao,
@@ -10437,6 +10518,8 @@
         salvar("relatorios_e_resumo", { dirtyKeys: ["quarteiroesConcluidos"] });
         renderizarQuarteiroesDesignados();
         renderizarDashboard();
+        try { if (document.getElementById("aba-ciclo")?.classList.contains("ativo")) renderizarCiclo(); } catch (e) {}
+        try { if (document.getElementById("aba-resumo")?.classList.contains("ativo")) renderizarResumo(); } catch (e) {}
         try { if (document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch (e) {}
       }
       function regularizarQuarteiraoConcluido(q) {
@@ -10465,6 +10548,8 @@
         salvar("relatorios_e_resumo", { dirtyKeys: ["quarteiroesConcluidos"], imediato: true });
         renderizarQuarteiroesDesignados();
         renderizarDashboard();
+        try { if (document.getElementById("aba-ciclo")?.classList.contains("ativo")) renderizarCiclo(); } catch (e) {}
+        try { if (document.getElementById("aba-resumo")?.classList.contains("ativo")) renderizarResumo(); } catch (e) {}
         try { if (document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch (e) {}
       }
       let _quarteiraoParaRegularizar = null;
@@ -10629,28 +10714,28 @@
         const cls = p >= 90 ? "" : p >= 60 ? "alerta" : "critico";
         return `<div class="dash-barra-progresso"><div class="${cls}" style="width:${p.toFixed(1)}%"></div></div><div class="dash-legenda">${rotulo}: <b>${p.toFixed(1).replace(".", ",")}%</b></div>`;
       }
-      function identificarSemanaDaData(iso, ano, ciclo) {
+      function identificarSemanaDaData(iso, ano, ciclo, atParam = null) {
         if (!iso) return "";
-        const at = (estado && estado.atividadeAtiva) || "ciclo";
+        const at = atParam || (estado && estado.atividadeAtiva) || "ciclo";
         const y = Number(ano) || new Date().getFullYear();
         const c = normalizarNumeroCiclo(ciclo || "1");
-        const col = repoAtivo(at) || {};
+        const col = (typeof repoAtividade === "function" ? repoAtividade(at) : repoAtivo(at)) || {};
         // 0. Priorizar correspondência em dias extras (pós-LIRAa) atribuídos a alguma semana do ciclo
         for (const sk of Object.keys(col)) {
           const s = col[sk];
           if (!s || s._deleted) continue;
+          if (s.ano && Number(obterAnoSemana(s)) !== y) continue;
           if (normalizarNumeroCiclo(s.cabecalho?.ciclo) !== c) continue;
           if (semanaEstaInativa(sk, obterAnoSemana(s), at)) continue;
           const extras = obterDiasExtrasOrdenados(s);
           if (extras.some(ex => ex.dia?.data === iso)) return String(sk);
         }
-        // 1. Programação cadastrada na aba SUGARBO (referência primária de semanas)
-        let p = (estado.programacao || []).find(x => x && Number(x.ano) === y && normalizarNumeroCiclo(x.ciclo) === c && progCorrespondeAtividade(x, at));
-        if (!p) p = (estado.programacao || []).find(x => x && Number(x.ano) === y && progCorrespondeAtividade(x, at) && (x.cicloSemanaInicio || x.semana) && (x.cicloDataInicio || x.dataInicio));
-        if (p && (p.cicloDataInicio || p.dataInicio) && (p.cicloSemanaInicio || p.semana)) {
-          const dIni = p.cicloDataInicio || p.dataInicio;
-          const sIni = Number(p.cicloSemanaInicio || p.semana);
-          const sFim = Number(p.cicloSemanaTermino || p.semana || (sIni + 12));
+        // 1. Programação cadastrada na aba SUGARBO correspondente ao ano e ciclo
+        const pExata = (estado.programacao || []).find(x => x && !x._deleted && Number(x.ano) === y && normalizarNumeroCiclo(x.ciclo) === c && progCorrespondeAtividade(x, at) && (x.cicloDataInicio || x.dataInicio) && (x.cicloSemanaInicio || x.semana));
+        if (pExata) {
+          const dIni = pExata.cicloDataInicio || pExata.dataInicio;
+          const sIni = Number(pExata.cicloSemanaInicio || pExata.semana);
+          const sFim = Number(pExata.cicloSemanaTermino || pExata.semana || (sIni + 12));
           const p1 = String(dIni).split("-").map(Number);
           const p2 = String(iso).split("-").map(Number);
           if (p1.length === 3 && p2.length === 3 && !p1.some(isNaN) && !p2.some(isNaN)) {
@@ -10666,8 +10751,10 @@
         // 2. Verificar correspondência direta de data nos dias das semanas lançadas
         for (const sk of Object.keys(col)) {
           const s = col[sk];
-          if (!s || !s.dias) continue;
+          if (!s || s._deleted || !s.dias) continue;
+          if (s.ano && Number(obterAnoSemana(s)) !== y) continue;
           if (normalizarNumeroCiclo(s.cabecalho?.ciclo) !== c) continue;
+          if (semanaEstaInativa(sk, obterAnoSemana(s), at)) continue;
           for (const dk of DIAS_SEMANA) {
             if (s.dias[dk]?.data === iso) return String(sk);
           }
@@ -10681,20 +10768,44 @@
             if (iso >= per.inicioISO && iso <= fimSem) return String(sk);
           }
         }
-        // 4. Fallback padrão
+        // 4. Fallback por outra programação do ano ou SE ISO padrão
+        const pAno = (estado.programacao || []).find(x => x && !x._deleted && Number(x.ano) === y && progCorrespondeAtividade(x, at) && (x.cicloSemanaInicio || x.semana) && (x.cicloDataInicio || x.dataInicio));
+        if (pAno) {
+          const dIni = pAno.cicloDataInicio || pAno.dataInicio;
+          const sIni = Number(pAno.cicloSemanaInicio || pAno.semana);
+          const p1 = String(dIni).split("-").map(Number);
+          const p2 = String(iso).split("-").map(Number);
+          if (p1.length === 3 && p2.length === 3 && !p1.some(isNaN) && !p2.some(isNaN)) {
+            const dt1 = new Date(p1[0], p1[1] - 1, p1[2]);
+            const dt2 = new Date(p2[0], p2[1] - 1, p2[2]);
+            const diffDias = Math.floor((dt2.getTime() - dt1.getTime()) / 86400000);
+            const sCalc = sIni + Math.floor(diffDias / 7);
+            if (sCalc >= 1 && sCalc <= 53) return String(sCalc);
+          }
+        }
         return obterSemanaEpidemiologicaDeISO(iso) || "";
       }
 
-      function obterMapaQuarteiroesConcluidosPorSemana(ano, ciclo) {
+      function obterMapaQuarteiroesConcluidosPorSemana(ano, ciclo, atParam = null, semanasFiltro = null) {
+        const at = atParam || (estado && estado.atividadeAtiva) || "ciclo";
         const y = Number(ano) || new Date().getFullYear();
         const c = normalizarNumeroCiclo(ciclo || "1");
         const mapa = new Map();
-        const st = calcularStatusQuarteiroes();
+        const st = calcularStatusQuarteiroes({ ano: y, ciclo: c, atividade: at, somenteLeitura: true, semanasFiltro });
         const concluidos = (st.detalhes || []).filter(d => d && d.concluido === true);
+        const setFiltro = (Array.isArray(semanasFiltro) && semanasFiltro.length > 0)
+          ? new Set(semanasFiltro.map(s => String(s)))
+          : null;
         concluidos.forEach(item => {
           const dConclusao = item.dataConclusao || item.ultima;
-          if (!dConclusao) return;
-          const sem = identificarSemanaDaData(dConclusao, y, c);
+          let sem = dConclusao ? identificarSemanaDaData(dConclusao, y, c, at) : "";
+          if (setFiltro && (!sem || !setFiltro.has(String(sem)))) {
+            const semUlt = item.ultima ? identificarSemanaDaData(item.ultima, y, c, at) : "";
+            if (semUlt && setFiltro.has(String(semUlt))) sem = semUlt;
+            else if (item.ultimaConclusaoSemana && setFiltro.has(String(item.ultimaConclusaoSemana))) sem = String(item.ultimaConclusaoSemana);
+            else if (item.ultimaSemana && setFiltro.has(String(item.ultimaSemana))) sem = String(item.ultimaSemana);
+          }
+          if (!sem) sem = item.ultimaConclusaoSemana || item.ultimaSemana || "";
           if (!sem) return;
           if (!mapa.has(sem)) mapa.set(sem, new Set());
           mapa.get(sem).add(item.quarteirao);
@@ -10702,9 +10813,9 @@
         return mapa;
       }
 
-      function obterQuarteiroesConcluidosDaSemana(sk, ano, cN, mapaCache = null) {
+      function obterQuarteiroesConcluidosDaSemana(sk, ano, cN, mapaCache = null, atParam = null, semanasFiltro = null) {
         const skStr = String(sk);
-        const mapa = mapaCache || obterMapaQuarteiroesConcluidosPorSemana(ano, cN);
+        const mapa = mapaCache || obterMapaQuarteiroesConcluidosPorSemana(ano, cN, atParam, semanasFiltro);
         const setQ = mapa.get(skStr) || new Set();
         const lista = Array.from(setQ).sort((a, b) => {
           const na = parseInt(a, 10), nb = parseInt(b, 10);
@@ -13189,9 +13300,15 @@
         const dia = obterObjetoDiaSemana(s, diaKey);
         if (!s || !dia) return null;
         const ativos = (dia.agentes || []).filter(a => a && !a._deleted && a.ativo);
-        const somas = { R: 0, C: 0, TB: 0, PE: 0, PE_CONTABILIZADO: 0, O: 0, TOTAL: 0, FECHADOS: 0, RECUPERADOS: 0, RECUSADOS: 0, ABANDONADOS: 0, INFORMADOS: 0, PENDENCIAS: 0, IP: 0, RENDIMENTO: null, TRABALHADO: 0, QUARTEIRAO: 0, DEP: {}, DEP_FOCADOS_TIPO: {}, DEP_TRATADOS: 0, DEP_LITROS: 0, DEP_GRAMAS: 0, DEP_FOCADOS: 0, DEP_AMOSTRAS: 0, ELIMINADOS: 0, FOCADOS_REAIS: 0, TRATADOS_REAIS: 0, SUPERVISAO_REAL: 0, SUPERVISAO_DIRETA: 0, SUPERVISAO_INDIRETA: 0 };
+        const somas = { R: 0, C: 0, TB: 0, PE: 0, PE_CONTABILIZADO: 0, O: 0, TOTAL: 0, FECHADOS: 0, RECUPERADOS: 0, RECUSADOS: 0, ABANDONADOS: 0, INFORMADOS: 0, PENDENCIAS: 0, IP: 0, RENDIMENTO: null, TRABALHADO: 0, QUARTEIRAO: 0, QUARTEIROES_CONCLUIDOS: new Set(), DEP: {}, DEP_FOCADOS_TIPO: {}, DEP_TRATADOS: 0, DEP_LITROS: 0, DEP_GRAMAS: 0, DEP_FOCADOS: 0, DEP_AMOSTRAS: 0, ELIMINADOS: 0, FOCADOS_REAIS: 0, TRATADOS_REAIS: 0, SUPERVISAO_REAL: 0, SUPERVISAO_DIRETA: 0, SUPERVISAO_INDIRETA: 0 };
         TIPOS_DEPOSITOS.forEach(t => { somas.DEP[t] = 0; somas.DEP_FOCADOS_TIPO[t] = 0; });
-        let qT = 0, qQ = 0;
+        let qT = 0;
+        const qConcluidosDia = somas.QUARTEIROES_CONCLUIDOS;
+        const atSem = s.atividade || estado?.atividadeAtiva || "ciclo";
+        const sCiclo = normalizarNumeroCiclo(s.cabecalho?.ciclo || "1");
+        const sAno = obterAnoSemana(s);
+        const semVig = (atSem === (estado?.atividadeAtiva || "ciclo")) ? semana() : null;
+        const ehCicloVig = Boolean(semVig && normalizarNumeroCiclo(semVig.cabecalho?.ciclo || "1") === sCiclo && Number(obterAnoSemana(semVig)) === Number(sAno));
         ativos.forEach(ag => {
           if (!ag) return; const v = ag.valores || {}; let sA = 0, peAgente = 0;
           for (let c = 1; c <= 7; c++) {
@@ -13200,7 +13317,18 @@
             somas.R += r; somas.C += cc; somas.TB += tb; somas.PE += pe; somas.O += o;
             sA += r + cc + tb + o;
             peAgente += pe;
-            const isColPE = (pe > 0 && r === 0 && cc === 0 && tb === 0 && o === 0) || /\bPE\b|^PE[-_\s0-9]/i.test(String(v[`b1-r0-c${c}`] || "").trim());
+            const rawQ = v[`b1-r0-c${c}`];
+            const isColPE = (pe > 0 && r === 0 && cc === 0 && tb === 0 && o === 0) || /\bPE\b|^PE[-_\s0-9]/i.test(String(rawQ || "").trim());
+            const qtdFocCol = num(v[`bFocados-r0-c${c}`]);
+            const qtdTratCol = num(v[`bTratados-r0-c${c}`]);
+            const detFoc = typeof lerDetalheTipoColuna === "function" ? lerDetalheTipoColuna(v, "bFocados", c) : { soma: 0 };
+            const detTrat = typeof lerDetalheTipoColuna === "function" ? lerDetalheTipoColuna(v, "bTratados", c) : { soma: 0 };
+            if (!isColPE || qtdFocCol > 0 || detFoc.soma > 0) {
+              somas.FOCADOS_REAIS += qtdFocCol > 0 ? qtdFocCol : detFoc.soma;
+            }
+            if (!isColPE || qtdTratCol > 0 || detTrat.soma > 0) {
+              somas.TRATADOS_REAIS += qtdTratCol > 0 ? qtdTratCol : detTrat.soma;
+            }
             if (!isColPE) {
               const ehLiraaDia = (s?.atividade || estado?.atividadeAtiva || "ciclo") === "liraa";
               if (!ehLiraaDia) {
@@ -13210,10 +13338,22 @@
                 somas.ABANDONADOS += num(v[`b2-r3-c${c}`]);
               }
               somas.ELIMINADOS += num(v[`b4-r0-c${c}`]);
-              somas.FOCADOS_REAIS += num(v[`bFocados-r0-c${c}`]);
-              somas.TRATADOS_REAIS += num(v[`bTratados-r0-c${c}`]);
-              const cQ = extrairQuarteiroesConcluidosColuna(v[`b1-r0-c${c}`], v[`b1-r1-c${c}`]);
-              qQ += cQ.length;
+              const cQ = extrairQuarteiroesConcluidosColuna(rawQ, v[`b1-r1-c${c}`]);
+              cQ.forEach(q => {
+                if (ehCicloVig && estado?.quarteiroesConcluidos?.[`ciclo_${atSem}_${q}`]?._desmarcadoManual) return;
+                qConcluidosDia.add(q);
+              });
+              if (ehCicloVig && dia.data && estado?.quarteiroesConcluidos) {
+                extrairQuarteiroesDeTexto(rawQ).forEach(qRaw => {
+                  if (/\bPE\b|^PE[-_\s0-9]/i.test(String(qRaw).trim())) return;
+                  const q = normalizarQuarteirao(qRaw);
+                  if (!q) return;
+                  const reg = estado.quarteiroesConcluidos[`ciclo_${atSem}_${q}`];
+                  if (reg && reg.concluido && !reg._desmarcadoManual && reg.dataConclusao === dia.data) {
+                    qConcluidosDia.add(q);
+                  }
+                });
+              }
             }
           }
           if (sA > 0) qT++;
@@ -13235,7 +13375,7 @@
             TIPOS_DEPOSITOS.forEach((_, i) => {
               const e = num(v[`b5-r${i}-c${COL_ENCONTRADO}`]), ni = num(v[`b5-r${i}-c${COL_NAO_INSP}`]);
               const foc = num(v[`b5-r${i}-c${COL_FOCADOS}`]);
-              somas.DEP[TIPOS_DEPOSITOS[i]] += (e - ni > 0 ? e - ni : e);
+              somas.DEP[TIPOS_DEPOSITOS[i]] += Math.max(0, e - ni);
               somas.DEP_FOCADOS_TIPO[TIPOS_DEPOSITOS[i]] += foc;
               somas.DEP_TRATADOS += num(v[`b5-r${i}-c${COL_TRATADOS}`]);
               somas.DEP_LITROS += num(v[`b5-r${i}-c${COL_LITROS}`]);
@@ -13245,30 +13385,33 @@
             });
           }
         });
-        somas.TRABALHADO = qT; somas.QUARTEIRAO = qQ;
+        somas.TRABALHADO = qT; somas.QUARTEIRAO = qConcluidosDia.size;
         somas.TOTAL = somas.R + somas.C + somas.TB + somas.O;
         somas.INFORMADOS = somas.TOTAL + somas.FECHADOS + somas.RECUSADOS + somas.ABANDONADOS - somas.RECUPERADOS;
         somas.PENDENCIAS = somas.FECHADOS + somas.RECUSADOS + somas.ABANDONADOS - somas.RECUPERADOS;
-        somas.IP = somas.INFORMADOS !== 0 ? (100 / somas.INFORMADOS) * somas.PENDENCIAS : 0;
+        somas.IP = somas.INFORMADOS > 0 ? (100 / somas.INFORMADOS) * somas.PENDENCIAS : 0;
         somas.RENDIMENTO = somas.TRABALHADO !== 0 ? somas.TOTAL / somas.TRABALHADO : null;
         somas.DEP_TOTAL = TIPOS_DEPOSITOS.reduce((acc, t) => acc + somas.DEP[t], 0);
         return somas;
       }
       function calcularTotaisSemana(sk, repo = null) {
-        const c = repo || repoAtivo(); const s = c[sk]; if (!s) return null;
-        const t = { semana: sk, ciclo: normalizarNumeroCiclo(s.cabecalho?.ciclo || "1"), periodo: "", diasComProducao: 0, PROGRAMADOS: 0, TRABALHADO: 0, QUARTEIRAO: 0, R: 0, C: 0, TB: 0, PE: 0, PE_CONTABILIZADO: 0, O: 0, TOTAL: 0, FOCADOS_GERAL: 0, TRATADOS_GERAL: 0, FECHADOS: 0, RECUPERADOS: 0, RECUSADOS: 0, ABANDONADOS: 0, INFORMADOS: 0, PENDENCIAS: 0, IP: 0, RENDIMENTO: null, DEP: {}, DEP_FOCADOS_TIPO: {}, DEP_TOTAL: 0, DEP_TRATADOS: 0, DEP_LITROS: 0, DEP_GRAMAS: 0, ELIMINADOS: 0, DEP_FOCADOS: 0, DEP_AMOSTRAS: 0, SUPERVISAO: 0 };
+        const c = repo || repoAtivo(); const s = c[sk]; if (!s || s._deleted) return null;
+        const t = { semana: sk, ciclo: normalizarNumeroCiclo(s.cabecalho?.ciclo || "1"), periodo: "", diasComProducao: 0, PROGRAMADOS: 0, TRABALHADO: 0, QUARTEIRAO: 0, QUARTEIROES_CONCLUIDOS: new Set(), R: 0, C: 0, TB: 0, PE: 0, PE_CONTABILIZADO: 0, O: 0, TOTAL: 0, FOCADOS_GERAL: 0, TRATADOS_GERAL: 0, FECHADOS: 0, RECUPERADOS: 0, RECUSADOS: 0, ABANDONADOS: 0, INFORMADOS: 0, PENDENCIAS: 0, IP: 0, RENDIMENTO: null, DEP: {}, DEP_FOCADOS_TIPO: {}, DEP_TOTAL: 0, DEP_TRATADOS: 0, DEP_LITROS: 0, DEP_GRAMAS: 0, ELIMINADOS: 0, DEP_FOCADOS: 0, DEP_AMOSTRAS: 0, SUPERVISAO: 0 };
         TIPOS_DEPOSITOS.forEach(x => { t.DEP[x] = 0; t.DEP_FOCADOS_TIPO[x] = 0; });
         const anoS = obterAnoSemana(s); const cS = normalizarNumeroCiclo(s.cabecalho?.ciclo || "1"); const pI = obterPeriodoDaSemana(sk, anoS, cS, s.atividade || estado.atividadeAtiva); t.periodo = pI.texto;
         obterTodosDiasSemanaOrdenados(s).forEach(({ key: d, dia: diaObj }) => {
           const sd = calcularSomasDia(d, sk, c); if (!sd) return;
           t.PROGRAMADOS += num(diaObj?.programados || 0);
           if (sd.TOTAL > 0) t.diasComProducao++;
-          t.TRABALHADO += sd.TRABALHADO; t.QUARTEIRAO += sd.QUARTEIRAO; t.R += sd.R; t.C += sd.C; t.TB += sd.TB; t.PE += sd.PE; t.O += sd.O; t.TOTAL += sd.TOTAL; t.FOCADOS_GERAL += (sd.FOCADOS_REAIS || 0); t.TRATADOS_GERAL += sd.TRATADOS_REAIS; t.FECHADOS += sd.FECHADOS; t.RECUPERADOS += sd.RECUPERADOS; t.RECUSADOS += sd.RECUSADOS; t.ABANDONADOS += sd.ABANDONADOS; t.INFORMADOS += sd.INFORMADOS; t.PENDENCIAS += sd.PENDENCIAS;
+          t.TRABALHADO += sd.TRABALHADO;
+          if (sd.QUARTEIROES_CONCLUIDOS) sd.QUARTEIROES_CONCLUIDOS.forEach(q => t.QUARTEIROES_CONCLUIDOS.add(q));
+          t.R += sd.R; t.C += sd.C; t.TB += sd.TB; t.PE += sd.PE; t.O += sd.O; t.TOTAL += sd.TOTAL; t.FOCADOS_GERAL += (sd.FOCADOS_REAIS || 0); t.TRATADOS_GERAL += sd.TRATADOS_REAIS; t.FECHADOS += sd.FECHADOS; t.RECUPERADOS += sd.RECUPERADOS; t.RECUSADOS += sd.RECUSADOS; t.ABANDONADOS += sd.ABANDONADOS; t.INFORMADOS += sd.INFORMADOS; t.PENDENCIAS += sd.PENDENCIAS;
           TIPOS_DEPOSITOS.forEach(x => { t.DEP[x] += sd.DEP[x]; t.DEP_FOCADOS_TIPO[x] += (sd.DEP_FOCADOS_TIPO && sd.DEP_FOCADOS_TIPO[x]) || 0; });
           t.DEP_TRATADOS += sd.DEP_TRATADOS; t.DEP_LITROS += sd.DEP_LITROS; t.DEP_GRAMAS += sd.DEP_GRAMAS; t.ELIMINADOS += sd.ELIMINADOS; t.DEP_FOCADOS += sd.DEP_FOCADOS; t.DEP_AMOSTRAS += sd.DEP_AMOSTRAS || 0; t.SUPERVISAO += sd.SUPERVISAO_REAL;
         });
+        t.QUARTEIRAO = t.QUARTEIROES_CONCLUIDOS.size;
         t.DEP_TOTAL = TIPOS_DEPOSITOS.reduce((a, x) => a + t.DEP[x], 0);
-        if (t.INFORMADOS !== 0) t.IP = (100 / t.INFORMADOS) * t.PENDENCIAS;
+        if (t.INFORMADOS > 0) t.IP = (100 / t.INFORMADOS) * t.PENDENCIAS;
         if (t.TRABALHADO !== 0) t.RENDIMENTO = t.TOTAL / t.TRABALHADO;
         return t;
       }
@@ -13438,9 +13581,14 @@
         const tot = { R: 0, C: 0, TB: 0, PE: 0, PE_CONTABILIZADO: 0, O: 0, TOTAL: 0, FECHADOS: 0, RECUPERADOS: 0, RECUSADOS: 0, ABANDONADOS: 0, INFORMADOS: 0, PENDENCIAS: 0, TRABALHADO: 0, QUARTEIRAO: 0, DEP: {}, DEP_TRATADOS: 0, DEP_LITROS: 0, DEP_GRAMAS: 0, DEP_FOCADOS: 0, ELIMINADOS: 0, SUPERVISAO: 0, PROGRAMADOS: 0, TRATADOS_GERAL: 0 };
         TIPOS_DEPOSITOS.forEach(x => tot.DEP[x] = 0);
         let dP = 0; const sA = semana();
+        const qConcluidosResumo = new Set();
         obterTodosDiasSemanaOrdenados(sA).forEach(({ key: d, dia: diaObj, isExtra }) => {
           const s = calcularSomasDia(d); const pr = diaObj ? diaObj.programados : ""; tot.PROGRAMADOS += num(pr); if (s && s.TOTAL > 0) dP++;
-          if (s) { tot.TRABALHADO += s.TRABALHADO; tot.QUARTEIRAO += s.QUARTEIRAO; tot.R += s.R; tot.C += s.C; tot.TB += s.TB; tot.PE += s.PE; tot.O += s.O; tot.TOTAL += s.TOTAL; tot.FECHADOS += s.FECHADOS; tot.RECUPERADOS += s.RECUPERADOS; tot.RECUSADOS += s.RECUSADOS; tot.ABANDONADOS += s.ABANDONADOS; tot.INFORMADOS += s.INFORMADOS; tot.PENDENCIAS += s.PENDENCIAS; TIPOS_DEPOSITOS.forEach(x => { tot.DEP[x] += s.DEP[x]; }); tot.DEP_TRATADOS += s.DEP_TRATADOS; tot.DEP_LITROS += s.DEP_LITROS; tot.DEP_GRAMAS += s.DEP_GRAMAS; tot.ELIMINADOS += s.ELIMINADOS; tot.DEP_FOCADOS += s.DEP_FOCADOS; tot.TRATADOS_GERAL += s.TRATADOS_REAIS; tot.SUPERVISAO += s.SUPERVISAO_REAL; }
+          if (s) {
+            tot.TRABALHADO += s.TRABALHADO;
+            if (s.QUARTEIROES_CONCLUIDOS) s.QUARTEIROES_CONCLUIDOS.forEach(q => qConcluidosResumo.add(q));
+            tot.R += s.R; tot.C += s.C; tot.TB += s.TB; tot.PE += s.PE; tot.O += s.O; tot.TOTAL += s.TOTAL; tot.FECHADOS += s.FECHADOS; tot.RECUPERADOS += s.RECUPERADOS; tot.RECUSADOS += s.RECUSADOS; tot.ABANDONADOS += s.ABANDONADOS; tot.INFORMADOS += s.INFORMADOS; tot.PENDENCIAS += s.PENDENCIAS; TIPOS_DEPOSITOS.forEach(x => { tot.DEP[x] += s.DEP[x]; }); tot.DEP_TRATADOS += s.DEP_TRATADOS; tot.DEP_LITROS += s.DEP_LITROS; tot.DEP_GRAMAS += s.DEP_GRAMAS; tot.ELIMINADOS += s.ELIMINADOS; tot.DEP_FOCADOS += s.DEP_FOCADOS; tot.TRATADOS_GERAL += s.TRATADOS_REAIS; tot.SUPERVISAO += s.SUPERVISAO_REAL;
+          }
           const dS = diaObj?.data || ""; const nd = (nomeDiaExibido(dS, d) || "").toLowerCase(); const tx = dS ? `${formatarDataBR(dS)} (${nd})` : (nd ? `— (${nd})` : "—");
           const subExtra = isExtra ? `<span class="sublabel-dia-extra">(Pós-LIRAa)</span>` : "";
           const colsPendFec = ehLiraa
@@ -13451,7 +13599,8 @@
           tr.innerHTML = `<td class="celula-data">${tx}${subExtra}</td><td>${pr ? fmtIntCell(pr) : "—"}</td><td>${fmtIntCell(s?.TRABALHADO || 0)}</td><td>${fmtIntCell(s?.QUARTEIRAO || 0)}</td><td>${fmtIntCell(s?.R || 0)}</td><td>${fmtIntCell(s?.C || 0)}</td><td>${fmtIntCell(s?.TB || 0)}</td><td>${fmtIntCell(s?.PE_CONTABILIZADO || 0)}</td><td>${fmtIntCell(s?.O || 0)}</td><td class="col-total">${fmtIntCell(s?.TOTAL || 0)}</td>${colsPendFec}${TIPOS_DEPOSITOS.map(x => `<td>${fmtIntCell(s?.DEP[x] || 0)}</td>`).join("")}<td class="col-total">${fmtIntCell(s?.DEP_TOTAL || 0)}</td><td>${fmtIntCell(s?.DEP_TRATADOS || 0)}</td><td>${fmtIntCell(s?.DEP_LITROS || 0)}</td><td>${fmtDecCell(s?.DEP_GRAMAS || 0)}</td><td>${fmtIntCell(s?.ELIMINADOS || 0)}</td><td>${fmtIntCell(s?.DEP_FOCADOS || 0)}</td><td>${fmtIntCell(s?.SUPERVISAO_REAL || 0)}</td>`;
           tb.appendChild(tr);
         });
-        const dTG = TIPOS_DEPOSITOS.reduce((a, x) => a + tot.DEP[x], 0); const ipT = tot.INFORMADOS !== 0 ? (100 / tot.INFORMADOS) * tot.PENDENCIAS : 0; const rT = tot.TRABALHADO !== 0 ? tot.TOTAL / tot.TRABALHADO : null;
+        tot.QUARTEIRAO = qConcluidosResumo.size;
+        const dTG = TIPOS_DEPOSITOS.reduce((a, x) => a + tot.DEP[x], 0); const ipT = tot.INFORMADOS > 0 ? (100 / tot.INFORMADOS) * tot.PENDENCIAS : 0; const rT = tot.TRABALHADO !== 0 ? tot.TOTAL / tot.TRABALHADO : null;
         const colsPendFecTotal = ehLiraa
           ? `<td><strong>${fmtIntCell(tot.TRATADOS_GERAL)}</strong></td><td class="col-calculada">${fmtIntCell(tot.INFORMADOS)}</td><td class="col-calculada">${fmtRendimento(rT)}</td>`
           : `<td><strong>${fmtIntCell(tot.TRATADOS_GERAL)}</strong></td><td><strong>${fmtIntCell(tot.FECHADOS)}</strong></td><td><strong>${fmtIntCell(tot.RECUPERADOS)}</strong></td><td><strong>${fmtIntCell(tot.RECUSADOS)}</strong></td><td><strong>${fmtIntCell(tot.ABANDONADOS)}</strong></td><td class="col-calculada">${fmtIntCell(tot.INFORMADOS)}</td><td class="col-calculada">${fmtIntCell(tot.PENDENCIAS)}</td><td class="col-calculada">${fmtPct(ipT)}</td><td class="col-calculada">${fmtRendimento(rT)}</td>`;
@@ -13468,24 +13617,27 @@
         const cI = obterFiltroConsolidadoAtivo() || identificarCicloAtivo();
         const sel = document.getElementById("filtroCicloConsolidado"); if (sel) sel.value = cI;
         const sA = semana();
-        let an = obterAnoSemana(sA);
-        const progCiclo = (estado.programacao || []).find(p => p && normalizarNumeroCiclo(p.ciclo) === cI && progCorrespondeAtividade(p, at));
+        const anPref = obterAnoSemana(sA);
+        let an = anPref;
+        const progCiclo =
+          (estado.programacao || []).find(p => p && !p._deleted && Number(p.ano) === Number(anPref) && normalizarNumeroCiclo(p.ciclo) === cI && progCorrespondeAtividade(p, at)) ||
+          (estado.programacao || []).find(p => p && !p._deleted && normalizarNumeroCiclo(p.ciclo) === cI && progCorrespondeAtividade(p, at));
         if (progCiclo && progCiclo.ano) an = Number(progCiclo.ano);
         const col = repoAtivo(at) || {}; const dC = obterDatasCicloEfetivas(an, cI, at); const si = Number(dC.semanaInicio), st = Number(dC.semanaTermino);
         const bdg = document.getElementById("badgeCicloProgramacao");
         if (bdg) { if (si && st) { bdg.className = `badge-aviso-atividade ${ehLiraa ? "liraa" : "ciclo"}`; bdg.textContent = `📋 SE ${pad2(si)} a SE ${pad2(st)} (${formatarDataBR(dC.inicio)} a ${formatarDataBR(dC.termino)})`; } else { bdg.className = "badge-aviso-atividade alerta"; bdg.textContent = "ℹ️ Sem programação cadastrada"; } }
         let ksTodos = [];
         if (si && st && si <= st) { for (let s = si; s <= st; s++) ksTodos.push(s); }
-        else { ksTodos = Object.keys(col).map(Number).filter(n => !isNaN(n) && normalizarNumeroCiclo(col[String(n)]?.cabecalho?.ciclo) === cI).sort((a, b) => a - b); }
+        else { ksTodos = Object.keys(col).map(Number).filter(n => !isNaN(n) && col[String(n)] && !col[String(n)]._deleted && normalizarNumeroCiclo(col[String(n)]?.cabecalho?.ciclo) === cI && (!an || Number(obterAnoSemana(col[String(n)])) === Number(an))).sort((a, b) => a - b); }
         const ks = ksTodos.filter(s => !semanaEstaInativa(s, an, at));
         const qtdInativasCiclo = ksTodos.length - ks.length;
         if (bdg && si && st && qtdInativasCiclo > 0) {
           bdg.textContent = `📋 SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} ativas, ${qtdInativasCiclo} inativa${qtdInativasCiclo > 1 ? "s" : ""})`;
         }
         const inS = document.getElementById("cicloTotalSemanas"); if (inS) { if (si && st) inS.value = qtdInativasCiclo > 0 ? `SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} ativas, ${qtdInativasCiclo} inativa${qtdInativasCiclo > 1 ? "s" : ""})` : `SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} semanas)`; else inS.value = `${ks.length} semana(s)`; }
-        const obterAgentesTrabalharamLiraaCiclo = () => {
-          const semanasAlvo = ks.map(sN => col[String(sN)]).filter(Boolean);
-          if (semanasAlvo.length === 0 && sA) semanasAlvo.push(sA);
+        const obterAgentesTrabalharamCiclo = () => {
+          const semanasAlvo = ks.map(sN => col[String(sN)]).filter(s => s && !s._deleted);
+          if (semanasAlvo.length === 0 && sA && !sA._deleted) semanasAlvo.push(sA);
           const mapa = new Map();
           semanasAlvo.forEach(semItem => {
             obterAgentesQueTrabalharamNaSemana(semItem).forEach(nome => {
@@ -13507,19 +13659,21 @@
         };
         const consObj = objConsolidadoAtivo();
         const cC = (consObj?.cabecalho) || {}; const cA = sA ? sA.cabecalho : {};
+        const mIniCic = obterNomeMesDeData(dC.inicio);
+        const mFimCic = obterNomeMesDeData(dC.termino);
+        const mesCicloTexto = (mIniCic && mFimCic && mIniCic !== mFimCic) ? `${mIniCic} / ${mFimCic}` : (mIniCic || mFimCic || cC.mes || cA?.mes || "");
         document.querySelectorAll("[data-ciclocab]").forEach(i => {
           const k = i.dataset.ciclocab;
           if (k === "ciclo") i.value = formatarCicloTexto(cI, at);
           else if (k === "cicloInicio") i.value = formatarDataBR(dC.inicio) || cC.cicloInicio || "";
           else if (k === "cicloTermino") i.value = formatarDataBR(dC.termino) || cC.cicloTermino || "";
-          else if (k === "mes") i.value = obterNomeMesDeData(dC.inicio) || cC.mes || cA?.mes || "";
+          else if (k === "mes") i.value = mesCicloTexto;
           else if (k === "agentesEquipe") {
-            if (ehLiraa) {
-              const valAgLiraa = (consObj?._cabAgentesManual && cC.agentesEquipe) ? cC.agentesEquipe : obterAgentesTrabalharamLiraaCiclo();
-              if (document.activeElement !== i) i.value = valAgLiraa;
-            } else {
-              i.value = cC.agentesEquipe || cA?.agentesEquipe || obterTextoAgentesEquipe() || "";
-            }
+            const agentesTrabCiclo = obterAgentesTrabalharamCiclo();
+            const valAgCiclo = (consObj?._cabAgentesManual && cC.agentesEquipe)
+              ? cC.agentesEquipe
+              : (agentesTrabCiclo || cC.agentesEquipe || cA?.agentesEquipe || obterTextoAgentesEquipe() || "");
+            if (document.activeElement !== i) i.value = valAgCiclo;
           }
           else { const vd = (estado.configEquipe && estado.configEquipe[k]) ? estado.configEquipe[k] : ""; i.value = cC[k] || cA?.[k] || vd || ""; }
         });
@@ -13537,17 +13691,22 @@
         const tC = { diasComProducao: 0, PROGRAMADOS: 0, TRABALHADO: 0, QUARTEIRAO: 0, R: 0, C: 0, TB: 0, PE: 0, PE_CONTABILIZADO: 0, O: 0, TOTAL: 0, TRATADOS_GERAL: 0, FECHADOS: 0, RECUPERADOS: 0, RECUSADOS: 0, ABANDONADOS: 0, INFORMADOS: 0, PENDENCIAS: 0, DEP: {}, DEP_TRATADOS: 0, DEP_LITROS: 0, DEP_GRAMAS: 0, ELIMINADOS: 0, DEP_FOCADOS: 0, SUPERVISAO: 0 };
         TIPOS_DEPOSITOS.forEach(x => tC.DEP[x] = 0);
         if (ks.length === 0) { tb.innerHTML = `<tr><td colspan="${ehLiraa ? 28 : 34}" style="padding: 18px; color: #64748b; font-weight: 600;">Nenhuma semana para o ${formatarCicloTexto(cI, at)}.</td></tr>`; t.appendChild(tb); w.appendChild(t); return; }
+        const mapaQuartCiclo = obterMapaQuarteiroesConcluidosPorSemana(an, cI, at, ks);
         ks.forEach(sN => {
           const tS = calcularTotaisSemana(String(sN), col); const pI = obterPeriodoDaSemana(sN, an, cI, at);
-          if (tS) { tC.diasComProducao += tS.diasComProducao; tC.PROGRAMADOS += tS.PROGRAMADOS; tC.TRABALHADO += tS.TRABALHADO; tC.QUARTEIRAO += tS.QUARTEIRAO; tC.R += tS.R; tC.C += tS.C; tC.TB += tS.TB; tC.PE += tS.PE; tC.O += tS.O; tC.TOTAL += tS.TOTAL; tC.TRATADOS_GERAL += tS.TRATADOS_GERAL; tC.FECHADOS += tS.FECHADOS; tC.RECUPERADOS += tS.RECUPERADOS; tC.RECUSADOS += tS.RECUSADOS; tC.ABANDONADOS += tS.ABANDONADOS; tC.INFORMADOS += tS.INFORMADOS; tC.PENDENCIAS += tS.PENDENCIAS; TIPOS_DEPOSITOS.forEach(x => { tC.DEP[x] += tS.DEP[x]; }); tC.DEP_TRATADOS += tS.DEP_TRATADOS; tC.DEP_LITROS += tS.DEP_LITROS; tC.DEP_GRAMAS += tS.DEP_GRAMAS; tC.ELIMINADOS += tS.ELIMINADOS; tC.DEP_FOCADOS += tS.DEP_FOCADOS; tC.SUPERVISAO += tS.SUPERVISAO; }
+          const infoQuartSem = obterQuarteiroesConcluidosDaSemana(sN, an, cI, mapaQuartCiclo, at, ks);
+          const qtdQuartSem = infoQuartSem ? infoQuartSem.qtd : 0;
+          if (tS) { tC.diasComProducao += tS.diasComProducao; tC.PROGRAMADOS += tS.PROGRAMADOS; tC.TRABALHADO += tS.TRABALHADO; tC.R += tS.R; tC.C += tS.C; tC.TB += tS.TB; tC.PE += tS.PE; tC.O += tS.O; tC.TOTAL += tS.TOTAL; tC.TRATADOS_GERAL += tS.TRATADOS_GERAL; tC.FECHADOS += tS.FECHADOS; tC.RECUPERADOS += tS.RECUPERADOS; tC.RECUSADOS += tS.RECUSADOS; tC.ABANDONADOS += tS.ABANDONADOS; tC.INFORMADOS += tS.INFORMADOS; tC.PENDENCIAS += tS.PENDENCIAS; TIPOS_DEPOSITOS.forEach(x => { tC.DEP[x] += tS.DEP[x]; }); tC.DEP_TRATADOS += tS.DEP_TRATADOS; tC.DEP_LITROS += tS.DEP_LITROS; tC.DEP_GRAMAS += tS.DEP_GRAMAS; tC.ELIMINADOS += tS.ELIMINADOS; tC.DEP_FOCADOS += tS.DEP_FOCADOS; tC.SUPERVISAO += tS.SUPERVISAO; }
+          tC.QUARTEIRAO += qtdQuartSem;
+          const titleQuart = qtdQuartSem > 0 ? ` title="Quarteirões concluídos: ${infoQuartSem.texto}"` : "";
           const colsPendFecCiclo = ehLiraa
             ? `<td>${fmtIntCell(tS?.TRATADOS_GERAL || 0)}</td><td class="col-calculada">${fmtIntCell(tS?.INFORMADOS || 0)}</td><td class="col-calculada">${fmtRendimento(tS?.RENDIMENTO || null)}</td>`
             : `<td>${fmtIntCell(tS?.TRATADOS_GERAL || 0)}</td><td>${fmtIntCell(tS?.FECHADOS || 0)}</td><td>${fmtIntCell(tS?.RECUPERADOS || 0)}</td><td>${fmtIntCell(tS?.RECUSADOS || 0)}</td><td>${fmtIntCell(tS?.ABANDONADOS || 0)}</td><td class="col-calculada">${fmtIntCell(tS?.INFORMADOS || 0)}</td><td class="col-calculada">${fmtIntCell(tS?.PENDENCIAS || 0)}</td><td class="col-calculada">${fmtPct(tS?.IP || 0)}</td><td class="col-calculada">${fmtRendimento(tS?.RENDIMENTO || null)}</td>`;
           const tr = document.createElement("tr");
-          tr.innerHTML = `<td class="celula-data">SE ${pad2(sN)}</td><td class="celula-dia-semana">${pI.texto}</td><td>${tS ? (tS.PROGRAMADOS ? fmtIntCell(tS.PROGRAMADOS) : "—") : "—"}</td><td>${fmtIntCell(tS?.TRABALHADO || 0)}</td><td>${fmtIntCell(tS?.QUARTEIRAO || 0)}</td><td>${fmtIntCell(tS?.R || 0)}</td><td>${fmtIntCell(tS?.C || 0)}</td><td>${fmtIntCell(tS?.TB || 0)}</td><td>${fmtIntCell(tS?.PE_CONTABILIZADO || 0)}</td><td>${fmtIntCell(tS?.O || 0)}</td><td class="col-total">${fmtIntCell(tS?.TOTAL || 0)}</td>${colsPendFecCiclo}${TIPOS_DEPOSITOS.map(x => `<td>${fmtIntCell(tS?.DEP[x] || 0)}</td>`).join("")}<td class="col-total">${fmtIntCell(tS?.DEP_TOTAL || 0)}</td><td>${fmtIntCell(tS?.DEP_TRATADOS || 0)}</td><td>${fmtIntCell(tS?.DEP_LITROS || 0)}</td><td>${fmtDecCell(tS?.DEP_GRAMAS || 0)}</td><td>${fmtIntCell(tS?.ELIMINADOS || 0)}</td><td>${fmtIntCell(tS?.DEP_FOCADOS || 0)}</td><td>${fmtIntCell(tS?.SUPERVISAO || 0)}</td>`;
+          tr.innerHTML = `<td class="celula-data">SE ${pad2(sN)}</td><td class="celula-dia-semana">${pI.texto}</td><td>${tS ? (tS.PROGRAMADOS ? fmtIntCell(tS.PROGRAMADOS) : "—") : "—"}</td><td>${fmtIntCell(tS?.TRABALHADO || 0)}</td><td${titleQuart}>${fmtIntCell(qtdQuartSem)}</td><td>${fmtIntCell(tS?.R || 0)}</td><td>${fmtIntCell(tS?.C || 0)}</td><td>${fmtIntCell(tS?.TB || 0)}</td><td>${fmtIntCell(tS?.PE_CONTABILIZADO || 0)}</td><td>${fmtIntCell(tS?.O || 0)}</td><td class="col-total">${fmtIntCell(tS?.TOTAL || 0)}</td>${colsPendFecCiclo}${TIPOS_DEPOSITOS.map(x => `<td>${fmtIntCell(tS?.DEP[x] || 0)}</td>`).join("")}<td class="col-total">${fmtIntCell(tS?.DEP_TOTAL || 0)}</td><td>${fmtIntCell(tS?.DEP_TRATADOS || 0)}</td><td>${fmtIntCell(tS?.DEP_LITROS || 0)}</td><td>${fmtDecCell(tS?.DEP_GRAMAS || 0)}</td><td>${fmtIntCell(tS?.ELIMINADOS || 0)}</td><td>${fmtIntCell(tS?.DEP_FOCADOS || 0)}</td><td>${fmtIntCell(tS?.SUPERVISAO || 0)}</td>`;
           tb.appendChild(tr);
         });
-        const dTC = TIPOS_DEPOSITOS.reduce((a, x) => a + tC.DEP[x], 0); const ipC = tC.INFORMADOS !== 0 ? (100 / tC.INFORMADOS) * tC.PENDENCIAS : 0; const rC = tC.TRABALHADO !== 0 ? tC.TOTAL / tC.TRABALHADO : null;
+        const dTC = TIPOS_DEPOSITOS.reduce((a, x) => a + tC.DEP[x], 0); const ipC = tC.INFORMADOS > 0 ? (100 / tC.INFORMADOS) * tC.PENDENCIAS : 0; const rC = tC.TRABALHADO !== 0 ? tC.TOTAL / tC.TRABALHADO : null;
         const colsPendFecCicloTotal = ehLiraa
           ? `<td><strong>${fmtIntCell(tC.TRATADOS_GERAL)}</strong></td><td class="col-calculada">${fmtIntCell(tC.INFORMADOS)}</td><td class="col-calculada">${fmtRendimento(rC)}</td>`
           : `<td><strong>${fmtIntCell(tC.TRATADOS_GERAL)}</strong></td><td><strong>${fmtIntCell(tC.FECHADOS)}</strong></td><td><strong>${fmtIntCell(tC.RECUPERADOS)}</strong></td><td><strong>${fmtIntCell(tC.RECUSADOS)}</strong></td><td><strong>${fmtIntCell(tC.ABANDONADOS)}</strong></td><td class="col-calculada">${fmtIntCell(tC.INFORMADOS)}</td><td class="col-calculada">${fmtIntCell(tC.PENDENCIAS)}</td><td class="col-calculada">${fmtPct(ipC)}</td><td class="col-calculada">${fmtRendimento(rC)}</td>`;
