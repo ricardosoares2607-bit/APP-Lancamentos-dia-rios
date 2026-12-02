@@ -1870,6 +1870,12 @@
       }
       .relatorio-container .btn-adicionar:hover { background-color: #1e5a3a; transform: scale(1.04); }
       .relatorio-container .btn-adicionar:active { transform: scale(0.94); }
+      .relatorio-container .quarteiroes-paineis-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 2px;
+      }
       .relatorio-container .quarteiroes-concluidos-painel {
         margin-top: 8px;
         padding: 7px 10px;
@@ -1877,13 +1883,18 @@
         border: 1px solid #86efac;
         border-radius: 4px;
       }
+      .relatorio-container .quarteiroes-paineis-grid .quarteiroes-concluidos-painel,
+      .relatorio-container .quarteiroes-paineis-grid .quarteiroes-andamento-painel {
+        margin-top: 0;
+      }
       .relatorio-container .quarteiroes-concluidos-painel .titulo {
         font-weight: bold;
         color: #166534;
         font-size: 13px;
         margin-bottom: 4px;
       }
-      .relatorio-container .quarteiroes-concluidos-painel .itens {
+      .relatorio-container .quarteiroes-concluidos-painel .itens,
+      .relatorio-container .quarteiroes-andamento-painel .itens {
         min-height: 22px;
         display: flex;
         flex-wrap: wrap;
@@ -1904,6 +1915,38 @@
         font-weight: bold;
         color: #166534;
         font-size: 13px;
+      }
+      .relatorio-container .quarteiroes-andamento-painel {
+        margin-top: 8px;
+        padding: 7px 10px;
+        background-color: #fffbeb;
+        border: 1px solid #fcd34d;
+        border-radius: 4px;
+      }
+      .relatorio-container .quarteiroes-andamento-painel .titulo {
+        font-weight: bold;
+        color: #92400e;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+      .relatorio-container .quarteiroes-andamento-painel .itens .badge {
+        display: inline-block;
+        background: #fef3c7;
+        color: #92400e;
+        padding: 2px 10px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin: 1px;
+      }
+      .relatorio-container .quarteiroes-andamento-painel .total {
+        margin-top: 5px;
+        font-weight: bold;
+        color: #92400e;
+        font-size: 13px;
+      }
+      #formularioDiarioCiclo .linha-resumo-depositos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .relatorio-container .supervisao-container {
@@ -2188,6 +2231,85 @@
         color: #1e40af;
       }
 
+      .relatorio-container .bloco-pendencias-ciclo {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        border: 1px solid #1e5a3a;
+        background-color: #fef3c7;
+        padding: 7px 10px;
+        margin-bottom: 10px;
+        text-align: center;
+        border-radius: 4px;
+      }
+      .relatorio-container .bloco-pendencias-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        font-weight: bold;
+        color: #1e5a3a;
+        font-size: 11px;
+        background-color: rgba(255,255,255,0.9);
+        padding: 6px 8px;
+        border-radius: 4px;
+        border: 1px solid #1e5a3a;
+        min-width: 0;
+      }
+      .relatorio-container .bloco-pendencias-item .label {
+        white-space: nowrap;
+        font-size: 11px;
+        font-weight: 800;
+        color: #1e5a3a;
+      }
+      .relatorio-container .bloco-pendencias-item .input-pendencia {
+        width: 100%;
+        max-width: 84px;
+        border: 1.5px solid #1e5a3a;
+        background: #ffffff;
+        padding: 3px 6px;
+        font-weight: 800;
+        font-size: 15px;
+        line-height: 1.25;
+        border-radius: 4px;
+        text-align: center;
+        outline: none;
+        color: #0f172a;
+      }
+      .relatorio-container .bloco-pendencias-item .input-pendencia:focus { background: #e8f0fe; }
+
+      .relatorio-container .bloco-informados-ciclo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid #1e5a3a;
+        background-color: #d9e1ec;
+        padding: 7px 14px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+      }
+      .relatorio-container .bloco-informados-ciclo .label {
+        font-weight: 800;
+        font-size: 12.5px;
+        color: #1e5a3a;
+        letter-spacing: 0.3px;
+      }
+      .relatorio-container .bloco-informados-ciclo .input-informados {
+        width: 110px;
+        border: 2px solid #1e5a3a;
+        background-color: #ffffff;
+        padding: 3px 10px;
+        font-weight: 800;
+        font-size: 16px;
+        line-height: 1.25;
+        border-radius: 4px;
+        text-align: center;
+        color: #1e40af;
+        outline: none;
+      }
+
       .relatorio-container .resumo-tabela-container {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -2339,6 +2461,7 @@
         .relatorio-container .rodape-formulario .campo-rodape .label-rodape { font-size: 11px; }
         .relatorio-container .rodape-formulario .campo-rodape input { font-size: 11.5px; }
         .relatorio-container .resumo-tabela-container { grid-template-columns: 1fr; }
+        .relatorio-container .bloco-pendencias-ciclo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .relatorio-container .resumo-tabela-item .label { font-size: 10.5px; }
         .relatorio-container .resumo-tabela-item .valor { font-size: 13px; }
         .relatorio-container .linha-resumo-depositos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2371,7 +2494,10 @@
         .relatorio-container .ocorrencias { grid-template-columns: 1fr 1fr; font-size: 10.5px; }
         .relatorio-container .detalhamento { font-size: 11px; }
         .relatorio-container .resumo-tabela-container { grid-template-columns: 1fr; }
-        .relatorio-container .linha-resumo-depositos { grid-template-columns: 1fr; }
+        .relatorio-container .bloco-pendencias-ciclo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .relatorio-container .quarteiroes-paineis-grid { grid-template-columns: 1fr; }
+        .relatorio-container .linha-resumo-depositos,
+        #formularioDiarioCiclo .linha-resumo-depositos { grid-template-columns: 1fr; }
         .relatorio-container .linha-resumo-depositos .item.item-indice { grid-column: auto; }
         .relatorio-container .supervisao-container { flex-direction: column; align-items: stretch; }
         .relatorio-container .quarteirao-linha { flex-direction: column; align-items: stretch; }
@@ -4296,12 +4422,21 @@
                 <!-- QUARTEIRÕES -->
                 <div class="quarteiroes-container" id="quarteiroesContainerDiarioCiclo">
                   <div style="font-weight:bold; color:#1e5a3a; font-size:13.5px; margin-bottom:5px;">QUARTEIRÕES</div>
-                  <div class="quarteiroes-concluidos-painel" style="margin-top: 2px;">
-                    <div class="titulo">📋 Quarteirões Concluídos</div>
-                    <div id="quarteiroesConcluidosPainelCiclo" class="itens">
-                      <span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão concluído</span>
+                  <div class="quarteiroes-paineis-grid">
+                    <div class="quarteiroes-concluidos-painel">
+                      <div class="titulo">📋 Quarteirões Concluídos</div>
+                      <div id="quarteiroesConcluidosPainelCiclo" class="itens">
+                        <span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão concluído</span>
+                      </div>
+                      <div class="total">Total: <span id="totalQuarteiroesConcluidosCiclo">00</span></div>
                     </div>
-                    <div class="total">Total: <span id="totalQuarteiroesConcluidosCiclo">00</span></div>
+                    <div class="quarteiroes-andamento-painel">
+                      <div class="titulo">⏳ Quarteirões em Andamento</div>
+                      <div id="quarteiroesAndamentoPainelCiclo" class="itens">
+                        <span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão em andamento</span>
+                      </div>
+                      <div class="total">Total: <span id="totalQuarteiroesAndamentoCiclo">00</span></div>
+                    </div>
                   </div>
                 </div>
 
@@ -4329,7 +4464,7 @@
                 </div>
 
                 <!-- IMÓVEIS (apenas INSPECIONADOS) -->
-                <table class="tabela-imoveis">
+                <table class="tabela-imoveis" style="margin-bottom: 10px;">
                   <tr><th class="titulo-imoveis" colspan="7" style="width:100%;">IMÓVEIS</th></tr>
                   <tr>
                     <th class="sub-titulo" colspan="7" style="background-color:#1e5a3a;">INSPECIONADOS</th>
@@ -4368,6 +4503,32 @@
                     <td><input type="number" class="input-numero total" id="campoTotalFocCiclo" value="00" readonly></td>
                   </tr>
                 </table>
+
+                <!-- BLOCO PENDÊNCIAS: FECHADOS / RECUPERADOS / RECUSADOS / ABANDONADOS -->
+                <div class="bloco-pendencias-ciclo" id="blocoPendenciasCiclo">
+                  <div class="bloco-pendencias-item">
+                    <span class="label">FECHADOS</span>
+                    <input type="number" class="input-pendencia" id="campoFechadosCiclo" value="00" min="0" onchange="calcularTotaisDiarioCiclo()" oninput="calcularTotaisDiarioCiclo()">
+                  </div>
+                  <div class="bloco-pendencias-item">
+                    <span class="label">RECUPERADOS</span>
+                    <input type="number" class="input-pendencia" id="campoRecuperadosCiclo" value="00" min="0" onchange="calcularTotaisDiarioCiclo()" oninput="calcularTotaisDiarioCiclo()">
+                  </div>
+                  <div class="bloco-pendencias-item">
+                    <span class="label">RECUSADOS</span>
+                    <input type="number" class="input-pendencia" id="campoRecusadosCiclo" value="00" min="0" onchange="calcularTotaisDiarioCiclo()" oninput="calcularTotaisDiarioCiclo()">
+                  </div>
+                  <div class="bloco-pendencias-item">
+                    <span class="label">ABANDONADOS</span>
+                    <input type="number" class="input-pendencia" id="campoAbandonadosCiclo" value="00" min="0" onchange="calcularTotaisDiarioCiclo()" oninput="calcularTotaisDiarioCiclo()">
+                  </div>
+                </div>
+
+                <!-- BLOCO INFORMADOS -->
+                <div class="bloco-informados-ciclo" id="blocoInformadosCiclo">
+                  <span class="label">INFORMADOS</span>
+                  <input type="number" class="input-informados" id="campoInformadosCiclo" value="00" readonly>
+                </div>
 
                 <!-- RESUMO: INSPECIONADOS / TRATADOS / FOCADOS -->
                 <div class="resumo-tabela-container">
@@ -4462,7 +4623,7 @@
                   </tr>
                 </table>
 
-                <!-- LINHA RESUMO COM 5 ITENS -->
+                <!-- LINHA RESUMO COM 3 ITENS -->
                 <div class="linha-resumo-depositos">
                   <div class="item">
                     <span class="label">DEPÓSITOS ELIMINADOS</span>
@@ -4475,14 +4636,6 @@
                   <div class="item">
                     <span class="label">LARVICIDA VectoBac® WG (GRAMAS)</span>
                     <input type="number" class="input-pequeno larvicida" id="campoGramasLarvicidaCiclo" value="0.0" min="0" step="0.1" style="background-color:#dbeafe; font-weight:bold;" readonly>
-                  </div>
-                  <div class="item">
-                    <span class="label">AMOSTRAS COLETADAS</span>
-                    <input type="number" class="input-pequeno" id="campoAmostrasColetadasCiclo" value="00" min="0" max="999999" onchange="calcularTotaisDiarioCiclo()" oninput="calcularTotaisDiarioCiclo()">
-                  </div>
-                  <div class="item item-indice">
-                    <span class="label">ÍNDICE DE INFESTAÇÃO PREDIAL</span>
-                    <span class="valor-indice" id="campoIndiceInfestacaoCiclo">0.0%</span>
                   </div>
                 </div>
 
@@ -10284,6 +10437,7 @@
         salvar("relatorios_e_resumo", { dirtyKeys: ["quarteiroesConcluidos"] });
         renderizarQuarteiroesDesignados();
         renderizarDashboard();
+        try { if (document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch (e) {}
       }
       function regularizarQuarteiraoConcluido(q) {
         if (!estado.quarteiroesConcluidos) estado.quarteiroesConcluidos = {};
@@ -10311,6 +10465,7 @@
         salvar("relatorios_e_resumo", { dirtyKeys: ["quarteiroesConcluidos"], imediato: true });
         renderizarQuarteiroesDesignados();
         renderizarDashboard();
+        try { if (document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch (e) {}
       }
       let _quarteiraoParaRegularizar = null;
       function abrirModalRegularizarQuarteirao(detalhe) {
@@ -14325,8 +14480,11 @@
         const col = (estado && estado.semanas) || {};
         const cI = normalizarNumeroCiclo(estado?.cicloFiltroConsolidado || (typeof identificarCicloAtivo === "function" ? identificarCicloAtivo() : "1") || "1");
         const sRef = (estado?.semanaAtiva && col[String(estado.semanaAtiva)]) || Object.values(col).find(s => s && !s._deleted) || null;
-        let an = sRef ? obterAnoSemana(sRef) : new Date().getFullYear();
-        const progCiclo = (estado.programacao || []).find(p => p && !p._deleted && normalizarNumeroCiclo(p.ciclo) === cI && progCorrespondeAtividade(p, "ciclo"));
+        const anPref = sRef ? obterAnoSemana(sRef) : new Date().getFullYear();
+        let an = anPref;
+        const progCiclo =
+          (estado.programacao || []).find(p => p && !p._deleted && Number(p.ano) === Number(anPref) && normalizarNumeroCiclo(p.ciclo) === cI && progCorrespondeAtividade(p, "ciclo")) ||
+          (estado.programacao || []).find(p => p && !p._deleted && normalizarNumeroCiclo(p.ciclo) === cI && progCorrespondeAtividade(p, "ciclo"));
         if (progCiclo && progCiclo.ano) an = Number(progCiclo.ano);
 
         const dC = obterDatasCicloEfetivas(an, cI, "ciclo");
@@ -14360,6 +14518,11 @@
           chaveCiclo,
           temDados: false,
           R: 0, C: 0, TB: 0, PE: 0, O: 0,
+          fechados: 0,
+          recuperados: 0,
+          recusados: 0,
+          abandonados: 0,
+          informados: 0,
           imoveisFocados: 0,
           imoveisTratados: 0,
           focadosPorTipo: { R: 0, C: 0, TB: 0, PE: 0, O: 0 },
@@ -14367,7 +14530,6 @@
           eliminados: 0,
           litrosTratados: 0,
           gramasLarvicida: 0,
-          amostrasColetadas: 0,
           supSim: false,
           supDireta: 0,
           supIndireta: 0,
@@ -14388,6 +14550,9 @@
         let primeiraInicioISO = "";
         let ultimaTerminoISO = "";
 
+        const iniCiclo = dC.inicio || "";
+        const fimCiclo = dC.termino || "";
+
         ks.forEach(sN => {
           const pS = obterPeriodoDaSemana(sN, an, cI, "ciclo");
           if (!primeiraInicioISO && pS?.inicioISO) primeiraInicioISO = pS.inicioISO;
@@ -14402,11 +14567,14 @@
             if (ch && !mapaAgentes.has(ch)) mapaAgentes.set(ch, String(nome).trim());
           });
 
-          obterTodosDiasSemanaOrdenados(sem).forEach(({ dia }) => {
+          obterTodosDiasSemanaOrdenados(sem).forEach(({ dia, isExtra }) => {
             if (!dia || !Array.isArray(dia.agentes)) return;
+            const iso = dia.data || "";
+            const dentroPeriodoQuarteirao = isExtra || !iso || ((!iniCiclo || iso >= iniCiclo) && (!fimCiclo || iso <= fimCiclo));
             const ativos = dia.agentes.filter(a => a && !a._deleted && a.ativo);
             if (ativos.length > 0) res.temDados = true;
             ativos.forEach(ag => {
+              const temNomeAg = Boolean(String(ag.nome || "").trim());
               const v = ag.valores || {};
               let sA = 0, peAgente = 0;
               for (let c = 1; c <= 7; c++) {
@@ -14444,13 +14612,21 @@
                 }
 
                 if (!isColPE) {
+                  res.fechados += num(v[`b2-r0-c${c}`]);
+                  res.recuperados += num(v[`b2-r1-c${c}`]);
+                  res.recusados += num(v[`b2-r2-c${c}`]);
+                  res.abandonados += num(v[`b2-r3-c${c}`]);
                   res.eliminados += num(v[`b4-r0-c${c}`]);
-                  const todosQ = extrairQuarteiroesDeTexto(rawQ).map(normalizarQuarteirao).filter(Boolean);
-                  const concQ = new Set(extrairQuarteiroesConcluidosColuna(rawQ, rawConc));
-                  todosQ.forEach(q => {
-                    const prev = res.quarteiroes.get(q) || false;
-                    res.quarteiroes.set(q, prev || concQ.has(q));
-                  });
+                  if (dentroPeriodoQuarteirao && temNomeAg) {
+                    const concQ = new Set(extrairQuarteiroesConcluidosColuna(rawQ, rawConc));
+                    extrairQuarteiroesDeTexto(rawQ).forEach(qRaw => {
+                      if (/\bPE\b|^PE[-_\s0-9]/i.test(String(qRaw).trim())) return;
+                      const q = normalizarQuarteirao(qRaw);
+                      if (!q) return;
+                      const prev = res.quarteiroes.get(q) || false;
+                      res.quarteiroes.set(q, prev || concQ.has(q));
+                    });
+                  }
                 }
               }
 
@@ -14475,7 +14651,6 @@
                   const trat = num(v[`b5-r${idx}-c${COL_TRATADOS}`]);
                   const lit = num(v[`b5-r${idx}-c${COL_LITROS}`]);
                   const g = num(v[`b5-r${idx}-c${COL_GRAMAS}`]);
-                  const am = num(v[`b5-r${idx}-c${COL_TOTAL_DEP}`]);
 
                   res.depositos[tipo].encontrados += e;
                   res.depositos[tipo].naoInspecionados += ni;
@@ -14484,12 +14659,26 @@
                   res.depositos[tipo].tratados += trat;
                   res.litrosTratados += lit;
                   res.gramasLarvicida += g;
-                  res.amostrasColetadas += am;
                 });
               }
             });
           });
         });
+
+        res.informados = Math.max(0, (res.R + res.C + res.TB + res.O) + res.fechados + res.recusados + res.abandonados - res.recuperados);
+
+        // Reconciliar quarteirões com marcações manuais / desmarcações da aba Quarteirões Designados
+        const semVigCiclo = (estado?.semanaAtiva && col[String(estado.semanaAtiva)]) || null;
+        const anoVigCiclo = semVigCiclo ? obterAnoSemana(semVigCiclo) : an;
+        const cicloVigCiclo = semVigCiclo?.cabecalho?.ciclo ? normalizarNumeroCiclo(semVigCiclo.cabecalho.ciclo) : cI;
+        if (cI === cicloVigCiclo && Number(an) === Number(anoVigCiclo) && estado?.quarteiroesConcluidos) {
+          res.quarteiroes.forEach((autoConc, q) => {
+            const reg = estado.quarteiroesConcluidos[`ciclo_ciclo_${q}`];
+            if (!reg) return;
+            if (reg._desmarcadoManual) res.quarteiroes.set(q, false);
+            else if (reg.concluido) res.quarteiroes.set(q, true);
+          });
+        }
 
         let agentesTexto = "";
         if (mapaAgentes.size > 0) {
@@ -14581,6 +14770,7 @@
           window._cicloConsolidadoCompleto = dados;
           window._cicloConsolidadoImoveisFocados = dados.imoveisFocados;
           window._cicloConsolidadoImoveisTratados = dados.imoveisTratados;
+          window._cicloConsolidadoAbandonados = dados.abandonados;
           window._cicloConsolidadoLitros = dados.litrosTratados;
           window._cicloConsolidadoGramas = dados.gramasLarvicida;
 
@@ -14617,32 +14807,45 @@
           setVal("campoRCiclo", formatarInteiroFormularioLiraa(dados.R));
           setVal("campoCCiclo", formatarInteiroFormularioLiraa(dados.C));
           setVal("campoTBCiclo", formatarInteiroFormularioLiraa(dados.TB));
-          setVal("campoPECiclo", formatarInteiroFormularioLiraa(dados.PE));
+          setVal("campoPECiclo", formatarInteiroFormularioLiraa(0));
           setVal("campoOCiclo", formatarInteiroFormularioLiraa(dados.O));
 
           const tratPorTipo = dados.tratadosPorTipo || { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
           const somaTratDiario = num(tratPorTipo.R) + num(tratPorTipo.C) + num(tratPorTipo.TB) + num(tratPorTipo.PE) + num(tratPorTipo.O);
+          window._cicloConsolidadoTratadosBaseBreakdown = somaTratDiario;
           const tratMan = salvoCiclo?.tratadosManuais;
           const somaTratMan = tratMan ? (num(tratMan.R) + num(tratMan.C) + num(tratMan.TB) + num(tratMan.PE) + num(tratMan.O)) : 0;
           if (somaTratDiario > 0) {
             TIPOS_IMOVEIS_DETALHE.forEach(k => setVal(`campo${k}_TratCiclo`, formatarInteiroFormularioLiraa(tratPorTipo[k])));
           } else if (tratMan && somaTratMan > 0 && (dados.imoveisTratados === 0 || somaTratMan === dados.imoveisTratados)) {
             TIPOS_IMOVEIS_DETALHE.forEach(k => setVal(`campo${k}_TratCiclo`, formatarInteiroFormularioLiraa(tratMan[k])));
+            window._cicloConsolidadoTratadosBaseBreakdown = somaTratMan;
           } else {
             TIPOS_IMOVEIS_DETALHE.forEach(k => setVal(`campo${k}_TratCiclo`, "00"));
           }
 
           const focPorTipo = dados.focadosPorTipo || { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
           const somaFocDiario = num(focPorTipo.R) + num(focPorTipo.C) + num(focPorTipo.TB) + num(focPorTipo.PE) + num(focPorTipo.O);
+          window._cicloConsolidadoFocadosBaseBreakdown = somaFocDiario;
           const focMan = salvoCiclo?.focadosManuais;
           const somaFocMan = focMan ? (num(focMan.R) + num(focMan.C) + num(focMan.TB) + num(focMan.PE) + num(focMan.O)) : 0;
           if (somaFocDiario > 0) {
             TIPOS_IMOVEIS_DETALHE.forEach(k => setVal(`campo${k}_FocCiclo`, formatarInteiroFormularioLiraa(focPorTipo[k])));
           } else if (focMan && somaFocMan > 0 && (dados.imoveisFocados === 0 || somaFocMan === dados.imoveisFocados)) {
             TIPOS_IMOVEIS_DETALHE.forEach(k => setVal(`campo${k}_FocCiclo`, formatarInteiroFormularioLiraa(focMan[k])));
+            window._cicloConsolidadoFocadosBaseBreakdown = somaFocMan;
           } else {
             TIPOS_IMOVEIS_DETALHE.forEach(k => setVal(`campo${k}_FocCiclo`, "00"));
           }
+
+          const fechVal = (dados.fechados > 0 || dados.temDados) ? dados.fechados : (salvoCiclo?.fechadosManual ?? 0);
+          const recupVal = (dados.recuperados > 0 || dados.temDados) ? dados.recuperados : (salvoCiclo?.recuperadosManual ?? 0);
+          const recusVal = (dados.recusados > 0 || dados.temDados) ? dados.recusados : (salvoCiclo?.recusadosManual ?? 0);
+          const abandVal = (dados.abandonados > 0 || dados.temDados) ? dados.abandonados : (salvoCiclo?.abandonadosManual ?? 0);
+          setVal("campoFechadosCiclo", formatarInteiroFormularioLiraa(fechVal));
+          setVal("campoRecuperadosCiclo", formatarInteiroFormularioLiraa(recupVal));
+          setVal("campoRecusadosCiclo", formatarInteiroFormularioLiraa(recusVal));
+          setVal("campoAbandonadosCiclo", formatarInteiroFormularioLiraa(abandVal));
 
           TIPOS_DEPOSITOS.forEach(tipo => {
             const dep = dados.depositos[tipo] || { encontrados: 0, naoInspecionados: 0, inspecionados: 0, focados: 0, tratados: 0 };
@@ -14658,12 +14861,15 @@
           if (campoLitros && document.activeElement !== campoLitros) {
             campoLitros.value = dados.litrosTratados > 0 ? String(Math.round(dados.litrosTratados * 10) / 10) : "00";
           }
-          setVal("campoAmostrasColetadasCiclo", formatarInteiroFormularioLiraa(dados.amostrasColetadas));
 
           const selCabConc = document.getElementById("cabConcluidoCiclo");
           if (selCabConc && document.activeElement !== selCabConc) {
             if (dados.quarteiroes.size > 0) {
-              const todosConc = Array.from(dados.quarteiroes.values()).every(Boolean);
+              const estCicloConc = estratoAtivo("ciclo");
+              const progQCiclo = num(estCicloConc?.quarteiroesLivresQtd) + num(estCicloConc?.quarteiroesParciaisQtd);
+              const valsQ = Array.from(dados.quarteiroes.values());
+              const qtdConcQ = valsQ.filter(Boolean).length;
+              const todosConc = valsQ.every(Boolean) && (progQCiclo <= 0 || qtdConcQ >= progQCiclo);
               selCabConc.value = todosConc ? "SIM" : "NAO";
             } else if (salvoCiclo?.concluidoManual) {
               selCabConc.value = salvoCiclo.concluidoManual;
@@ -14759,6 +14965,10 @@
                 O: campos.campoO_TratCiclo || "00"
               },
               quarteiroesManuais: quarteiroes,
+              fechadosManual: campos.campoFechadosCiclo || "00",
+              recuperadosManual: campos.campoRecuperadosCiclo || "00",
+              recusadosManual: campos.campoRecusadosCiclo || "00",
+              abandonadosManual: campos.campoAbandonadosCiclo || "00",
               concluidoManual: campos.cabConcluidoCiclo || "NAO",
               rodapeData: campos.rodapeDataCiclo || ""
             };
@@ -14890,9 +15100,11 @@
         const peTrat = getInt("campoPE_TratCiclo");
         const oTrat = getInt("campoO_TratCiclo");
         const somaTratBreakdown = rTrat + cTrat + tbTrat + peTrat + oTrat;
-        const totalTrat = somaTratBreakdown > 0
-          ? somaTratBreakdown
-          : (typeof window._cicloConsolidadoImoveisTratados === "number" ? window._cicloConsolidadoImoveisTratados : 0);
+        const baseTratBd = typeof window._cicloConsolidadoTratadosBaseBreakdown === "number" ? window._cicloConsolidadoTratadosBaseBreakdown : null;
+        const consTrat = typeof window._cicloConsolidadoImoveisTratados === "number" ? window._cicloConsolidadoImoveisTratados : 0;
+        const totalTrat = (baseTratBd !== null && somaTratBreakdown === baseTratBd && consTrat > somaTratBreakdown)
+          ? consTrat
+          : (somaTratBreakdown > 0 ? somaTratBreakdown : consTrat);
         const elTotTr = document.getElementById("campoTotalTratCiclo");
         if (elTotTr) elTotTr.value = formatarInteiroFormularioLiraa(totalTrat);
 
@@ -14902,13 +15114,25 @@
         const peFoc = getInt("campoPE_FocCiclo");
         const oFoc = getInt("campoO_FocCiclo");
         const somaFocBreakdown = rFoc + cFoc + tbFoc + peFoc + oFoc;
-        const totalFoc = somaFocBreakdown > 0
-          ? somaFocBreakdown
-          : (typeof window._cicloConsolidadoImoveisFocados === "number" ? window._cicloConsolidadoImoveisFocados : 0);
+        const baseFocBd = typeof window._cicloConsolidadoFocadosBaseBreakdown === "number" ? window._cicloConsolidadoFocadosBaseBreakdown : null;
+        const consFoc = typeof window._cicloConsolidadoImoveisFocados === "number" ? window._cicloConsolidadoImoveisFocados : 0;
+        const totalFoc = (baseFocBd !== null && somaFocBreakdown === baseFocBd && consFoc > somaFocBreakdown)
+          ? consFoc
+          : (somaFocBreakdown > 0 ? somaFocBreakdown : consFoc);
         const elTotFc = document.getElementById("campoTotalFocCiclo");
         if (elTotFc) elTotFc.value = formatarInteiroFormularioLiraa(totalFoc);
 
         const totalInspecionados = totalImoveis;
+
+        const fechados = getInt("campoFechadosCiclo");
+        const recuperados = getInt("campoRecuperadosCiclo");
+        const recusados = getInt("campoRecusadosCiclo");
+        const abandonados = document.getElementById("campoAbandonadosCiclo")
+          ? getInt("campoAbandonadosCiclo")
+          : (Number(window._cicloConsolidadoAbandonados) || 0);
+        const totalInformados = Math.max(0, (campoR + campoC + campoTB + campoO) + fechados + recusados + abandonados - recuperados);
+        const elInf = document.getElementById("campoInformadosCiclo");
+        if (elInf) elInf.value = formatarInteiroFormularioLiraa(totalInformados);
 
         const elCardIns = document.getElementById("campoInspecionadosCiclo");
         const elCardTrat = document.getElementById("campoTratadosResumoCiclo");
@@ -14932,13 +15156,6 @@
         setTxtEl("campoTotalNaoInspecionadosDepositosCiclo", formatarInteiroFormularioLiraa(totais.NaoInspecionados));
         setTxtEl("campoTotalTratadosDepositosCiclo", formatarInteiroFormularioLiraa(totais.Tratados));
         setTxtEl("campoTotalFocoDepositosCiclo", formatarInteiroFormularioLiraa(totais.Foco));
-
-        const numeradorIIP = totalFoc > 0 ? totalFoc : totais.Foco;
-        let indiceInfestacao = 0;
-        if (totalInspecionados > 0) {
-          indiceInfestacao = (numeradorIIP / totalInspecionados) * 100;
-        }
-        setTxtEl("campoIndiceInfestacaoCiclo", indiceInfestacao.toFixed(1) + "%");
 
         atualizarHabilitacaoLitrosTratadosCiclo();
         if (!silencioso) salvarFormularioIndicesCiclo();
@@ -14996,13 +15213,18 @@
       function atualizarPainelConcluidosCiclo(imediato = false, silencioso = false) {
         const painel = document.getElementById("quarteiroesConcluidosPainelCiclo");
         const total = document.getElementById("totalQuarteiroesConcluidosCiclo");
+        const painelAnd = document.getElementById("quarteiroesAndamentoPainelCiclo");
+        const totalAnd = document.getElementById("totalQuarteiroesAndamentoCiclo");
         if (!painel || !total) return;
 
         const concluidosSet = new Set();
+        const andamentoSet = new Set();
         const consolidado = window._cicloConsolidadoCompleto;
         if (consolidado && consolidado.quarteiroes instanceof Map && consolidado.quarteiroes.size > 0) {
           consolidado.quarteiroes.forEach((conc, q) => {
-            if (conc && q) concluidosSet.add(String(q));
+            if (!q) return;
+            if (conc) concluidosSet.add(String(q));
+            else andamentoSet.add(String(q));
           });
         } else {
           const { cI, chaveCiclo } = obterCicloAtivoIndicesCiclo();
@@ -15010,22 +15232,33 @@
           const salvoCiclo = (porCiclo && (porCiclo[chaveCiclo] || porCiclo[cI])) || null;
           if (Array.isArray(salvoCiclo?.quarteiroesManuais)) {
             salvoCiclo.quarteiroesManuais.forEach(item => {
-              if (item?.q && item?.concluido === "SIM") concluidosSet.add(String(item.q));
+              if (!item?.q) return;
+              if (item.concluido === "SIM") concluidosSet.add(String(item.q));
+              else andamentoSet.add(String(item.q));
             });
           }
         }
 
-        const concluidos = Array.from(concluidosSet).sort((a, b) => {
+        const ordenarQ = (a, b) => {
           const na = Number(a), nb = Number(b);
           if (!isNaN(na) && !isNaN(nb)) return na - nb;
           return String(a).localeCompare(String(b));
-        });
+        };
+        const concluidos = Array.from(concluidosSet).sort(ordenarQ);
+        const emAndamento = Array.from(andamentoSet).filter(q => !concluidosSet.has(q)).sort(ordenarQ);
 
         painel.innerHTML = concluidos.length === 0
           ? '<span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão concluído</span>'
           : concluidos.map(q => `<span class="badge">${q}</span>`).join("");
-
         total.textContent = formatarInteiroFormularioLiraa(concluidos.length);
+
+        if (painelAnd && totalAnd) {
+          painelAnd.innerHTML = emAndamento.length === 0
+            ? '<span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão em andamento</span>'
+            : emAndamento.map(q => `<span class="badge">${q}</span>`).join("");
+          totalAnd.textContent = formatarInteiroFormularioLiraa(emAndamento.length);
+        }
+
         if (!silencioso) salvarFormularioIndicesCiclo(Boolean(imediato));
       }
 
@@ -15035,7 +15268,8 @@
         const camposImoveis = [
           "campoRCiclo", "campoCCiclo", "campoTBCiclo", "campoPECiclo", "campoOCiclo",
           "campoR_TratCiclo", "campoC_TratCiclo", "campoTB_TratCiclo", "campoPE_TratCiclo", "campoO_TratCiclo",
-          "campoR_FocCiclo", "campoC_FocCiclo", "campoTB_FocCiclo", "campoPE_FocCiclo", "campoO_FocCiclo"
+          "campoR_FocCiclo", "campoC_FocCiclo", "campoTB_FocCiclo", "campoPE_FocCiclo", "campoO_FocCiclo",
+          "campoFechadosCiclo", "campoRecuperadosCiclo", "campoRecusadosCiclo", "campoAbandonadosCiclo"
         ];
         camposImoveis.forEach(id => {
           const el = document.getElementById(id);
@@ -17506,7 +17740,7 @@
             if (id === "resumo") { renderizarResumo(); renderizarCabecalhoResumo(); renderizarRodape(); sincronizarFontesAssinatura(); atualizarTextoGeracao(); }
             if (id === "ciclo") { definirFiltroConsolidadoAtivo(identificarCicloAtivo()); sincronizarPeriodosSemanasCiclo(); renderizarCiclo(); sincronizarFontesAssinatura(); atualizarTextoGeracao(); }
             if (id === "indices-liraa") { renderizarIndicesLiraa(); }
-            if (id === "indices-ciclo") { if (!estado.cicloFiltroConsolidado) definirFiltroConsolidadoAtivo(identificarCicloAtivo()); sincronizarPeriodosSemanasCiclo(); renderizarIndicesCiclo(); }
+            if (id === "indices-ciclo") { definirFiltroConsolidadoAtivo(identificarCicloAtivo()); sincronizarPeriodosSemanasCiclo(); renderizarIndicesCiclo(); }
             if (id === "sugarbo") { renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo(); }
             if (id === "lancamentos") { ajustarSemanaAtivaParaProgramacao(false); renderizar(); atualizarTotais(); }
             if (id === "config-equipe") { renderizarConfigEquipe(); }
