@@ -517,7 +517,8 @@
       .bloco-tabela td.celula-input input, .bloco-tabela td.celula-input select { width: 100%; height: 100%; min-height: 24px; display: block; box-sizing: border-box; border: none; background: transparent; text-align: center; padding: 4px 1px; font-size: 0.72rem; outline: none; touch-action: manipulation; }
       .bloco-tabela td.celula-input.celula-com-tipo.tem-badge input { min-height: 31px; padding: 2px 2px 13px; }
       .bloco-tabela td.celula-input input:focus, .bloco-tabela td.celula-input select:focus { background: #fef9c3; }
-      .bloco-tabela td.celula-input input:disabled, .bloco-tabela td.celula-input select:disabled { background: #f1f5f9 !important; color: #94a3b8 !important; cursor: not-allowed; }
+      .bloco-tabela td.celula-input input:disabled, .bloco-tabela td.celula-input select:disabled,
+      .bloco-tabela td.celula-input input.input-gramas-autocalc:disabled { background: #f1f5f9 !important; color: #94a3b8 !important; cursor: not-allowed; }
       .badge-tipo-imovel { position: absolute; left: 50%; transform: translateX(-50%); bottom: 1px; z-index: 2; padding: 1px 4px; border-radius: 4px; font-size: 0.54rem; font-weight: 800; line-height: 1.05; border: 1px solid #16a34a; background: #dcfce7; color: #14532d; cursor: pointer; max-width: calc(100% - 4px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); user-select: none; touch-action: manipulation; }
       .badge-tipo-imovel:hover { filter: brightness(0.95); }
       .badge-tipo-imovel.pendente { border-color: #f59e0b; background: #fef3c7; color: #92400e; }
@@ -5492,6 +5493,20 @@
         <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
           <button type="button" class="btn btn-cinza" onclick="fecharModalRegularizarQuarteirao()">Cancelar</button>
           <button type="button" class="btn btn-verde" id="btnConfirmarRegularizacaoQuarteirao" onclick="confirmarRegularizacaoQuarteirao()">✓ Confirmar Regularização</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-overlay" id="modalConfirmacaoBloqueioDeposito">
+      <div class="modal-conteudo" style="max-width: 480px;">
+        <div class="modal-header">
+          <h3 style="color: #b45309;">⚠️ Confirmar alteração e bloqueio</h3>
+          <button type="button" class="btn-fechar-modal" id="btnFecharModalBloqDep">&times;</button>
+        </div>
+        <p id="msgModalBloqDep" style="font-size: 0.86rem; color: #1e293b; font-weight: 600; margin: 0; line-height: 1.45;"></p>
+        <div id="detalhesModalBloqDep" class="confirmacao-aviso" style="font-size: 0.82rem; line-height: 1.45;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
+          <button type="button" class="btn btn-cinza" id="btnCancelarModalBloqDep">↩️ Manter valor anterior</button>
+          <button type="button" class="btn btn-pdf" id="btnConfirmarModalBloqDep" style="background: #dc2626;">🗑️ Apagar dependentes e bloquear</button>
         </div>
       </div>
     </div>
@@ -11493,6 +11508,82 @@
         const b = document.getElementById("btnDashAtualizar"); if (b) b.addEventListener("click", renderizarDashboard);
         ["dashAno", "dashCiclo", "dashSemanaRef"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("change", renderizarDashboard); });
       }
+      function obterTotalImoveisFocadosAgente(v, overrideCol = null, overrideVal = null) {
+        if (!v || typeof v !== "object") return 0;
+        let soma = 0;
+        for (let c = 1; c <= 7; c++) {
+          if (overrideCol !== null && c === Number(overrideCol)) soma += num(overrideVal);
+          else soma += num(v[`bFocados-r0-c${c}`]);
+        }
+        return soma;
+      }
+      function listarDependentesPreenchidosFocados(v) {
+        const deps = [];
+        if (!v) return deps;
+        TIPOS_DEPOSITOS.forEach((tipo, rIdx) => {
+          const ch = `b5-r${rIdx}-c${COL_FOCADOS}`;
+          if (num(v[ch]) > 0) deps.push({ ch, rIdx, cI: COL_FOCADOS, tipo, coluna: "Focados", valor: fmtIntCell(v[ch]) });
+        });
+        return deps;
+      }
+      function listarDependentesPreenchidosTratados(v, rIdx) {
+        const deps = [];
+        if (!v) return deps;
+        const tipo = TIPOS_DEPOSITOS[rIdx] || "";
+        const chLit = `b5-r${rIdx}-c${COL_LITROS}`;
+        const chGram = `b5-r${rIdx}-c${COL_GRAMAS}`;
+        if (num(v[chLit]) > 0) deps.push({ ch: chLit, rIdx, cI: COL_LITROS, tipo, coluna: "Litros", valor: fmtIntCell(v[chLit]) });
+        if (num(v[chGram]) > 0) deps.push({ ch: chGram, rIdx, cI: COL_GRAMAS, tipo, coluna: "Gramas", valor: fmtDecCell(num(v[chGram])) });
+        return deps;
+      }
+      function listarDependentesPreenchidosLitros(v, rIdx) {
+        const deps = [];
+        if (!v) return deps;
+        const tipo = TIPOS_DEPOSITOS[rIdx] || "";
+        const chGram = `b5-r${rIdx}-c${COL_GRAMAS}`;
+        if (num(v[chGram]) > 0) deps.push({ ch: chGram, rIdx, cI: COL_GRAMAS, tipo, coluna: "Gramas", valor: fmtDecCell(num(v[chGram])) });
+        return deps;
+      }
+      let _bloqDepModalCtx = null;
+      function garantirListenersModalBloqDep() {
+        const m = document.getElementById("modalConfirmacaoBloqueioDeposito");
+        if (!m || m.dataset.boundBloqDep) return;
+        m.dataset.boundBloqDep = "1";
+        const cancelar = () => {
+          const ctx = _bloqDepModalCtx;
+          _bloqDepModalCtx = null;
+          m.classList.remove("ativo");
+          if (ctx && typeof ctx.onCancelar === "function") ctx.onCancelar();
+        };
+        const confirmar = () => {
+          const ctx = _bloqDepModalCtx;
+          _bloqDepModalCtx = null;
+          m.classList.remove("ativo");
+          if (ctx && typeof ctx.onConfirmar === "function") ctx.onConfirmar();
+        };
+        document.getElementById("btnFecharModalBloqDep")?.addEventListener("click", cancelar);
+        document.getElementById("btnCancelarModalBloqDep")?.addEventListener("click", cancelar);
+        document.getElementById("btnConfirmarModalBloqDep")?.addEventListener("click", confirmar);
+        m.addEventListener("click", (e) => { if (e.target === m) cancelar(); });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && m.classList.contains("ativo")) cancelar();
+        });
+      }
+      function solicitarConfirmacaoBloqueioDeposito({ mensagem, detalhesHtml, onConfirmar, onCancelar }) {
+        garantirListenersModalBloqDep();
+        const m = document.getElementById("modalConfirmacaoBloqueioDeposito");
+        if (!m) {
+          if (typeof onCancelar === "function") onCancelar();
+          return;
+        }
+        if (_bloqDepModalCtx) return;
+        const msgEl = document.getElementById("msgModalBloqDep");
+        const detEl = document.getElementById("detalhesModalBloqDep");
+        if (msgEl) msgEl.textContent = mensagem || "";
+        if (detEl) detEl.innerHTML = detalhesHtml || "";
+        _bloqDepModalCtx = { onConfirmar, onCancelar };
+        m.classList.add("ativo");
+      }
       function aplicarBloqueiosAgente(ag, dia) {
         if (!ag || !dia) return;
         const v = valoresDoDia(ag); const c = dia._dataConfirmada === dia.data;
@@ -11532,6 +11623,37 @@
           if (!q || !cn) {
             i.disabled = true;
             i.title = "Preencha Quarteirão e Concluído?";
+          }
+        });
+        let totalImovFocados = 0;
+        for (let cc = 1; cc <= 7; cc++) {
+          const fInp = col.querySelector(`.corpo-tabelas-agente input[data-ch="bFocados-r0-c${cc}"]`);
+          const valCel = (fInp && fInp.dataset.pendenteZero === "1") ? num(fInp.value) : num(v[`bFocados-r0-c${cc}`]);
+          totalImovFocados += valCel;
+        }
+        col.querySelectorAll('.bloco-depositos input[data-dep-ch]').forEach(inp => {
+          const depCh = inp.dataset.depCh || "";
+          const cI = Number(depCh.split("-c").pop());
+          const rIdx = Number(inp.dataset.rIdx);
+          if (cI === COL_FOCADOS) {
+            if (totalImovFocados <= 0) {
+              inp.disabled = true;
+              inp.title = "Bloqueado: informe valor maior que zero na linha 'Imóveis focados'";
+            }
+          } else if (cI === COL_LITROS) {
+            const tratInp = col.querySelector(`.bloco-depositos input[data-dep-ch="b5-r${rIdx}-c${COL_TRATADOS}"]`);
+            const valTrat = (tratInp && tratInp.dataset.pendenteZero === "1") ? num(tratInp.value) : num(v[`b5-r${rIdx}-c${COL_TRATADOS}`]);
+            if (valTrat <= 0) {
+              inp.disabled = true;
+              inp.title = "Bloqueado: informe valor maior que zero na coluna 'Tratados'";
+            }
+          } else if (cI === COL_GRAMAS) {
+            const litInp = col.querySelector(`.bloco-depositos input[data-dep-ch="b5-r${rIdx}-c${COL_LITROS}"]`);
+            const valLit = (litInp && litInp.dataset.pendenteZero === "1") ? num(litInp.value) : num(v[`b5-r${rIdx}-c${COL_LITROS}`]);
+            if (valLit <= 0) {
+              inp.disabled = true;
+              inp.title = "Bloqueado: informe valor maior que zero na coluna 'Litros'";
+            }
           }
         });
         col.querySelectorAll('td.celula-com-tipo').forEach(td => {
@@ -12505,7 +12627,46 @@
         return agFallback;
       }
       function criarInputQuarteirao(ag, vals, ch, onChange) { const stamp = (agV) => { const agora = agoraSyncMs(); if (!agV._valoresTs) agV._valoresTs = {}; agV._valoresTs[ch] = agora; agV._ts = agora; }; const i = document.createElement("input"); i.type = "text"; i.placeholder = "0"; i.dataset.ch = ch; i.dataset.tipoCampo = "quarteirao"; i.value = vals[ch] || ""; i.addEventListener("focus", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); i.value = vV[ch] || ""; }); i.addEventListener("input", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); vV[ch] = i.value; stamp(agV); salvar("semana"); onChange(); }); i.addEventListener("blur", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); vV[ch] = (vV[ch] || "").trim(); i.value = vV[ch]; stamp(agV); salvar("semana"); onChange(); }); return i; }
-      function criarInputInteiro(ag, vals, ch, onChange) { const stamp = (agV) => { const agora = agoraSyncMs(); if (!agV._valoresTs) agV._valoresTs = {}; agV._valoresTs[ch] = agora; agV._ts = agora; }; const i = document.createElement("input"); i.type = "text"; i.inputMode = "numeric"; i.dataset.ch = ch; i.dataset.tipoCampo = "int"; i.value = fmtIntCell(vals[ch]); i.addEventListener("focus", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); i.value = vV[ch] || ""; }); i.addEventListener("input", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); vV[ch] = i.value; stamp(agV); salvar("semana"); onChange(); }); i.addEventListener("blur", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); i.value = fmtIntCell(vV[ch]); }); return i; }
+      function criarInputInteiro(ag, vals, ch, onChange, opcoes = {}) {
+        const stamp = (agV) => { const agora = agoraSyncMs(); if (!agV._valoresTs) agV._valoresTs = {}; agV._valoresTs[ch] = agora; agV._ts = agora; };
+        const i = document.createElement("input");
+        i.type = "text"; i.inputMode = "numeric"; i.dataset.ch = ch; i.dataset.tipoCampo = "int";
+        i.value = fmtIntCell(vals[ch]);
+        i.addEventListener("focus", () => {
+          const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+          if (i.dataset.pendenteZero !== "1") i.dataset.valorAntesEdicao = String(vV[ch] ?? "");
+          i.value = (i.dataset.pendenteZero === "1") ? i.value : (vV[ch] || "");
+        });
+        i.addEventListener("input", () => {
+          const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+          if (typeof opcoes.onInterceptarInput === "function" && opcoes.onInterceptarInput(i, agV, vV)) {
+            return;
+          }
+          delete i.dataset.pendenteZero;
+          vV[ch] = i.value; stamp(agV); salvar("semana"); onChange();
+        });
+        const tentarConfirmar = () => {
+          const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+          if (typeof opcoes.onConfirmarZero === "function" && opcoes.onConfirmarZero(i, agV, vV)) {
+            return true;
+          }
+          return false;
+        };
+        i.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && i.dataset.pendenteZero === "1") {
+            e.preventDefault();
+            i.blur();
+          }
+        });
+        i.addEventListener("change", () => { tentarConfirmar(); });
+        i.addEventListener("blur", () => {
+          if (tentarConfirmar()) return;
+          const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+          delete i.dataset.pendenteZero;
+          i.value = fmtIntCell(vV[ch]);
+        });
+        return i;
+      }
       function criarBlocoQuarteirao(ag) {
         const w = document.createElement("div"); w.className = "bloco-tabela"; const v = valoresDoDia(ag); if (!ag._valoresTs) ag._valoresTs = {}; const t = document.createElement("table"); aplicarColgroupBloco(t);
         const dA = diaAtual(); const dS = dA ? dA.data : hojeISO(); const th = document.createElement("thead"); const trId = document.createElement("tr"); trId.className = "linha-identificacao";
@@ -13116,7 +13277,73 @@
                 } else if (det.soma !== qtd) {
                   abrirPopoverTipoImovel(agV, bId, c, td, inp);
                 }
-              });
+              }, bId === "bFocados" ? {
+                onInterceptarInput: (elInp, agV, vV) => {
+                  const valAntes = elInp.dataset.valorAntesEdicao !== undefined ? elInp.dataset.valorAntesEdicao : String(vV[ch] ?? "");
+                  const novoTotal = obterTotalImoveisFocadosAgente(vV, c, elInp.value);
+                  const deps = listarDependentesPreenchidosFocados(vV);
+                  if (novoTotal <= 0 && num(valAntes) > 0 && deps.length > 0) {
+                    elInp.dataset.pendenteZero = "1";
+                    elInp.dataset.valorAntesEdicao = valAntes;
+                    if (_popoverTipoCtx && _popoverTipoCtx.agId === agV.id && _popoverTipoCtx.bId === bId && _popoverTipoCtx.c === c) {
+                      fecharPopoverTipoImovel(false);
+                    }
+                    aplicarBloqueiosAgente(agV, diaAtual());
+                    return true;
+                  }
+                  return false;
+                },
+                onConfirmarZero: (elInp, agV, vV) => {
+                  const valAntes = elInp.dataset.valorAntesEdicao !== undefined ? elInp.dataset.valorAntesEdicao : String(vV[ch] ?? "");
+                  const novoTotal = obterTotalImoveisFocadosAgente(vV, c, elInp.value);
+                  const deps = listarDependentesPreenchidosFocados(vV);
+                  if (!(elInp.dataset.pendenteZero === "1" || (novoTotal <= 0 && num(vV[ch]) > 0 && deps.length > 0))) {
+                    return false;
+                  }
+                  if (_bloqDepModalCtx) return true;
+                  const novoValorDigitado = elInp.value;
+                  const resumoDeps = deps.map(d => `<strong>${d.tipo}</strong> (${d.valor})`).join(", ");
+                  solicitarConfirmacaoBloqueioDeposito({
+                    mensagem: `Ao zerar "Imóveis focados", a coluna Focados da tabela Depósitos será bloqueada, mas já existem valores preenchidos.`,
+                    detalhesHtml: `<strong>Valores encontrados na coluna Focados:</strong> ${resumoDeps}.<br>Deseja apagar esses valores e bloquear a coluna, ou cancelar e manter o valor anterior?`,
+                    onConfirmar: () => {
+                      const agAtual = resolverAgenteVivo(agV);
+                      const vAtual = valoresDoDia(agAtual);
+                      if (!agAtual._valoresTs) agAtual._valoresTs = {};
+                      const agora = agoraSyncMs();
+                      vAtual[ch] = novoValorDigitado;
+                      agAtual._valoresTs[ch] = agora;
+                      aplicarAutoTipoSeUnico(agAtual, "bFocados", c, novoValorDigitado);
+                      const colAg = document.querySelector(`.coluna-agente[data-agente-id="${agAtual.id}"]`);
+                      deps.forEach(d => {
+                        vAtual[d.ch] = "";
+                        agAtual._valoresTs[d.ch] = agora;
+                        const dInp = colAg?.querySelector(`.bloco-depositos input[data-dep-ch="${d.ch}"]`);
+                        if (dInp) dInp.value = fmtIntCell("");
+                      });
+                      agAtual._ts = agora;
+                      delete elInp.dataset.pendenteZero;
+                      elInp.dataset.valorAntesEdicao = String(vAtual[ch] ?? "");
+                      elInp.value = fmtIntCell(vAtual[ch]);
+                      salvar("semana");
+                      atualizarTotais();
+                      renderizarResumo();
+                      renderizarCiclo();
+                    },
+                    onCancelar: () => {
+                      const agAtual = resolverAgenteVivo(agV);
+                      const vAtual = valoresDoDia(agAtual);
+                      vAtual[ch] = valAntes;
+                      delete elInp.dataset.pendenteZero;
+                      elInp.dataset.valorAntesEdicao = valAntes;
+                      elInp.value = fmtIntCell(valAntes);
+                      salvar("semana");
+                      atualizarTotais();
+                    }
+                  });
+                  return true;
+                }
+              } : {});
               inp.dataset.tipoBloco = bId;
               inp.dataset.tipoCol = String(c);
               inp.addEventListener("focus", () => {
@@ -13192,12 +13419,116 @@
         tb.appendChild(trT); t.appendChild(tb);
         tb.querySelectorAll("input[data-dep-ch]").forEach(inp => {
           const ch = inp.dataset.depCh; const d = inp.dataset.decimal === "true"; const cI = Number(ch.split("-c").pop()); const rIdx = Number(inp.dataset.rIdx);
-          if (!d) { inp.addEventListener("focus", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); inp.value = vV[ch] || ""; }); inp.addEventListener("blur", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); inp.value = fmtIntCell(vV[ch]); }); }
-          else { inp.addEventListener("blur", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); if (!agV._valoresTs) agV._valoresTs = {}; if (vV[ch] !== undefined && vV[ch] !== null && String(vV[ch]).trim() !== "") { const agora = agoraSyncMs(); inp.value = fmtDecCell(num(vV[ch])); vV[ch] = inp.value; agV._valoresTs[ch] = agora; agV._ts = agora; salvar("semana"); atualizarTotais(); renderizarResumo(); renderizarCiclo(); } }); }
-          const disp = () => {
+          const obterDepsZeroControlador = (vV) => {
+            if (cI === COL_TRATADOS) return listarDependentesPreenchidosTratados(vV, rIdx);
+            if (cI === COL_LITROS) return listarDependentesPreenchidosLitros(vV, rIdx);
+            return [];
+          };
+          const tentarConfirmarZeroDep = () => {
+            if (cI !== COL_TRATADOS && cI !== COL_LITROS) return false;
+            const agV = resolverAgenteVivo(ag);
+            const vV = valoresDoDia(agV);
+            const valAntes = inp.dataset.valorAntesEdicao !== undefined ? inp.dataset.valorAntesEdicao : String(vV[ch] ?? "");
+            const deps = obterDepsZeroControlador(vV);
+            if (!(inp.dataset.pendenteZero === "1" || (num(inp.value) <= 0 && num(vV[ch]) > 0 && deps.length > 0))) {
+              return false;
+            }
+            if (_bloqDepModalCtx) return true;
+            const novoValorDigitado = inp.value;
+            const nomeCtrl = cI === COL_TRATADOS ? "Tratados" : "Litros";
+            const tipoDep = TIPOS_DEPOSITOS[rIdx] || "";
+            const resumoDeps = deps.map(x => `<strong>${x.coluna}</strong> (${x.valor})`).join(" e ");
+            solicitarConfirmacaoBloqueioDeposito({
+              mensagem: `Ao zerar "${nomeCtrl}" na linha ${tipoDep}, os campos dependentes serão bloqueados, mas já possuem valores preenchidos.`,
+              detalhesHtml: `<strong>Valores encontrados (${tipoDep}):</strong> ${resumoDeps}.<br>Deseja apagar esses valores e bloquear os campos, ou cancelar e manter o valor anterior?`,
+              onConfirmar: () => {
+                const agAtual = resolverAgenteVivo(agV);
+                const vAtual = valoresDoDia(agAtual);
+                if (!agAtual._valoresTs) agAtual._valoresTs = {};
+                const agora = agoraSyncMs();
+                vAtual[ch] = novoValorDigitado;
+                agAtual._valoresTs[ch] = agora;
+                deps.forEach(x => {
+                  vAtual[x.ch] = "";
+                  agAtual._valoresTs[x.ch] = agora;
+                  const depIn = tb.querySelector(`input[data-dep-ch="${x.ch}"]`);
+                  if (depIn) {
+                    if (x.cI === COL_GRAMAS) {
+                      depIn.value = "";
+                      depIn.classList.remove("input-gramas-autocalc");
+                      depIn.title = "";
+                    } else {
+                      depIn.value = fmtIntCell("");
+                    }
+                  }
+                });
+                agAtual._ts = agora;
+                delete inp.dataset.pendenteZero;
+                inp.dataset.valorAntesEdicao = String(vAtual[ch] ?? "");
+                inp.value = fmtIntCell(vAtual[ch]);
+                salvar("semana");
+                atualizarTotais();
+                renderizarResumo();
+                renderizarCiclo();
+              },
+              onCancelar: () => {
+                const agAtual = resolverAgenteVivo(agV);
+                const vAtual = valoresDoDia(agAtual);
+                vAtual[ch] = valAntes;
+                delete inp.dataset.pendenteZero;
+                inp.dataset.valorAntesEdicao = valAntes;
+                inp.value = fmtIntCell(valAntes);
+                salvar("semana");
+                atualizarTotais();
+              }
+            });
+            return true;
+          };
+          if (!d) {
+            inp.addEventListener("focus", () => {
+              const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+              if (inp.dataset.pendenteZero !== "1") inp.dataset.valorAntesEdicao = String(vV[ch] ?? "");
+              inp.value = (inp.dataset.pendenteZero === "1") ? inp.value : (vV[ch] || "");
+            });
+            inp.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" && inp.dataset.pendenteZero === "1") {
+                e.preventDefault();
+                inp.blur();
+              }
+            });
+            inp.addEventListener("blur", () => {
+              if (tentarConfirmarZeroDep()) return;
+              const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+              delete inp.dataset.pendenteZero;
+              inp.value = fmtIntCell(vV[ch]);
+            });
+          } else {
+            inp.addEventListener("blur", () => {
+              const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+              if (!agV._valoresTs) agV._valoresTs = {};
+              if (vV[ch] !== undefined && vV[ch] !== null && String(vV[ch]).trim() !== "") {
+                const agora = agoraSyncMs();
+                inp.value = fmtDecCell(num(vV[ch])); vV[ch] = inp.value; agV._valoresTs[ch] = agora; agV._ts = agora;
+                salvar("semana"); atualizarTotais(); renderizarResumo(); renderizarCiclo();
+              }
+            });
+          }
+          const disp = (ev) => {
             const agV = resolverAgenteVivo(ag);
             const vV = valoresDoDia(agV);
             if (!agV._valoresTs) agV._valoresTs = {};
+            if (cI === COL_TRATADOS || cI === COL_LITROS) {
+              const valAntes = inp.dataset.valorAntesEdicao !== undefined ? inp.dataset.valorAntesEdicao : String(vV[ch] ?? "");
+              const deps = obterDepsZeroControlador(vV);
+              if (num(inp.value) <= 0 && num(valAntes) > 0 && deps.length > 0) {
+                inp.dataset.pendenteZero = "1";
+                inp.dataset.valorAntesEdicao = valAntes;
+                aplicarBloqueiosAgente(agV, diaAtual());
+                if (ev && ev.type === "change") tentarConfirmarZeroDep();
+                return;
+              }
+              delete inp.dataset.pendenteZero;
+            }
             const agora = agoraSyncMs();
             vV[ch] = inp.value;
             agV._valoresTs[ch] = agora;
