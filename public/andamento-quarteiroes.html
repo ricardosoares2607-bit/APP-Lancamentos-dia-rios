@@ -45,9 +45,50 @@
   .badge-nuvem.pendente { background: #fff8e1; color: #f57f17; border: 1px solid #ffe082; }
 
   .abas { display: flex; justify-content: center; gap: 5px; margin-bottom: 0; flex-wrap: wrap; }
-  .aba { padding: 10px 14px; font-size: 12px; font-weight: bold; border: none; border-radius: 8px 8px 0 0; cursor: pointer; background: #ccc; color: #333; transition: 0.2s; }
-  .aba:hover { background: #bbb; }
-  .aba.ativa { background: #333; color: #fff; }
+  .aba {
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-top: 3px solid var(--aba-accent, #cbd5e1);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    background: var(--aba-bg, #475569);
+    color: #ffffff;
+    opacity: 0.92;
+    transition: transform 0.15s ease, opacity 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .aba:not(.ativa):hover {
+    opacity: 1;
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    color: #ffffff;
+  }
+  .aba.ativa,
+  .aba.ativa:hover {
+    background: linear-gradient(to bottom, var(--aba-active-bg, #ffffff) 0%, #ffffff 100%);
+    color: var(--aba-text-active, #1e293b);
+    border: 2px solid var(--aba-bg, #333);
+    border-top: 4px solid var(--aba-bg, #333);
+    border-bottom: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.14);
+  }
+  .aba[data-aba="diario"] { --aba-bg: #1d4ed8; --aba-accent: #93c5fd; --aba-text-active: #1e3a8a; --aba-active-bg: #dbeafe; }
+  .aba[data-aba="semanal"] { --aba-bg: #047857; --aba-accent: #6ee7b7; --aba-text-active: #065f46; --aba-active-bg: #d1fae5; }
+  .aba[data-aba="total"] { --aba-bg: #6d28d9; --aba-accent: #c4b5fd; --aba-text-active: #5b21b6; --aba-active-bg: #ede9fe; }
+  .aba[data-aba="informados"] { --aba-bg: #b45309; --aba-accent: #fcd34d; --aba-text-active: #92400e; --aba-active-bg: #fef3c7; }
+  .aba[data-aba="andamento"] { --aba-bg: #0e7490; --aba-accent: #67e8f9; --aba-text-active: #155e75; --aba-active-bg: #cffafe; }
+  .aba[data-aba="concluidos"] { --aba-bg: #3f6212; --aba-accent: #bef264; --aba-text-active: #365314; --aba-active-bg: #ecfccb; }
+  .aba[data-aba="boletins"] { --aba-bg: #4338ca; --aba-accent: #a5b4fc; --aba-text-active: #3730a3; --aba-active-bg: #e0e7ff; }
+  .aba[data-aba="resumo"] { --aba-bg: #a21caf; --aba-accent: #f0abfc; --aba-text-active: #86198f; --aba-active-bg: #fae8ff; }
+  .aba[data-aba="bases"] { --aba-bg: #475569; --aba-accent: #cbd5e1; --aba-text-active: #334155; --aba-active-bg: #e2e8f0; }
+  .aba[data-aba="basesliraa"] { --aba-bg: #0f766e; --aba-accent: #5eead4; --aba-text-active: #115e59; --aba-active-bg: #ccfbf1; }
+  .aba[data-aba="coflagrados"] { --aba-bg: #b91c1c; --aba-accent: #fca5a5; --aba-text-active: #991b1b; --aba-active-bg: #fee2e2; }
+  .aba[data-aba="resumogeral"] { --aba-bg: #be123c; --aba-accent: #fda4af; --aba-text-active: #9f1239; --aba-active-bg: #ffe4e6; }
 
   .painel { background: #fff; border: 3px solid #333; border-radius: 0 0 8px 8px; padding: 12px; }
   .painel.oculto { display: none; }

@@ -752,6 +752,10 @@
         #aba-resumo.ativo .resumo-tabela th, #aba-resumo.ativo .resumo-tabela td,
         #aba-ciclo.ativo .resumo-tabela th, #aba-ciclo.ativo .resumo-tabela td,
         #aba-producao-individual.ativo .resumo-tabela th, #aba-producao-individual.ativo .resumo-tabela td { padding: 2px 1px !important; font-size: 0.56rem !important; white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+        #aba-quarteiroes-designados.ativo .qd-aviso-revisao-topo, #aba-quarteiroes-designados.ativo .qd-btn-regularizar, #aba-quarteiroes-designados.ativo .qd-badge-auto { display: none !important; }
+        #aba-quarteiroes-designados.ativo .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; font-size: 0.72rem !important; border-collapse: collapse !important; }
+        #aba-quarteiroes-designados.ativo .resumo-tabela thead { display: table-header-group; }
+        #aba-quarteiroes-designados.ativo .resumo-tabela th, #aba-quarteiroes-designados.ativo .resumo-tabela td { padding: 5px 4px !important; font-size: 0.72rem !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word !important; word-break: normal !important; line-height: 1.25 !important; vertical-align: middle !important; }
         tr { break-inside: avoid; page-break-inside: avoid; }
         .area-impressao { border: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
         * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
@@ -761,12 +765,17 @@
       #areaRelatorioCampo.capturando-pdf { padding: 20px 16px !important; display: block !important; }
       #formularioDiario.capturando-pdf, #formularioDiarioCiclo.capturando-pdf { padding: 8mm 10mm 6mm 10mm !important; display: block !important; }
       #areaImpressao.capturando-pdf { padding: 24px 22px 28px !important; display: block !important; }
-      #areaQuarteiroesDesignados.capturando-pdf { padding: 12px 14px 18px !important; display: block !important; overflow: visible !important; }
-      #areaQuarteiroesDesignados.capturando-pdf .resumo-wrapper { overflow: visible !important; margin: 4px 0 10px !important; }
-      #areaQuarteiroesDesignados.capturando-pdf .qd-total-card { padding: 6px 12px !important; margin-bottom: 6px !important; gap: 12px !important; }
-      #areaQuarteiroesDesignados.capturando-pdf .qd-total-item .qd-total-valor { font-size: 1.05rem !important; }
-      #areaQuarteiroesDesignados.capturando-pdf .cabecalho-resumo { margin-bottom: 6px !important; padding-bottom: 6px !important; }
-      #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela th, #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela td { padding: 3.5px 2px !important; font-size: 0.72rem !important; }
+      #qdWrapper .resumo-tabela { min-width: 780px; width: 100%; table-layout: fixed; }
+      #qdWrapper .resumo-tabela th, #qdWrapper .resumo-tabela td { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; word-break: normal; line-height: 1.25; vertical-align: middle; padding: 6px 4px; }
+      #areaQuarteiroesDesignados.capturando-pdf, .qd-pdf-page.capturando-pdf { padding: 10px 14px 14px !important; display: block !important; overflow: visible !important; border: none !important; border-radius: 0 !important; box-sizing: border-box !important; background: #ffffff !important; }
+      #areaQuarteiroesDesignados.capturando-pdf .resumo-wrapper, .qd-pdf-page.capturando-pdf .resumo-wrapper { overflow: visible !important; margin: 4px 0 6px !important; }
+      #areaQuarteiroesDesignados.capturando-pdf .qd-total-card, .qd-pdf-page.capturando-pdf .qd-total-card { padding: 6px 12px !important; margin-bottom: 6px !important; gap: 12px !important; }
+      #areaQuarteiroesDesignados.capturando-pdf .qd-total-item .qd-total-valor, .qd-pdf-page.capturando-pdf .qd-total-item .qd-total-valor { font-size: 1.05rem !important; }
+      #areaQuarteiroesDesignados.capturando-pdf .cabecalho-resumo, .qd-pdf-page.capturando-pdf .cabecalho-resumo { margin-bottom: 6px !important; padding-bottom: 6px !important; }
+      #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela, .qd-pdf-page.capturando-pdf .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
+      #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela th, #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela td,
+      .qd-pdf-page.capturando-pdf .resumo-tabela th, .qd-pdf-page.capturando-pdf .resumo-tabela td { padding: 5px 4px !important; font-size: 0.72rem !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word !important; word-break: normal !important; line-height: 1.25 !important; vertical-align: middle !important; }
+      #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela th, .qd-pdf-page.capturando-pdf .resumo-tabela th { padding: 6px 4px !important; font-size: 0.73rem !important; }
       .sup-cab { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
       .sup-rotulo { font-weight: 800; color: #14532d; font-size: 0.74rem; white-space: nowrap; }
       .sup-sim-nao { padding: 2px 4px; border: 1.5px solid #cbd5e1; border-radius: 4px; font-size: 0.74rem; font-weight: 700; color: #14532d; background: #fff; outline: none; cursor: pointer; transition: all 0.2s ease; }
@@ -7296,11 +7305,119 @@
           pdf.save(nomeArquivo);
           return true;
         };
+        const gerarPDFQuarteiroesPorPagina = async () => {
+          if (!h2c || !JsPDF) throw new Error("libs");
+          await (document.fonts?.ready || Promise.resolve());
+          const pdf = new JsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+          const pw = pdf.internal.pageSize.getWidth();
+          const ph = pdf.internal.pageSize.getHeight();
+          const marginX = 7;
+          const marginY = 7;
+          const maxContentW = pw - (marginX * 2);
+          const maxContentH = ph - (marginY * 2);
+          const pageWidthPx = 960;
+          const maxPageDomH = Math.floor(pageWidthPx * (maxContentH / maxContentW)) - 12;
+
+          const sourceClone = el.cloneNode(true);
+          sourceClone.querySelectorAll(".qd-badge-auto, .qd-btn-regularizar, .qd-aviso-revisao-topo").forEach(rm => rm.remove());
+          sourceClone.querySelectorAll('input[type="checkbox"]').forEach(inp => {
+            const rep = document.createElement("div");
+            rep.textContent = inp.checked ? "☑" : "☐";
+            rep.style.cssText = "font-size:1.1rem;line-height:1;text-align:center;color:#166534;display:inline-block;";
+            const ptd = inp.closest("td");
+            if (ptd) { ptd.style.padding = "4px 2px"; ptd.style.textAlign = "center"; ptd.style.verticalAlign = "middle"; }
+            inp.parentNode.replaceChild(rep, inp);
+          });
+
+          const cabecalhoOrig = sourceClone.querySelector(".cabecalho-resumo");
+          const cardsOrig = sourceClone.querySelector("#qdResumoCards");
+          const tabelaOrig = sourceClone.querySelector(".resumo-tabela");
+          const colgroupOrig = tabelaOrig ? tabelaOrig.querySelector("colgroup") : null;
+          const theadOrig = tabelaOrig ? tabelaOrig.querySelector("thead") : null;
+          const rowsOrig = tabelaOrig ? Array.from(tabelaOrig.querySelectorAll("tbody > tr")) : [];
+
+          const criarHostPagina = (ehPrimeira, numPag) => {
+            const host = document.createElement("div");
+            host.className = "area-impressao capturando-pdf qd-pdf-page";
+            host.style.cssText = `position:fixed;left:-12000px;top:0;width:${pageWidthPx}px;min-width:${pageWidthPx}px;max-width:${pageWidthPx}px;background:#ffffff;z-index:-1;pointer-events:none;box-sizing:border-box;margin:0;`;
+            if (ehPrimeira) {
+              if (cabecalhoOrig) host.appendChild(cabecalhoOrig.cloneNode(true));
+              if (cardsOrig) host.appendChild(cardsOrig.cloneNode(true));
+            } else {
+              const cabCont = document.createElement("div");
+              cabCont.className = "cabecalho-resumo";
+              cabCont.style.cssText = "margin-bottom:6px;padding-bottom:6px;";
+              cabCont.innerHTML = `<div class="titulo-doc" style="font-size:0.9rem;">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div><div class="subtitulo-doc" style="font-size:0.76rem;margin-bottom:0;">QUARTEIRÕES DESIGNADOS POR AGENTE — CONTINUAÇÃO (PÁGINA ${numPag})</div>`;
+              host.appendChild(cabCont);
+            }
+            const wrap = document.createElement("div");
+            wrap.className = "resumo-wrapper";
+            const tbl = document.createElement("table");
+            tbl.className = "resumo-tabela";
+            if (colgroupOrig) tbl.appendChild(colgroupOrig.cloneNode(true));
+            if (theadOrig) tbl.appendChild(theadOrig.cloneNode(true));
+            const tbody = document.createElement("tbody");
+            tbl.appendChild(tbody);
+            wrap.appendChild(tbl);
+            host.appendChild(wrap);
+            document.body.appendChild(host);
+            return { host, tbody };
+          };
+
+          const renderizarPagina = async (host, pageIdx) => {
+            let cv;
+            try {
+              cv = await h2c(host, { scale: 2, useCORS: true, backgroundColor: "#ffffff", width: pageWidthPx, windowWidth: pageWidthPx, scrollX: 0, scrollY: 0 });
+            } finally {
+              host.remove();
+            }
+            if (pageIdx > 0) pdf.addPage();
+            const scaleFit = Math.min(maxContentW / cv.width, maxContentH / cv.height);
+            const drawW = cv.width * scaleFit;
+            const drawH = cv.height * scaleFit;
+            const posX = (pw - drawW) / 2;
+            const img = cv.toDataURL("image/png");
+            pdf.addImage(img, "PNG", posX, marginY, drawW, drawH, undefined, "FAST");
+          };
+
+          let pageNum = 1;
+          let pageIdx = 0;
+          let atual = criarHostPagina(true, pageNum);
+          try {
+            for (let i = 0; i < rowsOrig.length; i++) {
+              const trClone = rowsOrig[i].cloneNode(true);
+              atual.tbody.appendChild(trClone);
+              const hAtual = Math.max(atual.host.scrollHeight || 0, atual.host.offsetHeight || 0);
+              if (hAtual > maxPageDomH && atual.tbody.children.length > 1) {
+                atual.tbody.removeChild(trClone);
+                await renderizarPagina(atual.host, pageIdx);
+                pageIdx++;
+                pageNum++;
+                atual = criarHostPagina(false, pageNum);
+                atual.tbody.appendChild(trClone);
+              }
+            }
+            if (rowsOrig.length === 0 || atual.tbody.children.length > 0) {
+              await renderizarPagina(atual.host, pageIdx);
+            } else {
+              atual.host.remove();
+            }
+          } catch (errPag) {
+            if (atual?.host?.parentNode) atual.host.remove();
+            throw errPag;
+          }
+          pdf.save(nomeArquivo);
+          return true;
+        };
         const direto = async () => {
           if (!h2c || !JsPDF) return Promise.reject(new Error("libs"));
           if (elementoId === "areaResumoReconhecimento") {
             const feitoPorPagina = await gerarPDFResumoPorPagina();
             if (feitoPorPagina) return;
+          }
+          if (elementoId === "areaQuarteiroesDesignados") {
+            const feitoQd = await gerarPDFQuarteiroesPorPagina();
+            if (feitoQd) return;
           }
           const elRect = el.getBoundingClientRect();
           const domH = Math.max(el.scrollHeight || 0, elRect.height || 0, 1);
@@ -15784,10 +15901,20 @@
                 </div>
               </div>` : "";
           const naoDesignadosLiraa = Math.max(0, st.programados - st.concluidos - st.emAndamento);
-          const blocoRestantesOuNaoDesignadosQd = ehLiraaQd
-            ? `<div class="qd-total-item" data-qd-campo="quarteiroes-nao-designados"><span class="qd-total-label">Não designados</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(naoDesignadosLiraa)}</span></div>`
-            : `<div class="qd-total-item" data-qd-campo="quarteiroes-restantes"><span class="qd-total-label">Restantes</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(st.restantes)}</span></div>
-                <div class="qd-total-item" data-qd-campo="quarteiroes-trabalhados"><span class="qd-total-label">Trabalhados</span><span class="qd-total-valor">${fmtIntCell(st.totalTrabalhados)}</span></div>`;
+          const itensQuarteiroesQd = ehLiraaQd
+            ? `
+                <div class="qd-total-item" data-qd-campo="quarteiroes-programados"><span class="qd-total-label">Programados</span><span class="qd-total-valor">${fmtIntCell(st.programados)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-concluidos"><span class="qd-total-label">Concluídos</span><span class="qd-total-valor" style="color:#166534">${fmtIntCell(st.concluidos)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">Em andamento</span><span class="qd-total-valor" style="color:#b45309">${fmtIntCell(st.emAndamento)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-nao-designados"><span class="qd-total-label">Não designados</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(naoDesignadosLiraa)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-progresso"><span class="qd-total-label">Progresso</span><span class="qd-total-valor">${pct.toFixed(1).replace(".", ",")}%</span></div>`
+            : `
+                <div class="qd-total-item" data-qd-campo="quarteiroes-programados"><span class="qd-total-label">Programados</span><span class="qd-total-valor">${fmtIntCell(st.programados)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-trabalhados"><span class="qd-total-label">Designados</span><span class="qd-total-valor">${fmtIntCell(st.totalTrabalhados)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-concluidos"><span class="qd-total-label">Concluídos</span><span class="qd-total-valor" style="color:#166534">${fmtIntCell(st.concluidos)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">Em andamento</span><span class="qd-total-valor" style="color:#b45309">${fmtIntCell(st.emAndamento)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-restantes"><span class="qd-total-label">Restam</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(st.restantes)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-progresso"><span class="qd-total-label">Progresso</span><span class="qd-total-valor">${pct.toFixed(1).replace(".", ",")}%</span></div>`;
           cardsEl.innerHTML = `
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
               <!-- Resumo dos Quarteirões -->
@@ -15795,11 +15922,7 @@
                 <div style="width: 100%; font-size: 0.76rem; font-weight: 800; color: #15803d; text-transform: uppercase; letter-spacing: 0.4px; display: flex; align-items: center; gap: 6px; padding-bottom: 4px; border-bottom: 1px dashed #86efac; margin-bottom: 2px;">
                   🧱 Quarteirões (${formatarCicloTexto(ctx.ciclo)})
                 </div>
-                <div class="qd-total-item" data-qd-campo="quarteiroes-programados"><span class="qd-total-label">Programados</span><span class="qd-total-valor">${fmtIntCell(st.programados)}</span></div>
-                <div class="qd-total-item" data-qd-campo="quarteiroes-concluidos"><span class="qd-total-label">Concluídos</span><span class="qd-total-valor" style="color:#166534">${fmtIntCell(st.concluidos)}</span></div>
-                <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">Em andamento</span><span class="qd-total-valor" style="color:#b45309">${fmtIntCell(st.emAndamento)}</span></div>
-                ${blocoRestantesOuNaoDesignadosQd}
-                <div class="qd-total-item" data-qd-campo="quarteiroes-progresso"><span class="qd-total-label">Progresso</span><span class="qd-total-valor">${pct.toFixed(1).replace(".", ",")}%</span></div>
+                ${itensQuarteiroesQd}
                 ${st.precisaRevisao > 0 ? `<div class="qd-total-item"><span class="qd-total-label">⚠️ Revisão</span><span class="qd-total-valor" style="color:#b45309">${fmtIntCell(st.precisaRevisao)}</span></div>` : ""}
               </div>
 
@@ -15830,11 +15953,11 @@
         }
         const t = document.createElement("table");
         t.className = "resumo-tabela";
-        t.style.minWidth = "960px";
+        t.style.minWidth = "780px";
         t.style.width = "100%";
         t.style.tableLayout = "fixed";
         const cg = document.createElement("colgroup");
-        ["70px","90px","200px","135px","130px","135px","200px"].forEach(x => { const c = document.createElement("col"); c.style.width = x; cg.appendChild(c); });
+        ["9%","9%","23%","15%","13%","15%","16%"].forEach(x => { const c = document.createElement("col"); c.style.width = x; cg.appendChild(c); });
         t.appendChild(cg);
         const th = document.createElement("thead");
         const trH = document.createElement("tr");
