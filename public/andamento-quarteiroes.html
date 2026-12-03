@@ -2990,6 +2990,140 @@
     { id: "categoria",   label: "Categoria" }
   ];
 
+  const CABECALHO_PADRAO = {
+    uf: "BA - 29",
+    distrito: "Cabula-Beiru (A)",
+    municipio: "27408 Salvador",
+    localidade: "207",
+    subdistrito: "091",
+    sublocal: "Pernambués III / Estrato 272",
+    categoria: "Bairro"
+  };
+
+  const SECOES_CABECALHO_PAGINAS = [
+    "andamento",
+    "concluidos",
+    "resumo",
+    "bases",
+    "basesliraa",
+    "coflagrados",
+    "resumogeral"
+  ];
+
+  function preencherCabecalhoObjetoSeVazio(obj, baseFallback) {
+    if (!obj || typeof obj !== "object") return false;
+    let alterou = false;
+    CAMPOS_CABECALHO.forEach(c => {
+      const atual = String(obj[c.id] ?? "").trim();
+      if (!atual) {
+        const baseVal = baseFallback && typeof baseFallback === "object"
+          ? String(baseFallback[c.id] ?? "").trim()
+          : "";
+        const padrao = baseVal || String(CABECALHO_PADRAO[c.id] || "");
+        if (padrao) {
+          obj[c.id] = padrao;
+          alterou = true;
+        }
+      }
+    });
+    return alterou;
+  }
+
+  function garantirCabecalhoPagina(tipo, indexPagina) {
+    if (!tipo || tipo === "boletins") return false;
+    if (!cabecalhos || typeof cabecalhos !== "object") cabecalhos = {};
+    if (!cabecalhos[tipo] || typeof cabecalhos[tipo] !== "object") cabecalhos[tipo] = {};
+    const chave = String(indexPagina);
+    const basePag0 = (cabecalhos[tipo]["0"] && typeof cabecalhos[tipo]["0"] === "object")
+      ? cabecalhos[tipo]["0"]
+      : null;
+    if (!cabecalhos[tipo][chave] || typeof cabecalhos[tipo][chave] !== "object") {
+      cabecalhos[tipo][chave] = {};
+      preencherCabecalhoObjetoSeVazio(cabecalhos[tipo][chave], basePag0);
+      return true;
+    }
+    return false;
+  }
+
+  function garantirCabecalhoBoletimQuarteirao(qKey) {
+    if (!qKey) return false;
+    if (!cabecalhos || typeof cabecalhos !== "object") cabecalhos = {};
+    if (!cabecalhos.boletins || typeof cabecalhos.boletins !== "object") cabecalhos.boletins = { porQuarteirao: {} };
+    if (!cabecalhos.boletins.porQuarteirao || typeof cabecalhos.boletins.porQuarteirao !== "object") {
+      cabecalhos.boletins.porQuarteirao = {};
+    }
+    if (!cabecalhos.boletins.porQuarteirao[qKey] || typeof cabecalhos.boletins.porQuarteirao[qKey] !== "object") {
+      cabecalhos.boletins.porQuarteirao[qKey] = {};
+      preencherCabecalhoObjetoSeVazio(cabecalhos.boletins.porQuarteirao[qKey], CABECALHO_PADRAO);
+      return true;
+    }
+    return false;
+  }
+
+  function preencherCabecalhosPadrao(opcoes = {}) {
+    const { salvarLocal = true } = opcoes || {};
+    let alterou = false;
+    if (!cabecalhos || typeof cabecalhos !== "object") cabecalhos = {};
+
+    SECOES_CABECALHO_PAGINAS.forEach(sec => {
+      if (!cabecalhos[sec] || typeof cabecalhos[sec] !== "object") {
+        cabecalhos[sec] = {};
+      }
+      const pagConfig = parseInt(paginas && paginas[sec], 10) || 1;
+      const indicesExistentes = Object.keys(cabecalhos[sec])
+        .map(k => parseInt(k, 10))
+        .filter(n => !isNaN(n) && n >= 0);
+      const maxPag = Math.max(pagConfig, ...indicesExistentes.map(n => n + 1), 1);
+
+      if (!cabecalhos[sec]["0"] || typeof cabecalhos[sec]["0"] !== "object") {
+        cabecalhos[sec]["0"] = {};
+        alterou = true;
+      }
+      if (preencherCabecalhoObjetoSeVazio(cabecalhos[sec]["0"], CABECALHO_PADRAO)) {
+        alterou = true;
+      }
+      const basePag0 = cabecalhos[sec]["0"];
+      for (let p = 1; p < maxPag; p++) {
+        const pk = String(p);
+        if (!cabecalhos[sec][pk] || typeof cabecalhos[sec][pk] !== "object") {
+          cabecalhos[sec][pk] = {};
+          alterou = true;
+        }
+        if (preencherCabecalhoObjetoSeVazio(cabecalhos[sec][pk], basePag0)) {
+          alterou = true;
+        }
+      }
+    });
+
+    if (!cabecalhos.boletins || typeof cabecalhos.boletins !== "object") {
+      cabecalhos.boletins = { porQuarteirao: {} };
+    }
+    if (!cabecalhos.boletins.porQuarteirao || typeof cabecalhos.boletins.porQuarteirao !== "object") {
+      cabecalhos.boletins.porQuarteirao = {};
+    }
+    const porQuartForm = (dadosFormularios && dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const todasChavesQuart = new Set([
+      ...Object.keys(porQuartForm),
+      ...Object.keys(cabecalhos.boletins.porQuarteirao)
+    ]);
+    todasChavesQuart.forEach(qKey => {
+      const fq = porQuartForm[qKey];
+      if (fq && fq._deleted) return;
+      if (!cabecalhos.boletins.porQuarteirao[qKey] || typeof cabecalhos.boletins.porQuarteirao[qKey] !== "object") {
+        cabecalhos.boletins.porQuarteirao[qKey] = {};
+        alterou = true;
+      }
+      if (preencherCabecalhoObjetoSeVazio(cabecalhos.boletins.porQuarteirao[qKey], CABECALHO_PADRAO)) {
+        alterou = true;
+      }
+    });
+
+    if (alterou && salvarLocal) {
+      salvarCabecalhos();
+    }
+    return alterou;
+  }
+
   const CODIGOS_TIPO_VALIDOS = ["R", "C", "TB", "PE", "O"];
   const LINHAS_IMOVEIS_BOLETINS = 25;
 
@@ -3882,6 +4016,7 @@
       }
 
       garantirEstruturaBoletins();
+      preencherCabecalhosPadrao({ salvarLocal: false });
       if (!document.getElementById("tabelaBoletins")?.contains(document.activeElement)) {
         ordenarTodosBoletinsPorNumero({ salvar: false, syncTimestamps: false, atualizarDom: false, preservarFoco: false });
       }
@@ -5560,6 +5695,9 @@
     const tableCab = document.createElement("table");
     tableCab.className = "cabecalho-tabelas tabela-identificacao";
     const tbody = document.createElement("tbody");
+    if (garantirCabecalhoPagina(tipo, indexPagina)) {
+      salvarCabecalhos();
+    }
     const dadosCab = (cabecalhos[tipo] && cabecalhos[tipo][indexPagina]) || {};
 
     const criarCelulasCampo = (campo) => {
@@ -7000,6 +7138,7 @@
       if (!porQuart[q]) {
         const agoraInf = agoraSyncMs();
         porQuart[q] = { paginas: paginasNecessarias, paginasExtra: paginasNecessarias, _paginasTs: agoraInf, _ts: agoraInf, imoveis: {}, _imoveisTs: {}, resumo: {} };
+        garantirCabecalhoBoletimQuarteirao(q);
         if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[q];
         criados++;
       } else {
@@ -7048,6 +7187,9 @@
 
     if (criados > 0 || atualizados > 0 || removidos > 0) {
       salvarFormularios();
+      if (criados > 0) {
+        salvarCabecalhos();
+      }
       if (removidos > 0) {
         salvarV2Meta();
         salvarCabecalhos();
@@ -8200,6 +8342,9 @@
   function criarCabecalhoBoletins(qKey, paginaIdx) {
     const divCab = document.createElement("div");
     divCab.className = "cabecalho-tabelas";
+    if (garantirCabecalhoBoletimQuarteirao(qKey)) {
+      salvarCabecalhos();
+    }
     const dadosCab = (cabecalhos.boletins && cabecalhos.boletins.porQuarteirao && cabecalhos.boletins.porQuarteirao[qKey]) || {};
 
     CAMPOS_CABECALHO.forEach(campo => {
@@ -10114,8 +10259,15 @@
     if (tipo === "boletins") return;
     if (!paginas[tipo]) paginas[tipo] = 1;
     paginas[tipo]++;
+    const novaPagIdx = paginas[tipo] - 1;
+    const agoraPag = agoraSyncMs();
+    if (garantirCabecalhoPagina(tipo, novaPagIdx)) {
+      if (!_v2Meta.cabecalhosTs) _v2Meta.cabecalhosTs = {};
+      _v2Meta.cabecalhosTs[tipo] = agoraPag;
+      salvarCabecalhos();
+    }
     if (!_v2Meta.paginasTs) _v2Meta.paginasTs = {};
-    _v2Meta.paginasTs[tipo] = agoraSyncMs();
+    _v2Meta.paginasTs[tipo] = agoraPag;
     salvarV2Meta();
     salvarPaginas();
     salvar(false, { scope: "meta", resumo: tipo === "resumo" });
@@ -10802,6 +10954,7 @@
     });
 
     garantirEstruturaBoletins();
+    preencherCabecalhosPadrao({ salvarLocal: false });
     if (typeof ordenarTodosBoletinsPorNumero === "function") {
       ordenarTodosBoletinsPorNumero({ salvar: false, syncTimestamps: true, atualizarDom: false, preservarFoco: false });
     }
@@ -12664,6 +12817,7 @@
   if (!carregar()) criarSemana();
 
   garantirEstruturaBoletins();
+  preencherCabecalhosPadrao({ salvarLocal: true });
   ordenarTodosBoletinsPorNumero({ salvar: false, syncTimestamps: false, atualizarDom: false, preservarFoco: false });
   aplicarFormatacaoInicialNosInputsNumericos(document);
 
