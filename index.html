@@ -7155,6 +7155,8 @@
         });
       }
       async function gerarPDF(elementoId, nomeArquivo, opcoes = {}) {
+        if (typeof flushSalvarPendente === "function") flushSalvarPendente({ semNuvem: true });
+        if (typeof flushAtualizacaoPesadaLancamentos === "function") flushAtualizacaoPesadaLancamentos(true);
         const el = document.getElementById(elementoId);
         if (!el) return;
         const orientacao = opcoes.orientacao === "portrait" ? "portrait" : "landscape";
@@ -8640,6 +8642,9 @@
         autoCompletarConfigEquipeEEstrato(estado);
         aplicarExclusoesPermanentesSistema(estado);
       }
+      function abaEstaAtiva(abaId) {
+        return Boolean(document.getElementById("aba-" + abaId)?.classList.contains("ativo"));
+      }
       function aplicarEstadoNaInterface() {
         normalizarEstruturaEstadoSemUI();
         sincronizarCacheUsuariosPermitidos();
@@ -8647,16 +8652,15 @@
         sincronizarPeriodosSemanasCiclo();
         ajustarSemanaAtivaParaProgramacao(false);
         renderizar();
-        atualizarTotais();
-        renderizarTabelaProgramacao();
-        renderizarConfigEquipe();
-        if (typeof renderizarConfigEstrato === "function") renderizarConfigEstrato();
-        renderizarListaRelatoriosCampo();
-        renderizarResumoReconhecimento();
-        try { if (estado.atividadeAtiva === "liraa" || document.getElementById("aba-indices-liraa")?.classList.contains("ativo")) renderizarIndicesLiraa(); } catch(e) {}
-        try { if (estado.atividadeAtiva === "ciclo" || document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch(e) {}
-        try { if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) renderizarProducaoIndividual(); } catch(e) {}
-        try { if (document.getElementById("aba-dashboard")?.classList.contains("ativo")) renderizarDashboard(); } catch(e) {}
+        if (abaEstaAtiva("sugarbo")) renderizarTabelaProgramacao();
+        if (abaEstaAtiva("config-equipe")) renderizarConfigEquipe();
+        if (abaEstaAtiva("config-estrato") && typeof renderizarConfigEstrato === "function") renderizarConfigEstrato();
+        if (abaEstaAtiva("relatorio-campo")) renderizarListaRelatoriosCampo();
+        if (abaEstaAtiva("resumo-reconhecimento")) renderizarResumoReconhecimento();
+        try { if (abaEstaAtiva("indices-liraa")) renderizarIndicesLiraa(); } catch(e) {}
+        try { if (abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch(e) {}
+        try { if (abaEstaAtiva("producao-individual")) renderizarProducaoIndividual(); } catch(e) {}
+        try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
         validarSessaoAposSync();
         if (typeof atualizarEstatisticasEscolhaAtividade === "function") atualizarEstatisticasEscolhaAtividade();
       }
@@ -9250,6 +9254,7 @@
         }
       };
       async function sincronizarBidirecionalNuvem(forcado = false) {
+        if (typeof flushSalvarPendente === "function") flushSalvarPendente({ semNuvem: true });
         if (!navigator.onLine) {
           atualizarStatusNuvem("💾 Modo Offline (salvo no aparelho)", "offline");
           return false;
@@ -9482,25 +9487,83 @@
           atualizarStatusNuvem("💾 Modo Local (salvo no aparelho)", "offline");
         }
       }
-      function salvar(escopo = null, meta = {}) {
-        if (estaModoLeitura() || _v2ApplyingRemote) return;
-        const agora = agoraSyncMs();
-        estado._atualizadoEm = agora;
-        estado._ultimaEdicaoDadosEm = agora;
-        estado._pendenteSync = true;
-        if (escopo) {
-          marcarEscopoSujo(escopo, meta);
-        } else {
-          const at = estado.atividadeAtiva || "ciclo";
-          const sk = estado.semanaAtiva;
-          if (sk) marcarEscopoSujo("semana", { atividade: at, semanaKey: sk });
-          marcarEscopoSujo("config_geral");
+      let _timerSalvarAdiado = null;
+      let _pendenciasSalvar = [];
+      let _timerAtualizacaoPesadaLanc = null;
+      let _atualizacaoPesadaLancPendente = false;
+      function agendarAtualizacaoPesadaLancamentos() {
+        _atualizacaoPesadaLancPendente = true;
+        clearTimeout(_timerAtualizacaoPesadaLanc);
+        _timerAtualizacaoPesadaLanc = setTimeout(() => {
+          flushAtualizacaoPesadaLancamentos(false);
+        }, 250);
+      }
+      function flushAtualizacaoPesadaLancamentos(ignorarRenderAbas = false) {
+        clearTimeout(_timerAtualizacaoPesadaLanc);
+        _timerAtualizacaoPesadaLanc = null;
+        if (!_atualizacaoPesadaLancPendente) return;
+        _atualizacaoPesadaLancPendente = false;
+        try {
+          if (typeof atualizarObservacaoSupervisaoSemana === "function") atualizarObservacaoSupervisaoSemana();
+          if (!ignorarRenderAbas && abaEstaAtiva("resumo") && typeof renderizarCabecalhoResumo === "function") {
+            renderizarCabecalhoResumo();
+          }
+        } catch(e) {}
+      }
+      function _acumularPendenciaSalvar(escopo, meta = {}) {
+        const keyEscopo = escopo || "__padrao__";
+        if (keyEscopo === "tudo") {
+          _pendenciasSalvar = [{ escopo: "tudo", meta }];
+          return;
         }
+        if (_pendenciasSalvar.some(p => p.escopo === "tudo")) return;
+        if (keyEscopo === "semana") {
+          const at = meta.atividade === "liraa" ? "liraa" : (meta.atividade === "ciclo" ? "ciclo" : (estado.atividadeAtiva || "ciclo"));
+          const sk = String(meta.semanaKey || estado.semanaAtiva || "");
+          const idx = _pendenciasSalvar.findIndex(p => p.escopo === "semana" && p._at === at && p._sk === sk);
+          const item = { escopo: "semana", meta: Object.assign({}, meta, { atividade: at, semanaKey: sk }), _at: at, _sk: sk };
+          if (idx >= 0) _pendenciasSalvar[idx] = item;
+          else _pendenciasSalvar.push(item);
+          return;
+        }
+        if (keyEscopo === "config_geral" || keyEscopo === "relatorios_e_resumo") {
+          const prev = _pendenciasSalvar.find(p => p.escopo === keyEscopo);
+          if (prev) {
+            const kPrev = Array.isArray(prev.meta?.dirtyKeys) ? prev.meta.dirtyKeys : [];
+            const kNovo = Array.isArray(meta?.dirtyKeys) ? meta.dirtyKeys : [];
+            prev.meta = Object.assign({}, prev.meta, meta, { dirtyKeys: Array.from(new Set([...kPrev, ...kNovo])) });
+          } else {
+            _pendenciasSalvar.push({ escopo: keyEscopo, meta });
+          }
+          return;
+        }
+        if (!_pendenciasSalvar.some(p => p.escopo === null)) {
+          _pendenciasSalvar.push({ escopo: null, meta });
+        }
+      }
+      function flushSalvarPendente(opcoes = {}) {
+        clearTimeout(_timerSalvarAdiado);
+        _timerSalvarAdiado = null;
+        flushAtualizacaoPesadaLancamentos(Boolean(opcoes?.semNuvem));
+        if (_pendenciasSalvar.length === 0) return false;
+        const itens = _pendenciasSalvar.slice();
+        _pendenciasSalvar = [];
+        itens.forEach(p => {
+          if (p.escopo) {
+            marcarEscopoSujo(p.escopo, p.meta || {});
+          } else {
+            const at = estado.atividadeAtiva || "ciclo";
+            const sk = estado.semanaAtiva;
+            if (sk) marcarEscopoSujo("semana", { atividade: at, semanaKey: sk });
+            marcarEscopoSujo("config_geral");
+          }
+        });
         try {
           const qtd = contarTotalLancamentos(estado);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+          const jsonEstado = JSON.stringify(estado);
+          localStorage.setItem(STORAGE_KEY, jsonEstado);
           if (qtd > 0) {
-            localStorage.setItem("pmcd_backup_offline_seguro", JSON.stringify(estado));
+            localStorage.setItem("pmcd_backup_offline_seguro", jsonEstado);
             localStorage.removeItem("pmcd_intencional_sem_lancamentos_v2");
           } else {
             localStorage.setItem("pmcd_intencional_sem_lancamentos_v2", "1");
@@ -9508,7 +9571,24 @@
         } catch(e) {
           console.error("[PMCD] Erro ao salvar localmente:", e);
         }
-        salvarNuvem(Boolean(meta?.forcado), meta);
+        if (!opcoes?.semNuvem) {
+          salvarNuvem(Boolean(opcoes?.forcado), opcoes);
+        }
+        return true;
+      }
+      function salvar(escopo = null, meta = {}) {
+        if (estaModoLeitura() || _v2ApplyingRemote) return;
+        const agora = agoraSyncMs();
+        estado._atualizadoEm = agora;
+        estado._ultimaEdicaoDadosEm = agora;
+        estado._pendenteSync = true;
+        _acumularPendenciaSalvar(escopo, meta);
+        if (meta?.adiar && !meta?.forcado && !meta?.imediato) {
+          clearTimeout(_timerSalvarAdiado);
+          _timerSalvarAdiado = setTimeout(() => { flushSalvarPendente(); }, 350);
+          return;
+        }
+        flushSalvarPendente(meta);
       }
       function salvarPreferenciaLocal() {
         try {
@@ -11771,47 +11851,36 @@
         _bloqDepModalCtx = { onConfirmar, onCancelar };
         m.classList.add("ativo");
       }
-      function aplicarBloqueiosAgente(ag, dia) {
+      function aplicarBloqueiosAgente(ag, dia, colEl = null) {
         if (!ag || !dia) return;
         const v = valoresDoDia(ag); const c = dia._dataConfirmada === dia.data;
-        const col = document.querySelector(`.coluna-agente[data-agente-id="${ag.id}"]`); if (!col) return;
+        const col = colEl || document.querySelector(`.coluna-agente[data-agente-id="${ag.id}"]`); if (!col) return;
+        const setInputDis = (el, disabled, title) => {
+          if (el.disabled !== disabled) el.disabled = disabled;
+          if (el.title !== title) el.title = title;
+        };
         const selSup = col.querySelector(".sup-sim-nao");
         if (selSup) {
-          if (!v["supSimNao"]) {
-            selSup.classList.add("sup-obrigatorio-pendente");
-            selSup.title = "Campo obrigatório: selecione Sim ou Não";
-          } else {
-            selSup.classList.remove("sup-obrigatorio-pendente");
-            selSup.title = "";
-          }
+          const semSup = !v["supSimNao"];
+          selSup.classList.toggle("sup-obrigatorio-pendente", semSup);
+          const supTitle = semSup ? "Campo obrigatório: selecione Sim ou Não" : "";
+          if (selSup.title !== supTitle) selSup.title = supTitle;
         }
+        const controlesCorpo = col.querySelectorAll('.corpo-tabelas-agente input:not(.nome-agente), .corpo-tabelas-agente select');
         if (!c) {
-          col.querySelectorAll('.corpo-tabelas-agente input:not(.nome-agente), .corpo-tabelas-agente select').forEach(i => {
-            i.disabled = true;
-            i.title = "Confirme a data antes de lançar";
-          });
+          controlesCorpo.forEach(i => setInputDis(i, true, "Confirme a data antes de lançar"));
           return;
         }
         if (!progDiaPreenchido(dia)) {
-          col.querySelectorAll('.corpo-tabelas-agente input:not(.nome-agente), .corpo-tabelas-agente select').forEach(i => {
-            i.disabled = true;
-            i.title = "Preencha 👥 Prog. antes de lançar";
-          });
+          controlesCorpo.forEach(i => setInputDis(i, true, "Preencha 👥 Prog. antes de lançar"));
           return;
         }
-        col.querySelectorAll('.corpo-tabelas-agente input:not(.nome-agente), .corpo-tabelas-agente select').forEach(i => {
-          i.disabled = false;
-          i.title = "";
-        });
-        col.querySelectorAll('.corpo-tabelas-agente [data-producao-col]').forEach(i => {
-          const cc = Number(i.dataset.producaoCol);
+        const prodDisPorCol = {};
+        for (let cc = 1; cc <= 7; cc++) {
           const q = String(v[`b1-r0-c${cc}`] || '').trim() !== '';
           const cn = String(v[`b1-r1-c${cc}`] || '').trim() !== '';
-          if (!q || !cn) {
-            i.disabled = true;
-            i.title = "Preencha Quarteirão e Concluído?";
-          }
-        });
+          prodDisPorCol[cc] = (!q || !cn);
+        }
         const bloqDepEl = col.querySelector('.bloco-depositos');
         const legadoBloqueado = bloqDepEl?.dataset?.depLegadoBloqueado === "1";
         let totalImovFocadosLegado = 0;
@@ -11822,41 +11891,56 @@
           imovFocadosPorForm[cc] = valCel;
           totalImovFocadosLegado += valCel;
         }
-        col.querySelectorAll('.bloco-depositos input[data-dep-ch]').forEach(inp => {
-          if (legadoBloqueado) {
-            inp.disabled = true;
-            inp.title = "Escolha uma das opções acima antes de lançar Depósitos por formulário";
-            return;
-          }
-          const depCh = inp.dataset.depCh || "";
-          const depForm = Number(inp.dataset.depForm || 0);
-          const cI = Number(depCh.split("-c").pop());
-          const rIdx = Number(inp.dataset.rIdx);
-          if (cI === COL_FOCADOS) {
-            const refFocados = depForm > 0 ? (imovFocadosPorForm[depForm] || 0) : totalImovFocadosLegado;
-            if (refFocados <= 0) {
-              inp.disabled = true;
-              inp.title = depForm > 0
-                ? `Bloqueado: informe valor maior que zero em 'Imóveis focados' do Formulário ${pad2(depForm)}`
-                : "Bloqueado: informe valor maior que zero na linha 'Imóveis focados'";
-            }
-          } else if (cI === COL_LITROS) {
-            const tratCh = depForm > 0 ? chaveDepositoForm(depForm, rIdx, COL_TRATADOS) : `b5-r${rIdx}-c${COL_TRATADOS}`;
-            const tratInp = col.querySelector(`.bloco-depositos input[data-dep-ch="${tratCh}"]`);
-            const valTrat = (tratInp && tratInp.dataset.pendenteZero === "1") ? num(tratInp.value) : num(v[tratCh]);
-            if (valTrat <= 0) {
-              inp.disabled = true;
-              inp.title = "Bloqueado: informe valor maior que zero na coluna 'Tratados'";
-            }
-          } else if (cI === COL_GRAMAS) {
-            const litCh = depForm > 0 ? chaveDepositoForm(depForm, rIdx, COL_LITROS) : `b5-r${rIdx}-c${COL_LITROS}`;
-            const litInp = col.querySelector(`.bloco-depositos input[data-dep-ch="${litCh}"]`);
-            const valLit = (litInp && litInp.dataset.pendenteZero === "1") ? num(litInp.value) : num(v[litCh]);
-            if (valLit <= 0) {
-              inp.disabled = true;
-              inp.title = "Bloqueado: informe valor maior que zero na coluna 'Litros'";
+        const depInpsMap = {};
+        if (!legadoBloqueado && bloqDepEl) {
+          bloqDepEl.querySelectorAll('input[data-dep-ch]').forEach(el => {
+            if (el.dataset.depCh) depInpsMap[el.dataset.depCh] = el;
+          });
+        }
+        controlesCorpo.forEach(inp => {
+          if (inp.dataset.producaoCol) {
+            const cc = Number(inp.dataset.producaoCol);
+            if (prodDisPorCol[cc]) {
+              setInputDis(inp, true, "Preencha Quarteirão e Concluído?");
+              return;
             }
           }
+          const depCh = inp.dataset.depCh;
+          if (depCh) {
+            if (legadoBloqueado) {
+              setInputDis(inp, true, "Escolha uma das opções acima antes de lançar Depósitos por formulário");
+              return;
+            }
+            const depForm = Number(inp.dataset.depForm || 0);
+            const cI = Number(depCh.split("-c").pop());
+            const rIdx = Number(inp.dataset.rIdx);
+            if (cI === COL_FOCADOS) {
+              const refFocados = depForm > 0 ? (imovFocadosPorForm[depForm] || 0) : totalImovFocadosLegado;
+              if (refFocados <= 0) {
+                setInputDis(inp, true, depForm > 0
+                  ? `Bloqueado: informe valor maior que zero em 'Imóveis focados' do Formulário ${pad2(depForm)}`
+                  : "Bloqueado: informe valor maior que zero na linha 'Imóveis focados'");
+                return;
+              }
+            } else if (cI === COL_LITROS) {
+              const tratCh = depForm > 0 ? chaveDepositoForm(depForm, rIdx, COL_TRATADOS) : `b5-r${rIdx}-c${COL_TRATADOS}`;
+              const tratInp = depInpsMap[tratCh];
+              const valTrat = (tratInp && tratInp.dataset.pendenteZero === "1") ? num(tratInp.value) : num(v[tratCh]);
+              if (valTrat <= 0) {
+                setInputDis(inp, true, "Bloqueado: informe valor maior que zero na coluna 'Tratados'");
+                return;
+              }
+            } else if (cI === COL_GRAMAS) {
+              const litCh = depForm > 0 ? chaveDepositoForm(depForm, rIdx, COL_LITROS) : `b5-r${rIdx}-c${COL_LITROS}`;
+              const litInp = depInpsMap[litCh];
+              const valLit = (litInp && litInp.dataset.pendenteZero === "1") ? num(litInp.value) : num(v[litCh]);
+              if (valLit <= 0) {
+                setInputDis(inp, true, "Bloqueado: informe valor maior que zero na coluna 'Litros'");
+                return;
+              }
+            }
+          }
+          setInputDis(inp, false, "");
         });
         col.querySelectorAll('td.celula-com-tipo').forEach(td => {
           const inp = td.querySelector('input');
@@ -12172,12 +12256,14 @@
           }
         }
         verificarEAtualizarBadgeAtividade(); atualizarEstadoBotoesSemana(); atualizarBannerConfirmacao();
-        renderizarCabecalhoResumo(); renderizarRodape(); renderizarResumo(); renderizarCiclo(); renderizarConfigEquipe();
+        if (abaEstaAtiva("resumo")) { renderizarCabecalhoResumo(); renderizarRodape(); renderizarResumo(); }
+        if (abaEstaAtiva("ciclo")) renderizarCiclo();
+        if (abaEstaAtiva("config-equipe")) renderizarConfigEquipe();
         atualizarTotais(); sincronizarFontesAssinatura();
-        try { if (document.getElementById("aba-quarteiroes-designados")?.classList.contains("ativo")) renderizarQuarteiroesDesignados(); } catch(e) {}
-        try { if (document.getElementById("aba-dashboard")?.classList.contains("ativo")) renderizarDashboard(); } catch(e) {}
-        try { if (estado.atividadeAtiva === "liraa" || document.getElementById("aba-indices-liraa")?.classList.contains("ativo")) renderizarIndicesLiraa(); } catch(e) {}
-        try { if (estado.atividadeAtiva === "ciclo" || document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch(e) {}
+        try { if (abaEstaAtiva("quarteiroes-designados")) renderizarQuarteiroesDesignados(); } catch(e) {}
+        try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
+        try { if (abaEstaAtiva("indices-liraa")) renderizarIndicesLiraa(); } catch(e) {}
+        try { if (abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch(e) {}
       }
       function atualizarAreaTabelasEmLugar(ar, agsAtivos, dS, at) {
         const colsAtuais = Array.from(ar.querySelectorAll(":scope > .coluna-agente:not(.total)"));
@@ -12843,7 +12929,7 @@
         }
         return agFallback;
       }
-      function criarInputQuarteirao(ag, vals, ch, onChange) { const stamp = (agV) => { const agora = agoraSyncMs(); if (!agV._valoresTs) agV._valoresTs = {}; agV._valoresTs[ch] = agora; agV._ts = agora; }; const i = document.createElement("input"); i.type = "text"; i.placeholder = "0"; i.dataset.ch = ch; i.dataset.tipoCampo = "quarteirao"; i.value = vals[ch] || ""; i.addEventListener("focus", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); i.value = vV[ch] || ""; }); i.addEventListener("input", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); vV[ch] = i.value; stamp(agV); salvar("semana"); onChange(); }); i.addEventListener("blur", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); vV[ch] = (vV[ch] || "").trim(); i.value = vV[ch]; stamp(agV); salvar("semana"); onChange(); }); return i; }
+      function criarInputQuarteirao(ag, vals, ch, onChange) { const stamp = (agV) => { const agora = agoraSyncMs(); if (!agV._valoresTs) agV._valoresTs = {}; agV._valoresTs[ch] = agora; agV._ts = agora; }; const i = document.createElement("input"); i.type = "text"; i.placeholder = "0"; i.dataset.ch = ch; i.dataset.tipoCampo = "quarteirao"; i.value = vals[ch] || ""; i.addEventListener("focus", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); i.value = vV[ch] || ""; }); i.addEventListener("input", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); vV[ch] = i.value; stamp(agV); salvar("semana", { adiar: true }); onChange({ modoDigitacao: true }); }); i.addEventListener("blur", () => { const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV); vV[ch] = (vV[ch] || "").trim(); i.value = vV[ch]; stamp(agV); salvar("semana"); onChange(); }); return i; }
       function criarInputInteiro(ag, vals, ch, onChange, opcoes = {}) {
         const stamp = (agV) => { const agora = agoraSyncMs(); if (!agV._valoresTs) agV._valoresTs = {}; agV._valoresTs[ch] = agora; agV._ts = agora; };
         const i = document.createElement("input");
@@ -12860,7 +12946,7 @@
             return;
           }
           delete i.dataset.pendenteZero;
-          vV[ch] = i.value; stamp(agV); salvar("semana"); onChange();
+          vV[ch] = i.value; stamp(agV); salvar("semana", { adiar: true }); onChange({ modoDigitacao: true });
         });
         const tentarConfirmar = () => {
           const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
@@ -12881,6 +12967,7 @@
           const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
           delete i.dataset.pendenteZero;
           i.value = fmtIntCell(vV[ch]);
+          flushSalvarPendente();
         });
         return i;
       }
@@ -12889,7 +12976,9 @@
         const dA = diaAtual(); const dS = dA ? dA.data : hojeISO(); const th = document.createElement("thead"); const trId = document.createElement("tr"); trId.className = "linha-identificacao";
         trId.innerHTML = `<th colspan="2">📅 ${formatarDataBR(dS)}</th><th colspan="2">🗓 ${nomeDiaExibido(dS, estado.diaAtivo)}</th><th colspan="2" class="th-nome-agente" title="Agente do lançamento"><div class="wrap-nome-agente"><span class="icone-lancando-agente">✍️</span><input type="text" class="nome-agente" value="${ag.nome}" /></div></th><th colspan="3" style="padding:2px 3px;"><div class="sup-cab"><span class="sup-rotulo">👁️ Supervisão? <strong style="color:#dc2626;" title="Obrigatório">*</strong></span><select class="sup-sim-nao" required aria-required="true"><option value="">Selecione...</option><option value="Sim">Sim</option><option value="Não">Não</option></select><div class="sup-detalhes" style="display:none;"><label>D:</label><input type="text" inputmode="numeric" class="sup-input sup-direta" placeholder="0" /><label>I:</label><input type="text" inputmode="numeric" class="sup-input sup-indireta" placeholder="0" /><span class="sup-total-wrap"><strong>T:</strong> <span class="sup-total">0</span></span></div></div></th>`;
         th.appendChild(trId);
-        trId.querySelector("input.nome-agente").addEventListener("input", e => { const agV = resolverAgenteVivo(ag); const agora = agoraSyncMs(); agV.nome = e.target.value; agV._ts = agora; if (estado.configEquipe?.agentes) { const c = estado.configEquipe.agentes.find(a => a.id === agV.id); if (c) { c.nome = agV.nome; c.atualizadoEm = agora; } } const s = semana(); if (s?.cabecalho && !s._cabAgentesManual) { s.cabecalho.agentesEquipe = obterAgentesQueTrabalharamNaSemana(s).join(", "); if (!s._cabTs) s._cabTs = {}; s._cabTs.agentesEquipe = agora; const eq = document.querySelector('[data-cab="agentesEquipe"]'); if (eq) eq.value = s.cabecalho.agentesEquipe; } salvar("tudo"); const h = document.querySelector(`.coluna-agente[data-agente-id="${agV.id}"] .cabecalho-agente h3`); if (h) h.textContent = agV.nome || "Agente"; });
+        const inpNomeAg = trId.querySelector("input.nome-agente");
+        inpNomeAg.addEventListener("input", e => { const agV = resolverAgenteVivo(ag); const agora = agoraSyncMs(); agV.nome = e.target.value; agV._ts = agora; if (estado.configEquipe?.agentes) { const c = estado.configEquipe.agentes.find(a => a.id === agV.id); if (c) { c.nome = agV.nome; c.atualizadoEm = agora; } } const s = semana(); if (s?.cabecalho && !s._cabAgentesManual) { s.cabecalho.agentesEquipe = obterAgentesQueTrabalharamNaSemana(s).join(", "); if (!s._cabTs) s._cabTs = {}; s._cabTs.agentesEquipe = agora; const eq = document.querySelector('[data-cab="agentesEquipe"]'); if (eq) eq.value = s.cabecalho.agentesEquipe; } salvar("tudo", { adiar: true }); const h = document.querySelector(`.coluna-agente[data-agente-id="${agV.id}"] .cabecalho-agente h3`); if (h) h.textContent = agV.nome || "Agente"; agendarAtualizacaoPesadaLancamentos(); });
+        inpNomeAg.addEventListener("blur", () => { flushSalvarPendente(); });
 
         (function () {
           const sel = trId.querySelector(".sup-sim-nao");
@@ -12955,28 +13044,27 @@
             sinc(true);
             salvar("semana");
             atualizarTotais();
-            atualizarObservacaoSupervisaoSemana();
-            renderizarResumo();
+            if (abaEstaAtiva("resumo")) renderizarResumo();
           });
           inpD.addEventListener("input", () => {
             calc(true);
-            salvar("semana");
-            atualizarTotais();
-            atualizarObservacaoSupervisaoSemana();
-            renderizarResumo();
+            salvar("semana", { adiar: true });
+            atualizarTotais({ modoDigitacao: true });
+            if (abaEstaAtiva("resumo")) renderizarResumo();
           });
           inpD.addEventListener("blur", () => {
             if (inpD.value.trim() !== "") inpD.value = fmtIntCell(inpD.value);
+            flushSalvarPendente();
           });
           inpI.addEventListener("input", () => {
             calc(true);
-            salvar("semana");
-            atualizarTotais();
-            atualizarObservacaoSupervisaoSemana();
-            renderizarResumo();
+            salvar("semana", { adiar: true });
+            atualizarTotais({ modoDigitacao: true });
+            if (abaEstaAtiva("resumo")) renderizarResumo();
           });
           inpI.addEventListener("blur", () => {
             if (inpI.value.trim() !== "") inpI.value = fmtIntCell(inpI.value);
+            flushSalvarPendente();
           });
           sinc(false);
         })();
@@ -13009,7 +13097,7 @@
             else {
               td.className = "celula-input";
               const ch = `b1-r${rIdx}-c${c}`;
-              const inp = criarInputInteiro(ag, v, ch, () => {
+              const inp = criarInputInteiro(ag, v, ch, (opts) => {
                 const agV = resolverAgenteVivo(ag);
                 let mudouAuto = false;
                 ["bFocados", "bTratados"].forEach(bId => {
@@ -13019,8 +13107,8 @@
                     mudouAuto = true;
                   }
                 });
-                if (mudouAuto) salvar("semana");
-                atualizarTotais();
+                if (mudouAuto) salvar("semana", { adiar: Boolean(opts?.modoDigitacao) });
+                atualizarTotais(opts);
               });
               inp.dataset.agenteIdProducao = ag.id;
               inp.dataset.producaoCol = c;
@@ -13400,19 +13488,20 @@
           const badge = td.querySelector(".badge-tipo-imovel");
           const inp = td.querySelector("input");
           if (badge) {
-            badge.textContent = info.texto;
-            badge.title = info.tooltip;
-            badge.className = "badge-tipo-imovel " + info.estado + (inp?.disabled ? " desabilitado" : "");
+            if (badge.textContent !== info.texto) badge.textContent = info.texto;
+            if (badge.title !== info.tooltip) badge.title = info.tooltip;
+            const nextCls = "badge-tipo-imovel " + info.estado + (inp?.disabled ? " desabilitado" : "");
+            if (badge.className !== nextCls) badge.className = nextCls;
           }
           td.classList.toggle("tem-badge", info.estado !== "oculto");
           if (inp && info.tooltip) {
-            inp.title = info.tooltip;
-          } else if (inp && !inp.disabled) {
+            if (inp.title !== info.tooltip) inp.title = info.tooltip;
+          } else if (inp && !inp.disabled && inp.title !== "") {
             inp.title = "";
           }
         });
       }
-      function atualizarBadgesTiposEquipe(ativos) {
+      function atualizarBadgesTiposEquipe(ativos, eqDiaBlocoMap = null, eqLinhaBlocoMap = null) {
         ["bFocados", "bTratados"].forEach(bId => {
           const totaisLinha = { R: 0, C: 0, TB: 0, PE: 0, O: 0, soma: 0, tiposAtivos: [] };
           let qtdTotalLinha = 0;
@@ -13435,19 +13524,23 @@
             TIPOS_IMOVEIS_DETALHE.forEach(t => {
               if (detCol[t] > 0) detCol.tiposAtivos.push({ tipo: t, qtd: detCol[t] });
             });
-            const celCol = document.querySelector(`[data-total-equipe-dia-bloco="${bId}-r0-c${c}"]`);
+            const kCol = `${bId}-r0-c${c}`;
+            const celCol = eqDiaBlocoMap ? eqDiaBlocoMap[kCol] : document.querySelector(`[data-total-equipe-dia-bloco="${kCol}"]`);
             if (celCol) {
               const infoC = formatarResumoTipoDetalhe(detCol, qtdCol);
-              celCol.title = infoC.tooltip || "";
+              const tC = infoC.tooltip || "";
+              if (celCol.title !== tC) celCol.title = tC;
             }
           }
           TIPOS_IMOVEIS_DETALHE.forEach(t => {
             if (totaisLinha[t] > 0) totaisLinha.tiposAtivos.push({ tipo: t, qtd: totaisLinha[t] });
           });
-          const celTot = document.querySelector(`[data-total-equipe-linha-bloco="${bId}-r0"]`);
+          const kTot = `${bId}-r0`;
+          const celTot = eqLinhaBlocoMap ? eqLinhaBlocoMap[kTot] : document.querySelector(`[data-total-equipe-linha-bloco="${kTot}"]`);
           if (celTot) {
             const infoL = formatarResumoTipoDetalhe(totaisLinha, qtdTotalLinha);
-            celTot.title = infoL.tooltip || "";
+            const tL = infoL.tooltip || "";
+            if (celTot.title !== tL) celTot.title = tL;
             let sub = celTot.querySelector(".badge-tipo-resumo");
             if (totaisLinha.soma > 0) {
               if (!sub) {
@@ -13455,7 +13548,7 @@
                 sub.className = "badge-tipo-resumo";
                 celTot.appendChild(sub);
               }
-              sub.textContent = infoL.texto;
+              if (sub.textContent !== infoL.texto) sub.textContent = infoL.texto;
             } else if (sub) {
               sub.remove();
             }
@@ -13549,8 +13642,8 @@
                       salvar("semana");
                       atualizarBlocoDepositosDom(colAg, agAtual);
                       atualizarTotais();
-                      renderizarResumo();
-                      renderizarCiclo();
+                      if (abaEstaAtiva("resumo")) renderizarResumo();
+                      if (abaEstaAtiva("ciclo")) renderizarCiclo();
                     },
                     onCancelar: () => {
                       const agAtual = resolverAgenteVivo(agV);
@@ -13709,7 +13802,10 @@
         if (bar) {
           const info = textoResumoConsolidadoAgente(v);
           const chipsWrap = bar.querySelector("[data-dep-resumo-chips]");
-          if (chipsWrap) chipsWrap.innerHTML = info.htmlChips;
+          if (chipsWrap && chipsWrap.dataset.lastHtml !== info.htmlChips) {
+            chipsWrap.innerHTML = info.htmlChips;
+            chipsWrap.dataset.lastHtml = info.htmlChips;
+          }
         }
       }
       function atualizarBlocoDepositosDom(colOrEl, ag) {
@@ -13806,8 +13902,8 @@
             salvar("semana");
             renderizarConteudoBlocoDepositos(w, agAtual);
             atualizarTotais();
-            renderizarResumo();
-            renderizarCiclo();
+            if (abaEstaAtiva("resumo")) renderizarResumo();
+            if (abaEstaAtiva("ciclo")) renderizarCiclo();
           });
           banner.querySelector('[data-dep-legado-acao="zerar"]')?.addEventListener("click", () => {
             const agAtual = resolverAgenteVivo(agV);
@@ -13827,8 +13923,8 @@
             salvar("semana");
             renderizarConteudoBlocoDepositos(w, agAtual);
             atualizarTotais();
-            renderizarResumo();
-            renderizarCiclo();
+            if (abaEstaAtiva("resumo")) renderizarResumo();
+            if (abaEstaAtiva("ciclo")) renderizarCiclo();
           });
           banner.querySelector('[data-dep-legado-acao="voltar"]')?.addEventListener("click", () => {
             definirAbaDepositoAgente(agV, "total");
@@ -13968,8 +14064,8 @@
                 salvar("semana");
                 atualizarAbasEBarraDepositosDom(w, agConfirm);
                 atualizarTotais();
-                renderizarResumo();
-                renderizarCiclo();
+                if (abaEstaAtiva("resumo")) renderizarResumo();
+                if (abaEstaAtiva("ciclo")) renderizarCiclo();
               },
               onCancelar: () => {
                 const agCancel = resolverAgenteVivo(agAtual);
@@ -14003,6 +14099,7 @@
               const agB = resolverAgenteVivo(agV); const vV = valoresDoDia(agB);
               delete inp.dataset.pendenteZero;
               inp.value = fmtIntCell(vV[ch]);
+              flushSalvarPendente();
             });
           } else {
             inp.addEventListener("blur", () => {
@@ -14012,7 +14109,11 @@
                 const agora = agoraSyncMs();
                 inp.value = fmtDecCell(num(vV[ch])); vV[ch] = inp.value; agB._valoresTs[ch] = agora; agB._ts = agora;
                 recalcularDepositosConsolidadosAgente(agB, { carimbarTs: true });
-                salvar("semana"); atualizarAbasEBarraDepositosDom(w, agB); atualizarTotais(); renderizarResumo(); renderizarCiclo();
+                salvar("semana"); atualizarAbasEBarraDepositosDom(w, agB); atualizarTotais();
+                if (abaEstaAtiva("resumo")) renderizarResumo();
+                if (abaEstaAtiva("ciclo")) renderizarCiclo();
+              } else {
+                flushSalvarPendente();
               }
             });
           }
@@ -14066,11 +14167,12 @@
               }
             }
             recalcularDepositosConsolidadosAgente(agD, { carimbarTs: true });
-            salvar("semana");
+            const modoDig = Boolean(ev && ev.type === "input");
+            salvar("semana", modoDig ? { adiar: true } : {});
             atualizarAbasEBarraDepositosDom(w, agD);
-            atualizarTotais();
-            renderizarResumo();
-            renderizarCiclo();
+            atualizarTotais(modoDig ? { modoDigitacao: true } : {});
+            if (abaEstaAtiva("resumo")) renderizarResumo();
+            if (abaEstaAtiva("ciclo")) renderizarCiclo();
           };
           inp.addEventListener("input", disp);
           inp.addEventListener("change", disp);
@@ -14172,9 +14274,53 @@
         const trT = document.createElement("tr"); trT.className = "linha-total-final"; trT.innerHTML = `<td class="celula-rotulo">TOTAL</td>`; for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) { if (c === COL_INSP) trT.innerHTML += `<td class="col-calculada" data-inspecionado-equipe-total="1">${fmtIntCell(0)}</td>`; else trT.innerHTML += `<td data-total-equipe-deposito-final="b5-c${c}">${c === COL_GRAMAS ? fmtDecCell(0) : fmtIntCell(0)}</td>`; }
         tb.appendChild(trT); t.appendChild(tb); w.appendChild(t); return w;
       }
-      function atualizarTotais() {
+      function atualizarTotais(opcoes = {}) {
         const dia = diaAtual(); if (!dia) return;
         const ags = (dia.agentes || []).filter(a => a && !a._deleted); const ativos = ags.filter(a => a && a.ativo);
+        const ar = document.getElementById("areaTabelas");
+        const setTxt = (el, txt) => { if (el && el.textContent !== txt) el.textContent = txt; };
+        const idx = {
+          colAg: {}, totalLinha: {}, totalDiaAg: {}, totalGeral: {}, totalLinhaBloco: {},
+          infDia: {}, infTot: {}, insp: {}, depCol: {}, inspTot: {},
+          eqDia: {}, eqLinha: {}, eqDiaFinal: {}, eqGeral: null,
+          eqDiaBloco: {}, eqLinhaBloco: {}, infEqDia: {}, infEqTot: null,
+          eqDep: {}, inspEq: {}, eqDepTipo: {}, eqDepFinal: {}, inspEqTot: null,
+          supDir: [], supInd: [], supTot: [], supDirCab: [], supIndCab: [], supTotCab: []
+        };
+        if (ar) {
+          ar.querySelectorAll(".coluna-agente[data-agente-id]").forEach(el => { idx.colAg[el.dataset.agenteId] = el; });
+          ar.querySelectorAll("[data-total-linha],[data-total-dia-agente],[data-total-geral],[data-total-linha-bloco],[data-informado-dia],[data-informado-total],[data-inspecionado],[data-total-deposito-coluna],[data-inspecionado-total],[data-total-equipe-dia],[data-total-equipe-linha],[data-total-equipe-dia-final],[data-total-equipe-geral],[data-total-equipe-dia-bloco],[data-total-equipe-linha-bloco],[data-informado-equipe-dia],[data-informado-equipe-total],[data-total-equipe-deposito],[data-inspecionado-equipe],[data-total-equipe-deposito-tipo],[data-total-equipe-deposito-final],[data-inspecionado-equipe-total],[data-total-equipe-sup-direta],[data-total-equipe-sup-indireta],[data-total-equipe-sup-total],[data-total-equipe-sup-direta-cab],[data-total-equipe-sup-indireta-cab],[data-total-equipe-sup-total-cab]").forEach(el => {
+            const ds = el.dataset;
+            if (ds.totalLinha) idx.totalLinha[ds.totalLinha] = el;
+            else if (ds.totalDiaAgente) idx.totalDiaAg[ds.totalDiaAgente] = el;
+            else if (ds.totalGeral) idx.totalGeral[ds.totalGeral] = el;
+            else if (ds.totalLinhaBloco) idx.totalLinhaBloco[ds.totalLinhaBloco] = el;
+            else if (ds.informadoDia) idx.infDia[ds.informadoDia] = el;
+            else if (ds.informadoTotal) idx.infTot[ds.informadoTotal] = el;
+            else if (ds.inspecionado) idx.insp[ds.inspecionado] = el;
+            else if (ds.totalDepositoColuna) idx.depCol[ds.totalDepositoColuna] = el;
+            else if (ds.inspecionadoTotal) idx.inspTot[ds.inspecionadoTotal] = el;
+            else if (ds.totalEquipeDia) idx.eqDia[ds.totalEquipeDia] = el;
+            else if (ds.totalEquipeLinha) idx.eqLinha[ds.totalEquipeLinha] = el;
+            else if (ds.totalEquipeDiaFinal) idx.eqDiaFinal[ds.totalEquipeDiaFinal] = el;
+            else if (ds.totalEquipeGeral) idx.eqGeral = el;
+            else if (ds.totalEquipeDiaBloco) idx.eqDiaBloco[ds.totalEquipeDiaBloco] = el;
+            else if (ds.totalEquipeLinhaBloco) idx.eqLinhaBloco[ds.totalEquipeLinhaBloco] = el;
+            else if (ds.informadoEquipeDia) idx.infEqDia[ds.informadoEquipeDia] = el;
+            else if (ds.informadoEquipeTotal) idx.infEqTot = el;
+            else if (ds.totalEquipeDeposito) idx.eqDep[ds.totalEquipeDeposito] = el;
+            else if (ds.inspecionadoEquipe) idx.inspEq[ds.inspecionadoEquipe] = el;
+            else if (ds.totalEquipeDepositoTipo) idx.eqDepTipo[ds.totalEquipeDepositoTipo] = el;
+            else if (ds.totalEquipeDepositoFinal) idx.eqDepFinal[ds.totalEquipeDepositoFinal] = el;
+            else if (ds.inspecionadoEquipeTotal) idx.inspEqTot = el;
+            else if (ds.totalEquipeSupDireta !== undefined) idx.supDir.push(el);
+            else if (ds.totalEquipeSupIndireta !== undefined) idx.supInd.push(el);
+            else if (ds.totalEquipeSupTotal !== undefined) idx.supTot.push(el);
+            else if (ds.totalEquipeSupDiretaCab !== undefined) idx.supDirCab.push(el);
+            else if (ds.totalEquipeSupIndiretaCab !== undefined) idx.supIndCab.push(el);
+            else if (ds.totalEquipeSupTotalCab !== undefined) idx.supTotCab.push(el);
+          });
+        }
         ags.forEach(ag => {
           if (!ag) return;
           const v = valoresDoDia(ag);
@@ -14189,8 +14335,7 @@
                 const x = v[`b1-r${rIdx}-c${c}`];
                 if (x !== undefined && x !== null && String(x).trim() !== "") lst.push(x);
               }
-              const cel = document.querySelector(`[data-total-linha="${ag.id}-b1-r${rIdx}"]`);
-              if (cel) cel.textContent = fmtIntCell(contarQuarteiroesLinha(lst));
+              setTxt(idx.totalLinha[`${ag.id}-b1-r${rIdx}`], fmtIntCell(contarQuarteiroesLinha(lst)));
               return;
             }
             if (l.tipo === "concluido") {
@@ -14202,34 +14347,66 @@
                 if (isColPE) continue;
                 totAg += extrairQuarteiroesConcluidosColuna(v[`b1-r0-c${c}`], v[`b1-r1-c${c}`]).length;
               }
-              const cel = document.querySelector(`[data-total-linha="${ag.id}-b1-r${rIdx}"]`);
-              if (cel) cel.textContent = fmtIntCell(totAg);
+              setTxt(idx.totalLinha[`${ag.id}-b1-r${rIdx}`], fmtIntCell(totAg));
               return;
             }
             let res = 0;
             for (let c = 1; c <= 7; c++) { const x = v[`b1-r${rIdx}-c${c}`]; if (x === undefined || x === "") continue; if (!isNaN(Number(x))) res += Number(x); }
-            const cel = document.querySelector(`[data-total-linha="${ag.id}-b1-r${rIdx}"]`); if (cel) cel.textContent = fmtIntCell(res);
+            setTxt(idx.totalLinha[`${ag.id}-b1-r${rIdx}`], fmtIntCell(res));
           });
-          for (let c = 1; c <= 7; c++) { let s = 0; LINHAS_BLOCO_1.forEach((l, rIdx) => { if (l.somaNoTotal) s += num(v[`b1-r${rIdx}-c${c}`]); }); const cel = document.querySelector(`[data-total-dia-agente="${ag.id}-c${c}"]`); if (cel) cel.textContent = fmtIntCell(s); }
-          let tg = 0; for (let c = 1; c <= 7; c++) tg += num(document.querySelector(`[data-total-dia-agente="${ag.id}-c${c}"]`)?.textContent); const celG = document.querySelector(`[data-total-geral="${ag.id}"]`); if (celG) celG.textContent = fmtIntCell(tg);
-          [{ id: "b2", l: LINHAS_BLOCO_2 }, { id: "bFocados", l: LINHAS_BLOCO_FOCADOS }, { id: "bTratados", l: LINHAS_BLOCO_TRATADOS }, { id: "b4", l: LINHAS_BLOCO_4 }].forEach(b => { b.l.forEach((_, rIdx) => { let s = 0; for (let c = 1; c <= 7; c++) s += num(v[`${b.id}-r${rIdx}-c${c}`]); const cel = document.querySelector(`[data-total-linha-bloco="${ag.id}-${b.id}-r${rIdx}"]`); if (cel) cel.textContent = fmtIntCell(s); }); });
+          let tg = 0;
+          for (let c = 1; c <= 7; c++) {
+            let s = 0;
+            LINHAS_BLOCO_1.forEach((l, rIdx) => { if (l.somaNoTotal) s += num(v[`b1-r${rIdx}-c${c}`]); });
+            tg += s;
+            setTxt(idx.totalDiaAg[`${ag.id}-c${c}`], fmtIntCell(s));
+          }
+          setTxt(idx.totalGeral[ag.id], fmtIntCell(tg));
+          [{ id: "b2", l: LINHAS_BLOCO_2 }, { id: "bFocados", l: LINHAS_BLOCO_FOCADOS }, { id: "bTratados", l: LINHAS_BLOCO_TRATADOS }, { id: "b4", l: LINHAS_BLOCO_4 }].forEach(b => {
+            b.l.forEach((_, rIdx) => {
+              let s = 0;
+              for (let c = 1; c <= 7; c++) s += num(v[`${b.id}-r${rIdx}-c${c}`]);
+              setTxt(idx.totalLinhaBloco[`${ag.id}-${b.id}-r${rIdx}`], fmtIntCell(s));
+            });
+          });
           let ti = 0; let ex = false;
-          for (let c = 1; c <= 7; c++) { const r = calcularInformadoColuna(v, c); ti += r; const cel = document.querySelector(`[data-informado-dia="${ag.id}-c${c}"]`); if (cel) { cel.textContent = fmtIntCell(r); if (r > 19) { cel.classList.add("celula-informados-excedida"); ex = true; } else cel.classList.remove("celula-informados-excedida"); } }
-          const ci = document.querySelector(`[data-informado-total="${ag.id}"]`); if (ci) ci.textContent = fmtIntCell(ti);
-          const cA = document.querySelector(`.coluna-agente[data-agente-id="${ag.id}"]`); if (cA) { if (ex) cA.classList.add("coluna-invalida"); else cA.classList.remove("coluna-invalida"); }
+          for (let c = 1; c <= 7; c++) {
+            const r = calcularInformadoColuna(v, c);
+            ti += r;
+            const cel = idx.infDia[`${ag.id}-c${c}`];
+            if (cel) {
+              setTxt(cel, fmtIntCell(r));
+              if (r > 19) { cel.classList.add("celula-informados-excedida"); ex = true; }
+              else cel.classList.remove("celula-informados-excedida");
+            }
+          }
+          setTxt(idx.infTot[ag.id], fmtIntCell(ti));
+          const cA = idx.colAg[ag.id];
+          if (cA) cA.classList.toggle("coluna-invalida", ex);
           const abaDepAg = obterAbaDepositoAgente(ag);
           const ehFormDep = abaDepAg !== "total";
           const fDepAg = ehFormDep ? Number(abaDepAg) : 0;
           const lerCelDepExibida = (rIdx, colIdx) => ehFormDep
             ? num(v[chaveDepositoForm(fDepAg, rIdx, colIdx)])
             : obterValorDepositoAgente(v, rIdx, colIdx);
-          TIPOS_DEPOSITOS.forEach((_, rIdx) => { const e = lerCelDepExibida(rIdx, COL_ENCONTRADO), ni = lerCelDepExibida(rIdx, COL_NAO_INSP); const cel = document.querySelector(`[data-inspecionado="${ag.id}-b5-r${rIdx}"]`); if (cel) cel.textContent = fmtIntCell(e - ni); });
-          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) { if (c === COL_INSP) continue; let s = 0; TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += lerCelDepExibida(rIdx, c); }); const cel = document.querySelector(`[data-total-deposito-coluna="${ag.id}-b5-c${c}"]`); if (cel) { if (c === COL_GRAMAS) cel.textContent = fmtDecCell(s); else cel.textContent = fmtIntCell(s); } }
-          const tE = num(document.querySelector(`[data-total-deposito-coluna="${ag.id}-b5-c${COL_ENCONTRADO}"]`)?.textContent), tN = num(document.querySelector(`[data-total-deposito-coluna="${ag.id}-b5-c${COL_NAO_INSP}"]`)?.textContent); const ciT = document.querySelector(`[data-inspecionado-total="${ag.id}"]`); if (ciT) ciT.textContent = fmtIntCell(tE - tN);
+          TIPOS_DEPOSITOS.forEach((_, rIdx) => {
+            const e = lerCelDepExibida(rIdx, COL_ENCONTRADO), ni = lerCelDepExibida(rIdx, COL_NAO_INSP);
+            setTxt(idx.insp[`${ag.id}-b5-r${rIdx}`], fmtIntCell(e - ni));
+          });
+          let tE = 0, tN = 0;
+          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
+            if (c === COL_INSP) continue;
+            let s = 0;
+            TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += lerCelDepExibida(rIdx, c); });
+            if (c === COL_ENCONTRADO) tE = s;
+            else if (c === COL_NAO_INSP) tN = s;
+            setTxt(idx.depCol[`${ag.id}-b5-c${c}`], c === COL_GRAMAS ? fmtDecCell(s) : fmtIntCell(s));
+          }
+          setTxt(idx.inspTot[ag.id], fmtIntCell(tE - tN));
           const colDepAg = cA?.querySelector(".bloco-depositos");
           if (colDepAg) atualizarAbasEBarraDepositosDom(colDepAg, ag);
-          aplicarBloqueiosAgente(ag, dia);
-          atualizarBadgesTiposLinha(ag);
+          aplicarBloqueiosAgente(ag, dia, cA);
+          atualizarBadgesTiposLinha(ag, cA);
         });
         LINHAS_BLOCO_1.forEach((l, rIdx) => {
           if (l.tipo === "quarteirao") {
@@ -14244,8 +14421,7 @@
                 const x = vA[`b1-r${rIdx}-c${c}`];
                 if (x !== undefined && x !== null && String(x).trim() !== "") vc.push(x);
               });
-              const cel = document.querySelector(`[data-total-equipe-dia="b1-r${rIdx}-c${c}"]`);
-              if (cel) cel.textContent = fmtIntCell(contarQuarteiroesLinha(vc));
+              setTxt(idx.eqDia[`b1-r${rIdx}-c${c}`], fmtIntCell(contarQuarteiroesLinha(vc)));
             }
             const vd = [];
             ativos.forEach(a => {
@@ -14259,8 +14435,7 @@
                 if (x !== undefined && x !== null && String(x).trim() !== "") vd.push(x);
               }
             });
-            const celL = document.querySelector(`[data-total-equipe-linha="b1-r${rIdx}"]`);
-            if (celL) celL.textContent = fmtIntCell(contarQuarteiroesLinha(vd));
+            setTxt(idx.eqLinha[`b1-r${rIdx}`], fmtIntCell(contarQuarteiroesLinha(vd)));
             return;
           }
           if (l.tipo === "concluido") {
@@ -14275,49 +14450,110 @@
                 if (isColPE) return;
                 totColEquipe += extrairQuarteiroesConcluidosColuna(vA[`b1-r0-c${c}`], vA[`b1-r1-c${c}`]).length;
               });
-              const cel = document.querySelector(`[data-total-equipe-dia="b1-r${rIdx}-c${c}"]`);
-              if (cel) cel.textContent = fmtIntCell(totColEquipe);
+              setTxt(idx.eqDia[`b1-r${rIdx}-c${c}`], fmtIntCell(totColEquipe));
               totalEquipeLinha += totColEquipe;
             }
-            const celL = document.querySelector(`[data-total-equipe-linha="b1-r${rIdx}"]`);
-            if (celL) celL.textContent = fmtIntCell(totalEquipeLinha);
+            setTxt(idx.eqLinha[`b1-r${rIdx}`], fmtIntCell(totalEquipeLinha));
             return;
           }
-          for (let c = 1; c <= 7; c++) { let s = 0; ativos.forEach(a => { const x = valoresDoDia(a)[`b1-r${rIdx}-c${c}`]; if (x === undefined || x === "") return; if (!isNaN(Number(x))) s += Number(x); }); const cel = document.querySelector(`[data-total-equipe-dia="b1-r${rIdx}-c${c}"]`); if (cel) cel.textContent = fmtIntCell(s); }
-          let tl = 0; for (let c = 1; c <= 7; c++) tl += num(document.querySelector(`[data-total-equipe-dia="b1-r${rIdx}-c${c}"]`)?.textContent); const celL = document.querySelector(`[data-total-equipe-linha="b1-r${rIdx}"]`); if (celL) celL.textContent = fmtIntCell(tl);
+          let tl = 0;
+          for (let c = 1; c <= 7; c++) {
+            let s = 0;
+            ativos.forEach(a => { const x = valoresDoDia(a)[`b1-r${rIdx}-c${c}`]; if (x === undefined || x === "") return; if (!isNaN(Number(x))) s += Number(x); });
+            tl += s;
+            setTxt(idx.eqDia[`b1-r${rIdx}-c${c}`], fmtIntCell(s));
+          }
+          setTxt(idx.eqLinha[`b1-r${rIdx}`], fmtIntCell(tl));
         });
-        for (let c = 1; c <= 7; c++) { let s = 0; ativos.forEach(a => { LINHAS_BLOCO_1.forEach((l, rIdx) => { if (l.somaNoTotal) s += num(valoresDoDia(a)[`b1-r${rIdx}-c${c}`]); }); }); const cel = document.querySelector(`[data-total-equipe-dia-final="c${c}"]`); if (cel) cel.textContent = fmtIntCell(s); }
-        let g = 0; for (let c = 1; c <= 7; c++) g += num(document.querySelector(`[data-total-equipe-dia-final="c${c}"]`)?.textContent); const cG = document.querySelector(`[data-total-equipe-geral="1"]`); if (cG) cG.textContent = fmtIntCell(g);
-        [{ id: "b2", l: LINHAS_BLOCO_2 }, { id: "bFocados", l: LINHAS_BLOCO_FOCADOS }, { id: "bTratados", l: LINHAS_BLOCO_TRATADOS }, { id: "b4", l: LINHAS_BLOCO_4 }].forEach(b => { b.l.forEach((_, rIdx) => { for (let c = 1; c <= 7; c++) { let s = 0; ativos.forEach(a => { s += num(valoresDoDia(a)[`${b.id}-r${rIdx}-c${c}`]); }); const cel = document.querySelector(`[data-total-equipe-dia-bloco="${b.id}-r${rIdx}-c${c}"]`); if (cel) cel.textContent = fmtIntCell(s); } let tl = 0; for (let c = 1; c <= 7; c++) tl += num(document.querySelector(`[data-total-equipe-dia-bloco="${b.id}-r${rIdx}-c${c}"]`)?.textContent); const celL = document.querySelector(`[data-total-equipe-linha-bloco="${b.id}-r${rIdx}"]`); if (celL) { const sub = celL.querySelector(".badge-tipo-resumo"); if (celL.firstChild && celL.firstChild.nodeType === 3) celL.firstChild.nodeValue = fmtIntCell(tl); else celL.textContent = fmtIntCell(tl); if (sub && !celL.contains(sub)) celL.appendChild(sub); } }); });
-        atualizarBadgesTiposEquipe(ativos);
-        let tie = 0; for (let c = 1; c <= 7; c++) { let s = 0; ativos.forEach(a => { s += calcularInformadoColuna(valoresDoDia(a), c); }); tie += s; const cel = document.querySelector(`[data-informado-equipe-dia="c${c}"]`); if (cel) cel.textContent = fmtIntCell(s); } const ciT = document.querySelector(`[data-informado-equipe-total="1"]`); if (ciT) ciT.textContent = fmtIntCell(tie);
+        let g = 0;
+        for (let c = 1; c <= 7; c++) {
+          let s = 0;
+          ativos.forEach(a => { LINHAS_BLOCO_1.forEach((l, rIdx) => { if (l.somaNoTotal) s += num(valoresDoDia(a)[`b1-r${rIdx}-c${c}`]); }); });
+          g += s;
+          setTxt(idx.eqDiaFinal[`c${c}`], fmtIntCell(s));
+        }
+        setTxt(idx.eqGeral, fmtIntCell(g));
+        [{ id: "b2", l: LINHAS_BLOCO_2 }, { id: "bFocados", l: LINHAS_BLOCO_FOCADOS }, { id: "bTratados", l: LINHAS_BLOCO_TRATADOS }, { id: "b4", l: LINHAS_BLOCO_4 }].forEach(b => {
+          b.l.forEach((_, rIdx) => {
+            let tl = 0;
+            for (let c = 1; c <= 7; c++) {
+              let s = 0;
+              ativos.forEach(a => { s += num(valoresDoDia(a)[`${b.id}-r${rIdx}-c${c}`]); });
+              tl += s;
+              setTxt(idx.eqDiaBloco[`${b.id}-r${rIdx}-c${c}`], fmtIntCell(s));
+            }
+            const celL = idx.eqLinhaBloco[`${b.id}-r${rIdx}`];
+            if (celL) {
+              const txtL = fmtIntCell(tl);
+              const sub = celL.querySelector(".badge-tipo-resumo");
+              if (celL.firstChild && celL.firstChild.nodeType === 3) {
+                if (celL.firstChild.nodeValue !== txtL) celL.firstChild.nodeValue = txtL;
+              } else if (celL.textContent !== txtL) {
+                celL.textContent = txtL;
+              }
+              if (sub && !celL.contains(sub)) celL.appendChild(sub);
+            }
+          });
+        });
+        atualizarBadgesTiposEquipe(ativos, idx.eqDiaBloco, idx.eqLinhaBloco);
+        let tie = 0;
+        for (let c = 1; c <= 7; c++) {
+          let s = 0;
+          ativos.forEach(a => { s += calcularInformadoColuna(valoresDoDia(a), c); });
+          tie += s;
+          setTxt(idx.infEqDia[`c${c}`], fmtIntCell(s));
+        }
+        setTxt(idx.infEqTot, fmtIntCell(tie));
+        let sumEqDepTot = 0;
+        const sumEqDepCol = new Array(COLUNAS_DEPOSITOS.length).fill(0);
         TIPOS_DEPOSITOS.forEach((_, rIdx) => {
           let sE = 0, sN = 0, sT = 0;
-          ativos.forEach(a => { const v = valoresDoDia(a); const e = obterValorDepositoAgente(v, rIdx, COL_ENCONTRADO), ni = obterValorDepositoAgente(v, rIdx, COL_NAO_INSP); sE += e; sN += ni; sT += obterValorDepositoAgente(v, rIdx, COL_TOTAL_DEP); });
-          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) { if (c === COL_INSP) continue; let s = 0; ativos.forEach(a => { s += obterValorDepositoAgente(valoresDoDia(a), rIdx, c); }); const cel = document.querySelector(`[data-total-equipe-deposito="b5-r${rIdx}-c${c}"]`); if (cel) { if (c === COL_GRAMAS) cel.textContent = fmtDecCell(s); else cel.textContent = fmtIntCell(s); } }
-          const celI = document.querySelector(`[data-inspecionado-equipe="b5-r${rIdx}"]`); if (celI) celI.textContent = fmtIntCell(sE - sN);
-          const celT = document.querySelector(`[data-total-equipe-deposito-tipo="b5-r${rIdx}"]`); if (celT) celT.textContent = fmtIntCell(sT);
+          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
+            if (c === COL_INSP) continue;
+            let s = 0;
+            ativos.forEach(a => { s += obterValorDepositoAgente(valoresDoDia(a), rIdx, c); });
+            if (c === COL_ENCONTRADO) sE = s;
+            else if (c === COL_NAO_INSP) sN = s;
+            else if (c === COL_TOTAL_DEP) sT = s;
+            sumEqDepCol[c] += s;
+            setTxt(idx.eqDep[`b5-r${rIdx}-c${c}`], c === COL_GRAMAS ? fmtDecCell(s) : fmtIntCell(s));
+          }
+          sumEqDepTot += sT;
+          setTxt(idx.inspEq[`b5-r${rIdx}`], fmtIntCell(sE - sN));
+          setTxt(idx.eqDepTipo[`b5-r${rIdx}`], fmtIntCell(sT));
         });
+        sumEqDepCol[COL_TOTAL_DEP] = sumEqDepTot;
         for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
           if (c === COL_INSP) continue;
-          let s = 0;
-          if (c === COL_TOTAL_DEP) { TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += num(document.querySelector(`[data-total-equipe-deposito-tipo="b5-r${rIdx}"]`)?.textContent); }); }
-          else { ativos.forEach(a => { const vA = valoresDoDia(a); TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += obterValorDepositoAgente(vA, rIdx, c); }); }); }
-          const cel = document.querySelector(`[data-total-equipe-deposito-final="b5-c${c}"]`); if (cel) { if (c === COL_GRAMAS) cel.textContent = fmtDecCell(s); else cel.textContent = fmtIntCell(s); }
+          const s = sumEqDepCol[c];
+          setTxt(idx.eqDepFinal[`b5-c${c}`], c === COL_GRAMAS ? fmtDecCell(s) : fmtIntCell(s));
         }
-        const tEe = num(document.querySelector(`[data-total-equipe-deposito-final="b5-c${COL_ENCONTRADO}"]`)?.textContent), tNe = num(document.querySelector(`[data-total-equipe-deposito-final="b5-c${COL_NAO_INSP}"]`)?.textContent); const ciTe = document.querySelector(`[data-inspecionado-equipe-total="1"]`); if (ciTe) ciTe.textContent = fmtIntCell(tEe - tNe);
-        const sdDia = calcularSomasDia(estado.diaAtivo);
-        const totSupDir = sdDia ? sdDia.SUPERVISAO_DIRETA : 0;
-        const totSupInd = sdDia ? sdDia.SUPERVISAO_INDIRETA : 0;
-        const totSupGeral = sdDia ? sdDia.SUPERVISAO_REAL : 0;
-        document.querySelectorAll("[data-total-equipe-sup-direta]").forEach(el => el.textContent = fmtIntCell(totSupDir));
-        document.querySelectorAll("[data-total-equipe-sup-indireta]").forEach(el => el.textContent = fmtIntCell(totSupInd));
-        document.querySelectorAll("[data-total-equipe-sup-total]").forEach(el => el.textContent = fmtIntCell(totSupGeral));
-        document.querySelectorAll("[data-total-equipe-sup-direta-cab]").forEach(el => el.textContent = fmtIntCell(totSupDir));
-        document.querySelectorAll("[data-total-equipe-sup-indireta-cab]").forEach(el => el.textContent = fmtIntCell(totSupInd));
-        document.querySelectorAll("[data-total-equipe-sup-total-cab]").forEach(el => el.textContent = fmtIntCell(totSupGeral));
-        atualizarObservacaoSupervisaoSemana();
-        renderizarCabecalhoResumo();
+        setTxt(idx.inspEqTot, fmtIntCell(sumEqDepCol[COL_ENCONTRADO] - sumEqDepCol[COL_NAO_INSP]));
+        let totSupDir = 0, totSupInd = 0, totSupGeral = 0;
+        ativos.forEach(ag => {
+          const vA = ag.valores || {};
+          const supResp = String(vA["supSimNao"] || "").trim().toLowerCase();
+          if (supResp === "sim") {
+            const dir = num(vA["supDireta"]), ind = num(vA["supIndireta"]);
+            totSupDir += dir; totSupInd += ind; totSupGeral += (dir + ind);
+          } else if (!supResp && num(vA["supTotal"]) > 0) {
+            const dir = num(vA["supDireta"]), ind = num(vA["supIndireta"]);
+            totSupDir += dir; totSupInd += ind; totSupGeral += (dir + ind > 0 ? dir + ind : num(vA["supTotal"]));
+          }
+        });
+        const txtDir = fmtIntCell(totSupDir), txtInd = fmtIntCell(totSupInd), txtGer = fmtIntCell(totSupGeral);
+        idx.supDir.forEach(el => setTxt(el, txtDir));
+        idx.supInd.forEach(el => setTxt(el, txtInd));
+        idx.supTot.forEach(el => setTxt(el, txtGer));
+        idx.supDirCab.forEach(el => setTxt(el, txtDir));
+        idx.supIndCab.forEach(el => setTxt(el, txtInd));
+        idx.supTotCab.forEach(el => setTxt(el, txtGer));
+        if (opcoes?.modoDigitacao) {
+          agendarAtualizacaoPesadaLancamentos();
+        } else {
+          atualizarObservacaoSupervisaoSemana();
+          if (abaEstaAtiva("resumo")) renderizarCabecalhoResumo();
+        }
         if (_popoverTipoCtx) {
           if (!_popoverTipoCtx.td || !document.body.contains(_popoverTipoCtx.td)) {
             fecharPopoverTipoImovel(false);
@@ -14325,9 +14561,9 @@
             atualizarConteudoPopoverTipoImovel();
           }
         }
-        try { if (estado.atividadeAtiva === "liraa") renderizarIndicesLiraa(); } catch(e) {}
-        try { if (estado.atividadeAtiva === "ciclo") renderizarIndicesCiclo(); } catch(e) {}
-        try { if (document.getElementById("aba-quarteiroes-designados")?.classList.contains("ativo")) renderizarQuarteiroesDesignados(); } catch(e) {}
+        try { if (estado.atividadeAtiva === "liraa" && abaEstaAtiva("indices-liraa")) renderizarIndicesLiraa(); } catch(e) {}
+        try { if (estado.atividadeAtiva === "ciclo" && abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch(e) {}
+        try { if (abaEstaAtiva("quarteiroes-designados")) renderizarQuarteiroesDesignados(); } catch(e) {}
       }
       function calcularSomasDia(diaKey, sk = null, repoA = null) {
         const repo = repoA || repoAtivo(); const s = sk ? repo[sk] : semana();
@@ -18841,7 +19077,10 @@
           });
           const flushPendenteAoSairPrincipal = () => {
             if (!estado || estaModoLeitura()) return;
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+            try {
+              const teveFlush = typeof flushSalvarPendente === "function" ? flushSalvarPendente({ semNuvem: true }) : false;
+              if (!teveFlush) localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+            } catch(e) {}
             const pend = seEngine()?.listPendingSyncOps?.("principal")?.length || 0;
             if (pend > 0 && navigator.onLine !== false && firebaseConectado && !_v2ApplyingRemote) {
               clearTimeout(timeoutSalvarNuvem);
@@ -18887,6 +19126,8 @@
               : "@media print { @page { size: A4 portrait; margin: 6mm; } }";
           }
           window.addEventListener("beforeprint", () => {
+            if (typeof flushSalvarPendente === "function") flushSalvarPendente({ semNuvem: true });
+            if (typeof flushAtualizacaoPesadaLancamentos === "function") flushAtualizacaoPesadaLancamentos(true);
             atualizarOrientacaoImpressaoIndex();
             try {
               const sec = document.querySelector(".conteudo-aba.ativo");
@@ -18908,6 +19149,7 @@
             } catch(e) {}
           });
           function alternarAba(id) {
+            if (typeof flushSalvarPendente === "function") flushSalvarPendente();
             if (!MAPA[id]) id = "dashboard";
             const atAtual = (estado && estado.atividadeAtiva) || "ciclo";
             const btnCheck = document.querySelector(`.btn-aba-nav[data-aba="${id}"]`);
@@ -19061,9 +19303,8 @@
                 d._fieldTs.programados = agora;
                 d._ts = agora;
                 atualizarEstadoCampoProg();
-                salvar("semana");
-                renderizarResumo();
-                renderizarCiclo();
+                atualizarTotais({ modoDigitacao: true });
+                salvar("semana", { adiar: true });
               }
             });
             ePD.addEventListener("blur", () => {
@@ -19082,106 +19323,119 @@
                 d._fieldTs.programados = agora;
                 d._ts = agora;
                 atualizarEstadoCampoProg();
+                atualizarTotais();
                 salvar("semana");
               }
             });
           }
           const bAD = document.getElementById("btnAutoPreencherSemana"); if (bAD) bAD.addEventListener("click", autoPreencherDatasSemana);
           const bAA = document.getElementById("btnAdicionarAgente"); if (bAA) bAA.addEventListener("click", adicionarAgente);
-          document.querySelectorAll("[data-cab]").forEach(inp => inp.addEventListener("input", () => {
-            const agora = agoraSyncMs();
-            const k = inp.dataset.cab;
-            const s = semana();
-            const ehLiraa = estado?.atividadeAtiva === "liraa";
-            if (s?.cabecalho) {
-              s.cabecalho[k] = inp.value;
-              if (!ehLiraa && k === "mes") s._cabMesManual = String(inp.value || "").trim() !== "";
-              if (k === "agentesEquipe") s._cabAgentesManual = String(inp.value || "").trim() !== "";
-              if (!s._cabTs) s._cabTs = {}; s._cabTs[k] = agora; s._ts = agora;
-            }
-            const tocouEquipe = !ehLiraa && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
-            if (tocouEquipe) {
-              estado.configEquipe[k] = inp.value;
-              if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
-              estado.configEquipe._fieldTs[k] = agora;
-              estado.configEquipe._ts = agora;
-              if (k === "bairro" || k === "estrato") {
-                const estAt = estratoAtivo("ciclo");
-                estAt[k] = inp.value;
-                if (!estAt._fieldTs) estAt._fieldTs = {};
-                estAt._fieldTs[k] = agora;
-                estAt._ts = agora;
-                renderizarConfigEstrato();
+          document.querySelectorAll("[data-cab]").forEach(inp => {
+            inp.addEventListener("input", () => {
+              const agora = agoraSyncMs();
+              const k = inp.dataset.cab;
+              const s = semana();
+              const ehLiraa = estado?.atividadeAtiva === "liraa";
+              if (s?.cabecalho) {
+                s.cabecalho[k] = inp.value;
+                if (!ehLiraa && k === "mes") s._cabMesManual = String(inp.value || "").trim() !== "";
+                if (k === "agentesEquipe") s._cabAgentesManual = String(inp.value || "").trim() !== "";
+                if (!s._cabTs) s._cabTs = {}; s._cabTs[k] = agora; s._ts = agora;
               }
-            }
-            salvar(tocouEquipe ? "tudo" : "semana");
-            renderizarConfigEquipe();
-          }));
-          document.querySelectorAll("[data-rodape]").forEach(inp => inp.addEventListener("input", () => {
-            const agora = agoraSyncMs();
-            const k = inp.dataset.rodape;
-            const s = semana();
-            if (s?.rodape) { s.rodape[k] = inp.value; if (!s._rodTs) s._rodTs = {}; s._rodTs[k] = agora; s._ts = agora; }
-            const tocouEquipe = estado.configEquipe && k === "responsavel" && String(inp.value || "").trim() !== "";
-            if (tocouEquipe) {
-              estado.configEquipe.responsavel = inp.value;
-              if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
-              estado.configEquipe._fieldTs.responsavel = agora;
-              estado.configEquipe._ts = agora;
-            }
-            salvar(tocouEquipe ? "tudo" : "semana");
-            renderizarConfigEquipe();
-          }));
+              const tocouEquipe = !ehLiraa && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
+              if (tocouEquipe) {
+                estado.configEquipe[k] = inp.value;
+                if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
+                estado.configEquipe._fieldTs[k] = agora;
+                estado.configEquipe._ts = agora;
+                if (k === "bairro" || k === "estrato") {
+                  const estAt = estratoAtivo("ciclo");
+                  estAt[k] = inp.value;
+                  if (!estAt._fieldTs) estAt._fieldTs = {};
+                  estAt._fieldTs[k] = agora;
+                  estAt._ts = agora;
+                  if (abaEstaAtiva("config-estrato")) renderizarConfigEstrato();
+                }
+              }
+              salvar(tocouEquipe ? "tudo" : "semana", { adiar: true });
+              if (abaEstaAtiva("config-equipe")) renderizarConfigEquipe();
+            });
+            inp.addEventListener("blur", () => { flushSalvarPendente(); });
+          });
+          document.querySelectorAll("[data-rodape]").forEach(inp => {
+            inp.addEventListener("input", () => {
+              const agora = agoraSyncMs();
+              const k = inp.dataset.rodape;
+              const s = semana();
+              if (s?.rodape) { s.rodape[k] = inp.value; if (!s._rodTs) s._rodTs = {}; s._rodTs[k] = agora; s._ts = agora; }
+              const tocouEquipe = estado.configEquipe && k === "responsavel" && String(inp.value || "").trim() !== "";
+              if (tocouEquipe) {
+                estado.configEquipe.responsavel = inp.value;
+                if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
+                estado.configEquipe._fieldTs.responsavel = agora;
+                estado.configEquipe._ts = agora;
+              }
+              salvar(tocouEquipe ? "tudo" : "semana", { adiar: true });
+              if (abaEstaAtiva("config-equipe")) renderizarConfigEquipe();
+            });
+            inp.addEventListener("blur", () => { flushSalvarPendente(); });
+          });
           const txtObsEl = document.getElementById("rodapeObservacao");
           if (txtObsEl) {
             txtObsEl.addEventListener("blur", () => {
               atualizarObservacaoSupervisaoSemana();
             });
           }
-          document.querySelectorAll("[data-ciclocab]").forEach(inp => inp.addEventListener("input", () => {
-            const agora = agoraSyncMs();
-            const k = inp.dataset.ciclocab;
-            const ehLiraa = estado?.atividadeAtiva === "liraa";
-            const cons = objConsolidadoAtivo();
-            cons.cabecalho[k] = inp.value;
-            if (k === "agentesEquipe") cons._cabAgentesManual = String(inp.value || "").trim() !== "";
-            cons._ts = agora;
-            const tocouEquipe = !ehLiraa && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
-            if (tocouEquipe) {
-              estado.configEquipe[k] = inp.value;
-              if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
-              estado.configEquipe._fieldTs[k] = agora;
-              estado.configEquipe._ts = agora;
-              if (k === "bairro" || k === "estrato") {
-                const estAt = estratoAtivo("ciclo");
-                estAt[k] = inp.value;
-                if (!estAt._fieldTs) estAt._fieldTs = {};
-                estAt._fieldTs[k] = agora;
-                estAt._ts = agora;
-                renderizarConfigEstrato();
+          document.querySelectorAll("[data-ciclocab]").forEach(inp => {
+            inp.addEventListener("input", () => {
+              const agora = agoraSyncMs();
+              const k = inp.dataset.ciclocab;
+              const ehLiraa = estado?.atividadeAtiva === "liraa";
+              const cons = objConsolidadoAtivo();
+              cons.cabecalho[k] = inp.value;
+              if (k === "agentesEquipe") cons._cabAgentesManual = String(inp.value || "").trim() !== "";
+              cons._ts = agora;
+              const tocouEquipe = !ehLiraa && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
+              if (tocouEquipe) {
+                estado.configEquipe[k] = inp.value;
+                if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
+                estado.configEquipe._fieldTs[k] = agora;
+                estado.configEquipe._ts = agora;
+                if (k === "bairro" || k === "estrato") {
+                  const estAt = estratoAtivo("ciclo");
+                  estAt[k] = inp.value;
+                  if (!estAt._fieldTs) estAt._fieldTs = {};
+                  estAt._fieldTs[k] = agora;
+                  estAt._ts = agora;
+                  if (abaEstaAtiva("config-estrato")) renderizarConfigEstrato();
+                }
               }
-            }
-            const consKey = ehLiraa ? "cicloLiraa" : "ciclo";
-            salvar("config_geral", { dirtyKeys: tocouEquipe ? [consKey, "configEquipe", "configEstrato"] : [consKey] });
-            renderizarConfigEquipe();
-          }));
-          document.querySelectorAll("[data-ciclorodape]").forEach(inp => inp.addEventListener("input", () => {
-            const agora = agoraSyncMs();
-            const k = inp.dataset.ciclorodape;
-            const cons = objConsolidadoAtivo();
-            cons.rodape[k] = inp.value;
-            cons._ts = agora;
-            const tocouEquipe = estado.configEquipe && k === "responsavel" && String(inp.value || "").trim() !== "";
-            if (tocouEquipe) {
-              estado.configEquipe.responsavel = inp.value;
-              if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
-              estado.configEquipe._fieldTs.responsavel = agora;
-              estado.configEquipe._ts = agora;
-            }
-            const consKey = (estado?.atividadeAtiva === "liraa") ? "cicloLiraa" : "ciclo";
-            salvar("config_geral", { dirtyKeys: tocouEquipe ? [consKey, "configEquipe"] : [consKey] });
-            renderizarConfigEquipe();
-          }));
+              const consKey = ehLiraa ? "cicloLiraa" : "ciclo";
+              salvar("config_geral", { dirtyKeys: tocouEquipe ? [consKey, "configEquipe", "configEstrato"] : [consKey], adiar: true });
+              if (abaEstaAtiva("config-equipe")) renderizarConfigEquipe();
+            });
+            inp.addEventListener("blur", () => { flushSalvarPendente(); });
+          });
+          document.querySelectorAll("[data-ciclorodape]").forEach(inp => {
+            inp.addEventListener("input", () => {
+              const agora = agoraSyncMs();
+              const k = inp.dataset.ciclorodape;
+              const cons = objConsolidadoAtivo();
+              cons.rodape[k] = inp.value;
+              cons._ts = agora;
+              const tocouEquipe = estado.configEquipe && k === "responsavel" && String(inp.value || "").trim() !== "";
+              if (tocouEquipe) {
+                estado.configEquipe.responsavel = inp.value;
+                if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
+                estado.configEquipe._fieldTs.responsavel = agora;
+                estado.configEquipe._ts = agora;
+              }
+              const consKey = (estado?.atividadeAtiva === "liraa") ? "cicloLiraa" : "ciclo";
+              salvar("config_geral", { dirtyKeys: tocouEquipe ? [consKey, "configEquipe"] : [consKey], adiar: true });
+              if (abaEstaAtiva("config-equipe")) renderizarConfigEquipe();
+            });
+            inp.addEventListener("blur", () => { flushSalvarPendente(); });
+          });
           configurarListenersConfigEquipe(); configurarListenersConfigEstrato(); configurarListenersResumoReconhecimento(); configurarListenersRelatorioCampo(); instalarNavegacaoSetas(); configurarDashboard();
           document.querySelectorAll(".font-assinatura-select").forEach(sel => sel.addEventListener("change", () => aplicarFonteAssinatura(sel)));
           sincronizarFontesAssinatura();
