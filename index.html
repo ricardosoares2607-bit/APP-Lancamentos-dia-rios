@@ -550,7 +550,39 @@
       .popover-tipo-btn-acao { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 5px; padding: 3px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
       .popover-tipo-btn-acao.confirmar { background: #166534; border-color: #14532d; color: #fff; }
       .separador-bloco { height: 4px; border-bottom: 1.5px dashed #cbd5e1; margin: 5px 0; }
-      .titulo-depositos { background: #dcfce7 !important; color: #14532d !important; font-weight: 700; text-align: center; padding: 3px; }
+      .titulo-depositos { background: #dcfce7 !important; color: #14532d !important; font-weight: 700; text-align: center; padding: 3px 6px; }
+      .dep-modo-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: 0.64rem; font-weight: 800; background: rgba(255,255,255,0.82); color: #1e293b; border: 1px solid rgba(15,23,42,0.14); vertical-align: middle; }
+      .dep-abas-row th { background: #f8fafc !important; padding: 4px 6px !important; border-bottom: 1.5px solid #cbd5e1 !important; text-align: left !important; font-weight: 600 !important; }
+      .dep-abas-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+      .dep-abas-lbl { font-size: 0.67rem; font-weight: 800; color: #475569; margin-right: 2px; text-transform: uppercase; letter-spacing: 0.2px; }
+      .dep-aba-btn { position: relative; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 6px; padding: 2px 7px; font-size: 0.7rem; font-weight: 800; cursor: pointer; line-height: 1.35; display: inline-flex; align-items: center; gap: 4px; transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.08s; touch-action: manipulation; }
+      .dep-aba-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+      .dep-aba-btn.com-dados { border-color: #86efac; background: #f0fdf4; color: #166534; }
+      .dep-aba-dot { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; display: inline-block; flex-shrink: 0; }
+      .dep-aba-btn.ativo { background: #15803d; border-color: #14532d; color: #ffffff; box-shadow: 0 1px 3px rgba(20,83,45,0.22); }
+      .dep-aba-btn.ativo .dep-aba-dot { background: #fde047; }
+      .coluna-agente.tema-1 .dep-aba-btn.ativo { background: #b45309; border-color: #92400e; color: #ffffff; }
+      .coluna-agente.tema-2 .dep-aba-btn.ativo { background: #0369a1; border-color: #075985; color: #ffffff; }
+      .coluna-agente.tema-3 .dep-aba-btn.ativo { background: #b91c1c; border-color: #991b1b; color: #ffffff; }
+      .coluna-agente.tema-4 .dep-aba-btn.ativo { background: #334155; border-color: #1e293b; color: #ffffff; }
+      .dep-aba-btn.dep-aba-consolidado { margin-left: auto; background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+      .dep-aba-btn.dep-aba-consolidado:hover { background: #dbeafe; }
+      .dep-aba-btn.dep-aba-consolidado.ativo { background: #1d4ed8 !important; border-color: #1e3a8a !important; color: #ffffff !important; }
+      .dep-aba-qtd-forms { font-size: 0.62rem; font-weight: 800; padding: 0 4px; border-radius: 999px; background: rgba(30,64,175,0.12); color: inherit; }
+      .dep-aba-btn.dep-aba-consolidado.ativo .dep-aba-qtd-forms { background: rgba(255,255,255,0.24); color: #ffffff; }
+      .celula-dep-consolidada { background: #eff6ff !important; font-weight: 700; color: #1e3a8a; font-size: 0.72rem; cursor: default; }
+      .celula-dep-consolidada.col-total { background: #fef3c7 !important; color: #92400e; }
+      .dep-resumo-consolidado-bar { margin-top: 4px; padding: 5px 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.68rem; color: #334155; }
+      .dep-resumo-consolidado-texto { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; flex: 1; min-width: 220px; }
+      .dep-resumo-chip { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 1px 5px; font-weight: 700; color: #1e293b; white-space: nowrap; }
+      .dep-resumo-chip.destaque { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
+      .dep-btn-ver-consolidado { border: 1px solid #93c5fd; background: #eff6ff; color: #1d4ed8; border-radius: 5px; padding: 2px 8px; font-size: 0.68rem; font-weight: 800; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+      .dep-btn-ver-consolidado:hover { background: #dbeafe; }
+      .dep-legado-banner { margin-bottom: 5px; padding: 7px 9px; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 6px; font-size: 0.72rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
+      .dep-legado-acoes { display: flex; flex-wrap: wrap; gap: 5px; }
+      .dep-legado-btn { border: 1px solid #d97706; background: #ffffff; color: #92400e; border-radius: 5px; padding: 3px 8px; font-size: 0.69rem; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+      .dep-legado-btn.primario { background: #15803d; border-color: #14532d; color: #ffffff; }
+      .dep-legado-btn.neutro { border-color: #94a3b8; color: #334155; }
       .titulo-producao { background: #dcfce7 !important; color: #14532d !important; font-weight: 700; text-align: center; padding: 3px; font-size: 0.74rem; }
       .banner-confirmacao { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
       .banner-confirmacao-conteudo { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; }
@@ -8580,6 +8612,7 @@
         delete estado._semanasTombstones[docId];
         const antes = col[sk] ? JSON.stringify(col[sk]) : "";
         col[sk] = merged;
+        if (typeof reconciliarDepositosSemana === "function") reconciliarDepositosSemana(col[sk], { carimbarTs: false });
         return JSON.stringify(col[sk]) !== antes;
       }
       function normalizarEstruturaEstadoSemUI() {
@@ -8595,6 +8628,9 @@
         if (!estado.quarteiroesConcluidos || typeof estado.quarteiroesConcluidos !== "object") estado.quarteiroesConcluidos = {};
         if (!estado.resumoReconhecimento || typeof estado.resumoReconhecimento !== "object") estado.resumoReconhecimento = obterResumoReconhecimentoPadrao();
         else estado.resumoReconhecimento = normalizarDadosReconhecimento(estado.resumoReconhecimento);
+        if (typeof reconciliarDepositosTodosDiasEstado === "function") {
+          reconciliarDepositosTodosDiasEstado(estado, { carimbarTs: false });
+        }
         if (typeof sincronizarEspelhoResumoComAndamentoLocal === "function") {
           sincronizarEspelhoResumoComAndamentoLocal({ forcar: false, renderizar: false });
         }
@@ -10855,9 +10891,9 @@
               agg.porAgente[key].total += prod;
               if (prod > 0) {
                 agg.porAgente[key].dias += 1;
-                TIPOS_DEPOSITOS.forEach((_, i) => { agg.porAgente[key].depositos += num(ag.valores?.[`b5-r${i}-c${COL_TRATADOS}`]); });
+                TIPOS_DEPOSITOS.forEach((_, i) => { agg.porAgente[key].depositos += obterValorDepositoAgente(ag.valores, i, COL_TRATADOS); });
               } else if (peAg === 0) {
-                TIPOS_DEPOSITOS.forEach((_, i) => { agg.porAgente[key].depositos += num(ag.valores?.[`b5-r${i}-c${COL_TRATADOS}`]); });
+                TIPOS_DEPOSITOS.forEach((_, i) => { agg.porAgente[key].depositos += obterValorDepositoAgente(ag.valores, i, COL_TRATADOS); });
               }
             });
           });
@@ -11540,6 +11576,125 @@
         const b = document.getElementById("btnDashAtualizar"); if (b) b.addEventListener("click", renderizarDashboard);
         ["dashAno", "dashCiclo", "dashSemanaRef"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("change", renderizarDashboard); });
       }
+      const COLUNAS_DEPOSITOS_EDITAVEIS = [COL_ENCONTRADO, COL_NAO_INSP, COL_FOCADOS, COL_TRATADOS, COL_LITROS, COL_GRAMAS, COL_TOTAL_DEP];
+      function chaveDepositoForm(f, rIdx, c) {
+        return `b5f${Number(f)}-r${Number(rIdx)}-c${Number(c)}`;
+      }
+      function agenteUsaDepositosPorFormulario(v) {
+        if (!v || typeof v !== "object") return false;
+        if (String(v["b5-modo-form"] || "") === "1") return true;
+        for (let f = 1; f <= 7; f++) {
+          for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
+            for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
+              const val = v[chaveDepositoForm(f, r, c)];
+              if (val !== undefined && val !== null && String(val).trim() !== "") return true;
+            }
+          }
+        }
+        return false;
+      }
+      function agenteTemDepositoLegadoConsolidado(v) {
+        if (!v || typeof v !== "object") return false;
+        if (agenteUsaDepositosPorFormulario(v)) return false;
+        for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
+          for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
+            if (num(v[`b5-r${r}-c${c}`]) > 0) return true;
+          }
+        }
+        return false;
+      }
+      function formTemDepositoPreenchido(v, f) {
+        if (!v || typeof v !== "object") return false;
+        for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
+          for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
+            if (num(v[chaveDepositoForm(f, r, c)]) > 0) return true;
+          }
+        }
+        return false;
+      }
+      function listarFormulariosComDeposito(v) {
+        const lista = [];
+        for (let f = 1; f <= 7; f++) {
+          if (formTemDepositoPreenchido(v, f)) lista.push(f);
+        }
+        return lista;
+      }
+      function obterSomaDepositoForms(v, rIdx, c) {
+        if (!v || typeof v !== "object") return 0;
+        let soma = 0;
+        for (let f = 1; f <= 7; f++) {
+          soma += num(v[chaveDepositoForm(f, rIdx, c)]);
+        }
+        return c === COL_GRAMAS ? Math.round(soma * 100) / 100 : Math.round(soma);
+      }
+      function obterDetalhamentoDepositoForms(v, rIdx, c) {
+        if (!v || typeof v !== "object") return [];
+        const partes = [];
+        for (let f = 1; f <= 7; f++) {
+          const val = num(v[chaveDepositoForm(f, rIdx, c)]);
+          if (val > 0) partes.push({ f, val });
+        }
+        return partes;
+      }
+      function obterValorDepositoAgente(v, rIdx, c) {
+        if (!v || typeof v !== "object") return 0;
+        if (agenteUsaDepositosPorFormulario(v)) return obterSomaDepositoForms(v, rIdx, c);
+        return num(v[`b5-r${rIdx}-c${c}`]);
+      }
+      function recalcularDepositosConsolidadosAgente(ag, opcoes = {}) {
+        if (!ag || !ag.valores || typeof ag.valores !== "object") return false;
+        const v = ag.valores;
+        if (!agenteUsaDepositosPorFormulario(v)) return false;
+        const carimbarTs = opcoes.carimbarTs !== false;
+        if (!ag._valoresTs) ag._valoresTs = {};
+        const agora = carimbarTs ? agoraSyncMs() : 0;
+        let mudou = false;
+        if (String(v["b5-modo-form"] || "") !== "1") {
+          v["b5-modo-form"] = "1";
+          if (carimbarTs) ag._valoresTs["b5-modo-form"] = agora;
+          mudou = true;
+        }
+        for (let rIdx = 0; rIdx < TIPOS_DEPOSITOS.length; rIdx++) {
+          for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
+            let soma = 0;
+            let temAlgum = false;
+            for (let f = 1; f <= 7; f++) {
+              const raw = v[chaveDepositoForm(f, rIdx, c)];
+              if (raw !== undefined && raw !== null && String(raw).trim() !== "") temAlgum = true;
+              soma += num(raw);
+            }
+            const novoVal = c === COL_GRAMAS
+              ? (soma > 0 ? fmtDecCell(Math.round(soma * 100) / 100) : (temAlgum ? "0,0" : ""))
+              : (soma > 0 ? String(Math.round(soma)) : (temAlgum ? "0" : ""));
+            const ch = `b5-r${rIdx}-c${c}`;
+            if (String(v[ch] ?? "") !== novoVal) {
+              v[ch] = novoVal;
+              if (carimbarTs) ag._valoresTs[ch] = agora;
+              mudou = true;
+            }
+          }
+        }
+        if (mudou && carimbarTs) ag._ts = agora;
+        return mudou;
+      }
+      function reconciliarDepositosSemana(semObj, opcoes = { carimbarTs: false }) {
+        if (!semObj || typeof semObj !== "object") return;
+        obterTodosDiasSemanaOrdenados(semObj).forEach(({ dia }) => {
+          if (!dia || !Array.isArray(dia.agentes)) return;
+          dia.agentes.forEach(ag => {
+            if (ag && !ag._deleted) recalcularDepositosConsolidadosAgente(ag, opcoes);
+          });
+        });
+      }
+      function reconciliarDepositosTodosDiasEstado(est, opcoes = { carimbarTs: false }) {
+        if (!est || typeof est !== "object") return;
+        [est.semanas, est.semanasLiraa].forEach(col => {
+          if (!col || typeof col !== "object") return;
+          Object.values(col).forEach(semObj => {
+            if (semObj && !semObj._deleted) reconciliarDepositosSemana(semObj, opcoes);
+          });
+        });
+      }
       function obterTotalImoveisFocadosAgente(v, overrideCol = null, overrideVal = null) {
         if (!v || typeof v !== "object") return 0;
         let soma = 0;
@@ -11549,31 +11704,31 @@
         }
         return soma;
       }
-      function listarDependentesPreenchidosFocados(v) {
+      function listarDependentesPreenchidosFocados(v, formIdx = null) {
         const deps = [];
         if (!v) return deps;
         TIPOS_DEPOSITOS.forEach((tipo, rIdx) => {
-          const ch = `b5-r${rIdx}-c${COL_FOCADOS}`;
-          if (num(v[ch]) > 0) deps.push({ ch, rIdx, cI: COL_FOCADOS, tipo, coluna: "Focados", valor: fmtIntCell(v[ch]) });
+          const ch = formIdx ? chaveDepositoForm(formIdx, rIdx, COL_FOCADOS) : `b5-r${rIdx}-c${COL_FOCADOS}`;
+          if (num(v[ch]) > 0) deps.push({ ch, rIdx, cI: COL_FOCADOS, formIdx: formIdx || null, tipo, coluna: "Focados", valor: fmtIntCell(v[ch]) });
         });
         return deps;
       }
-      function listarDependentesPreenchidosTratados(v, rIdx) {
+      function listarDependentesPreenchidosTratados(v, rIdx, formIdx = null) {
         const deps = [];
         if (!v) return deps;
         const tipo = TIPOS_DEPOSITOS[rIdx] || "";
-        const chLit = `b5-r${rIdx}-c${COL_LITROS}`;
-        const chGram = `b5-r${rIdx}-c${COL_GRAMAS}`;
-        if (num(v[chLit]) > 0) deps.push({ ch: chLit, rIdx, cI: COL_LITROS, tipo, coluna: "Litros", valor: fmtIntCell(v[chLit]) });
-        if (num(v[chGram]) > 0) deps.push({ ch: chGram, rIdx, cI: COL_GRAMAS, tipo, coluna: "Gramas", valor: fmtDecCell(num(v[chGram])) });
+        const chLit = formIdx ? chaveDepositoForm(formIdx, rIdx, COL_LITROS) : `b5-r${rIdx}-c${COL_LITROS}`;
+        const chGram = formIdx ? chaveDepositoForm(formIdx, rIdx, COL_GRAMAS) : `b5-r${rIdx}-c${COL_GRAMAS}`;
+        if (num(v[chLit]) > 0) deps.push({ ch: chLit, rIdx, cI: COL_LITROS, formIdx: formIdx || null, tipo, coluna: "Litros", valor: fmtIntCell(v[chLit]) });
+        if (num(v[chGram]) > 0) deps.push({ ch: chGram, rIdx, cI: COL_GRAMAS, formIdx: formIdx || null, tipo, coluna: "Gramas", valor: fmtDecCell(num(v[chGram])) });
         return deps;
       }
-      function listarDependentesPreenchidosLitros(v, rIdx) {
+      function listarDependentesPreenchidosLitros(v, rIdx, formIdx = null) {
         const deps = [];
         if (!v) return deps;
         const tipo = TIPOS_DEPOSITOS[rIdx] || "";
-        const chGram = `b5-r${rIdx}-c${COL_GRAMAS}`;
-        if (num(v[chGram]) > 0) deps.push({ ch: chGram, rIdx, cI: COL_GRAMAS, tipo, coluna: "Gramas", valor: fmtDecCell(num(v[chGram])) });
+        const chGram = formIdx ? chaveDepositoForm(formIdx, rIdx, COL_GRAMAS) : `b5-r${rIdx}-c${COL_GRAMAS}`;
+        if (num(v[chGram]) > 0) deps.push({ ch: chGram, rIdx, cI: COL_GRAMAS, formIdx: formIdx || null, tipo, coluna: "Gramas", valor: fmtDecCell(num(v[chGram])) });
         return deps;
       }
       let _bloqDepModalCtx = null;
@@ -11657,31 +11812,46 @@
             i.title = "Preencha Quarteirão e Concluído?";
           }
         });
-        let totalImovFocados = 0;
+        const bloqDepEl = col.querySelector('.bloco-depositos');
+        const legadoBloqueado = bloqDepEl?.dataset?.depLegadoBloqueado === "1";
+        let totalImovFocadosLegado = 0;
+        const imovFocadosPorForm = {};
         for (let cc = 1; cc <= 7; cc++) {
           const fInp = col.querySelector(`.corpo-tabelas-agente input[data-ch="bFocados-r0-c${cc}"]`);
           const valCel = (fInp && fInp.dataset.pendenteZero === "1") ? num(fInp.value) : num(v[`bFocados-r0-c${cc}`]);
-          totalImovFocados += valCel;
+          imovFocadosPorForm[cc] = valCel;
+          totalImovFocadosLegado += valCel;
         }
         col.querySelectorAll('.bloco-depositos input[data-dep-ch]').forEach(inp => {
+          if (legadoBloqueado) {
+            inp.disabled = true;
+            inp.title = "Escolha uma das opções acima antes de lançar Depósitos por formulário";
+            return;
+          }
           const depCh = inp.dataset.depCh || "";
+          const depForm = Number(inp.dataset.depForm || 0);
           const cI = Number(depCh.split("-c").pop());
           const rIdx = Number(inp.dataset.rIdx);
           if (cI === COL_FOCADOS) {
-            if (totalImovFocados <= 0) {
+            const refFocados = depForm > 0 ? (imovFocadosPorForm[depForm] || 0) : totalImovFocadosLegado;
+            if (refFocados <= 0) {
               inp.disabled = true;
-              inp.title = "Bloqueado: informe valor maior que zero na linha 'Imóveis focados'";
+              inp.title = depForm > 0
+                ? `Bloqueado: informe valor maior que zero em 'Imóveis focados' do Formulário ${pad2(depForm)}`
+                : "Bloqueado: informe valor maior que zero na linha 'Imóveis focados'";
             }
           } else if (cI === COL_LITROS) {
-            const tratInp = col.querySelector(`.bloco-depositos input[data-dep-ch="b5-r${rIdx}-c${COL_TRATADOS}"]`);
-            const valTrat = (tratInp && tratInp.dataset.pendenteZero === "1") ? num(tratInp.value) : num(v[`b5-r${rIdx}-c${COL_TRATADOS}`]);
+            const tratCh = depForm > 0 ? chaveDepositoForm(depForm, rIdx, COL_TRATADOS) : `b5-r${rIdx}-c${COL_TRATADOS}`;
+            const tratInp = col.querySelector(`.bloco-depositos input[data-dep-ch="${tratCh}"]`);
+            const valTrat = (tratInp && tratInp.dataset.pendenteZero === "1") ? num(tratInp.value) : num(v[tratCh]);
             if (valTrat <= 0) {
               inp.disabled = true;
               inp.title = "Bloqueado: informe valor maior que zero na coluna 'Tratados'";
             }
           } else if (cI === COL_GRAMAS) {
-            const litInp = col.querySelector(`.bloco-depositos input[data-dep-ch="b5-r${rIdx}-c${COL_LITROS}"]`);
-            const valLit = (litInp && litInp.dataset.pendenteZero === "1") ? num(litInp.value) : num(v[`b5-r${rIdx}-c${COL_LITROS}`]);
+            const litCh = depForm > 0 ? chaveDepositoForm(depForm, rIdx, COL_LITROS) : `b5-r${rIdx}-c${COL_LITROS}`;
+            const litInp = col.querySelector(`.bloco-depositos input[data-dep-ch="${litCh}"]`);
+            const valLit = (litInp && litInp.dataset.pendenteZero === "1") ? num(litInp.value) : num(v[litCh]);
             if (valLit <= 0) {
               inp.disabled = true;
               inp.title = "Bloqueado: informe valor maior que zero na coluna 'Litros'";
@@ -12083,12 +12253,7 @@
               el.value = fmtIntCell(v[ch]);
             }
           });
-          col.querySelectorAll("input[data-dep-ch]").forEach(el => {
-            if (document.activeElement === el) return;
-            const ch = el.dataset.depCh;
-            const d = el.dataset.decimal === "true";
-            el.value = d ? (v[ch] || "") : fmtIntCell(v[ch]);
-          });
+          sincronizarBlocoDepositosEmLugar(col, ag);
           const ocorrBox = col.querySelector(".ocorrencias-dia-box");
           if (ocorrBox && !ocorrBox.contains(document.activeElement)) {
             ocorrBox.replaceWith(criarBlocoOcorrenciasDia(ag));
@@ -12248,7 +12413,7 @@
         for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
           for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
             if (c === COL_INSP) continue;
-            if (num(v[`b5-r${r}-c${c}`]) > 0) return true;
+            if (obterValorDepositoAgente(v, r, c) > 0) return true;
           }
         }
         const ocorrs = lerOcorrenciasAgenteDia(ag);
@@ -12595,6 +12760,26 @@
         corpo.appendChild(criarBlocoDepositos(ag));
         col.appendChild(corpo);
         col.appendChild(criarBlocoOcorrenciasDia(ag));
+        corpo.addEventListener("focusin", (e) => {
+          const alvo = e.target;
+          if (!alvo || alvo.closest(".bloco-depositos")) return;
+          let colForm = 0;
+          if (alvo.dataset?.producaoCol) colForm = Number(alvo.dataset.producaoCol);
+          else if (alvo.dataset?.ch) {
+            const m = String(alvo.dataset.ch).match(/-c([1-7])$/);
+            if (m) colForm = Number(m[1]);
+          }
+          if (colForm >= 1 && colForm <= 7) {
+            const agV = resolverAgenteVivo(ag);
+            const vV = valoresDoDia(agV);
+            const abaAtual = obterAbaDepositoAgente(agV);
+            if (abaAtual !== "total" && abaAtual !== String(colForm) && !agenteTemDepositoLegadoConsolidado(vV)) {
+              definirAbaDepositoAgente(agV, String(colForm));
+              atualizarBlocoDepositosDom(col, agV);
+              atualizarTotais();
+            }
+          }
+        });
         col.addEventListener("focusin", () => {
           document.querySelectorAll(".coluna-agente.em-lancamento").forEach(el => {
             if (el !== col) el.classList.remove("em-lancamento");
@@ -13312,9 +13497,10 @@
               }, bId === "bFocados" ? {
                 onInterceptarInput: (elInp, agV, vV) => {
                   const valAntes = elInp.dataset.valorAntesEdicao !== undefined ? elInp.dataset.valorAntesEdicao : String(vV[ch] ?? "");
-                  const novoTotal = obterTotalImoveisFocadosAgente(vV, c, elInp.value);
-                  const deps = listarDependentesPreenchidosFocados(vV);
-                  if (novoTotal <= 0 && num(valAntes) > 0 && deps.length > 0) {
+                  const modoPorForm = agenteUsaDepositosPorFormulario(vV) || !agenteTemDepositoLegadoConsolidado(vV);
+                  const novoValCtrl = modoPorForm ? num(elInp.value) : obterTotalImoveisFocadosAgente(vV, c, elInp.value);
+                  const deps = listarDependentesPreenchidosFocados(vV, modoPorForm ? c : null);
+                  if (novoValCtrl <= 0 && num(valAntes) > 0 && deps.length > 0) {
                     elInp.dataset.pendenteZero = "1";
                     elInp.dataset.valorAntesEdicao = valAntes;
                     if (_popoverTipoCtx && _popoverTipoCtx.agId === agV.id && _popoverTipoCtx.bId === bId && _popoverTipoCtx.c === c) {
@@ -13327,17 +13513,19 @@
                 },
                 onConfirmarZero: (elInp, agV, vV) => {
                   const valAntes = elInp.dataset.valorAntesEdicao !== undefined ? elInp.dataset.valorAntesEdicao : String(vV[ch] ?? "");
-                  const novoTotal = obterTotalImoveisFocadosAgente(vV, c, elInp.value);
-                  const deps = listarDependentesPreenchidosFocados(vV);
-                  if (!(elInp.dataset.pendenteZero === "1" || (novoTotal <= 0 && num(vV[ch]) > 0 && deps.length > 0))) {
+                  const modoPorForm = agenteUsaDepositosPorFormulario(vV) || !agenteTemDepositoLegadoConsolidado(vV);
+                  const novoValCtrl = modoPorForm ? num(elInp.value) : obterTotalImoveisFocadosAgente(vV, c, elInp.value);
+                  const deps = listarDependentesPreenchidosFocados(vV, modoPorForm ? c : null);
+                  if (!(elInp.dataset.pendenteZero === "1" || (novoValCtrl <= 0 && num(vV[ch]) > 0 && deps.length > 0))) {
                     return false;
                   }
                   if (_bloqDepModalCtx) return true;
                   const novoValorDigitado = elInp.value;
                   const resumoDeps = deps.map(d => `<strong>${d.tipo}</strong> (${d.valor})`).join(", ");
+                  const escopoTxt = modoPorForm ? ` do Formulário ${pad2(c)}` : "";
                   solicitarConfirmacaoBloqueioDeposito({
-                    mensagem: `Ao zerar "Imóveis focados", a coluna Focados da tabela Depósitos será bloqueada, mas já existem valores preenchidos.`,
-                    detalhesHtml: `<strong>Valores encontrados na coluna Focados:</strong> ${resumoDeps}.<br>Deseja apagar esses valores e bloquear a coluna, ou cancelar e manter o valor anterior?`,
+                    mensagem: `Ao zerar "Imóveis focados"${escopoTxt}, a coluna Focados da tabela Depósitos${escopoTxt} será bloqueada, mas já existem valores preenchidos.`,
+                    detalhesHtml: `<strong>Valores encontrados na coluna Focados${escopoTxt}:</strong> ${resumoDeps}.<br>Deseja apagar esses valores e bloquear a coluna, ou cancelar e manter o valor anterior?`,
                     onConfirmar: () => {
                       const agAtual = resolverAgenteVivo(agV);
                       const vAtual = valoresDoDia(agAtual);
@@ -13353,11 +13541,13 @@
                         const dInp = colAg?.querySelector(`.bloco-depositos input[data-dep-ch="${d.ch}"]`);
                         if (dInp) dInp.value = fmtIntCell("");
                       });
+                      recalcularDepositosConsolidadosAgente(agAtual, { carimbarTs: true });
                       agAtual._ts = agora;
                       delete elInp.dataset.pendenteZero;
                       elInp.dataset.valorAntesEdicao = String(vAtual[ch] ?? "");
                       elInp.value = fmtIntCell(vAtual[ch]);
                       salvar("semana");
+                      atualizarBlocoDepositosDom(colAg, agAtual);
                       atualizarTotais();
                       renderizarResumo();
                       renderizarCiclo();
@@ -13434,32 +13624,303 @@
         tr.innerHTML += `<td class="col-total" data-informado-total="${ag.id}">${fmtIntCell(0)}</td>`;
         tb.appendChild(tr); t.appendChild(tb); w.appendChild(t); return w;
       }
+      const _depAbaPorAgente = new Map();
+      function chaveAbaDepositoAgente(agId) {
+        return `${estado?.atividadeAtiva || "ciclo"}:${estado?.semanaAtiva || ""}:${estado?.diaAtivo || ""}:${agId || ""}`;
+      }
+      function obterAbaDepositoAgente(ag) {
+        if (!ag || !ag.id) return "1";
+        const chave = chaveAbaDepositoAgente(ag.id);
+        const v = valoresDoDia(ag);
+        const salva = _depAbaPorAgente.get(chave);
+        if (salva === "total") return "total";
+        if (/^[1-7]$/.test(String(salva || ""))) return String(salva);
+        return agenteTemDepositoLegadoConsolidado(v) ? "total" : "1";
+      }
+      function definirAbaDepositoAgente(ag, aba) {
+        if (!ag || !ag.id) return;
+        const val = (aba === "total") ? "total" : (/^[1-7]$/.test(String(aba)) ? String(aba) : "1");
+        _depAbaPorAgente.set(chaveAbaDepositoAgente(ag.id), val);
+      }
+      function textoResumoConsolidadoAgente(v) {
+        const forms = listarFormulariosComDeposito(v);
+        let tEnc = 0, tNi = 0, tFoc = 0, tTrat = 0, tLit = 0, tGram = 0, tAm = 0;
+        TIPOS_DEPOSITOS.forEach((_, rIdx) => {
+          tEnc += obterValorDepositoAgente(v, rIdx, COL_ENCONTRADO);
+          tNi += obterValorDepositoAgente(v, rIdx, COL_NAO_INSP);
+          tFoc += obterValorDepositoAgente(v, rIdx, COL_FOCADOS);
+          tTrat += obterValorDepositoAgente(v, rIdx, COL_TRATADOS);
+          tLit += obterValorDepositoAgente(v, rIdx, COL_LITROS);
+          tGram += obterValorDepositoAgente(v, rIdx, COL_GRAMAS);
+          tAm += obterValorDepositoAgente(v, rIdx, COL_TOTAL_DEP);
+        });
+        const tInsp = tEnc - tNi;
+        const rotForms = forms.length > 0 ? forms.map(pad2).join(", ") : "nenhum";
+        return {
+          forms,
+          rotForms,
+          htmlChips: `
+            <span class="dep-resumo-chip destaque" title="Formulários com depósitos preenchidos">📋 Forms: ${rotForms}</span>
+            <span class="dep-resumo-chip">Enc: ${fmtIntCell(tEnc)}</span>
+            <span class="dep-resumo-chip">Inspec: ${fmtIntCell(tInsp)}</span>
+            <span class="dep-resumo-chip">Foc: ${fmtIntCell(tFoc)}</span>
+            <span class="dep-resumo-chip">Trat: ${fmtIntCell(tTrat)}</span>
+            <span class="dep-resumo-chip">L: ${fmtIntCell(tLit)}</span>
+            <span class="dep-resumo-chip">g: ${fmtDecCell(tGram)}</span>
+            <span class="dep-resumo-chip">Amostras: ${fmtIntCell(tAm)}</span>
+          `
+        };
+      }
+      function atualizarAbasEBarraDepositosDom(w, ag) {
+        if (!w || !ag) return;
+        const v = valoresDoDia(ag);
+        const aba = obterAbaDepositoAgente(ag);
+        const ehPorForm = !agenteTemDepositoLegadoConsolidado(v);
+        const formsComDep = listarFormulariosComDeposito(v);
+        const tagModo = w.querySelector("[data-dep-modo-tag]");
+        if (tagModo) {
+          if (aba === "total") {
+            tagModo.textContent = ehPorForm ? "Σ Consolidado automático" : "Consolidado (anterior)";
+          } else {
+            const q = String(v[`b1-r0-c${aba}`] || "").trim();
+            tagModo.textContent = q ? `Formulário ${pad2(aba)} · Q. ${q}` : `Formulário ${pad2(aba)}`;
+          }
+        }
+        w.querySelectorAll(".dep-aba-btn[data-dep-tab]").forEach(btn => {
+          const tab = btn.dataset.depTab;
+          const ativo = (tab === aba);
+          btn.classList.toggle("ativo", ativo);
+          btn.setAttribute("aria-pressed", ativo ? "true" : "false");
+          if (tab === "total") {
+            const qtdEl = btn.querySelector("[data-dep-qtd-forms]");
+            if (qtdEl) {
+              qtdEl.textContent = formsComDep.length > 0 ? String(formsComDep.length) : "";
+              qtdEl.style.display = formsComDep.length > 0 ? "inline-block" : "none";
+            }
+          } else {
+            const fNum = Number(tab);
+            const temDados = formTemDepositoPreenchido(v, fNum);
+            btn.classList.toggle("com-dados", temDados);
+            const q = String(v[`b1-r0-c${fNum}`] || "").trim();
+            btn.title = `Formulário ${pad2(fNum)}` + (q ? ` · Q. ${q}` : "") + (temDados ? " (com depósitos lançados)" : "");
+          }
+        });
+        const bar = w.querySelector("[data-dep-resumo-bar]");
+        if (bar) {
+          const info = textoResumoConsolidadoAgente(v);
+          const chipsWrap = bar.querySelector("[data-dep-resumo-chips]");
+          if (chipsWrap) chipsWrap.innerHTML = info.htmlChips;
+        }
+      }
+      function atualizarBlocoDepositosDom(colOrEl, ag) {
+        if (!colOrEl || !ag) return;
+        const w = colOrEl.classList?.contains("bloco-depositos") ? colOrEl : colOrEl.querySelector?.(".bloco-depositos");
+        if (!w) return;
+        renderizarConteudoBlocoDepositos(w, ag);
+      }
+      function sincronizarBlocoDepositosEmLugar(col, ag) {
+        if (!col || !ag) return;
+        const w = col.querySelector(".bloco-depositos");
+        if (!w) return;
+        const v = valoresDoDia(ag);
+        const ehLegado = agenteTemDepositoLegadoConsolidado(v);
+        const ehLegadoDom = w.dataset.depModoRender === "legado";
+        const aba = obterAbaDepositoAgente(ag);
+        if (ehLegado !== ehLegadoDom && !w.contains(document.activeElement)) {
+          renderizarConteudoBlocoDepositos(w, ag);
+          return;
+        }
+        w.querySelectorAll("input[data-dep-ch]").forEach(el => {
+          if (document.activeElement === el) return;
+          const ch = el.dataset.depCh;
+          const d = el.dataset.decimal === "true";
+          el.value = d ? (v[ch] || "") : fmtIntCell(v[ch]);
+        });
+        if (aba === "total" && !ehLegado) {
+          TIPOS_DEPOSITOS.forEach((_, rIdx) => {
+            COLUNAS_DEPOSITOS_EDITAVEIS.forEach(c => {
+              const cel = w.querySelector(`[data-dep-consolidado-cell="r${rIdx}-c${c}"]`);
+              if (!cel) return;
+              const val = obterValorDepositoAgente(v, rIdx, c);
+              cel.textContent = c === COL_GRAMAS ? fmtDecCell(val) : fmtIntCell(val);
+              const det = obterDetalhamentoDepositoForms(v, rIdx, c);
+              cel.title = det.length > 0
+                ? det.map(x => `Form ${pad2(x.f)}: ${c === COL_GRAMAS ? fmtDecCell(x.val) : fmtIntCell(x.val)}`).join(" | ")
+                : "Sem lançamentos nos formulários";
+            });
+          });
+        }
+        atualizarAbasEBarraDepositosDom(w, ag);
+      }
       function criarBlocoDepositos(ag) {
-        const w = document.createElement("div"); w.className = "bloco-tabela bloco-depositos"; const v = valoresDoDia(ag); if (!ag._valoresTs) ag._valoresTs = {}; const t = document.createElement("table"); aplicarColgroupBloco(t);
-        const th = document.createElement("thead"); th.innerHTML = `<tr><th colspan="9" class="titulo-depositos">Depósitos</th></tr><tr><th>Tipo</th><th>Encontrado</th><th>Não inspec.</th><th>Inspec.</th><th>Focados</th><th>Tratados</th><th>Litros</th><th>Gramas</th><th>Amostras Coletadas</th></tr>`; t.appendChild(th);
+        const w = document.createElement("div");
+        w.className = "bloco-tabela bloco-depositos";
+        w.dataset.depAgId = ag.id;
+        renderizarConteudoBlocoDepositos(w, ag);
+        return w;
+      }
+      function renderizarConteudoBlocoDepositos(w, ag) {
+        const agV = resolverAgenteVivo(ag);
+        const v = valoresDoDia(agV);
+        if (!agV._valoresTs) agV._valoresTs = {};
+        const aba = obterAbaDepositoAgente(agV);
+        const ehLegado = agenteTemDepositoLegadoConsolidado(v);
+        const ehForm = aba !== "total";
+        const formIdx = ehForm ? Number(aba) : 0;
+        const bloqueadoPorLegado = ehForm && ehLegado;
+        w.dataset.depModoRender = ehLegado ? "legado" : "form";
+        w.dataset.depLegadoBloqueado = bloqueadoPorLegado ? "1" : "0";
+        w.innerHTML = "";
+
+        if (bloqueadoPorLegado) {
+          const banner = document.createElement("div");
+          banner.className = "dep-legado-banner";
+          banner.innerHTML = `
+            <div>⚠️ <strong>Registros anteriores encontrados:</strong> este agente já possui valores consolidados na tabela Depósitos. Para lançar por formulário (01 a 07) sem perder dados, escolha como proceder:</div>
+            <div class="dep-legado-acoes">
+              <button type="button" class="dep-legado-btn primario" data-dep-legado-acao="transferir">📥 Transferir consolidado para Formulário 01</button>
+              <button type="button" class="dep-legado-btn" data-dep-legado-acao="zerar">🧹 Limpar consolidado e iniciar do zero</button>
+              <button type="button" class="dep-legado-btn neutro" data-dep-legado-acao="voltar">↩️ Voltar ao Consolidado</button>
+            </div>
+          `;
+          banner.querySelector('[data-dep-legado-acao="transferir"]')?.addEventListener("click", () => {
+            const agAtual = resolverAgenteVivo(agV);
+            const vAtual = valoresDoDia(agAtual);
+            if (!agAtual._valoresTs) agAtual._valoresTs = {};
+            const agora = agoraSyncMs();
+            for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
+              for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
+                const chOrig = `b5-r${r}-c${c}`;
+                const valOrig = vAtual[chOrig];
+                if (valOrig !== undefined && valOrig !== null && String(valOrig).trim() !== "" && num(valOrig) > 0) {
+                  const chDest = chaveDepositoForm(1, r, c);
+                  vAtual[chDest] = c === COL_GRAMAS ? fmtDecCell(num(valOrig)) : String(Math.round(num(valOrig)));
+                  agAtual._valoresTs[chDest] = agora;
+                }
+              }
+            }
+            vAtual["b5-modo-form"] = "1";
+            agAtual._valoresTs["b5-modo-form"] = agora;
+            agAtual._ts = agora;
+            recalcularDepositosConsolidadosAgente(agAtual, { carimbarTs: true });
+            salvar("semana");
+            renderizarConteudoBlocoDepositos(w, agAtual);
+            atualizarTotais();
+            renderizarResumo();
+            renderizarCiclo();
+          });
+          banner.querySelector('[data-dep-legado-acao="zerar"]')?.addEventListener("click", () => {
+            const agAtual = resolverAgenteVivo(agV);
+            const vAtual = valoresDoDia(agAtual);
+            if (!agAtual._valoresTs) agAtual._valoresTs = {};
+            const agora = agoraSyncMs();
+            for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
+              for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
+                const chOrig = `b5-r${r}-c${c}`;
+                vAtual[chOrig] = "";
+                agAtual._valoresTs[chOrig] = agora;
+              }
+            }
+            vAtual["b5-modo-form"] = "1";
+            agAtual._valoresTs["b5-modo-form"] = agora;
+            agAtual._ts = agora;
+            salvar("semana");
+            renderizarConteudoBlocoDepositos(w, agAtual);
+            atualizarTotais();
+            renderizarResumo();
+            renderizarCiclo();
+          });
+          banner.querySelector('[data-dep-legado-acao="voltar"]')?.addEventListener("click", () => {
+            definirAbaDepositoAgente(agV, "total");
+            renderizarConteudoBlocoDepositos(w, agV);
+            atualizarTotais();
+          });
+          w.appendChild(banner);
+        }
+
+        const t = document.createElement("table");
+        aplicarColgroupBloco(t);
+        const th = document.createElement("thead");
+        const formsHtml = [1, 2, 3, 4, 5, 6, 7].map(f => {
+          const temDados = formTemDepositoPreenchido(v, f);
+          const q = String(v[`b1-r0-c${f}`] || "").trim();
+          const titulo = `Formulário ${pad2(f)}` + (q ? ` · Q. ${q}` : "") + (temDados ? " (com depósitos lançados)" : "");
+          return `<button type="button" class="dep-aba-btn${aba === String(f) ? " ativo" : ""}${temDados ? " com-dados" : ""}" data-dep-tab="${f}" title="${titulo}"><span class="dep-aba-dot" style="${temDados ? "" : "display:none;"}"></span>${pad2(f)}</button>`;
+        }).join("");
+        const formsCount = listarFormulariosComDeposito(v).length;
+        const btnConsHtml = `<button type="button" class="dep-aba-btn dep-aba-consolidado${aba === "total" ? " ativo" : ""}" data-dep-tab="total" title="Visualizar totais consolidados acumulados de todos os formulários do agente">Σ Consolidado <span class="dep-aba-qtd-forms" data-dep-qtd-forms style="${formsCount > 0 ? "" : "display:none;"}">${formsCount || ""}</span></button>`;
+        th.innerHTML = `
+          <tr><th colspan="9" class="titulo-depositos">Depósitos <span class="dep-modo-tag" data-dep-modo-tag></span></th></tr>
+          <tr class="dep-abas-row"><th colspan="9"><div class="dep-abas-bar"><span class="dep-abas-lbl">Formulário:</span>${formsHtml}${btnConsHtml}</div></th></tr>
+          <tr><th>Tipo</th><th>Encontrado</th><th>Não inspec.</th><th>Inspec.</th><th>Focados</th><th>Tratados</th><th>Litros</th><th>Gramas</th><th>Amostras Coletadas</th></tr>
+        `;
+        th.querySelectorAll(".dep-aba-btn[data-dep-tab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.depTab;
+            const agAtual = resolverAgenteVivo(agV);
+            definirAbaDepositoAgente(agAtual, tab);
+            renderizarConteudoBlocoDepositos(w, agAtual);
+            atualizarTotais();
+          });
+        });
+        t.appendChild(th);
+
         const tb = document.createElement("tbody");
+        const ehConsolidadoSomenteLeitura = (aba === "total" && !ehLegado);
+
         TIPOS_DEPOSITOS.forEach((tipo, rIdx) => {
-          const tr = document.createElement("tr"); tr.innerHTML = `<td class="celula-rotulo">${tipo}</td>`;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td class="celula-rotulo">${tipo}</td>`;
           for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
-            if (c === COL_INSP) tr.innerHTML += `<td class="col-calculada" data-inspecionado="${ag.id}-b5-r${rIdx}">${fmtIntCell(0)}</td>`;
-            else { const ch = `b5-r${rIdx}-c${c}`; const d = (c === COL_GRAMAS); const iv = d ? (v[ch] || "") : fmtIntCell(v[ch]); const cl = "celula-input" + (c === COL_TOTAL_DEP ? " col-total" : ""); tr.innerHTML += `<td class="${cl}"><input type="text" inputmode="${d ? 'decimal' : 'numeric'}" placeholder="${d ? '0,0' : '0'}" data-dep-ch="${ch}" data-decimal="${d}" data-r-idx="${rIdx}" value="${iv}" /></td>`; }
+            if (c === COL_INSP) {
+              tr.innerHTML += `<td class="col-calculada" data-inspecionado="${agV.id}-b5-r${rIdx}">${fmtIntCell(0)}</td>`;
+            } else if (ehConsolidadoSomenteLeitura) {
+              const val = obterValorDepositoAgente(v, rIdx, c);
+              const det = obterDetalhamentoDepositoForms(v, rIdx, c);
+              const tip = det.length > 0
+                ? det.map(x => `Form ${pad2(x.f)}: ${c === COL_GRAMAS ? fmtDecCell(x.val) : fmtIntCell(x.val)}`).join(" | ")
+                : "Sem lançamentos nos formulários";
+              const cl = "celula-dep-consolidada" + (c === COL_TOTAL_DEP ? " col-total" : "");
+              const txt = c === COL_GRAMAS ? fmtDecCell(val) : fmtIntCell(val);
+              tr.innerHTML += `<td class="${cl}" data-dep-consolidado-cell="r${rIdx}-c${c}" title="${tip}">${txt}</td>`;
+            } else {
+              const ch = ehForm ? chaveDepositoForm(formIdx, rIdx, c) : `b5-r${rIdx}-c${c}`;
+              const d = (c === COL_GRAMAS);
+              const iv = d ? (v[ch] || "") : fmtIntCell(v[ch]);
+              const cl = "celula-input" + (c === COL_TOTAL_DEP ? " col-total" : "");
+              const autoCls = (c === COL_GRAMAS && num(v[ch]) > 0) ? ' class="input-gramas-autocalc"' : "";
+              tr.innerHTML += `<td class="${cl}"><input type="text"${autoCls} inputmode="${d ? 'decimal' : 'numeric'}" placeholder="${d ? '0,0' : '0'}" data-dep-ch="${ch}" data-dep-form="${ehForm ? formIdx : 0}" data-decimal="${d}" data-r-idx="${rIdx}" value="${iv}" /></td>`;
+            }
           }
           tb.appendChild(tr);
         });
-        const trT = document.createElement("tr"); trT.className = "linha-total-final"; trT.innerHTML = `<td class="celula-rotulo">TOTAL</td>`;
-        for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) { if (c === COL_INSP) trT.innerHTML += `<td class="col-calculada" data-inspecionado-total="${ag.id}">${fmtIntCell(0)}</td>`; else trT.innerHTML += `<td data-total-deposito-coluna="${ag.id}-b5-c${c}">${c === COL_GRAMAS ? fmtDecCell(0) : fmtIntCell(0)}</td>`; }
-        tb.appendChild(trT); t.appendChild(tb);
+
+        const trT = document.createElement("tr");
+        trT.className = "linha-total-final";
+        trT.innerHTML = `<td class="celula-rotulo">TOTAL</td>`;
+        for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
+          if (c === COL_INSP) trT.innerHTML += `<td class="col-calculada" data-inspecionado-total="${agV.id}">${fmtIntCell(0)}</td>`;
+          else trT.innerHTML += `<td data-total-deposito-coluna="${agV.id}-b5-c${c}">${c === COL_GRAMAS ? fmtDecCell(0) : fmtIntCell(0)}</td>`;
+        }
+        tb.appendChild(trT);
+        t.appendChild(tb);
+
         tb.querySelectorAll("input[data-dep-ch]").forEach(inp => {
-          const ch = inp.dataset.depCh; const d = inp.dataset.decimal === "true"; const cI = Number(ch.split("-c").pop()); const rIdx = Number(inp.dataset.rIdx);
+          const ch = inp.dataset.depCh;
+          const depForm = Number(inp.dataset.depForm || 0);
+          const d = inp.dataset.decimal === "true";
+          const cI = Number(ch.split("-c").pop());
+          const rIdx = Number(inp.dataset.rIdx);
           const obterDepsZeroControlador = (vV) => {
-            if (cI === COL_TRATADOS) return listarDependentesPreenchidosTratados(vV, rIdx);
-            if (cI === COL_LITROS) return listarDependentesPreenchidosLitros(vV, rIdx);
+            const fArg = depForm > 0 ? depForm : null;
+            if (cI === COL_TRATADOS) return listarDependentesPreenchidosTratados(vV, rIdx, fArg);
+            if (cI === COL_LITROS) return listarDependentesPreenchidosLitros(vV, rIdx, fArg);
             return [];
           };
           const tentarConfirmarZeroDep = () => {
             if (cI !== COL_TRATADOS && cI !== COL_LITROS) return false;
-            const agV = resolverAgenteVivo(ag);
-            const vV = valoresDoDia(agV);
+            const agAtual = resolverAgenteVivo(agV);
+            const vV = valoresDoDia(agAtual);
             const valAntes = inp.dataset.valorAntesEdicao !== undefined ? inp.dataset.valorAntesEdicao : String(vV[ch] ?? "");
             const deps = obterDepsZeroControlador(vV);
             if (!(inp.dataset.pendenteZero === "1" || (num(inp.value) <= 0 && num(vV[ch]) > 0 && deps.length > 0))) {
@@ -13469,20 +13930,25 @@
             const novoValorDigitado = inp.value;
             const nomeCtrl = cI === COL_TRATADOS ? "Tratados" : "Litros";
             const tipoDep = TIPOS_DEPOSITOS[rIdx] || "";
+            const formTxt = depForm > 0 ? ` (Formulário ${pad2(depForm)})` : "";
             const resumoDeps = deps.map(x => `<strong>${x.coluna}</strong> (${x.valor})`).join(" e ");
             solicitarConfirmacaoBloqueioDeposito({
-              mensagem: `Ao zerar "${nomeCtrl}" na linha ${tipoDep}, os campos dependentes serão bloqueados, mas já possuem valores preenchidos.`,
-              detalhesHtml: `<strong>Valores encontrados (${tipoDep}):</strong> ${resumoDeps}.<br>Deseja apagar esses valores e bloquear os campos, ou cancelar e manter o valor anterior?`,
+              mensagem: `Ao zerar "${nomeCtrl}" na linha ${tipoDep}${formTxt}, os campos dependentes serão bloqueados, mas já possuem valores preenchidos.`,
+              detalhesHtml: `<strong>Valores encontrados (${tipoDep}${formTxt}):</strong> ${resumoDeps}.<br>Deseja apagar esses valores e bloquear os campos, ou cancelar e manter o valor anterior?`,
               onConfirmar: () => {
-                const agAtual = resolverAgenteVivo(agV);
-                const vAtual = valoresDoDia(agAtual);
-                if (!agAtual._valoresTs) agAtual._valoresTs = {};
+                const agConfirm = resolverAgenteVivo(agAtual);
+                const vAtual = valoresDoDia(agConfirm);
+                if (!agConfirm._valoresTs) agConfirm._valoresTs = {};
                 const agora = agoraSyncMs();
                 vAtual[ch] = novoValorDigitado;
-                agAtual._valoresTs[ch] = agora;
+                agConfirm._valoresTs[ch] = agora;
+                if (depForm > 0) {
+                  vAtual["b5-modo-form"] = "1";
+                  agConfirm._valoresTs["b5-modo-form"] = agora;
+                }
                 deps.forEach(x => {
                   vAtual[x.ch] = "";
-                  agAtual._valoresTs[x.ch] = agora;
+                  agConfirm._valoresTs[x.ch] = agora;
                   const depIn = tb.querySelector(`input[data-dep-ch="${x.ch}"]`);
                   if (depIn) {
                     if (x.cI === COL_GRAMAS) {
@@ -13494,23 +13960,27 @@
                     }
                   }
                 });
-                agAtual._ts = agora;
+                agConfirm._ts = agora;
+                recalcularDepositosConsolidadosAgente(agConfirm, { carimbarTs: true });
                 delete inp.dataset.pendenteZero;
                 inp.dataset.valorAntesEdicao = String(vAtual[ch] ?? "");
                 inp.value = fmtIntCell(vAtual[ch]);
                 salvar("semana");
+                atualizarAbasEBarraDepositosDom(w, agConfirm);
                 atualizarTotais();
                 renderizarResumo();
                 renderizarCiclo();
               },
               onCancelar: () => {
-                const agAtual = resolverAgenteVivo(agV);
-                const vAtual = valoresDoDia(agAtual);
+                const agCancel = resolverAgenteVivo(agAtual);
+                const vAtual = valoresDoDia(agCancel);
                 vAtual[ch] = valAntes;
+                recalcularDepositosConsolidadosAgente(agCancel, { carimbarTs: true });
                 delete inp.dataset.pendenteZero;
                 inp.dataset.valorAntesEdicao = valAntes;
                 inp.value = fmtIntCell(valAntes);
                 salvar("semana");
+                atualizarAbasEBarraDepositosDom(w, agCancel);
                 atualizarTotais();
               }
             });
@@ -13518,7 +13988,7 @@
           };
           if (!d) {
             inp.addEventListener("focus", () => {
-              const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+              const agF = resolverAgenteVivo(agV); const vV = valoresDoDia(agF);
               if (inp.dataset.pendenteZero !== "1") inp.dataset.valorAntesEdicao = String(vV[ch] ?? "");
               inp.value = (inp.dataset.pendenteZero === "1") ? inp.value : (vV[ch] || "");
             });
@@ -13530,32 +14000,33 @@
             });
             inp.addEventListener("blur", () => {
               if (tentarConfirmarZeroDep()) return;
-              const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
+              const agB = resolverAgenteVivo(agV); const vV = valoresDoDia(agB);
               delete inp.dataset.pendenteZero;
               inp.value = fmtIntCell(vV[ch]);
             });
           } else {
             inp.addEventListener("blur", () => {
-              const agV = resolverAgenteVivo(ag); const vV = valoresDoDia(agV);
-              if (!agV._valoresTs) agV._valoresTs = {};
+              const agB = resolverAgenteVivo(agV); const vV = valoresDoDia(agB);
+              if (!agB._valoresTs) agB._valoresTs = {};
               if (vV[ch] !== undefined && vV[ch] !== null && String(vV[ch]).trim() !== "") {
                 const agora = agoraSyncMs();
-                inp.value = fmtDecCell(num(vV[ch])); vV[ch] = inp.value; agV._valoresTs[ch] = agora; agV._ts = agora;
-                salvar("semana"); atualizarTotais(); renderizarResumo(); renderizarCiclo();
+                inp.value = fmtDecCell(num(vV[ch])); vV[ch] = inp.value; agB._valoresTs[ch] = agora; agB._ts = agora;
+                recalcularDepositosConsolidadosAgente(agB, { carimbarTs: true });
+                salvar("semana"); atualizarAbasEBarraDepositosDom(w, agB); atualizarTotais(); renderizarResumo(); renderizarCiclo();
               }
             });
           }
           const disp = (ev) => {
-            const agV = resolverAgenteVivo(ag);
-            const vV = valoresDoDia(agV);
-            if (!agV._valoresTs) agV._valoresTs = {};
+            const agD = resolverAgenteVivo(agV);
+            const vV = valoresDoDia(agD);
+            if (!agD._valoresTs) agD._valoresTs = {};
             if (cI === COL_TRATADOS || cI === COL_LITROS) {
               const valAntes = inp.dataset.valorAntesEdicao !== undefined ? inp.dataset.valorAntesEdicao : String(vV[ch] ?? "");
               const deps = obterDepsZeroControlador(vV);
               if (num(inp.value) <= 0 && num(valAntes) > 0 && deps.length > 0) {
                 inp.dataset.pendenteZero = "1";
                 inp.dataset.valorAntesEdicao = valAntes;
-                aplicarBloqueiosAgente(agV, diaAtual());
+                aplicarBloqueiosAgente(agD, diaAtual());
                 if (ev && ev.type === "change") tentarConfirmarZeroDep();
                 return;
               }
@@ -13563,14 +14034,89 @@
             }
             const agora = agoraSyncMs();
             vV[ch] = inp.value;
-            agV._valoresTs[ch] = agora;
-            agV._ts = agora;
-            if (cI === COL_LITROS) { const litros = num(inp.value); const gCh = `b5-r${rIdx}-c${COL_GRAMAS}`; const gIn = tb.querySelector(`input[data-dep-ch="${gCh}"]`); if (gIn) { if (litros > 0) { const g = calcularGramasBti(litros); if (g > 0) { gIn.value = fmtDecCell(g); gIn.classList.add("input-gramas-autocalc"); gIn.title = `Auto (${Math.ceil(litros)} L × tabela Bti = ${fmtDecCell(g)} g)`; } else { gIn.value = ""; gIn.classList.remove("input-gramas-autocalc"); gIn.title = ""; } } else { gIn.value = ""; gIn.classList.remove("input-gramas-autocalc"); gIn.title = ""; } vV[gCh] = gIn.value; agV._valoresTs[gCh] = agora; } }
-            salvar("semana"); atualizarTotais(); renderizarResumo(); renderizarCiclo();
+            agD._valoresTs[ch] = agora;
+            if (depForm > 0) {
+              vV["b5-modo-form"] = "1";
+              agD._valoresTs["b5-modo-form"] = agora;
+            }
+            agD._ts = agora;
+            if (cI === COL_LITROS) {
+              const litros = num(inp.value);
+              const gCh = depForm > 0 ? chaveDepositoForm(depForm, rIdx, COL_GRAMAS) : `b5-r${rIdx}-c${COL_GRAMAS}`;
+              const gIn = tb.querySelector(`input[data-dep-ch="${gCh}"]`);
+              if (gIn) {
+                if (litros > 0) {
+                  const g = calcularGramasBti(litros);
+                  if (g > 0) {
+                    gIn.value = fmtDecCell(g);
+                    gIn.classList.add("input-gramas-autocalc");
+                    gIn.title = `Auto (${Math.ceil(litros)} L × tabela Bti = ${fmtDecCell(g)} g)`;
+                  } else {
+                    gIn.value = "";
+                    gIn.classList.remove("input-gramas-autocalc");
+                    gIn.title = "";
+                  }
+                } else {
+                  gIn.value = "";
+                  gIn.classList.remove("input-gramas-autocalc");
+                  gIn.title = "";
+                }
+                vV[gCh] = gIn.value;
+                agD._valoresTs[gCh] = agora;
+              }
+            }
+            recalcularDepositosConsolidadosAgente(agD, { carimbarTs: true });
+            salvar("semana");
+            atualizarAbasEBarraDepositosDom(w, agD);
+            atualizarTotais();
+            renderizarResumo();
+            renderizarCiclo();
           };
-          inp.addEventListener("input", disp); inp.addEventListener("change", disp);
+          inp.addEventListener("input", disp);
+          inp.addEventListener("change", disp);
         });
-        w.appendChild(t); return w;
+
+        w.appendChild(t);
+
+        if (ehForm && !bloqueadoPorLegado) {
+          const bar = document.createElement("div");
+          bar.className = "dep-resumo-consolidado-bar";
+          bar.setAttribute("data-dep-resumo-bar", "");
+          bar.innerHTML = `
+            <div class="dep-resumo-consolidado-texto">
+              <strong>Σ Consolidado do agente:</strong>
+              <span class="dep-resumo-consolidado-chips" data-dep-resumo-chips></span>
+            </div>
+            <button type="button" class="dep-btn-ver-consolidado">Ver Σ Consolidado</button>
+          `;
+          bar.querySelector(".dep-btn-ver-consolidado")?.addEventListener("click", () => {
+            const agAtual = resolverAgenteVivo(agV);
+            definirAbaDepositoAgente(agAtual, "total");
+            renderizarConteudoBlocoDepositos(w, agAtual);
+            atualizarTotais();
+          });
+          w.appendChild(bar);
+        } else if (ehConsolidadoSomenteLeitura) {
+          const bar = document.createElement("div");
+          bar.className = "dep-resumo-consolidado-bar";
+          bar.setAttribute("data-dep-resumo-bar", "");
+          bar.innerHTML = `
+            <div class="dep-resumo-consolidado-texto">
+              <span>📊 <strong>Soma automática</strong> dos formulários 01 a 07. Para editar, selecione o formulário acima.</span>
+              <span class="dep-resumo-consolidado-chips" data-dep-resumo-chips style="display:none;"></span>
+            </div>
+            <button type="button" class="dep-btn-ver-consolidado">Ir para Form 01</button>
+          `;
+          bar.querySelector(".dep-btn-ver-consolidado")?.addEventListener("click", () => {
+            const agAtual = resolverAgenteVivo(agV);
+            definirAbaDepositoAgente(agAtual, "1");
+            renderizarConteudoBlocoDepositos(w, agAtual);
+            atualizarTotais();
+          });
+          w.appendChild(bar);
+        }
+
+        atualizarAbasEBarraDepositosDom(w, agV);
       }
       function criarColunaTotal() {
         const c = document.createElement("div"); c.className = "coluna-agente total";
@@ -13671,9 +14217,17 @@
           for (let c = 1; c <= 7; c++) { const r = calcularInformadoColuna(v, c); ti += r; const cel = document.querySelector(`[data-informado-dia="${ag.id}-c${c}"]`); if (cel) { cel.textContent = fmtIntCell(r); if (r > 19) { cel.classList.add("celula-informados-excedida"); ex = true; } else cel.classList.remove("celula-informados-excedida"); } }
           const ci = document.querySelector(`[data-informado-total="${ag.id}"]`); if (ci) ci.textContent = fmtIntCell(ti);
           const cA = document.querySelector(`.coluna-agente[data-agente-id="${ag.id}"]`); if (cA) { if (ex) cA.classList.add("coluna-invalida"); else cA.classList.remove("coluna-invalida"); }
-          TIPOS_DEPOSITOS.forEach((_, rIdx) => { const e = num(v[`b5-r${rIdx}-c${COL_ENCONTRADO}`]), ni = num(v[`b5-r${rIdx}-c${COL_NAO_INSP}`]); const cel = document.querySelector(`[data-inspecionado="${ag.id}-b5-r${rIdx}"]`); if (cel) cel.textContent = fmtIntCell(e - ni); });
-          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) { if (c === COL_INSP) continue; let s = 0; TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += num(v[`b5-r${rIdx}-c${c}`]); }); const cel = document.querySelector(`[data-total-deposito-coluna="${ag.id}-b5-c${c}"]`); if (cel) { if (c === COL_GRAMAS) cel.textContent = fmtDecCell(s); else cel.textContent = fmtIntCell(s); } }
+          const abaDepAg = obterAbaDepositoAgente(ag);
+          const ehFormDep = abaDepAg !== "total";
+          const fDepAg = ehFormDep ? Number(abaDepAg) : 0;
+          const lerCelDepExibida = (rIdx, colIdx) => ehFormDep
+            ? num(v[chaveDepositoForm(fDepAg, rIdx, colIdx)])
+            : obterValorDepositoAgente(v, rIdx, colIdx);
+          TIPOS_DEPOSITOS.forEach((_, rIdx) => { const e = lerCelDepExibida(rIdx, COL_ENCONTRADO), ni = lerCelDepExibida(rIdx, COL_NAO_INSP); const cel = document.querySelector(`[data-inspecionado="${ag.id}-b5-r${rIdx}"]`); if (cel) cel.textContent = fmtIntCell(e - ni); });
+          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) { if (c === COL_INSP) continue; let s = 0; TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += lerCelDepExibida(rIdx, c); }); const cel = document.querySelector(`[data-total-deposito-coluna="${ag.id}-b5-c${c}"]`); if (cel) { if (c === COL_GRAMAS) cel.textContent = fmtDecCell(s); else cel.textContent = fmtIntCell(s); } }
           const tE = num(document.querySelector(`[data-total-deposito-coluna="${ag.id}-b5-c${COL_ENCONTRADO}"]`)?.textContent), tN = num(document.querySelector(`[data-total-deposito-coluna="${ag.id}-b5-c${COL_NAO_INSP}"]`)?.textContent); const ciT = document.querySelector(`[data-inspecionado-total="${ag.id}"]`); if (ciT) ciT.textContent = fmtIntCell(tE - tN);
+          const colDepAg = cA?.querySelector(".bloco-depositos");
+          if (colDepAg) atualizarAbasEBarraDepositosDom(colDepAg, ag);
           aplicarBloqueiosAgente(ag, dia);
           atualizarBadgesTiposLinha(ag);
         });
@@ -13739,8 +14293,8 @@
         let tie = 0; for (let c = 1; c <= 7; c++) { let s = 0; ativos.forEach(a => { s += calcularInformadoColuna(valoresDoDia(a), c); }); tie += s; const cel = document.querySelector(`[data-informado-equipe-dia="c${c}"]`); if (cel) cel.textContent = fmtIntCell(s); } const ciT = document.querySelector(`[data-informado-equipe-total="1"]`); if (ciT) ciT.textContent = fmtIntCell(tie);
         TIPOS_DEPOSITOS.forEach((_, rIdx) => {
           let sE = 0, sN = 0, sT = 0;
-          ativos.forEach(a => { const v = valoresDoDia(a); const e = num(v[`b5-r${rIdx}-c${COL_ENCONTRADO}`]), ni = num(v[`b5-r${rIdx}-c${COL_NAO_INSP}`]); sE += e; sN += ni; sT += num(v[`b5-r${rIdx}-c${COL_TOTAL_DEP}`]); });
-          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) { if (c === COL_INSP) continue; let s = 0; ativos.forEach(a => { s += num(valoresDoDia(a)[`b5-r${rIdx}-c${c}`]); }); const cel = document.querySelector(`[data-total-equipe-deposito="b5-r${rIdx}-c${c}"]`); if (cel) { if (c === COL_GRAMAS) cel.textContent = fmtDecCell(s); else cel.textContent = fmtIntCell(s); } }
+          ativos.forEach(a => { const v = valoresDoDia(a); const e = obterValorDepositoAgente(v, rIdx, COL_ENCONTRADO), ni = obterValorDepositoAgente(v, rIdx, COL_NAO_INSP); sE += e; sN += ni; sT += obterValorDepositoAgente(v, rIdx, COL_TOTAL_DEP); });
+          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) { if (c === COL_INSP) continue; let s = 0; ativos.forEach(a => { s += obterValorDepositoAgente(valoresDoDia(a), rIdx, c); }); const cel = document.querySelector(`[data-total-equipe-deposito="b5-r${rIdx}-c${c}"]`); if (cel) { if (c === COL_GRAMAS) cel.textContent = fmtDecCell(s); else cel.textContent = fmtIntCell(s); } }
           const celI = document.querySelector(`[data-inspecionado-equipe="b5-r${rIdx}"]`); if (celI) celI.textContent = fmtIntCell(sE - sN);
           const celT = document.querySelector(`[data-total-equipe-deposito-tipo="b5-r${rIdx}"]`); if (celT) celT.textContent = fmtIntCell(sT);
         });
@@ -13748,7 +14302,7 @@
           if (c === COL_INSP) continue;
           let s = 0;
           if (c === COL_TOTAL_DEP) { TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += num(document.querySelector(`[data-total-equipe-deposito-tipo="b5-r${rIdx}"]`)?.textContent); }); }
-          else { ativos.forEach(a => { TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += num(valoresDoDia(a)[`b5-r${rIdx}-c${c}`]); }); }); }
+          else { ativos.forEach(a => { const vA = valoresDoDia(a); TIPOS_DEPOSITOS.forEach((_, rIdx) => { s += obterValorDepositoAgente(vA, rIdx, c); }); }); }
           const cel = document.querySelector(`[data-total-equipe-deposito-final="b5-c${c}"]`); if (cel) { if (c === COL_GRAMAS) cel.textContent = fmtDecCell(s); else cel.textContent = fmtIntCell(s); }
         }
         const tEe = num(document.querySelector(`[data-total-equipe-deposito-final="b5-c${COL_ENCONTRADO}"]`)?.textContent), tNe = num(document.querySelector(`[data-total-equipe-deposito-final="b5-c${COL_NAO_INSP}"]`)?.textContent); const ciTe = document.querySelector(`[data-inspecionado-equipe-total="1"]`); if (ciTe) ciTe.textContent = fmtIntCell(tEe - tNe);
@@ -13853,15 +14407,15 @@
           const agExclusivoPE = (sA === 0 && peAgente > 0);
           if (!agExclusivoPE) {
             TIPOS_DEPOSITOS.forEach((_, i) => {
-              const e = num(v[`b5-r${i}-c${COL_ENCONTRADO}`]), ni = num(v[`b5-r${i}-c${COL_NAO_INSP}`]);
-              const foc = num(v[`b5-r${i}-c${COL_FOCADOS}`]);
+              const e = obterValorDepositoAgente(v, i, COL_ENCONTRADO), ni = obterValorDepositoAgente(v, i, COL_NAO_INSP);
+              const foc = obterValorDepositoAgente(v, i, COL_FOCADOS);
               somas.DEP[TIPOS_DEPOSITOS[i]] += Math.max(0, e - ni);
               somas.DEP_FOCADOS_TIPO[TIPOS_DEPOSITOS[i]] += foc;
-              somas.DEP_TRATADOS += num(v[`b5-r${i}-c${COL_TRATADOS}`]);
-              somas.DEP_LITROS += num(v[`b5-r${i}-c${COL_LITROS}`]);
-              somas.DEP_GRAMAS += num(v[`b5-r${i}-c${COL_GRAMAS}`]);
+              somas.DEP_TRATADOS += obterValorDepositoAgente(v, i, COL_TRATADOS);
+              somas.DEP_LITROS += obterValorDepositoAgente(v, i, COL_LITROS);
+              somas.DEP_GRAMAS += obterValorDepositoAgente(v, i, COL_GRAMAS);
               somas.DEP_FOCADOS += foc;
-              somas.DEP_AMOSTRAS += num(v[`b5-r${i}-c${COL_TOTAL_DEP}`]);
+              somas.DEP_AMOSTRAS += obterValorDepositoAgente(v, i, COL_TOTAL_DEP);
             });
           }
         });
@@ -14452,13 +15006,13 @@
             const agExclusivoPE = (sA === 0 && peAgente > 0);
             if (!agExclusivoPE) {
               TIPOS_DEPOSITOS.forEach((tipo, idx) => {
-                const e = num(v[`b5-r${idx}-c${COL_ENCONTRADO}`]);
-                const ni = num(v[`b5-r${idx}-c${COL_NAO_INSP}`]);
-                const foc = num(v[`b5-r${idx}-c${COL_FOCADOS}`]);
-                const trat = num(v[`b5-r${idx}-c${COL_TRATADOS}`]);
-                const lit = num(v[`b5-r${idx}-c${COL_LITROS}`]);
-                const g = num(v[`b5-r${idx}-c${COL_GRAMAS}`]);
-                const am = num(v[`b5-r${idx}-c${COL_TOTAL_DEP}`]);
+                const e = obterValorDepositoAgente(v, idx, COL_ENCONTRADO);
+                const ni = obterValorDepositoAgente(v, idx, COL_NAO_INSP);
+                const foc = obterValorDepositoAgente(v, idx, COL_FOCADOS);
+                const trat = obterValorDepositoAgente(v, idx, COL_TRATADOS);
+                const lit = obterValorDepositoAgente(v, idx, COL_LITROS);
+                const g = obterValorDepositoAgente(v, idx, COL_GRAMAS);
+                const am = obterValorDepositoAgente(v, idx, COL_TOTAL_DEP);
 
                 res.depositos[tipo].encontrados += e;
                 res.depositos[tipo].naoInspecionados += ni;
@@ -15284,12 +15838,12 @@
               const agExclusivoPE = (sA === 0 && peAgente > 0);
               if (!agExclusivoPE) {
                 TIPOS_DEPOSITOS.forEach((tipo, idx) => {
-                  const e = num(v[`b5-r${idx}-c${COL_ENCONTRADO}`]);
-                  const ni = num(v[`b5-r${idx}-c${COL_NAO_INSP}`]);
-                  const foc = num(v[`b5-r${idx}-c${COL_FOCADOS}`]);
-                  const trat = num(v[`b5-r${idx}-c${COL_TRATADOS}`]);
-                  const lit = num(v[`b5-r${idx}-c${COL_LITROS}`]);
-                  const g = num(v[`b5-r${idx}-c${COL_GRAMAS}`]);
+                  const e = obterValorDepositoAgente(v, idx, COL_ENCONTRADO);
+                  const ni = obterValorDepositoAgente(v, idx, COL_NAO_INSP);
+                  const foc = obterValorDepositoAgente(v, idx, COL_FOCADOS);
+                  const trat = obterValorDepositoAgente(v, idx, COL_TRATADOS);
+                  const lit = obterValorDepositoAgente(v, idx, COL_LITROS);
+                  const g = obterValorDepositoAgente(v, idx, COL_GRAMAS);
 
                   res.depositos[tipo].encontrados += e;
                   res.depositos[tipo].naoInspecionados += ni;
