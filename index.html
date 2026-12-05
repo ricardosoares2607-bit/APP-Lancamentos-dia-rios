@@ -158,7 +158,7 @@
       .btn-backup:hover { background: rgba(255,255,255,0.25); }
       .btn-baixar-html { background: #0284c7; border-color: #38bdf8; }
       /* Barra de Abas Horizontal */
-      .barra-abas-horizontal { background: #14532d; border-bottom: 2px solid #166534; padding: 6px 14px 0 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; box-shadow: 0 2px 4px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
+      .barra-abas-horizontal { background: #14532d; border-bottom: 2px solid #166534; padding: 6px 14px 0 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; position: sticky; top: 0; z-index: 100; transform: translateZ(0); will-change: transform; contain: layout style; overscroll-behavior-x: contain; }
       .barra-abas-horizontal::-webkit-scrollbar { height: 5px; }
       .barra-abas-horizontal::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 9999px; }
       .abas-navegacao-lista { display: flex; align-items: flex-end; gap: 5px; min-width: max-content; }
@@ -197,7 +197,6 @@
         opacity: 1;
         filter: none;
         transform: none;
-        box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.2);
       }
       .btn-aba-nav .aba-icone { font-size: 0.95rem; }
       .btn-aba-nav[data-aba="dashboard"] { --tab-bg: #1d4ed8; --tab-accent: #93c5fd; --tab-text-active: #1e40af; --tab-active-bg: #eff6ff; }
@@ -260,7 +259,7 @@
       .grupo-data label { font-weight: 700; color: #166534; font-size: 0.8rem; }
       .grupo-data input, .grupo-data select { border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 6px; font-size: 0.8rem; color: #14532d; font-weight: 600; outline: none; }
       #diaSemanaPreview { font-weight: 700; color: #166534; font-size: 0.8rem; background: #dcfce7; padding: 3px 6px; border-radius: 5px; }
-      .barra-lancamento-dia { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+      .barra-lancamento-dia { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; }
       .barra-lancamento-dia .grupo-campos { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .btn { border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; font-weight: 600; }
       .btn-verde { background: #16a34a; color: #fff; }
@@ -271,7 +270,7 @@
       .btn-pdf:hover { background: #b91c1c; }
       .btn-mini { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 5px; padding: 4px 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
       .area-tabelas { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 920px; margin: 0 auto; padding-bottom: 16px; }
-      .coluna-agente { width: 100%; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+      .coluna-agente { width: 100%; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; contain: layout style; }
       .coluna-agente.inativo { background: #f8fafc; border: 1px dashed #cbd5e1; opacity: 0.95; padding: 8px 12px; }
       .coluna-agente.inativo .cabecalho-agente { border-bottom: none; padding-bottom: 0; }
       .coluna-agente.inativo .corpo-tabelas-agente, .coluna-agente.inativo .bloco-tabela, .coluna-agente.inativo .separador-bloco, .coluna-agente.inativo .ocorrencias-dia-box { display: none !important; }
@@ -343,94 +342,38 @@
       .coluna-agente.tema-4 .linha-identificacao th { background: #f8fafc !important; color: #1e293b !important; }
       .coluna-agente.tema-4 .titulo-producao, .coluna-agente.tema-4 .titulo-depositos { background: #f8fafc !important; color: #1e293b !important; }
 
-      .badge-tema-agente { font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+      .badge-tema-agente { font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px; }
       .coluna-agente.tema-0 .badge-tema-agente { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
       .coluna-agente.tema-1 .badge-tema-agente { background: #fef3c7; color: #854d0e; border: 1px solid #fde047; }
       .coluna-agente.tema-2 .badge-tema-agente { background: #dbeafe; color: #0369a1; border: 1px solid #93c5fd; }
       .coluna-agente.tema-3 .badge-tema-agente { background: #fee2e2; color: #9f1239; border: 1px solid #fca5a5; }
       .coluna-agente.tema-4 .badge-tema-agente { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 
-      .coluna-agente.total { border: 2px solid #16a34a; border-top: 5px solid #15803d; background: #f0fdf4; box-shadow: 0 4px 12px rgba(22,163,74,0.12); }
+      .coluna-agente.total { border: 2px solid #16a34a; border-top: 5px solid #15803d; background: #f0fdf4; }
       .coluna-agente.total .cabecalho-agente { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); border-radius: 6px 6px 0 0; padding: 8px 12px; border-bottom: 2px solid #86efac; }
       .coluna-agente.total .cabecalho-agente h3 { color: #14532d; font-size: 1.05rem; }
       .coluna-agente.coluna-invalida { border: 2px solid #dc2626 !important; border-top: 4px solid #b91c1c !important; }
       .coluna-agente.coluna-invalida::after { content: "⚠️ Coluna com Informados acima de 19 — revise os valores"; display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; text-align: center; margin-top: 8px; }
-      @keyframes piscarErroInformados { 0%, 100% { box-shadow: inset 0 0 0 9999px #dc2626; color: #ffffff; } 50% { box-shadow: inset 0 0 0 9999px #fde047; color: #7f1d1d; } }
+      @keyframes piscarErroInformados { 0%, 100% { background-color: #dc2626; color: #ffffff; } 50% { background-color: #fde047; color: #7f1d1d; } }
       .col-calculada.celula-informados-excedida { background: #dc2626 !important; color: #ffffff; font-weight: 900; animation: piscarErroInformados 0.7s ease-in-out infinite; }
       .input-gramas-autocalc { background: #ecfdf5 !important; }
       .cabecalho-agente { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 4px; }
       .cabecalho-agente h3 { font-size: 0.95rem; color: #166534; padding: 2px 8px; border-radius: 6px; display: inline-block; }
       .cabecalho-agente .acoes button { font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; border: none; cursor: pointer; font-weight: 700; }
       .tag-inativo { font-size: 0.68rem; background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; border: 1px solid #fca5a5; display: inline-flex; align-items: center; gap: 4px; }
-      .bloco-tabela { width: 100%; overflow-x: auto; scrollbar-width: thin; }
+      .bloco-tabela { width: 100%; overflow-x: auto; scrollbar-width: thin; contain: layout style; overscroll-behavior-x: contain; }
       .bloco-tabela table { width: 100%; border-collapse: collapse; font-size: 0.72rem; table-layout: fixed; min-width: 520px; }
       .bloco-tabela th, .bloco-tabela td { border: 1px solid #cbd5e1; padding: 3px 2px; text-align: center; }
       .bloco-tabela th { background: #f1f5f9; color: #1e293b; }
       .linha-identificacao th { background: #dcfce7 !important; color: #14532d !important; font-weight: 700; font-size: 0.74rem; padding: 4px; }
       .linha-identificacao input.nome-agente { width: 100%; border: none; background: transparent; text-align: center; font-size: 0.74rem; font-weight: 700; color: #14532d; outline: none; touch-action: manipulation; }
 
-      /* Destaque piscante do nome do agente durante lançamentos */
-      .wrap-nome-agente { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; padding: 2px 4px; border-radius: 4px; transition: all 0.2s ease; box-sizing: border-box; }
+      .wrap-nome-agente { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; padding: 2px 4px; border-radius: 4px; transition: background-color 0.15s ease; box-sizing: border-box; }
       .icone-lancando-agente { display: none; font-size: 0.85rem; line-height: 1; flex-shrink: 0; }
 
-      @keyframes piscarDestaqueNomeTabela {
-        0% {
-          background-color: #fef08a !important;
-          box-shadow: 0 0 0 2px #f59e0b, 0 0 10px rgba(245, 158, 11, 0.6) !important;
-          transform: scale(1);
-        }
-        50% {
-          background-color: #f59e0b !important;
-          box-shadow: 0 0 0 3px #d97706, 0 0 18px rgba(217, 119, 6, 0.9) !important;
-          transform: scale(1.05);
-        }
-        100% {
-          background-color: #fef08a !important;
-          box-shadow: 0 0 0 2px #f59e0b, 0 0 10px rgba(245, 158, 11, 0.6) !important;
-          transform: scale(1);
-        }
-      }
-
-      @keyframes piscarTextoNomeTabela {
-        0%, 100% {
-          color: #78350f !important;
-          text-shadow: none;
-        }
-        50% {
-          color: #ffffff !important;
-          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(245, 158, 11, 0.8);
-        }
-      }
-
-      @keyframes balancoIconeLancamento {
-        0% { transform: translateY(-1px) rotate(-10deg) scale(1); }
-        100% { transform: translateY(1px) rotate(10deg) scale(1.25); }
-      }
-
-      @keyframes piscarDestaqueCabecalhoAgente {
-        0% {
-          background-color: #fef08a;
-          color: #78350f;
-          box-shadow: 0 0 0 2px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.5);
-          transform: scale(1);
-        }
-        50% {
-          background-color: #f59e0b;
-          color: #ffffff;
-          box-shadow: 0 0 0 3px #d97706, 0 0 16px rgba(217, 119, 6, 0.9);
-          transform: scale(1.06);
-        }
-        100% {
-          background-color: #fef08a;
-          color: #78350f;
-          box-shadow: 0 0 0 2px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.5);
-          transform: scale(1);
-        }
-      }
-
       @keyframes pulsoBadgeLancando {
-        0% { transform: scale(0.96); opacity: 0.9; background-color: #f59e0b; }
-        100% { transform: scale(1.04); opacity: 1; background-color: #dc2626; box-shadow: 0 0 12px rgba(220, 38, 38, 0.85); }
+        0% { transform: scale(0.97); opacity: 0.88; }
+        100% { transform: scale(1.03); opacity: 1; }
       }
 
       .badge-em-lancamento {
@@ -444,16 +387,15 @@
         font-weight: 800;
         padding: 2px 8px;
         border-radius: 12px;
-        background: #f59e0b;
+        background: #ea580c;
         color: #fff;
-        box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
-        animation: pulsoBadgeLancando 0.85s infinite alternate ease-in-out;
+        animation: none;
       }
 
       /* Regras ativadas quando o agente está recebendo lançamento */
       .coluna-agente:focus-within,
       .coluna-agente.em-lancamento {
-        box-shadow: 0 0 0 3px #f59e0b, 0 10px 25px -5px rgba(245, 158, 11, 0.35) !important;
+        outline: 2px solid #f59e0b !important;
         border-color: #f59e0b !important;
       }
 
@@ -461,11 +403,15 @@
       .coluna-agente.em-lancamento .badge-em-lancamento {
         visibility: visible !important;
         opacity: 1 !important;
+        will-change: transform, opacity;
+        animation: pulsoBadgeLancando 0.9s infinite alternate ease-in-out;
       }
 
       .coluna-agente:focus-within .cabecalho-agente h3,
       .coluna-agente.em-lancamento .cabecalho-agente h3 {
-        animation: piscarDestaqueCabecalhoAgente 0.85s infinite ease-in-out !important;
+        background-color: #fef08a;
+        color: #78350f;
+        border: 1.5px solid #f59e0b;
         font-weight: 900 !important;
       }
 
@@ -478,26 +424,27 @@
 
       .coluna-agente:focus-within .wrap-nome-agente,
       .coluna-agente.em-lancamento .wrap-nome-agente {
-        animation: piscarDestaqueNomeTabela 0.85s infinite ease-in-out !important;
+        background-color: #fef08a !important;
+        border: 1.5px solid #f59e0b !important;
         border-radius: 6px;
       }
 
       .coluna-agente:focus-within .icone-lancando-agente,
       .coluna-agente.em-lancamento .icone-lancando-agente {
         display: inline-block;
-        animation: balancoIconeLancamento 0.6s infinite alternate ease-in-out;
       }
 
       .coluna-agente:focus-within input.nome-agente,
       .coluna-agente.em-lancamento input.nome-agente {
-        animation: piscarTextoNomeTabela 0.85s infinite ease-in-out !important;
+        color: #78350f !important;
         font-weight: 900 !important;
         letter-spacing: 0.4px;
       }
 
       @media print, .capturando-pdf {
+        .coluna-agente { contain: none !important; }
         .badge-em-lancamento, .icone-lancando-agente, .ocorrencias-dia-box { display: none !important; }
-        .coluna-agente:focus-within, .coluna-agente.em-lancamento { box-shadow: none !important; }
+        .coluna-agente:focus-within, .coluna-agente.em-lancamento { outline: none !important; box-shadow: none !important; }
         .coluna-agente:focus-within .th-nome-agente, .coluna-agente.em-lancamento .th-nome-agente,
         .coluna-agente:focus-within .wrap-nome-agente, .coluna-agente.em-lancamento .wrap-nome-agente,
         .coluna-agente:focus-within input.nome-agente, .coluna-agente.em-lancamento input.nome-agente,
@@ -505,6 +452,7 @@
           animation: none !important;
           background: transparent !important;
           transform: none !important;
+          border: none !important;
           box-shadow: none !important;
         }
       }
@@ -519,7 +467,7 @@
       .bloco-tabela td.celula-input input:focus, .bloco-tabela td.celula-input select:focus { background: #fef9c3; }
       .bloco-tabela td.celula-input input:disabled, .bloco-tabela td.celula-input select:disabled,
       .bloco-tabela td.celula-input input.input-gramas-autocalc:disabled { background: #f1f5f9 !important; color: #94a3b8 !important; cursor: not-allowed; }
-      .badge-tipo-imovel { position: absolute; left: 50%; transform: translateX(-50%); bottom: 1px; z-index: 2; padding: 1px 4px; border-radius: 4px; font-size: 0.54rem; font-weight: 800; line-height: 1.05; border: 1px solid #16a34a; background: #dcfce7; color: #14532d; cursor: pointer; max-width: calc(100% - 4px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); user-select: none; touch-action: manipulation; }
+      .badge-tipo-imovel { position: absolute; left: 50%; transform: translateX(-50%); bottom: 1px; z-index: 2; padding: 1px 4px; border-radius: 4px; font-size: 0.54rem; font-weight: 800; line-height: 1.05; border: 1px solid #16a34a; background: #dcfce7; color: #14532d; cursor: pointer; max-width: calc(100% - 4px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: none; touch-action: manipulation; }
       .badge-tipo-imovel:hover { filter: brightness(0.95); }
       .badge-tipo-imovel.pendente { border-color: #f59e0b; background: #fef3c7; color: #92400e; }
       .badge-tipo-imovel.divergente { border-color: #ea580c; background: #ffedd5; color: #9a3412; }
@@ -559,7 +507,7 @@
       .dep-aba-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
       .dep-aba-btn.com-dados { border-color: #86efac; background: #f0fdf4; color: #166534; }
       .dep-aba-dot { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; display: inline-block; flex-shrink: 0; }
-      .dep-aba-btn.ativo { background: #15803d; border-color: #14532d; color: #ffffff; box-shadow: 0 1px 3px rgba(20,83,45,0.22); }
+      .dep-aba-btn.ativo { background: #15803d; border-color: #14532d; color: #ffffff; }
       .dep-aba-btn.ativo .dep-aba-dot { background: #fde047; }
       .coluna-agente.tema-1 .dep-aba-btn.ativo { background: #b45309; border-color: #92400e; color: #ffffff; }
       .coluna-agente.tema-2 .dep-aba-btn.ativo { background: #0369a1; border-color: #075985; color: #ffffff; }
@@ -641,7 +589,7 @@
       .btn-acao-cfg.inativar { background: #fffbeb; color: #b45309; border-color: #fde68a; }
       .btn-acao-cfg.reativar { background: #f0fdf4; color: #15803d; border-color: #86efac; }
       .btn-acao-cfg.excluir { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-      .resumo-wrapper { overflow-x: auto; margin: 8px 0 14px; }
+      .resumo-wrapper { overflow-x: auto; margin: 8px 0 14px; overscroll-behavior-x: contain; }
       .resumo-tabela { border-collapse: collapse; font-size: 0.72rem; width: 100%; table-layout: fixed; min-width: 1380px; }
       .resumo-tabela th, .resumo-tabela td { border: 1px solid #64748b; padding: 4px 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .resumo-tabela th.cabecalho-titulo { background: #bbf7d0; color: #14532d; font-weight: 700; }
@@ -879,10 +827,10 @@
       .legenda-item-corpo { display: flex; flex-direction: column; gap: 2px; }
       .legenda-valor-grande { font-size: 1.3rem; font-weight: 900; color: #0f172a; }
       .legenda-sub { font-size: 0.7rem; color: #64748b; font-weight: 600; line-height: 1.25; }
-      .grafico-svg-2d { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.04)); }
+      .grafico-svg-2d { }
       .dash-legenda-pizza-3d { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; width: 100%; margin-top: 6px; }
       .legenda-item-3d { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 6px 12px; }
-      .grafico-svg-3d { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.04)); }
+      .grafico-svg-3d { }
       .qd-checkbox { width: 20px; height: 20px; cursor: pointer; accent-color: #16a34a; }
       .qd-linha-concluida td { background: #dcfce7 !important; }
       .qd-linha-revisao td { background: #fef3c7 !important; }
@@ -1031,7 +979,7 @@
       .badge-modo-acesso.admin:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.45); }
       .badge-modo-acesso.leitura { background: #0284c7; color: #ffffff; border: 1px solid #38bdf8; box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2); }
       .badge-modo-acesso.leitura:hover { background: #0369a1; }
-      .banner-modo-leitura { background: #0f172a; color: #cbd5e1; padding: 5px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 998; font-size: 0.75rem; }
+      .banner-modo-leitura { background: #0f172a; color: #cbd5e1; padding: 5px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 998; font-size: 0.75rem; transform: translateZ(0); }
       .banner-modo-leitura .banner-conteudo { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; line-height: 1.3; }
       .banner-modo-leitura .banner-icone { font-size: 1.1rem; flex-shrink: 0; }
       .banner-modo-leitura .banner-acoes { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -6622,6 +6570,10 @@
         estado.atividadeAtiva = alvo;
         estado.atividadeSelecionadaPeloUsuario = alvo;
         try { localStorage.setItem("pmcd_atividade_usuario", alvo); } catch(e) {}
+        if (typeof _estadoMutacaoSeq === "number") _estadoMutacaoSeq++;
+        if (typeof _cacheDashAgg === "object" && _cacheDashAgg) { _cacheDashAgg.key = ""; _cacheDashAgg.val = null; }
+        if (typeof _lancamentosDomDirty === "boolean") _lancamentosDomDirty = true;
+        if (typeof _tabRenderSig === "object" && _tabRenderSig) Object.keys(_tabRenderSig).forEach(k => delete _tabRenderSig[k]);
         const r = repoAtivo(alvo);
         if (Object.keys(r).length === 0) {
           const s = String(semanaAtualDoAno());
@@ -8646,6 +8598,11 @@
         return Boolean(document.getElementById("aba-" + abaId)?.classList.contains("ativo"));
       }
       function aplicarEstadoNaInterface() {
+        _estadoMutacaoSeq++;
+        _lancamentosDomDirty = true;
+        _cacheDashAgg.key = "";
+        _cacheDashAgg.val = null;
+        Object.keys(_tabRenderSig).forEach(k => delete _tabRenderSig[k]);
         normalizarEstruturaEstadoSemUI();
         sincronizarCacheUsuariosPermitidos();
         aplicarExtrasLiraaDoEstado(estado);
@@ -9491,6 +9448,18 @@
       let _pendenciasSalvar = [];
       let _timerAtualizacaoPesadaLanc = null;
       let _atualizacaoPesadaLancPendente = false;
+      let _estadoMutacaoSeq = 1;
+      let _lancamentosDomDirty = true;
+      const _tabRenderSig = {};
+      let _cacheDashAgg = { key: "", val: null };
+      function marcarEstadoMutado(opcoes = {}) {
+        _estadoMutacaoSeq++;
+        _cacheDashAgg.key = "";
+        _cacheDashAgg.val = null;
+        if (opcoes?.sujarLancamentos !== false && !abaEstaAtiva("lancamentos")) {
+          _lancamentosDomDirty = true;
+        }
+      }
       function agendarAtualizacaoPesadaLancamentos() {
         _atualizacaoPesadaLancPendente = true;
         clearTimeout(_timerAtualizacaoPesadaLanc);
@@ -9582,6 +9551,7 @@
         estado._atualizadoEm = agora;
         estado._ultimaEdicaoDadosEm = agora;
         estado._pendenteSync = true;
+        marcarEstadoMutado();
         _acumularPendenciaSalvar(escopo, meta);
         if (meta?.adiar && !meta?.forcado && !meta?.imediato) {
           clearTimeout(_timerSalvarAdiado);
@@ -10757,7 +10727,7 @@
             auto: marcadoAuto
           });
         });
-        const restantes = Math.max(0, programados - concluidos);
+        const restantes = Math.max(0, programados - concluidos - emAndamento);
         return { programados, concluidos, emAndamento, restantes, precisaRevisao, detalhes, totalTrabalhados: mapa.size };
       }
       function marcarQuarteiraoConcluido(q, marcado) {
@@ -10915,12 +10885,15 @@
       }
       function dashAgregarCiclo(ano, ciclo) {
         const at = (estado && estado.atividadeAtiva) || "ciclo";
+        const cacheKey = `${_estadoMutacaoSeq}|${at}|${ano}|${ciclo}`;
+        if (_cacheDashAgg.key === cacheKey && _cacheDashAgg.val) return _cacheDashAgg.val;
         const col = repoAtivo(at);
         const semanas = dashSemanasDoCiclo(ano, ciclo);
         const agg = { semanas: semanas.length, diasProd: 0, PROGRAMADOS: 0, TRABALHADO: 0, R: 0, C: 0, TB: 0, PE: 0, O: 0, TOTAL: 0, INFORMADOS: 0, PENDENCIAS: 0, RECUPERADOS: 0, FOCADOS_GERAL: 0, TRATADOS_GERAL: 0, SUPERVISAO: 0, DEP: {}, DEP_FOCADOS_TIPO: {}, DEP_TOTAL: 0, DEP_TRATADOS: 0, DEP_GRAMAS: 0, DEP_FOCADOS: 0, DEP_AMOSTRAS: 0, porSemana: [], porDia: [], porAgente: {} };
         TIPOS_DEPOSITOS.forEach(t => { agg.DEP[t] = 0; agg.DEP_FOCADOS_TIPO[t] = 0; });
         semanas.forEach(sk => {
-          const tS = calcularTotaisSemana(sk, col);
+          const mapaPorDia = new Map();
+          const tS = calcularTotaisSemana(sk, col, mapaPorDia);
           if (tS) {
             agg.diasProd += tS.diasComProducao; agg.PROGRAMADOS += tS.PROGRAMADOS; agg.TRABALHADO += tS.TRABALHADO;
             agg.R += tS.R || 0; agg.C += tS.C || 0; agg.TB += tS.TB || 0; agg.PE += tS.PE || 0; agg.O += tS.O || 0;
@@ -10940,7 +10913,7 @@
             const pSemDia = obterPeriodoDaSemana(sk, obterAnoSemana(s), normalizarNumeroCiclo(s?.cabecalho?.ciclo || ciclo), at);
             DIAS_SEMANA.forEach((dk, idx) => {
               const diaObj = s.dias?.[dk] || null;
-              const sd = calcularSomasDia(dk, sk, col);
+              const sd = mapaPorDia.has(dk) ? mapaPorDia.get(dk) : calcularSomasDia(dk, sk, col);
               const isoDia = diaObj?.data || (pSemDia?.inicioISO ? adicionarDiasISO(pSemDia.inicioISO, idx) : "");
               const dataCurta = isoDia ? formatarDataBR(isoDia).slice(0, 5) : "";
               const nomeCurto = (nomeDiaExibido(isoDia, dk) || NOMES_DIAS[dk] || dk).slice(0, 3);
@@ -10963,17 +10936,24 @@
               const nome = (ag.nome || "Agente").trim();
               const key = ag.id || nome.toLowerCase();
               if (!agg.porAgente[key]) agg.porAgente[key] = { nome, ativo: ag.ativo !== false, total: 0, dias: 0, depositos: 0 };
+              const vAg = ag.valores || {};
               let prod = 0, peAg = 0;
               for (let c = 1; c <= 7; c++) {
-                prod += num(ag.valores?.[`b1-r2-c${c}`]) + num(ag.valores?.[`b1-r3-c${c}`]) + num(ag.valores?.[`b1-r4-c${c}`]) + num(ag.valores?.[`b1-r6-c${c}`]);
-                peAg += num(ag.valores?.[`b1-r5-c${c}`]);
+                prod += num(vAg[`b1-r2-c${c}`]) + num(vAg[`b1-r3-c${c}`]) + num(vAg[`b1-r4-c${c}`]) + num(vAg[`b1-r6-c${c}`]);
+                peAg += num(vAg[`b1-r5-c${c}`]);
               }
               agg.porAgente[key].total += prod;
               if (prod > 0) {
                 agg.porAgente[key].dias += 1;
-                TIPOS_DEPOSITOS.forEach((_, i) => { agg.porAgente[key].depositos += obterValorDepositoAgente(ag.valores, i, COL_TRATADOS); });
+                const usaFormsAg = agenteUsaDepositosPorFormulario(vAg);
+                for (let i = 0; i < TIPOS_DEPOSITOS.length; i++) {
+                  agg.porAgente[key].depositos += obterValorDepositoAgente(vAg, i, COL_TRATADOS, usaFormsAg);
+                }
               } else if (peAg === 0) {
-                TIPOS_DEPOSITOS.forEach((_, i) => { agg.porAgente[key].depositos += obterValorDepositoAgente(ag.valores, i, COL_TRATADOS); });
+                const usaFormsAg = agenteUsaDepositosPorFormulario(vAg);
+                for (let i = 0; i < TIPOS_DEPOSITOS.length; i++) {
+                  agg.porAgente[key].depositos += obterValorDepositoAgente(vAg, i, COL_TRATADOS, usaFormsAg);
+                }
               }
             });
           });
@@ -10983,6 +10963,7 @@
         agg.coberturaProg = agg.PROGRAMADOS > 0 ? (100 * agg.TRABALHADO / agg.PROGRAMADOS) : null;
         agg.iip = agg.TOTAL > 0 ? (100 * agg.DEP_FOCADOS / agg.TOTAL) : 0;
         agg.ib = agg.TOTAL > 0 ? (100 * agg.DEP_FOCADOS / agg.TOTAL) : 0;
+        _cacheDashAgg = { key: cacheKey, val: agg };
         return agg;
       }
       function dashCard(label, valor, sub, cor) {
@@ -11575,7 +11556,7 @@
                 dashCard("Quarteirões programados", formatarNumeroMilhar(qs.programados), "Livres + Parciais", ""),
                 dashCard("Quarteirões concluídos", formatarNumeroMilhar(qs.concluidos), qs.precisaRevisao > 0 ? `⚠️ ${formatarNumeroMilhar(qs.precisaRevisao)} p/ revisão` : "Marcados como concluídos", "teal"),
                 dashCard("Quarteirões em andamento", formatarNumeroMilhar(qs.emAndamento), "Iniciados, não concluídos", "ambar"),
-                dashCard("Quarteirões restantes", formatarNumeroMilhar(qs.restantes), "Programados − Concluídos", "roxo")
+                dashCard("Quarteirões restantes", formatarNumeroMilhar(qs.restantes), "Programados − Concluídos − Em andamento", "roxo")
               ].join("");
             }
 
@@ -11657,18 +11638,37 @@
         ["dashAno", "dashCiclo", "dashSemanaRef"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("change", renderizarDashboard); });
       }
       const COLUNAS_DEPOSITOS_EDITAVEIS = [COL_ENCONTRADO, COL_NAO_INSP, COL_FOCADOS, COL_TRATADOS, COL_LITROS, COL_GRAMAS, COL_TOTAL_DEP];
+      const _DEP_FORM_KEYS = Array.from({ length: 8 }, (_, f) =>
+        f === 0 ? null : Array.from({ length: TIPOS_DEPOSITOS.length }, (__, r) =>
+          Array.from({ length: COLUNAS_DEPOSITOS.length }, (___, c) => `b5f${f}-r${r}-c${c}`)
+        )
+      );
+      const _DEP_CONSOL_KEYS = Array.from({ length: TIPOS_DEPOSITOS.length }, (_, r) =>
+        Array.from({ length: COLUNAS_DEPOSITOS.length }, (__, c) => `b5-r${r}-c${c}`)
+      );
       function chaveDepositoForm(f, rIdx, c) {
-        return `b5f${Number(f)}-r${Number(rIdx)}-c${Number(c)}`;
+        const fN = Number(f), rN = Number(rIdx), cN = Number(c);
+        return _DEP_FORM_KEYS[fN]?.[rN]?.[cN] || `b5f${fN}-r${rN}-c${cN}`;
       }
       function agenteUsaDepositosPorFormulario(v) {
         if (!v || typeof v !== "object") return false;
         if (String(v["b5-modo-form"] || "") === "1") return true;
-        for (let f = 1; f <= 7; f++) {
-          for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
-            for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
-              const val = v[chaveDepositoForm(f, r, c)];
-              if (val !== undefined && val !== null && String(val).trim() !== "") return true;
-            }
+        for (const k in v) {
+          if (
+            k.length === 10 &&
+            k.charCodeAt(0) === 98 &&
+            k.charCodeAt(1) === 53 &&
+            k.charCodeAt(2) === 102 &&
+            k.charCodeAt(3) >= 49 && k.charCodeAt(3) <= 55 &&
+            k.charCodeAt(4) === 45 &&
+            k.charCodeAt(5) === 114 &&
+            k.charCodeAt(6) >= 48 && k.charCodeAt(6) <= 54 &&
+            k.charCodeAt(7) === 45 &&
+            k.charCodeAt(8) === 99 &&
+            k.charCodeAt(9) >= 48 && k.charCodeAt(9) <= 55 && k.charCodeAt(9) !== 50
+          ) {
+            const val = v[k];
+            if (val !== undefined && val !== null && String(val).trim() !== "") return true;
           }
         }
         return false;
@@ -11678,16 +11678,19 @@
         if (agenteUsaDepositosPorFormulario(v)) return false;
         for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
           for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
-            if (num(v[`b5-r${r}-c${c}`]) > 0) return true;
+            if (num(v[_DEP_CONSOL_KEYS[r][c]]) > 0) return true;
           }
         }
         return false;
       }
       function formTemDepositoPreenchido(v, f) {
         if (!v || typeof v !== "object") return false;
+        const fKeys = _DEP_FORM_KEYS[Number(f)];
+        if (!fKeys) return false;
         for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
+          const rKeys = fKeys[r];
           for (const c of COLUNAS_DEPOSITOS_EDITAVEIS) {
-            if (num(v[chaveDepositoForm(f, r, c)]) > 0) return true;
+            if (num(v[rKeys[c]]) > 0) return true;
           }
         }
         return false;
@@ -11703,7 +11706,7 @@
         if (!v || typeof v !== "object") return 0;
         let soma = 0;
         for (let f = 1; f <= 7; f++) {
-          soma += num(v[chaveDepositoForm(f, rIdx, c)]);
+          soma += num(v[_DEP_FORM_KEYS[f]?.[rIdx]?.[c]]);
         }
         return c === COL_GRAMAS ? Math.round(soma * 100) / 100 : Math.round(soma);
       }
@@ -11711,15 +11714,16 @@
         if (!v || typeof v !== "object") return [];
         const partes = [];
         for (let f = 1; f <= 7; f++) {
-          const val = num(v[chaveDepositoForm(f, rIdx, c)]);
+          const val = num(v[_DEP_FORM_KEYS[f]?.[rIdx]?.[c]]);
           if (val > 0) partes.push({ f, val });
         }
         return partes;
       }
-      function obterValorDepositoAgente(v, rIdx, c) {
+      function obterValorDepositoAgente(v, rIdx, c, usaFormsHint = null) {
         if (!v || typeof v !== "object") return 0;
-        if (agenteUsaDepositosPorFormulario(v)) return obterSomaDepositoForms(v, rIdx, c);
-        return num(v[`b5-r${rIdx}-c${c}`]);
+        const usaForms = usaFormsHint === null ? agenteUsaDepositosPorFormulario(v) : usaFormsHint;
+        if (usaForms) return obterSomaDepositoForms(v, rIdx, c);
+        return num(v[_DEP_CONSOL_KEYS[rIdx]?.[c]]);
       }
       function recalcularDepositosConsolidadosAgente(ag, opcoes = {}) {
         if (!ag || !ag.valores || typeof ag.valores !== "object") return false;
@@ -11978,6 +11982,8 @@
             btn.addEventListener("click", () => {
               estado.diaAtivo = key;
               salvarPreferenciaLocal();
+              marcarEstadoMutado({ sujarLancamentos: false });
+              _lancamentosDomDirty = true;
               renderizar();
               atualizarTotais();
             });
@@ -11993,6 +11999,8 @@
           btn.addEventListener("click", () => {
             estado.diaAtivo = dk;
             salvarPreferenciaLocal();
+            marcarEstadoMutado({ sujarLancamentos: false });
+            _lancamentosDomDirty = true;
             renderizar();
             atualizarTotais();
           });
@@ -12167,6 +12175,7 @@
         salvarPreferenciaLocal();
         atualizarObservacaoSupervisaoSemana();
         salvar("semana");
+        _lancamentosDomDirty = true;
         fecharModalDiaExtra();
         renderizar();
         atualizarTotais();
@@ -12192,6 +12201,7 @@
         salvarPreferenciaLocal();
         atualizarObservacaoSupervisaoSemana();
         salvar("semana", { imediato: true });
+        _lancamentosDomDirty = true;
         renderizar();
         atualizarTotais();
       }
@@ -12264,6 +12274,7 @@
         try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
         try { if (abaEstaAtiva("indices-liraa")) renderizarIndicesLiraa(); } catch(e) {}
         try { if (abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch(e) {}
+        _lancamentosDomDirty = false;
       }
       function atualizarAreaTabelasEmLugar(ar, agsAtivos, dS, at) {
         const colsAtuais = Array.from(ar.querySelectorAll(":scope > .coluna-agente:not(.total)"));
@@ -14506,12 +14517,15 @@
         setTxt(idx.infEqTot, fmtIntCell(tie));
         let sumEqDepTot = 0;
         const sumEqDepCol = new Array(COLUNAS_DEPOSITOS.length).fill(0);
+        const usaFormsAtivos = ativos.map(a => agenteUsaDepositosPorFormulario(valoresDoDia(a)));
         TIPOS_DEPOSITOS.forEach((_, rIdx) => {
           let sE = 0, sN = 0, sT = 0;
           for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
             if (c === COL_INSP) continue;
             let s = 0;
-            ativos.forEach(a => { s += obterValorDepositoAgente(valoresDoDia(a), rIdx, c); });
+            for (let aIdx = 0; aIdx < ativos.length; aIdx++) {
+              s += obterValorDepositoAgente(valoresDoDia(ativos[aIdx]), rIdx, c, usaFormsAtivos[aIdx]);
+            }
             if (c === COL_ENCONTRADO) sE = s;
             else if (c === COL_NAO_INSP) sN = s;
             else if (c === COL_TOTAL_DEP) sT = s;
@@ -14642,16 +14656,17 @@
           }
           const agExclusivoPE = (sA === 0 && peAgente > 0);
           if (!agExclusivoPE) {
+            const usaForms = agenteUsaDepositosPorFormulario(v);
             TIPOS_DEPOSITOS.forEach((_, i) => {
-              const e = obterValorDepositoAgente(v, i, COL_ENCONTRADO), ni = obterValorDepositoAgente(v, i, COL_NAO_INSP);
-              const foc = obterValorDepositoAgente(v, i, COL_FOCADOS);
+              const e = obterValorDepositoAgente(v, i, COL_ENCONTRADO, usaForms), ni = obterValorDepositoAgente(v, i, COL_NAO_INSP, usaForms);
+              const foc = obterValorDepositoAgente(v, i, COL_FOCADOS, usaForms);
               somas.DEP[TIPOS_DEPOSITOS[i]] += Math.max(0, e - ni);
               somas.DEP_FOCADOS_TIPO[TIPOS_DEPOSITOS[i]] += foc;
-              somas.DEP_TRATADOS += obterValorDepositoAgente(v, i, COL_TRATADOS);
-              somas.DEP_LITROS += obterValorDepositoAgente(v, i, COL_LITROS);
-              somas.DEP_GRAMAS += obterValorDepositoAgente(v, i, COL_GRAMAS);
+              somas.DEP_TRATADOS += obterValorDepositoAgente(v, i, COL_TRATADOS, usaForms);
+              somas.DEP_LITROS += obterValorDepositoAgente(v, i, COL_LITROS, usaForms);
+              somas.DEP_GRAMAS += obterValorDepositoAgente(v, i, COL_GRAMAS, usaForms);
               somas.DEP_FOCADOS += foc;
-              somas.DEP_AMOSTRAS += obterValorDepositoAgente(v, i, COL_TOTAL_DEP);
+              somas.DEP_AMOSTRAS += obterValorDepositoAgente(v, i, COL_TOTAL_DEP, usaForms);
             });
           }
         });
@@ -14664,13 +14679,15 @@
         somas.DEP_TOTAL = TIPOS_DEPOSITOS.reduce((acc, t) => acc + somas.DEP[t], 0);
         return somas;
       }
-      function calcularTotaisSemana(sk, repo = null) {
+      function calcularTotaisSemana(sk, repo = null, outPorDia = null) {
         const c = repo || repoAtivo(); const s = c[sk]; if (!s || s._deleted) return null;
         const t = { semana: sk, ciclo: normalizarNumeroCiclo(s.cabecalho?.ciclo || "1"), periodo: "", diasComProducao: 0, PROGRAMADOS: 0, TRABALHADO: 0, QUARTEIRAO: 0, QUARTEIROES_CONCLUIDOS: new Set(), R: 0, C: 0, TB: 0, PE: 0, PE_CONTABILIZADO: 0, O: 0, TOTAL: 0, FOCADOS_GERAL: 0, TRATADOS_GERAL: 0, FECHADOS: 0, RECUPERADOS: 0, RECUSADOS: 0, ABANDONADOS: 0, INFORMADOS: 0, PENDENCIAS: 0, IP: 0, RENDIMENTO: null, DEP: {}, DEP_FOCADOS_TIPO: {}, DEP_TOTAL: 0, DEP_TRATADOS: 0, DEP_LITROS: 0, DEP_GRAMAS: 0, ELIMINADOS: 0, DEP_FOCADOS: 0, DEP_AMOSTRAS: 0, SUPERVISAO: 0 };
         TIPOS_DEPOSITOS.forEach(x => { t.DEP[x] = 0; t.DEP_FOCADOS_TIPO[x] = 0; });
         const anoS = obterAnoSemana(s); const cS = normalizarNumeroCiclo(s.cabecalho?.ciclo || "1"); const pI = obterPeriodoDaSemana(sk, anoS, cS, s.atividade || estado.atividadeAtiva); t.periodo = pI.texto;
         obterTodosDiasSemanaOrdenados(s).forEach(({ key: d, dia: diaObj }) => {
-          const sd = calcularSomasDia(d, sk, c); if (!sd) return;
+          const sd = calcularSomasDia(d, sk, c);
+          if (outPorDia && typeof outPorDia.set === "function") outPorDia.set(d, sd);
+          if (!sd) return;
           t.PROGRAMADOS += num(diaObj?.programados || 0);
           if (sd.TOTAL > 0) t.diasComProducao++;
           t.TRABALHADO += sd.TRABALHADO;
@@ -15241,14 +15258,15 @@
 
             const agExclusivoPE = (sA === 0 && peAgente > 0);
             if (!agExclusivoPE) {
+              const usaForms = agenteUsaDepositosPorFormulario(v);
               TIPOS_DEPOSITOS.forEach((tipo, idx) => {
-                const e = obterValorDepositoAgente(v, idx, COL_ENCONTRADO);
-                const ni = obterValorDepositoAgente(v, idx, COL_NAO_INSP);
-                const foc = obterValorDepositoAgente(v, idx, COL_FOCADOS);
-                const trat = obterValorDepositoAgente(v, idx, COL_TRATADOS);
-                const lit = obterValorDepositoAgente(v, idx, COL_LITROS);
-                const g = obterValorDepositoAgente(v, idx, COL_GRAMAS);
-                const am = obterValorDepositoAgente(v, idx, COL_TOTAL_DEP);
+                const e = obterValorDepositoAgente(v, idx, COL_ENCONTRADO, usaForms);
+                const ni = obterValorDepositoAgente(v, idx, COL_NAO_INSP, usaForms);
+                const foc = obterValorDepositoAgente(v, idx, COL_FOCADOS, usaForms);
+                const trat = obterValorDepositoAgente(v, idx, COL_TRATADOS, usaForms);
+                const lit = obterValorDepositoAgente(v, idx, COL_LITROS, usaForms);
+                const g = obterValorDepositoAgente(v, idx, COL_GRAMAS, usaForms);
+                const am = obterValorDepositoAgente(v, idx, COL_TOTAL_DEP, usaForms);
 
                 res.depositos[tipo].encontrados += e;
                 res.depositos[tipo].naoInspecionados += ni;
@@ -16073,13 +16091,14 @@
 
               const agExclusivoPE = (sA === 0 && peAgente > 0);
               if (!agExclusivoPE) {
+                const usaForms = agenteUsaDepositosPorFormulario(v);
                 TIPOS_DEPOSITOS.forEach((tipo, idx) => {
-                  const e = obterValorDepositoAgente(v, idx, COL_ENCONTRADO);
-                  const ni = obterValorDepositoAgente(v, idx, COL_NAO_INSP);
-                  const foc = obterValorDepositoAgente(v, idx, COL_FOCADOS);
-                  const trat = obterValorDepositoAgente(v, idx, COL_TRATADOS);
-                  const lit = obterValorDepositoAgente(v, idx, COL_LITROS);
-                  const g = obterValorDepositoAgente(v, idx, COL_GRAMAS);
+                  const e = obterValorDepositoAgente(v, idx, COL_ENCONTRADO, usaForms);
+                  const ni = obterValorDepositoAgente(v, idx, COL_NAO_INSP, usaForms);
+                  const foc = obterValorDepositoAgente(v, idx, COL_FOCADOS, usaForms);
+                  const trat = obterValorDepositoAgente(v, idx, COL_TRATADOS, usaForms);
+                  const lit = obterValorDepositoAgente(v, idx, COL_LITROS, usaForms);
+                  const g = obterValorDepositoAgente(v, idx, COL_GRAMAS, usaForms);
 
                   res.depositos[tipo].encontrados += e;
                   res.depositos[tipo].naoInspecionados += ni;
@@ -17792,6 +17811,7 @@
         estado.semanaAtiva = String(alvo.se);
         if (!estado._ultimaSemanaPorAtividade) estado._ultimaSemanaPorAtividade = {};
         estado._ultimaSemanaPorAtividade[at] = String(alvo.se);
+        _lancamentosDomDirty = true;
         salvar(); renderizar(); atualizarTotais();
         if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) { try { renderizarProducaoIndividual(); } catch(e) {} }
       }
@@ -17819,6 +17839,7 @@
         estado.semanaAtiva = String(alvo.se);
         if (!estado._ultimaSemanaPorAtividade) estado._ultimaSemanaPorAtividade = {};
         estado._ultimaSemanaPorAtividade[at] = String(alvo.se);
+        _lancamentosDomDirty = true;
         salvar(); renderizar(); atualizarTotais();
         if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) { try { renderizarProducaoIndividual(); } catch(e) {} }
         return true;
@@ -19174,21 +19195,95 @@
               }
             });
             const btnAtivo = document.querySelector(`.btn-aba-nav[data-aba="${id}"]`);
-            if (btnAtivo) btnAtivo.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+            if (btnAtivo) btnAtivo.scrollIntoView({ behavior: "auto", block: "nearest", inline: "nearest" });
             document.querySelectorAll(".menu-dropdown-opcao").forEach(o => { if (o.dataset.aba === id) o.classList.add("ativa"); else o.classList.remove("ativa"); });
             document.querySelectorAll(".conteudo-aba").forEach(c => c.classList.remove("ativo"));
             const sec = document.getElementById("aba-" + id); if (sec) sec.classList.add("ativo");
-            if (id === "resumo") { renderizarResumo(); renderizarCabecalhoResumo(); renderizarRodape(); sincronizarFontesAssinatura(); atualizarTextoGeracao(); }
-            if (id === "ciclo") { definirFiltroConsolidadoAtivo(identificarCicloAtivo()); sincronizarPeriodosSemanasCiclo(); renderizarCiclo(); sincronizarFontesAssinatura(); atualizarTextoGeracao(); }
-            if (id === "indices-liraa") { renderizarIndicesLiraa(); }
-            if (id === "indices-ciclo") { definirFiltroConsolidadoAtivo(identificarCicloAtivo()); sincronizarPeriodosSemanasCiclo(); renderizarIndicesCiclo(); }
-            if (id === "sugarbo") { renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo(); }
-            if (id === "lancamentos") { ajustarSemanaAtivaParaProgramacao(false); renderizar(); atualizarTotais(); }
-            if (id === "config-equipe") { renderizarConfigEquipe(); }
-            if (id === "config-estrato") { renderizarConfigEstrato(); }
-            if (id === "quarteiroes-liraa" && typeof window._sincronizarQuarteiroesLiraaComBoletins === "function") { window._sincronizarQuarteiroesLiraaComBoletins(); }
-            if (id === "producao-individual") { renderizarProducaoIndividual(); }
-            if (id === "quarteiroes-designados") { renderizarQuarteiroesDesignados(); }
+            const fonteAtual = document.getElementById("selectFonte")?.value || "";
+            if (id === "resumo") {
+              const sigRes = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}|${estado.diaAtivo}|${fonteAtual}`;
+              if (_tabRenderSig.resumo !== sigRes) {
+                renderizarResumo(); renderizarCabecalhoResumo(); renderizarRodape(); sincronizarFontesAssinatura(); atualizarTextoGeracao();
+                _tabRenderSig.resumo = sigRes;
+              }
+            }
+            if (id === "ciclo") {
+              definirFiltroConsolidadoAtivo(identificarCicloAtivo());
+              sincronizarPeriodosSemanasCiclo();
+              const sigCic = `${_estadoMutacaoSeq}|${atAtual}|${obterFiltroConsolidadoAtivo()}|${estado.semanaAtiva}|${fonteAtual}`;
+              if (_tabRenderSig.ciclo !== sigCic) {
+                renderizarCiclo(); sincronizarFontesAssinatura(); atualizarTextoGeracao();
+                _tabRenderSig.ciclo = sigCic;
+              }
+            }
+            if (id === "indices-liraa") {
+              const sigIL = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}`;
+              if (_tabRenderSig["indices-liraa"] !== sigIL) {
+                renderizarIndicesLiraa();
+                _tabRenderSig["indices-liraa"] = sigIL;
+              }
+            }
+            if (id === "indices-ciclo") {
+              definirFiltroConsolidadoAtivo(identificarCicloAtivo());
+              sincronizarPeriodosSemanasCiclo();
+              const sigIC = `${_estadoMutacaoSeq}|${atAtual}|${obterFiltroConsolidadoAtivo()}|${estado.semanaAtiva}`;
+              if (_tabRenderSig["indices-ciclo"] !== sigIC) {
+                renderizarIndicesCiclo();
+                _tabRenderSig["indices-ciclo"] = sigIC;
+              }
+            }
+            if (id === "sugarbo") {
+              const sigSug = `${_estadoMutacaoSeq}|${atAtual}`;
+              if (_tabRenderSig.sugarbo !== sigSug) {
+                renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo();
+                _tabRenderSig.sugarbo = sigSug;
+              }
+            }
+            if (id === "lancamentos") {
+              ajustarSemanaAtivaParaProgramacao(false);
+              const dA = diaAtual();
+              const agsAtivos = (dA && Array.isArray(dA.agentes)) ? dA.agentes.filter(ag => ag && !ag._deleted) : [];
+              const expectedKey = `${atAtual}|${estado.semanaAtiva}|${estado.diaAtivo}|${agsAtivos.map(a => a.id).join(",")}`;
+              const ar = document.getElementById("areaTabelas");
+              if (_lancamentosDomDirty || !ar || ar.dataset.renderKey !== expectedKey) {
+                renderizar();
+              }
+            }
+            if (id === "config-equipe") {
+              const sigCEq = `${_estadoMutacaoSeq}|${atAtual}`;
+              if (_tabRenderSig["config-equipe"] !== sigCEq) {
+                renderizarConfigEquipe();
+                _tabRenderSig["config-equipe"] = sigCEq;
+              }
+            }
+            if (id === "config-estrato") {
+              const sigCEs = `${_estadoMutacaoSeq}|${atAtual}`;
+              if (_tabRenderSig["config-estrato"] !== sigCEs) {
+                renderizarConfigEstrato();
+                _tabRenderSig["config-estrato"] = sigCEs;
+              }
+            }
+            if (id === "quarteiroes-liraa" && typeof window._sincronizarQuarteiroesLiraaComBoletins === "function") {
+              const sigQL = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}`;
+              if (_tabRenderSig["quarteiroes-liraa"] !== sigQL) {
+                window._sincronizarQuarteiroesLiraaComBoletins();
+                _tabRenderSig["quarteiroes-liraa"] = sigQL;
+              }
+            }
+            if (id === "producao-individual") {
+              const sigPI = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}`;
+              if (_tabRenderSig["producao-individual"] !== sigPI) {
+                renderizarProducaoIndividual();
+                _tabRenderSig["producao-individual"] = sigPI;
+              }
+            }
+            if (id === "quarteiroes-designados") {
+              const sigQD = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}|${semana()?.cabecalho?.ciclo || ""}`;
+              if (_tabRenderSig["quarteiroes-designados"] !== sigQD) {
+                renderizarQuarteiroesDesignados();
+                _tabRenderSig["quarteiroes-designados"] = sigQD;
+              }
+            }
             if (id === "andamento-quarteiroes") { carregarIframeAndamentoSeNecessario(atAtual === "liraa" ? "liraa" : "ciclo"); }
             if (id === "resumo-reconhecimento") {
               try {
@@ -19216,7 +19311,13 @@
                   }).catch(() => {});
               }
             }
-            if (id === "relatorio-campo") { renderizarRelatorioCampo(); }
+            if (id === "relatorio-campo") {
+              const sigRC = `${_estadoMutacaoSeq}|${atAtual}`;
+              if (_tabRenderSig["relatorio-campo"] !== sigRC) {
+                renderizarRelatorioCampo();
+                _tabRenderSig["relatorio-campo"] = sigRC;
+              }
+            }
             if (id === "dashboard") {
               const anoEl = document.getElementById("dashAno"), cicEl = document.getElementById("dashCiclo"), semEl = document.getElementById("dashSemanaRef");
               const s = semana();
@@ -19226,7 +19327,11 @@
               if (semEl) semEl.value = estado.semanaAtiva;
               window._dashUltimaAtividade = atAtual;
               atualizarInterfaceAtividade(atAtual);
-              renderizarDashboard();
+              const sigDash = `${_estadoMutacaoSeq}|${atAtual}|${anoEl?.value || ""}|${cicEl?.value || ""}|${semEl?.value || ""}`;
+              if (_tabRenderSig.dashboard !== sigDash) {
+                renderizarDashboard();
+                _tabRenderSig.dashboard = sigDash;
+              }
             }
             atualizarOrientacaoImpressaoIndex(id);
           }
@@ -19238,7 +19343,7 @@
           const bFC = document.getElementById("btnFecharModalConfirmacaoData"); if (bFC) bFC.addEventListener("click", fecharModalConfirmacaoData);
           const bCC = document.getElementById("btnCancelarConfirmacaoData"); if (bCC) bCC.addEventListener("click", fecharModalConfirmacaoData);
           const bEC = document.getElementById("btnExecutarConfirmacaoData"); if (bEC) bEC.addEventListener("click", confirmarDataDia);
-          const eFC = document.getElementById("filtroCicloConsolidado"); if (eFC) eFC.addEventListener("change", e => { definirFiltroConsolidadoAtivo(e.target.value); salvarPreferenciaLocal(); renderizarCiclo(); renderizarIndicesCiclo(); });
+          const eFC = document.getElementById("filtroCicloConsolidado"); if (eFC) eFC.addEventListener("change", e => { definirFiltroConsolidadoAtivo(e.target.value); salvarPreferenciaLocal(); delete _tabRenderSig.ciclo; delete _tabRenderSig["indices-ciclo"]; renderizarCiclo(); renderizarIndicesCiclo(); });
           const bSP = document.getElementById("btnSalvarProg"); if (bSP) bSP.addEventListener("click", salvarNovaProgramacao);
           const fP = document.getElementById("formNovaProgramacao"); if (fP) fP.addEventListener("submit", salvarNovaProgramacao);
           const bCP = document.getElementById("btnCancelarEdicaoProg"); if (bCP) bCP.addEventListener("click", resetarFormularioProg);
@@ -19487,6 +19592,8 @@
             definirFiltroConsolidadoAtivo(e.target.value);
             estado.atividadeAtiva = antAt || "ciclo";
             salvarPreferenciaLocal();
+            delete _tabRenderSig.ciclo;
+            delete _tabRenderSig["indices-ciclo"];
             renderizarIndicesCiclo();
             renderizarCiclo();
           });
