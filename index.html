@@ -742,10 +742,28 @@
         * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
       }
       .capturando-pdf { margin: 0 !important; padding: 10px 14px 12px !important; background: #fff !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 6px !important; box-sizing: border-box !important; overflow: visible !important; }
+      .area-impressao.capturando-pdf { font-size: 16px !important; overflow: visible !important; }
+      .area-impressao.capturando-pdf .resumo-wrapper { overflow: visible !important; max-width: none !important; width: 100% !important; }
+      .area-impressao.capturando-pdf .resumo-tabela { width: 100% !important; min-width: 1660px !important; table-layout: fixed !important; border-collapse: collapse !important; }
+      #aba-ciclo .area-impressao.capturando-pdf .resumo-tabela { min-width: 1760px !important; }
+      #aba-producao-individual .area-impressao.capturando-pdf .resumo-tabela { min-width: 1410px !important; }
+      .area-impressao.capturando-pdf .resumo-tabela th,
+      .area-impressao.capturando-pdf .resumo-tabela td { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word !important; word-break: normal !important; line-height: 1.25 !important; vertical-align: middle !important; }
+      #aba-resumo .area-impressao.capturando-pdf .resumo-tabela th,
+      #aba-ciclo .area-impressao.capturando-pdf .resumo-tabela th { font-size: 11.5px !important; padding: 8px 2px !important; }
+      #aba-resumo .area-impressao.capturando-pdf .resumo-tabela td,
+      #aba-ciclo .area-impressao.capturando-pdf .resumo-tabela td { font-size: 12px !important; padding: 9px 2px !important; }
+      #aba-resumo .area-impressao.capturando-pdf .resumo-tabela tr.linha-total-resumo td,
+      #aba-ciclo .area-impressao.capturando-pdf .resumo-tabela tr.linha-total-resumo td { font-size: 12.5px !important; padding: 11px 2px !important; }
+      #aba-resumo .area-impressao.capturando-pdf .rodape-resumo,
+      #aba-ciclo .area-impressao.capturando-pdf .rodape-resumo { flex-direction: row !important; justify-content: space-around !important; gap: 24px !important; flex-wrap: nowrap !important; }
+      #aba-resumo .area-impressao.capturando-pdf .campo-rodape,
+      #aba-ciclo .area-impressao.capturando-pdf .campo-rodape { max-width: 440px !important; width: auto !important; flex: 1 1 0 !important; flex-wrap: nowrap !important; }
       #aba-relatorio-campo .area-impressao { width: 100%; max-width: 1000px; margin: 0 auto 14px; }
       #areaRelatorioCampo.capturando-pdf { padding: 20px 16px !important; display: block !important; }
       #formularioDiario.capturando-pdf, #formularioDiarioCiclo.capturando-pdf { padding: 8mm 10mm 6mm 10mm !important; display: block !important; }
       #areaImpressao.capturando-pdf { padding: 24px 22px 28px !important; display: block !important; }
+      #areaImpressaoCiclo.capturando-pdf { padding: 24px 22px 28px !important; display: block !important; }
       #qdWrapper .resumo-tabela { min-width: 780px; width: 100%; table-layout: fixed; }
       #qdWrapper .resumo-tabela th, #qdWrapper .resumo-tabela td { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; word-break: normal; line-height: 1.25; vertical-align: middle; padding: 6px 4px; }
       #areaQuarteiroesDesignados.capturando-pdf, .qd-pdf-page.capturando-pdf { padding: 10px 14px 14px !important; display: block !important; overflow: visible !important; border: none !important; border-radius: 0 !important; box-sizing: border-box !important; background: #ffffff !important; }
@@ -3280,13 +3298,13 @@
         .faixa-periodo-semana .campo input {
           min-height: 34px;
         }
-        .rodape-resumo,
-        #aba-resumo .rodape-resumo {
+        .area-impressao:not(.capturando-pdf) .rodape-resumo,
+        #aba-resumo .area-impressao:not(.capturando-pdf) .rodape-resumo {
           flex-direction: column;
           gap: 12px;
         }
-        .campo-rodape,
-        #aba-resumo .campo-rodape {
+        .area-impressao:not(.capturando-pdf) .campo-rodape,
+        #aba-resumo .area-impressao:not(.capturando-pdf) .campo-rodape {
           max-width: 100%;
           width: 100%;
           flex-wrap: wrap;
@@ -3405,8 +3423,8 @@
           grid-template-columns: minmax(0, 1fr);
           gap: 8px;
         }
-        .campo input,
-        #aba-resumo .campo input {
+        .area-impressao:not(.capturando-pdf) .campo input,
+        #aba-resumo .area-impressao:not(.capturando-pdf) .campo input {
           font-size: 0.9rem;
           min-height: 34px;
           padding: 4px 6px;
@@ -6957,10 +6975,10 @@
       const COLUNAS_21_28 = ["A1","A2","B","C","D1","D2","E","TOTAL"];
       const COLUNAS_29_34 = ["Trat.","Lit.","g.","Elim.","Foc.","Sup."];
       const _pxParaPct = (arr) => { const t = arr.reduce((a, b) => a + b, 0) || 1; return arr.map(v => `${((v / t) * 100).toFixed(3)}%`); };
-      const LARGURAS_TABELA_SEMANA = _pxParaPct([165,44,44,44,38,38,38,38,38,52,44,42,44,42,44,46,46,48,50,36,36,36,36,36,36,36,52,44,42,42,44,44,44]);
-      const LARGURAS_TABELA_SEMANA_LIRAA = _pxParaPct([165,44,44,44,38,38,38,38,38,52,44,46,50,36,36,36,36,36,36,36,52,44,42,42,44,44,44]);
-      const LARGURAS_TABELA_CICLO = _pxParaPct([100,160,44,44,44,38,38,38,38,38,52,44,42,44,42,44,46,46,48,50,36,36,36,36,36,36,36,52,44,42,42,44,44,44]);
-      const LARGURAS_TABELA_CICLO_LIRAA = _pxParaPct([100,160,44,44,44,38,38,38,38,38,52,44,46,50,36,36,36,36,36,36,36,52,44,42,42,44,44,44]);
+      const LARGURAS_TABELA_SEMANA = _pxParaPct([200,46,46,50,38,38,38,38,38,54,46,44,46,46,52,48,48,50,52,40,40,40,40,40,40,40,54,46,44,44,46,46,46]);
+      const LARGURAS_TABELA_SEMANA_LIRAA = _pxParaPct([200,46,46,50,38,38,38,38,38,54,46,48,52,40,40,40,40,40,40,40,54,46,44,44,46,46,46]);
+      const LARGURAS_TABELA_CICLO = _pxParaPct([108,175,46,46,50,38,38,38,38,38,54,46,44,46,46,52,48,48,50,52,40,40,40,40,40,40,40,54,46,44,44,46,46,46]);
+      const LARGURAS_TABELA_CICLO_LIRAA = _pxParaPct([108,175,46,46,50,38,38,38,38,38,54,46,48,52,40,40,40,40,40,40,40,54,46,44,44,46,46,46]);
       const CAMPOS_CABECALHO = ["bairro","estrato","equipe","agentesEquipe","supervisor","mes","ciclo","cicloInicio","cicloTermino","semana","semanaInicio","semanaTermino"];
       let estado = {
         atividadeAtiva: "ciclo", semanaAtiva: "1", diaAtivo: "segunda",
@@ -7126,9 +7144,9 @@
         if (wrapper) wrapper.scrollLeft = 0;
         void el.offsetWidth;
         let fw;
-        if (elementoId === "areaImpressao") { const baseW = Math.round(el.getBoundingClientRect().width); const wrapEl = el.querySelector(".resumo-wrapper"); const tableW = wrapEl ? wrapEl.scrollWidth : 0; const padH = 44; fw = Math.max(baseW, tableW + padH); }
-        else if (elementoId === "areaImpressaoCiclo") { fw = 1680; }
-        else if (elementoId === "areaProducaoIndividual") { const wrapEl = el.querySelector(".resumo-wrapper"); const tableW = wrapEl ? wrapEl.scrollWidth : 0; fw = Math.max(1400, tableW + 44); }
+        if (elementoId === "areaImpressao") { const baseW = Math.round(el.getBoundingClientRect().width); const wrapEl = el.querySelector(".resumo-wrapper"); const tableW = wrapEl ? wrapEl.scrollWidth : 0; fw = Math.max(1710, baseW, tableW + 48); }
+        else if (elementoId === "areaImpressaoCiclo") { const wrapEl = el.querySelector(".resumo-wrapper"); const tableW = wrapEl ? wrapEl.scrollWidth : 0; fw = Math.max(1810, tableW + 48); }
+        else if (elementoId === "areaProducaoIndividual") { const wrapEl = el.querySelector(".resumo-wrapper"); const tableW = wrapEl ? wrapEl.scrollWidth : 0; fw = Math.max(1460, tableW + 48); }
         else if (elementoId === "areaRelatorioCampo") { fw = 1400; }
         else if (elementoId === "areaQuarteiroesDesignados") { fw = 1050; }
         else if (elementoId === "areaConfigEstrato") { fw = 1100; }
@@ -7148,14 +7166,26 @@
         };
         const h2c = window.html2canvas || null;
         const JsPDF = (window.jspdf?.jsPDF) || null;
+        let domHMedido = Math.max(el.scrollHeight || 0, el.getBoundingClientRect().height || 0, 1);
+        const bpDomSet = new Set();
         const clone = (cd) => {
           try {
-            cd.documentElement.style.width = fw + 'px'; cd.documentElement.style.minWidth = fw + 'px';
-            if (cd.body) { cd.body.style.width = fw + 'px'; cd.body.style.minWidth = fw + 'px'; cd.body.style.overflow = 'visible'; }
+            cd.documentElement.style.fontSize = '16px';
+            cd.documentElement.style.width = fw + 'px'; cd.documentElement.style.minWidth = fw + 'px'; cd.documentElement.style.margin = '0'; cd.documentElement.style.padding = '0';
+            if (cd.body) { cd.body.style.width = fw + 'px'; cd.body.style.minWidth = fw + 'px'; cd.body.style.margin = '0'; cd.body.style.padding = '0'; cd.body.style.overflow = 'visible'; }
+            const cMain = cd.querySelector('main');
+            if (cMain) { cMain.style.padding = '0'; cMain.style.margin = '0'; cMain.style.width = fw + 'px'; cMain.style.minWidth = fw + 'px'; cMain.style.maxWidth = 'none'; cMain.style.overflow = 'visible'; }
             const c = cd.getElementById(elementoId);
+            const cSec = c ? c.closest('.conteudo-aba') : null;
+            if (cSec) { cSec.style.padding = '0'; cSec.style.margin = '0'; cSec.style.width = fw + 'px'; cSec.style.minWidth = fw + 'px'; cSec.style.maxWidth = 'none'; cSec.style.overflow = 'visible'; }
             if (c) {
-              c.style.width = fw + 'px'; c.style.maxWidth = 'none'; c.style.minWidth = fw + 'px'; c.style.overflow = 'visible';
-              c.querySelectorAll('.resumo-wrapper').forEach(w => { w.style.overflow = 'visible'; w.style.maxHeight = 'none'; });
+              c.style.width = fw + 'px'; c.style.maxWidth = 'none'; c.style.minWidth = fw + 'px'; c.style.margin = '0'; c.style.overflow = 'visible';
+              c.querySelectorAll('.resumo-wrapper').forEach(w => { w.style.overflow = 'visible'; w.style.maxHeight = 'none'; w.style.maxWidth = 'none'; w.style.width = '100%'; });
+              c.querySelectorAll('.resumo-tabela').forEach(tb => {
+                tb.style.width = '100%';
+                tb.style.minWidth = Math.max(1380, fw - 48) + 'px';
+                if (elementoId === "areaProducaoIndividual") tb.style.minWidth = Math.max(1360, fw - 48) + 'px';
+              });
             }
             const cont = c || cd;
             const ehFormDiario = elementoId === "formularioDiario" || elementoId === "formularioDiarioCiclo";
@@ -7233,7 +7263,7 @@
               else if (ehFormDiario && inp.closest('.campo-supervisao-item')) {
                 rep.style.cssText = `display:inline-block;background-color:#ffffff;border:1px solid #1e5a3a;padding:1px 6px;width:50px;font-weight:bold;font-size:11px;border-radius:3px;text-align:center;color:#0f172a;line-height:1.3;box-sizing:border-box;`;
               }
-              else { rep.style.cssText = `display:inline-block;border-bottom:1.5px solid #94a3b8;padding:1px 6px 3px;font-size:0.82rem;font-weight:600;color:#1e293b;min-height:20px;`; }
+              else { rep.style.cssText = `display:inline-block;flex:1;min-width:0;border-bottom:1.5px solid #94a3b8;padding:1px 6px 3px;font-size:13px;font-weight:600;color:#1e293b;min-height:20px;white-space:normal;word-break:break-word;line-height:1.3;`; }
               if (ff) rep.style.setProperty("font-family", ff, "important");
               if (fs) rep.style.setProperty("font-size", fs, "important");
               if (lh) rep.style.setProperty("line-height", lh, "important");
@@ -7256,10 +7286,21 @@
                 rep.appendChild(spTxt); rep.appendChild(spSeta);
               } else {
                 rep.textContent = txtSel;
-                rep.style.cssText = `display:inline-block;border-bottom:1.5px solid #94a3b8;padding:1px 6px 3px;font-size:0.82rem;font-weight:600;color:#1e293b;`;
+                rep.style.cssText = `display:inline-block;flex:1;min-width:0;border-bottom:1.5px solid #94a3b8;padding:1px 6px 3px;font-size:13px;font-weight:600;color:#1e293b;white-space:normal;word-break:break-word;line-height:1.3;`;
               }
               s.parentNode.replaceChild(rep, s);
             });
+            if (c) {
+              void c.offsetWidth;
+              const cRect = c.getBoundingClientRect();
+              domHMedido = Math.max(c.scrollHeight || 0, cRect.height || 0, 1);
+              bpDomSet.clear();
+              c.querySelectorAll("tr, .rc-secao, .reconhecimento-tabela-bloco, .dash-painel, .bloco-tabela, h2, h3").forEach(nd => {
+                const r = nd.getBoundingClientRect();
+                const b = r.bottom - cRect.top;
+                if (b > 12 && b < domHMedido) bpDomSet.add(Math.round(b));
+              });
+            }
           } catch(e) { console.warn('[clone]', e); }
         };
         const gerarPDFResumoPorPagina = async () => {
@@ -7421,15 +7462,16 @@
             if (feitoQd) return;
           }
           const elRect = el.getBoundingClientRect();
-          const domH = Math.max(el.scrollHeight || 0, elRect.height || 0, 1);
-          const bpDomSet = new Set();
-          el.querySelectorAll("tr, .rc-secao, .reconhecimento-tabela-bloco, .dash-painel, .bloco-tabela, h2, h3").forEach(nd => {
-            const r = nd.getBoundingClientRect();
-            const b = r.bottom - elRect.top;
-            if (b > 12 && b < domH) bpDomSet.add(Math.round(b));
-          });
+          const liveDomH = Math.max(el.scrollHeight || 0, elRect.height || 0, 1);
+          domHMedido = liveDomH;
+          let captureScale = 2;
+          const maxPixels = 14000000;
+          if (fw * captureScale > 4096) captureScale = Math.max(1.25, Math.min(captureScale, 4096 / fw));
+          if ((fw * captureScale) * (liveDomH * captureScale) > maxPixels) {
+            captureScale = Math.max(1.25, Math.min(captureScale, Math.sqrt(maxPixels / (fw * liveDomH))));
+          }
           return (document.fonts?.ready || Promise.resolve())
-            .then(() => h2c(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: fw, windowWidth: fw, scrollX: 0, scrollY: 0, onclone: clone }))
+            .then(() => h2c(el, { scale: captureScale, useCORS: true, backgroundColor: '#ffffff', width: fw, windowWidth: fw, scrollX: 0, scrollY: 0, onclone: clone }))
             .then(cv => {
               const pdf = new JsPDF({ orientation: orientacao, unit: 'mm', format: 'a4', compress: true });
               const pw = pdf.internal.pageSize.getWidth();
@@ -7446,7 +7488,7 @@
                 const img = cv.toDataURL('image/png');
                 pdf.addImage(img, 'PNG', marginX, posY, maxContentW, totalPdfHeight, undefined, 'FAST');
               } else {
-                const pxScale = cv.height / domH;
+                const pxScale = cv.height / Math.max(1, domHMedido);
                 const breakpointsPx = Array.from(bpDomSet)
                   .map(y => Math.round(y * pxScale))
                   .filter(y => y > 0 && y < cv.height)
