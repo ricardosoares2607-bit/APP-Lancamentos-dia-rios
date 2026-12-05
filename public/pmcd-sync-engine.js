@@ -93,7 +93,7 @@
   }
 
   function semanaDocId(atividade, ano, semanaKey) {
-    const at = atividade === 'liraa' ? 'liraa' : 'ciclo';
+    const at = atividade === 'liraa' ? 'liraa' : (atividade === 'bloqueio' ? 'bloqueio' : 'ciclo');
     const an = String(ano || new Date().getFullYear()).replace(/[^0-9]/g, '').slice(0, 4) || '0000';
     const sk = sanitizeDocIdPart(semanaKey);
     return `${at}_${an}_${sk}`.slice(0, 64);
@@ -154,6 +154,7 @@
     const core = {
       sc: countSem(est.semanas),
       sl: countSem(est.semanasLiraa),
+      sb: countSem(est.semanasBloqueio),
       ag: (est.configEquipe?.agentes || []).filter((a) => a && !isRecordDeleted(a)).length,
       pr: (est.programacao || []).filter((p) => p && !isRecordDeleted(p)).length,
       rc: (est.relatoriosCampo || []).filter((r) => r && !isRecordDeleted(r)).length,

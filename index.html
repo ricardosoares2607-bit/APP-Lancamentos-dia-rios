@@ -223,14 +223,19 @@
       .btn-tipo-atividade { border: 2px solid #cbd5e1; background: #f8fafc; padding: 5px 10px; border-radius: 6px; cursor: default; font-weight: 700; font-size: 0.8rem; }
       .btn-tipo-atividade.ativo-ciclo { background: #166534; color: #fff; border-color: #14532d; }
       .btn-tipo-atividade.ativo-liraa { background: #1d4ed8; color: #fff; border-color: #1e40af; }
+      .btn-tipo-atividade.ativo-bloqueio { background: #c2410c; color: #fff; border-color: #9a3412; }
       .badge-aviso-atividade { font-size: 0.78rem; padding: 4px 10px; border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
       .badge-aviso-atividade.ciclo { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
       .badge-aviso-atividade.liraa { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+      .badge-aviso-atividade.bloqueio { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
       .badge-aviso-atividade.alerta { background: #fef3c7; color: #92400e; border: 1px solid #fde047; }
       .badge-aviso-atividade.conflito { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
       body.atividade-liraa header { background: #1e3a8a; }
       body.atividade-liraa nav.barra-abas-horizontal { background: #172554; border-bottom-color: #1e40af; }
       body.atividade-liraa .conteudo-aba h2 { color: #1e3a8a; }
+      body.atividade-bloqueio header { background: #7c2d12; }
+      body.atividade-bloqueio nav.barra-abas-horizontal { background: #431407; border-bottom-color: #c2410c; }
+      body.atividade-bloqueio .conteudo-aba h2 { color: #9a3412; }
       .barra-semanas { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; }
       .nav-semana { display: flex; align-items: center; gap: 6px; }
       .btn-semana { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; min-width: 36px; transition: opacity 0.15s ease, background 0.15s ease; }
@@ -1554,7 +1559,7 @@
       }
       .escolha-container {
         width: 100%;
-        max-width: 1120px;
+        max-width: 1240px;
         display: flex;
         flex-direction: column;
         gap: 28px;
@@ -1597,6 +1602,11 @@
           grid-template-columns: repeat(2, minmax(290px, 1fr));
         }
       }
+      @media (min-width: 1080px) {
+        .escolha-grid {
+          grid-template-columns: repeat(3, minmax(260px, 1fr));
+        }
+      }
       .escolha-card {
         display: flex;
         flex-direction: column;
@@ -1618,6 +1628,7 @@
       .escolha-card.ciclo:hover { border-color: #16a34a; }
       .escolha-card.andamento:hover { border-color: #0d9488; }
       .escolha-card.liraa:hover { border-color: #2563eb; }
+      .escolha-card.bloqueio:hover { border-color: #ea580c; }
       .escolha-card.andamento-liraa:hover { border-color: #4f46e5; }
       .escolha-card-topo {
         display: flex;
@@ -1637,6 +1648,7 @@
       .escolha-card.ciclo .escolha-icone { background: #dcfce7; border: 1px solid #86efac; }
       .escolha-card.andamento .escolha-icone { background: #ccfbf1; border: 1px solid #5eead4; }
       .escolha-card.liraa .escolha-icone { background: #dbeafe; border: 1px solid #93c5fd; }
+      .escolha-card.bloqueio .escolha-icone { background: #ffedd5; border: 1px solid #fdba74; }
       .escolha-card.andamento-liraa .escolha-icone { background: #e0e7ff; border: 1px solid #a5b4fc; }
       .escolha-card-titulo {
         font-size: 1.24rem;
@@ -1686,6 +1698,8 @@
       .escolha-card.andamento:hover .escolha-cta { background: #115e59; }
       .escolha-card.liraa .escolha-cta { background: #1d4ed8; }
       .escolha-card.liraa:hover .escolha-cta { background: #1e40af; }
+      .escolha-card.bloqueio .escolha-cta { background: #c2410c; }
+      .escolha-card.bloqueio:hover .escolha-cta { background: #9a3412; }
       .escolha-card.andamento-liraa .escolha-cta { background: #4338ca; }
       .escolha-card.andamento-liraa:hover .escolha-cta { background: #3730a3; }
       .escolha-nota-rodape {
@@ -3689,6 +3703,27 @@
               </div>
               <span class="escolha-cta">Acessar LIRAa →</span>
             </button>
+
+            <button type="button" id="btnEscolherBloqueio" class="escolha-card bloqueio" data-escolher-atividade="bloqueio">
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="escolha-card-topo">
+                  <div class="escolha-icone" aria-hidden="true">🚧</div>
+                  <div>
+                    <h3 class="escolha-card-titulo">Bloqueio</h3>
+                    <div class="escolha-card-meta">Bloqueio de Transmissão · Ações focais</div>
+                  </div>
+                </div>
+                <p class="escolha-card-desc">Registro operacional das ações de bloqueio vetorial e pesquisa especial em campo, com base semanal própria e emissão direta do Relatório de Campo.</p>
+                <div class="escolha-card-abas">
+                  <strong>Abas incluídas:</strong> Lançamentos Diários e Relatório de Campo.
+                </div>
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                  <div id="estatisticasEscolhaBloqueio" class="escolha-card-stats">Carregando dados...</div>
+                  <div style="font-size:0.76rem; font-weight:700; color:#c2410c;">Base semanal independente · Sincronização automática na nuvem</div>
+                </div>
+              </div>
+              <span class="escolha-cta">Acessar Bloqueio →</span>
+            </button>
           </div>
           <div id="cardSeedCicloEscolha" style="display:none; margin-top:14px; background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:10px; padding:12px 16px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
             <div style="font-size:0.84rem; color:#065f46; line-height:1.45;">
@@ -3712,7 +3747,7 @@
             <button type="button" id="btnAplicarSeedLiraaEscolha" style="background:#7c3aed; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-weight:700; font-size:0.82rem; cursor:pointer; white-space:nowrap;">📥 Carregar JSON LIRAa (20/11)</button>
           </div>
           <div class="escolha-nota-rodape">
-            Você poderá alternar entre <strong>Ciclo de Visita</strong> e <strong>LIRAa</strong> a qualquer momento pelo botão <strong>🔀 Trocar Atividade</strong> no topo do sistema. Cada atividade já inclui o acesso direto ao seu respectivo módulo de <strong>Andamento dos Quarteirões</strong>.
+            Você poderá alternar entre <strong>Ciclo de Visita</strong>, <strong>LIRAa</strong> e <strong>Bloqueio</strong> a qualquer momento pelo botão <strong>🔀 Trocar Atividade</strong> no topo do sistema.
           </div>
         </div>
       </div>
@@ -3761,7 +3796,7 @@
         <button type="button" class="btn-aba-nav" data-aba="config-equipe" data-atividades="ciclo,liraa"><span class="aba-icone">⚙️</span><span class="aba-rotulo">Configuração da Equipe</span></button>
         <button type="button" class="btn-aba-nav" data-aba="config-estrato" data-atividades="ciclo,liraa"><span class="aba-icone">🗺️</span><span class="aba-rotulo">Configuração do Estrato</span></button>
         <button type="button" class="btn-aba-nav" data-aba="quarteiroes-liraa" data-atividades="liraa" style="display:none;"><span class="aba-icone">🏘️</span><span class="aba-rotulo">Quarteirões para o LIRAa</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="lancamentos" data-atividades="ciclo,liraa"><span class="aba-icone">📝</span><span class="aba-rotulo">Lançamentos Diários</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="lancamentos" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📝</span><span class="aba-rotulo">Lançamentos Diários</span></button>
         <button type="button" class="btn-aba-nav" data-aba="resumo" data-atividades="ciclo,liraa"><span class="aba-icone">📊</span><span class="aba-rotulo">Resumo da Semana</span></button>
         <button type="button" class="btn-aba-nav" data-aba="ciclo" data-atividades="ciclo,liraa"><span class="aba-icone" id="iconeAbaCiclo">🔄</span><span class="aba-rotulo" id="rotuloAbaCiclo">Resumo do Ciclo</span></button>
         <button type="button" class="btn-aba-nav" data-aba="indices-liraa" data-atividades="liraa" style="display:none;"><span class="aba-icone">🔬</span><span class="aba-rotulo">Índices LIRAa</span></button>
@@ -3770,7 +3805,7 @@
         <button type="button" class="btn-aba-nav" data-aba="quarteiroes-designados" data-atividades="ciclo,liraa"><span class="aba-icone">🧱</span><span class="aba-rotulo">Quarteirões Designados</span></button>
         <button type="button" class="btn-aba-nav" data-aba="resumo-reconhecimento" data-atividades="ciclo"><span class="aba-icone">🗺️</span><span class="aba-rotulo">Resumo de reconhecimento</span></button>
         <button type="button" class="btn-aba-nav" data-aba="andamento-quarteiroes" data-atividades="ciclo,liraa"><span class="aba-icone" id="iconeAbaAndamento">🏘️</span><span class="aba-rotulo" id="rotuloAbaAndamento">Andamento dos Quarteirões</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="relatorio-campo" data-atividades="ciclo"><span class="aba-icone">📄</span><span class="aba-rotulo">Relatório de Campo</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="relatorio-campo" data-atividades="ciclo,bloqueio"><span class="aba-icone">📄</span><span class="aba-rotulo">Relatório de Campo</span></button>
       </div>
     </nav>
     <div id="bannerModoLeitura" class="banner-modo-leitura" style="display: none;">
@@ -3872,7 +3907,7 @@
               <div class="secao-titulo" id="tituloConfigProgSugarbo">🔄 Configuração do Ciclo (1º a 6º)</div>
               <div class="grid-prog-ciclo">
                 <div><label>Ano:</label><input type="number" id="progAno" min="2020" max="2035" required /></div>
-                <div><label>Atividade:</label><select id="progAtividade"><option value="ciclo">Ciclo de Visita</option><option value="liraa">LIRAa</option></select></div>
+                <div><label>Atividade:</label><select id="progAtividade"><option value="ciclo">Ciclo de Visita</option><option value="liraa">LIRAa</option><option value="bloqueio">Bloqueio</option></select></div>
                 <div><label id="labelProgCicloEdicao">Ciclo:</label><select id="progCiclo"><option value="1">01º Ciclo</option><option value="2">02º Ciclo</option><option value="3">03º Ciclo</option><option value="4">04º Ciclo</option><option value="5">05º Ciclo</option><option value="6">06º Ciclo</option></select></div>
                 <div><label>Semana de início:</label><input type="number" id="progCicloSemanaInicio" min="1" max="53" /></div>
                 <div><label>Data de início:</label><input type="date" id="progCicloDataInicio" required /></div>
@@ -5464,7 +5499,7 @@
       <div class="modal-conteudo" style="max-width: 480px;">
         <div class="modal-header"><h3>✏️ Corrigir Lançamento</h3><button type="button" class="btn-fechar-modal" id="btnFecharModalCorrecao">&times;</button></div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div><label>Atividade:</label><select id="corrAtividade" style="width: 100%; padding: 5px;"><option value="ciclo">Ciclo de Visita</option><option value="liraa">LIRAa</option></select></div>
+          <div><label>Atividade:</label><select id="corrAtividade" style="width: 100%; padding: 5px;"><option value="ciclo">Ciclo de Visita</option><option value="liraa">LIRAa</option><option value="bloqueio">Bloqueio</option></select></div>
           <div><label id="labelCorrCiclo">Ciclo:</label><select id="corrCiclo" style="width: 100%; padding: 5px;"><option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option><option value="5">05</option><option value="6">06</option></select></div>
           <div><label>SE:</label><input type="number" id="corrSemana" min="1" max="53" style="width: 100%; padding: 5px;" /></div>
           <div><label>Segunda-feira:</label><input type="date" id="corrDataSegunda" style="width: 100%; padding: 5px;" /></div>
@@ -6300,9 +6335,17 @@
           if (btnGer) btnGer.style.display = "none";
         }
       }
+      function normalizarAtividade(at = null) {
+        const raw = at !== null && at !== undefined ? at : (estado && estado.atividadeAtiva);
+        if (raw === "liraa") return "liraa";
+        if (raw === "bloqueio") return "bloqueio";
+        return "ciclo";
+      }
       function obterAtividadeLabel(at = null) {
-        const alvo = at || (estado && estado.atividadeAtiva) || "ciclo";
-        return alvo === "liraa" ? "LIRAa" : "Ciclo de Visita";
+        const alvo = normalizarAtividade(at);
+        if (alvo === "liraa") return "LIRAa";
+        if (alvo === "bloqueio") return "Bloqueio";
+        return "Ciclo de Visita";
       }
       function atualizarEstatisticasEscolhaAtividade() {
         const ano = new Date().getFullYear();
@@ -6310,6 +6353,7 @@
         const elA = document.getElementById("estatisticasEscolhaAndamento");
         const elL = document.getElementById("estatisticasEscolhaLiraa");
         const elAL = document.getElementById("estatisticasEscolhaAndamentoLiraa");
+        const elB = document.getElementById("estatisticasEscolhaBloqueio");
         if (elC) {
           const progsC = typeof obterSemanasProgramadas === "function" ? obterSemanasProgramadas("ciclo", ano) : [];
           const semC = Object.keys((estado && estado.semanas) || {}).length;
@@ -6358,30 +6402,38 @@
             elAL.textContent = "📐 8 painéis operacionais LIRAa · Base isolada de quarteirões";
           }
         }
+        if (elB) {
+          const semB = Object.keys((estado && estado.semanasBloqueio) || {}).filter(k => estado.semanasBloqueio[k] && !estado.semanasBloqueio[k]._deleted).length;
+          const relsB = Array.isArray(estado?.relatoriosCampo) ? estado.relatoriosCampo.filter(r => r && !r._deleted).length : 0;
+          elB.textContent = `🚧 ${semB} semana(s) salva(s) · 📄 ${relsB} relatório(s) de campo`;
+        }
       }
-      function atualizarSelectCicloLabels(selId, ehLiraa) {
+      function atualizarSelectCicloLabels(selId, atOuEhLiraa) {
         const sel = document.getElementById(selId);
         if (!sel) return;
-        const suf = ehLiraa ? "LIRAa" : "Ciclo";
+        const atSel = atOuEhLiraa === true ? "liraa" : (atOuEhLiraa === false ? "ciclo" : normalizarAtividade(atOuEhLiraa));
+        const suf = atSel === "liraa" ? "LIRAa" : (atSel === "bloqueio" ? "Bloqueio" : "Ciclo");
         Array.from(sel.options).forEach(opt => {
           const v = String(opt.value || "").trim();
           if (/^[1-6]$/.test(v)) opt.textContent = `${String(v).padStart(2, "0")}º ${suf}`;
         });
       }
       function atualizarInterfaceAtividade(at = null) {
-        const alvo = (at || (estado && estado.atividadeAtiva) || "ciclo") === "liraa" ? "liraa" : "ciclo";
+        const alvo = normalizarAtividade(at);
         const ehLiraa = alvo === "liraa";
+        const ehBloqueio = alvo === "bloqueio";
         document.body.classList.toggle("atividade-liraa", ehLiraa);
+        document.body.classList.toggle("atividade-bloqueio", ehBloqueio);
 
         const bdgH = document.getElementById("badgeAtividadeHeader");
         if (bdgH) {
-          bdgH.className = `badge-aviso-atividade ${ehLiraa ? "liraa" : "ciclo"}`;
-          bdgH.textContent = ehLiraa ? "🔬 LIRAa" : "🏡 Ciclo de Visita";
+          bdgH.className = `badge-aviso-atividade ${alvo}`;
+          bdgH.textContent = ehLiraa ? "🔬 LIRAa" : (ehBloqueio ? "🚧 Bloqueio" : "🏡 Ciclo de Visita");
         }
         const bdgL = document.getElementById("btnAtividadeCiclo");
         if (bdgL) {
-          bdgL.className = `btn-tipo-atividade ${ehLiraa ? "ativo-liraa" : "ativo-ciclo"}`;
-          bdgL.textContent = ehLiraa ? "🔬 LIRAa" : "🏡 Ciclo de Visita";
+          bdgL.className = `btn-tipo-atividade ${ehLiraa ? "ativo-liraa" : (ehBloqueio ? "ativo-bloqueio" : "ativo-ciclo")}`;
+          bdgL.textContent = ehLiraa ? "🔬 LIRAa" : (ehBloqueio ? "🚧 Bloqueio" : "🏡 Ciclo de Visita");
         }
 
         document.querySelectorAll(".btn-aba-nav[data-atividades]").forEach(btn => {
@@ -6400,7 +6452,7 @@
         setTxt("labelProgCicloEdicao", ehLiraa ? "Edição LIRAa:" : "Ciclo:");
         setTxt("thProgCiclo", ehLiraa ? "Edição LIRAa" : "Ciclo");
         setTxt("tituloPainelSemanasSugarbo", ehLiraa ? "🗓️ Controle de Semanas do LIRAa (Inativar / Reativar)" : "🗓️ Controle de Semanas da Atividade (Inativar / Reativar)");
-        setTxt("labelCicloLancamento", ehLiraa ? "2. LIRAa:" : "2. Ciclo:");
+        setTxt("labelCicloLancamento", ehLiraa ? "2. LIRAa:" : (ehBloqueio ? "2. Bloqueio:" : "2. Ciclo:"));
         setTxt("iconeAbaCiclo", ehLiraa ? "🔬" : "🔄");
         setTxt("rotuloAbaCiclo", ehLiraa ? "Resumo do LIRAa" : "Resumo do Ciclo");
         setTxt("tituloAbaCiclo", ehLiraa ? "Resumo do LIRAa" : "Resumo do Ciclo");
@@ -6409,8 +6461,8 @@
         setTxt("labelCabConsolidadoCiclo", ehLiraa ? "LIRAa:" : "Ciclo:");
         setTxt("labelTotalSemanasConsolidado", ehLiraa ? "SE do LIRAa:" : "SE do Ciclo:");
         setTxt("btnImprimirPDFCiclo", ehLiraa ? "🖨️ Baixar PDF do LIRAa" : "🖨️ Baixar PDF do Ciclo");
-        setTxt("labelCorrCiclo", ehLiraa ? "LIRAa:" : "Ciclo:");
-        setTxt("tituloModalGerenciarSemanas", ehLiraa ? "🗓️ Gerenciar Semanas do LIRAa" : "🗓️ Gerenciar Semanas do Ciclo de Visita");
+        setTxt("labelCorrCiclo", ehLiraa ? "LIRAa:" : (ehBloqueio ? "Bloqueio:" : "Ciclo:"));
+        setTxt("tituloModalGerenciarSemanas", ehLiraa ? "🗓️ Gerenciar Semanas do LIRAa" : (ehBloqueio ? "🗓️ Gerenciar Semanas do Bloqueio" : "🗓️ Gerenciar Semanas do Ciclo de Visita"));
 
         setTxt("tituloAbaConfigEstrato", ehLiraa ? "🔬 Configuração do Estrato — LIRAa" : "🗺️ Configuração do Estrato");
         setTxt("subtituloBarraEstrato", ehLiraa ? "🔬 Território & Amostra LIRAa" : "📍 Território & Quarteirões");
@@ -6444,7 +6496,7 @@
         setTxt("dashPanel5Titulo", ehLiraa ? "🔬 Resumo Semanal — Índices & Amostras LIRAa" : "📅 Resumo por semana");
         const setBadge = (id, cls, txt) => { const el = document.getElementById(id); if (el) { el.className = `dash-painel-badge ${cls}`; el.textContent = txt; } };
         setBadge("dashPanel1Badge", ehLiraa ? "azul" : "verde", ehLiraa ? "Amostra LIRAa" : "Visitas / Ciclo");
-        setBadge("dashPanel2Badge", ehLiraa ? "vermelho" : "vermelho", ehLiraa ? "Focos / LIRAa" : "Pendências / Ciclo");
+        setBadge("dashPanel2Badge", "vermelho", ehLiraa ? "Focos / LIRAa" : "Pendências / Ciclo");
         setBadge("dashPanel3Badge", "azul", ehLiraa ? "Amostra vs Inspecionados" : "Informados vs Restantes");
         setBadge("dashPanel4Badge", "ambar", ehLiraa ? "Sorteados vs Trabalhados" : "Designados vs Restantes");
         setBadge("dashPanel5Badge", ehLiraa ? "azul" : "verde", ehLiraa ? "IIP, IB, Focos & Quarteirões" : "Quarteirões Concluídos & Indicadores");
@@ -6462,7 +6514,7 @@
         const progAt = document.getElementById("progAtividade");
         if (progAt) progAt.value = alvo;
 
-        ["dashCiclo", "progCiclo", "cicloLancamentoCiclo", "filtroCicloConsolidado"].forEach(id => atualizarSelectCicloLabels(id, ehLiraa));
+        ["dashCiclo", "progCiclo", "cicloLancamentoCiclo", "filtroCicloConsolidado"].forEach(id => atualizarSelectCicloLabels(id, alvo));
       }
       function abrirTelaEscolhaAtividade() {
         document.body.classList.add("atividade-pendente");
@@ -6567,9 +6619,9 @@
           carregarIframeAndamentoSeNecessario(modo);
         }
       }
-      function selecionarAtividadeSistema(at, irParaAba = "dashboard") {
+      function selecionarAtividadeSistema(at, irParaAba = null) {
         let alvoSolicitado = at;
-        let abaAlvo = irParaAba || "dashboard";
+        let abaAlvo = irParaAba || (alvoSolicitado === "bloqueio" ? "lancamentos" : "dashboard");
         if (alvoSolicitado === "andamento") {
           alvoSolicitado = "ciclo";
           abaAlvo = "andamento-quarteiroes";
@@ -6577,7 +6629,10 @@
           alvoSolicitado = "liraa";
           abaAlvo = "andamento-quarteiroes";
         }
-        const alvo = alvoSolicitado === "liraa" ? "liraa" : "ciclo";
+        const alvo = normalizarAtividade(alvoSolicitado);
+        if (alvo === "bloqueio" && !["lancamentos", "relatorio-campo"].includes(abaAlvo)) {
+          abaAlvo = "lancamentos";
+        }
         const iframeAnd = document.getElementById("iframeAndamentoQuarteiroes");
         if (iframeAnd && iframeAnd.dataset.modoCarregado && iframeAnd.dataset.modoCarregado !== alvo) {
           delete iframeAnd.dataset.carregado;
@@ -6983,13 +7038,13 @@
       let estado = {
         atividadeAtiva: "ciclo", semanaAtiva: "1", diaAtivo: "segunda",
         cicloFiltroConsolidado: "1", liraaFiltroConsolidado: "1",
-        semanas: {}, semanasLiraa: {},
+        semanas: {}, semanasLiraa: {}, semanasBloqueio: {},
         programacao: [], ciclosConfig: {},
         ciclo: { cabecalho: {}, rodape: {} }, cicloLiraa: { cabecalho: {}, rodape: {} },
         configEquipe: null, configEstrato: null, configEstratoLiraa: null,
         relatoriosCampo: [], _migracaoObsCiclo: false,
         quarteiroesConcluidos: {},
-        _ultimaSemanaPorAtividade: { ciclo: "", liraa: "" }
+        _ultimaSemanaPorAtividade: { ciclo: "", liraa: "", bloqueio: "" }
       };
       if (typeof window !== "undefined") {
         try {
@@ -7542,10 +7597,14 @@
       function obterTotalSemanasEpidemiologicas(ano) { const a = Number(ano) || new Date().getFullYear(); function p(y) { return (y + Math.floor(y/4) - Math.floor(y/100) + Math.floor(y/400)) % 7; } return (p(a) === 4 || p(a-1) === 3) ? 53 : 52; }
       function atualizarLimitesSemanas(ano) { const t = obterTotalSemanasEpidemiologicas(ano); ["progCicloSemanaInicio","progCicloSemanaTermino","semanaLancamento","corrSemana","dashSemanaRef"].forEach(id => { const el = document.getElementById(id); if (el) el.max = t; }); }
       function repoAtivo(at = null) {
-        const alvo = (at || (estado && estado.atividadeAtiva) || "ciclo") === "liraa" ? "liraa" : "ciclo";
+        const alvo = normalizarAtividade(at);
         if (alvo === "liraa") {
           if (!estado.semanasLiraa || typeof estado.semanasLiraa !== "object") estado.semanasLiraa = {};
           return estado.semanasLiraa;
+        }
+        if (alvo === "bloqueio") {
+          if (!estado.semanasBloqueio || typeof estado.semanasBloqueio !== "object") estado.semanasBloqueio = {};
+          return estado.semanasBloqueio;
         }
         if (!estado.semanas || typeof estado.semanas !== "object") estado.semanas = {};
         return estado.semanas;
@@ -7574,7 +7633,7 @@
         return null;
       }
       function obterDiasExtrasOrdenados(semObj) {
-        if (!semObj || (semObj.atividade || "ciclo") === "liraa" || !semObj.diasExtras || typeof semObj.diasExtras !== "object") return [];
+        if (!semObj || (semObj.atividade || "ciclo") !== "ciclo" || !semObj.diasExtras || typeof semObj.diasExtras !== "object") return [];
         return Object.keys(semObj.diasExtras)
           .map(k => ({ key: k, dia: semObj.diasExtras[k] }))
           .filter(x => x.dia && !x.dia._deleted)
@@ -7608,13 +7667,16 @@
       function valoresDoDia(ag) { if (!ag) return {}; if (!ag.valores) ag.valores = {}; return ag.valores; }
       function normalizarNumeroCiclo(c) { if (!c) return "1"; const n = Number(String(c).replace(/\D/g,"")); return (n >= 1 && n <= 6) ? String(n) : "1"; }
       function formatarCicloTexto(c, at = null) {
-        const alvo = (at || (estado && estado.atividadeAtiva) || "ciclo") === "liraa" ? "liraa" : "ciclo";
-        return `${pad2(normalizarNumeroCiclo(c))}º ${alvo === "liraa" ? "LIRAa" : "Ciclo"}`;
+        const alvo = normalizarAtividade(at);
+        const suf = alvo === "liraa" ? "LIRAa" : (alvo === "bloqueio" ? "Bloqueio" : "Ciclo");
+        return `${pad2(normalizarNumeroCiclo(c))}º ${suf}`;
       }
       function progCorrespondeAtividade(p, at = null) {
         if (!p || p._deleted) return false;
-        const alvo = (at || (estado && estado.atividadeAtiva) || "ciclo") === "liraa" ? "liraa" : "ciclo";
-        return alvo === "liraa" ? p.atividade === "liraa" : (!p.atividade || p.atividade === "ciclo");
+        const alvo = normalizarAtividade(at);
+        if (alvo === "liraa") return p.atividade === "liraa";
+        if (alvo === "bloqueio") return p.atividade === "bloqueio";
+        return !p.atividade || p.atividade === "ciclo";
       }
       function obterFiltroConsolidadoAtivo() {
         return (estado.atividadeAtiva === "liraa") ? (estado.liraaFiltroConsolidado || "1") : (estado.cicloFiltroConsolidado || "1");
@@ -7683,9 +7745,9 @@
         return { inicioISO: seg, terminoISO: sex, inicioBR: formatarDataBR(seg), terminoBR: formatarDataBR(sex), texto: `${formatarDataBR(seg)} a ${formatarDataBR(sex)}` };
       }
       function sincronizarPeriodosSemanasCiclo(at = null) {
-        const alvos = at ? [at] : ["ciclo", "liraa"];
+        const alvos = at ? [normalizarAtividade(at)] : ["ciclo", "liraa", "bloqueio"];
         alvos.forEach(atividade => {
-          const col = atividade === "liraa" ? estado.semanasLiraa : estado.semanas;
+          const col = atividade === "liraa" ? estado.semanasLiraa : (atividade === "bloqueio" ? estado.semanasBloqueio : estado.semanas);
           if (!col) return;
           Object.keys(col).forEach(k => {
             const s = col[k]; if (!s) return;
@@ -7726,10 +7788,12 @@
       }
       function identificarCicloAtivo() { const s = semana(); const ph = consultarProgramacaoPorData(hojeISO()); if (ph.length > 0 && ph[0].ciclo) return normalizarNumeroCiclo(ph[0].ciclo); if (s?.cabecalho?.ciclo) return normalizarNumeroCiclo(s.cabecalho.ciclo); return obterFiltroConsolidadoAtivo() || "1"; }
       function chaveSemanaInativa(se, ano = null, at = null) {
-        const atividade = at || (estado && estado.atividadeAtiva) || "ciclo";
+        const atividade = normalizarAtividade(at);
         const nSe = Number(se);
         const y = Number(ano || (semana() ? obterAnoSemana(semana()) : new Date().getFullYear())) || new Date().getFullYear();
-        return atividade === "liraa" ? `liraa_${y}_${nSe}` : `${y}_${nSe}`;
+        if (atividade === "liraa") return `liraa_${y}_${nSe}`;
+        if (atividade === "bloqueio") return `bloqueio_${y}_${nSe}`;
+        return `${y}_${nSe}`;
       }
       function semanaEstaInativa(se, ano = null, at = null) {
         const nSe = Number(se);
@@ -7741,7 +7805,7 @@
         return false;
       }
       function listarSemanasInativas(anoFiltro = null, at = null) {
-        const atividade = at || (estado && estado.atividadeAtiva) || "ciclo";
+        const atividade = normalizarAtividade(at);
         const mapa = estado?.semanasInativas || {};
         const lista = [];
         Object.keys(mapa).forEach(k => {
@@ -7752,6 +7816,9 @@
           let y, se;
           if (atividade === "liraa") {
             if (partes.length !== 3 || partes[0] !== "liraa") return;
+            y = Number(partes[1]); se = Number(partes[2]);
+          } else if (atividade === "bloqueio") {
+            if (partes.length !== 3 || partes[0] !== "bloqueio") return;
             y = Number(partes[1]); se = Number(partes[2]);
           } else {
             if (partes.length !== 2) return;
@@ -7867,7 +7934,7 @@
           r[k].atividade = atividade;
           if (!r[k].cabecalho) r[k].cabecalho = criarCabecalhoVazio();
           r[k].cabecalho.semana = k;
-          const keyRepo = atividade === "liraa" ? "semanasLiraa" : "semanas";
+          const keyRepo = atividade === "liraa" ? "semanasLiraa" : (atividade === "bloqueio" ? "semanasBloqueio" : "semanas");
           const vazia = contarTotalLancamentos({ [keyRepo]: { [k]: r[k] } }) === 0;
           if (vazia) {
             r[k].cabecalho.ciclo = itemProg.ciclo;
@@ -7926,8 +7993,23 @@
         if (persistir) salvar();
         return true;
       }
+      function obterSemanasDisponiveisSemProg(at = null) {
+        const atividade = normalizarAtividade(at);
+        const col = repoAtivo(atividade);
+        return Object.keys(col || {})
+          .map(sk => {
+            const semObj = col[sk];
+            const n = Number(sk);
+            if (!semObj || semObj._deleted || isNaN(n) || n <= 0) return null;
+            const ano = obterAnoSemana(semObj);
+            if (semanaEstaInativa(n, ano, atividade)) return null;
+            return { se: n, ano, semObj };
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.ano !== b.ano ? a.ano - b.ano : a.se - b.se);
+      }
       function atualizarEstadoBotoesSemana() {
-        const at = (estado && estado.atividadeAtiva) || "ciclo";
+        const at = normalizarAtividade();
         const nomeAt = obterAtividadeLabel(at);
         const lista = obterSemanasProgramadas(at);
         const seAtual = Number(estado.semanaAtiva);
@@ -7946,9 +8028,26 @@
             temAnt = !!(ant || lista.length > 0);
             temProx = !!(prox || lista.length > 0);
           }
+          if (!temAnt) titAnt = `Esta é a primeira semana programada para ${nomeAt}`;
+          if (!temProx) titProx = `Esta é a última semana programada para ${nomeAt}`;
+        } else if (at === "bloqueio") {
+          const listaLoc = obterSemanasDisponiveisSemProg(at);
+          const idxLoc = listaLoc.findIndex(x => x.se === seAtual);
+          if (idxLoc !== -1) {
+            temAnt = idxLoc > 0;
+            temProx = idxLoc < listaLoc.length - 1;
+            if (temAnt) titAnt = `Semana anterior: SE ${pad2(listaLoc[idxLoc - 1].se)}`;
+            if (temProx) titProx = `Próxima semana: SE ${pad2(listaLoc[idxLoc + 1].se)}`;
+          } else if (listaLoc.length > 0) {
+            temAnt = listaLoc.some(x => x.se < seAtual);
+            temProx = listaLoc.some(x => x.se > seAtual);
+          }
+          if (!temAnt) titAnt = `Esta é a primeira semana lançada de ${nomeAt}`;
+          if (!temProx) titProx = `Esta é a última semana lançada de ${nomeAt} (use "+ Nova semana" ou altere "4. SE")`;
+        } else {
+          titAnt = `Nenhuma semana programada para ${nomeAt} na SUGARBO`;
+          titProx = `Nenhuma semana programada para ${nomeAt} na SUGARBO`;
         }
-        if (!temAnt) titAnt = lista.length === 0 ? `Nenhuma semana programada para ${nomeAt} na SUGARBO` : `Esta é a primeira semana programada para ${nomeAt}`;
-        if (!temProx) titProx = lista.length === 0 ? `Nenhuma semana programada para ${nomeAt} na SUGARBO` : `Esta é a última semana programada para ${nomeAt}`;
         ["btnSemanaAnterior", "btnSemanaAnteriorResumo", "btnSemanaAnteriorProdInd"].forEach(id => {
           const el = document.getElementById(id);
           if (el) { el.disabled = !temAnt; el.title = titAnt; }
@@ -7959,8 +8058,9 @@
         });
       }
       function verificarEAtualizarBadgeAtividade() {
-        const at = (estado && estado.atividadeAtiva) || "ciclo";
+        const at = normalizarAtividade();
         const ehLiraa = at === "liraa";
+        const ehBloqueio = at === "bloqueio";
         const nomeAt = obterAtividadeLabel(at);
         const s = semana(); const d = diaAtual(); const b = document.getElementById("badgeStatusProgramacao"); if (!s || !d || !b) return;
         const ano = obterAnoSemana(s);
@@ -7976,8 +8076,11 @@
           const sF = p.cicloSemanaTermino || p.semana;
           const faixaSE = String(sI) === String(sF) ? `SE ${pad2(sI)}` : `SE ${pad2(sI)} a ${pad2(sF)}`;
           const qInat = listaTodas.filter(x => x.prog && x.prog.id === p.id && x.inativa).length;
-          b.className = `badge-aviso-atividade ${ehLiraa ? "liraa" : "ciclo"}`;
+          b.className = `badge-aviso-atividade ${at}`;
           b.textContent = `📋 Programado: ${nomeAt} (${formatarCicloTexto(p.ciclo, at)} - ${faixaSE}${qInat > 0 ? ` · ${qInat} SE inativa${qInat > 1 ? "s" : ""}` : ""})`;
+        } else if (ehBloqueio && lista.length === 0) {
+          b.className = "badge-aviso-atividade bloqueio";
+          b.textContent = `🚧 Bloqueio · SE ${pad2(estado.semanaAtiva)}`;
         } else if (listaTodas.length > 0 && lista.length === 0) {
           b.className = "badge-aviso-atividade alerta";
           b.textContent = `🚫 Todas as semanas programadas de ${nomeAt} estão inativas`;
@@ -7991,8 +8094,8 @@
         atualizarBotaoGerenciarSemanas();
         const br = document.getElementById("badgeResumoAtividade"); const st = document.getElementById("subtituloResumoSemana");
         if (br) {
-          br.textContent = ehLiraa ? "🔬 LIRAa" : "🏡 Ciclo de Visita";
-          br.className = `badge-aviso-atividade ${ehLiraa ? "liraa" : "ciclo"}`;
+          br.textContent = ehLiraa ? "🔬 LIRAa" : (ehBloqueio ? "🚧 Bloqueio" : "🏡 Ciclo de Visita");
+          br.className = `badge-aviso-atividade ${at}`;
           if (st) st.textContent = ehLiraa ? "RESUMO DOS TRABALHOS DE CAMPO — LIRAa" : "RESUMO DOS TRABALHOS DE CAMPO";
         }
       }
@@ -8022,8 +8125,8 @@
         return true;
       }
       function alternarAtividade(novaAtividade = null) {
-        if (novaAtividade === "liraa" || novaAtividade === "ciclo") {
-          selecionarAtividadeSistema(novaAtividade, "dashboard");
+        if (novaAtividade === "liraa" || novaAtividade === "ciclo" || novaAtividade === "bloqueio") {
+          selecionarAtividadeSistema(novaAtividade, novaAtividade === "bloqueio" ? "lancamentos" : "dashboard");
         } else {
           abrirTelaEscolhaAtividade();
         }
@@ -8074,7 +8177,7 @@
         atualizarPreviewPeriodoCiclo();
       }
       let idProgramacaoParaExcluir = null;
-      function solicitarExclusaoProgramacao(id) { idProgramacaoParaExcluir = id; const p = (estado.programacao || []).find(x => x && x.id === id); const d = document.getElementById("detalhesExclusaoProg"); if (d) { if (p) { const pAt = p.atividade === "liraa" ? "liraa" : "ciclo"; d.innerHTML = `<strong>Ano:</strong> ${p.ano || "—"}<br><strong>Atividade:</strong> ${pAt === "liraa" ? "LIRAa" : "Ciclo de Visita"}<br><strong>${pAt === "liraa" ? "Edição" : "Ciclo"}:</strong> ${formatarCicloTexto(p.ciclo, pAt)}<br><strong>Período:</strong> ${formatarDataBR(p.cicloDataInicio || p.dataInicio)} a ${formatarDataBR(p.cicloDataTermino || p.dataTermino)}<br><strong>Semanas:</strong> SE ${pad2(p.cicloSemanaInicio || p.semana)} a SE ${pad2(p.cicloSemanaTermino || p.semana)}`; } else d.textContent = "—"; } document.getElementById("modalConfirmarExclusaoProg").classList.add("ativo"); }
+      function solicitarExclusaoProgramacao(id) { idProgramacaoParaExcluir = id; const p = (estado.programacao || []).find(x => x && x.id === id); const d = document.getElementById("detalhesExclusaoProg"); if (d) { if (p) { const pAt = normalizarAtividade(p.atividade); d.innerHTML = `<strong>Ano:</strong> ${p.ano || "—"}<br><strong>Atividade:</strong> ${obterAtividadeLabel(pAt)}<br><strong>${pAt === "liraa" ? "Edição" : "Ciclo"}:</strong> ${formatarCicloTexto(p.ciclo, pAt)}<br><strong>Período:</strong> ${formatarDataBR(p.cicloDataInicio || p.dataInicio)} a ${formatarDataBR(p.cicloDataTermino || p.dataTermino)}<br><strong>Semanas:</strong> SE ${pad2(p.cicloSemanaInicio || p.semana)} a SE ${pad2(p.cicloSemanaTermino || p.semana)}`; } else d.textContent = "—"; } document.getElementById("modalConfirmarExclusaoProg").classList.add("ativo"); }
       function fecharModalExclusaoProg() { idProgramacaoParaExcluir = null; document.getElementById("modalConfirmarExclusaoProg").classList.remove("ativo"); }
       function executarExclusaoProgramacaoConfirmada() { if (!idProgramacaoParaExcluir) { fecharModalExclusaoProg(); return; } const id = idProgramacaoParaExcluir; const alvo = Array.isArray(estado.programacao) ? estado.programacao.find(x => x && x.id === id) : null; const agora = agoraSyncMs(Math.max(Number(alvo?.atualizadoEm) || 0, Number(estado._cfgTs) || 0)); if (alvo) { alvo._deleted = true; alvo._deletedAtMs = agora; alvo.atualizadoEm = agora; if (ehProgramacaoFixaExcluida(alvo)) alvo._pinnedTombstone = true; } ajustarSemanaAtivaParaProgramacao(false); salvar("config_geral", { dirtyKeys: ["programacao"], imediato: true }); fecharModalExclusaoProg(); renderizarTabelaProgramacao(); sincronizarPeriodosSemanasCiclo(); try { verificarEAtualizarBadgeAtividade(); } catch(e) {} try { atualizarPreviewPeriodoCiclo(); } catch(e) {} try { renderizar(); atualizarTotais(); } catch(e) {} try { renderizarQuarteiroesDesignados(); } catch(e) {} }
       function renderizarPainelSemanasInativas() {
@@ -8127,11 +8230,22 @@
         cont.innerHTML = "";
         const lista = obterSemanasProgramadas(at, anoBase, { incluirInativas: true });
         const inativasExtras = listarSemanasInativas(anoBase, at).filter(x => !lista.some(y => y.se === x.se));
-        if (lista.length === 0 && inativasExtras.length === 0) {
-          cont.innerHTML = `<div style="padding:14px; text-align:center; color:#64748b; background:#f8fafc; border-radius:6px; border:1px solid #e2e8f0;">Nenhuma semana cadastrada de ${nomeAt} para ${anoBase} na aba SUGARBO. Você ainda pode informar um Ano e SE acima para inativar ou reativar.</div>`;
+        const semanasLocaisSemProg = at === "bloqueio"
+          ? Object.keys(repoAtivo(at) || {}).map(sk => {
+              const sObj = repoAtivo(at)[sk];
+              const seNum = Number(sk);
+              if (!sObj || sObj._deleted || isNaN(seNum) || seNum <= 0) return null;
+              const anoS = obterAnoSemana(sObj);
+              if (anoBase && anoS !== anoBase) return null;
+              if (lista.some(y => y.se === seNum) || inativasExtras.some(y => y.se === seNum)) return null;
+              return { se: seNum, ano: anoS, ciclo: sObj.cabecalho?.ciclo || "1", mes: sObj.cabecalho?.mes || "", prog: null, dataSort: "", inativa: semanaEstaInativa(seNum, anoS, at) };
+            }).filter(Boolean)
+          : [];
+        if (lista.length === 0 && inativasExtras.length === 0 && semanasLocaisSemProg.length === 0) {
+          cont.innerHTML = `<div style="padding:14px; text-align:center; color:#64748b; background:#f8fafc; border-radius:6px; border:1px solid #e2e8f0;">${at === "bloqueio" ? `Nenhuma semana cadastrada de ${nomeAt} para ${anoBase}.` : `Nenhuma semana cadastrada de ${nomeAt} para ${anoBase} na aba SUGARBO.`} Você ainda pode informar um Ano e SE acima para inativar ou reativar.</div>`;
           return;
         }
-        const itens = [...lista];
+        const itens = [...lista, ...semanasLocaisSemProg];
         inativasExtras.forEach(x => {
           itens.push({ se: x.se, ano: x.ano, ciclo: "—", mes: "", prog: null, dataSort: "", inativa: true });
         });
@@ -8175,8 +8289,9 @@
         if (m) m.classList.remove("ativo");
       }
       function renderizarTabelaProgramacao() {
-        const at = (estado && estado.atividadeAtiva) || "ciclo";
+        const at = normalizarAtividade();
         const ehLiraa = at === "liraa";
+        const ehBloqueio = at === "bloqueio";
         const c = document.getElementById("corpoTabelaProg"); if (!c) return;
         c.innerHTML = "";
         const listaAt = (estado.programacao || []).filter(p => p && progCorrespondeAtividade(p, at));
@@ -8186,11 +8301,13 @@
           const tr = document.createElement("tr");
           const t = ehLiraa
             ? `<span style="background:#dbeafe; color:#1e40af; font-weight:700; padding:2px 6px; border-radius:4px;">LIRAa</span>`
-            : `<span style="background:#dcfce7; color:#14532d; font-weight:700; padding:2px 6px; border-radius:4px;">Ciclo</span>`;
+            : (ehBloqueio
+              ? `<span style="background:#ffedd5; color:#9a3412; font-weight:700; padding:2px 6px; border-radius:4px;">Bloqueio</span>`
+              : `<span style="background:#dcfce7; color:#14532d; font-weight:700; padding:2px 6px; border-radius:4px;">Ciclo</span>`);
           const sI = Number(p.cicloSemanaInicio || p.semana);
           const sF = Number(p.cicloSemanaTermino || p.semana || sI);
           const anoP = Number(p.ano) || new Date().getFullYear();
-          const sFaixa = (p.cicloSemanaInicio || p.semana) ? `<br><small style="color:${ehLiraa ? "#1d4ed8" : "#166534"}; font-weight:700;">SE: ${pad2(sI)} a ${pad2(sF)}</small>` : "";
+          const sFaixa = (p.cicloSemanaInicio || p.semana) ? `<br><small style="color:${ehLiraa ? "#1d4ed8" : (ehBloqueio ? "#c2410c" : "#166534")}; font-weight:700;">SE: ${pad2(sI)} a ${pad2(sF)}</small>` : "";
           let chipsHtml = "";
           if (!isNaN(sI) && !isNaN(sF) && sI > 0 && sF >= sI) {
             const chips = [];
@@ -8222,7 +8339,7 @@
         const mx = obterTotalSemanasEpidemiologicas(ano); if (sI < 1 || sI > mx || sF < 1 || sF > mx) { alert(`⚠️ Semanas devem estar entre 1 e ${mx}.`); return; }
         if (sI > sF) { alert("⚠️ Semana início > término."); return; }
         const c = inC?.value || "1";
-        const at = (inAt?.value === "liraa" || (estado.atividadeAtiva === "liraa" && (!inAt || inAt.value !== "ciclo"))) ? "liraa" : "ciclo";
+        const at = inAt?.value ? normalizarAtividade(inAt.value) : normalizarAtividade();
         const m = obterNomeMesDeData(dI) || "Janeiro";
         salvarCicloConfig(ano, c, dI, dF, sI, sF, at);
         if (!estado.programacao) estado.programacao = [];
@@ -8233,11 +8350,11 @@
         salvar("config_geral", { dirtyKeys: ["programacao", "ciclosConfig"] }); resetarFormularioProg(); renderizarTabelaProgramacao(); sincronizarPeriodosSemanasCiclo(at); verificarEAtualizarBadgeAtividade(); renderizar(); atualizarTotais(); try { renderizarQuarteiroesDesignados(); } catch(e) {}
         alert(`✅ Programação de ${obterAtividadeLabel(at)} salva!`);
       }
-      function abrirModalCorrecao() { const s = semana(); if (!s) return; atualizarLimitesSemanas(obterAnoSemana(s)); document.getElementById("corrAtividade").value = estado.atividadeAtiva || "ciclo"; document.getElementById("corrSemana").value = estado.semanaAtiva; document.getElementById("corrCiclo").value = (s.cabecalho && normalizarNumeroCiclo(s.cabecalho.ciclo)) || "1"; document.getElementById("corrDataSegunda").value = obterDataSegundaSemana(s); document.getElementById("modalCorrecao").classList.add("ativo"); }
+      function abrirModalCorrecao() { const s = semana(); if (!s) return; atualizarLimitesSemanas(obterAnoSemana(s)); document.getElementById("corrAtividade").value = normalizarAtividade(); document.getElementById("corrSemana").value = estado.semanaAtiva; document.getElementById("corrCiclo").value = (s.cabecalho && normalizarNumeroCiclo(s.cabecalho.ciclo)) || "1"; document.getElementById("corrDataSegunda").value = obterDataSegundaSemana(s); document.getElementById("modalCorrecao").classList.add("ativo"); }
       function fecharModalCorrecao() { document.getElementById("modalCorrecao").classList.remove("ativo"); }
       function executarCorrecaoLancamento() {
-        const atAnt = estado.atividadeAtiva || "ciclo";
-        const na = document.getElementById("corrAtividade")?.value === "liraa" ? "liraa" : "ciclo";
+        const atAnt = normalizarAtividade();
+        const na = normalizarAtividade(document.getElementById("corrAtividade")?.value || atAnt);
         const nc = normalizarNumeroCiclo(document.getElementById("corrCiclo").value); const ns = String(Number(document.getElementById("corrSemana").value)); const nd = document.getElementById("corrDataSegunda").value;
         const ano = anoDeISO(nd); const mx = obterTotalSemanasEpidemiologicas(ano);
         if (!ns || Number(ns) <= 0 || Number(ns) > mx) { alert(`SE inválida para ${ano}.`); return; }
@@ -8304,7 +8421,7 @@
             });
           });
         };
-        [dados.semanas, dados.semanasLiraa].forEach(col => {
+        [dados.semanas, dados.semanasLiraa, dados.semanasBloqueio].forEach(col => {
           if (!col || typeof col !== "object") return;
           Object.keys(col).forEach(sk => {
             const sem = col[sk];
@@ -8370,7 +8487,7 @@
       function obterDocIdSemana(atividade, ano, semanaKey) {
         const eng = seEngine();
         if (eng && typeof eng.semanaDocId === "function") return eng.semanaDocId(atividade, ano, semanaKey);
-        const at = atividade === "liraa" ? "liraa" : "ciclo";
+        const at = normalizarAtividade(atividade);
         const an = String(ano || new Date().getFullYear()).replace(/[^0-9]/g, "").slice(0, 4) || "0000";
         const sk = String(semanaKey || "x").replace(/[^a-zA-Z0-9_\-]/g, "_").slice(0, 32) || "x";
         return `${at}_${an}_${sk}`.slice(0, 64);
@@ -8378,10 +8495,10 @@
       function acharSemanaPorDocId(docId) {
         if (!docId || !estado) return null;
         const parts = String(docId).split("_");
-        const at = parts[0] === "liraa" ? "liraa" : "ciclo";
+        const at = parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo");
         const anoDoc = Number(parts[1]) || 0;
         const skDoc = parts.slice(2).join("_");
-        const col = at === "liraa" ? (estado.semanasLiraa || {}) : (estado.semanas || {});
+        const col = at === "liraa" ? (estado.semanasLiraa || {}) : (at === "bloqueio" ? (estado.semanasBloqueio || {}) : (estado.semanas || {}));
         if (skDoc && col[skDoc]) {
           const anoSem = Number(col[skDoc].ano) || obterAnoSemana(col[skDoc]);
           if (!anoDoc || anoSem === anoDoc) return { at, sk: skDoc, sem: col[skDoc] };
@@ -8397,7 +8514,7 @@
       function coletarSemanaIndexLocal(est) {
         const idx = {};
         if (!est || typeof est !== "object") return idx;
-        [{ col: est.semanas, at: "ciclo" }, { col: est.semanasLiraa, at: "liraa" }].forEach(({ col, at }) => {
+        [{ col: est.semanas, at: "ciclo" }, { col: est.semanasLiraa, at: "liraa" }, { col: est.semanasBloqueio, at: "bloqueio" }].forEach(({ col, at }) => {
           if (!col || typeof col !== "object") return;
           Object.keys(col).forEach(sk => {
             const sem = col[sk];
@@ -8418,7 +8535,7 @@
             if (t && t._deleted && (!idx[docId] || !idx[docId]._deleted || (Number(t._deletedAtMs) || 0) >= (Number(idx[docId]._ts) || 0))) {
               const parts = String(docId).split("_");
               idx[docId] = {
-                atividade: parts[0] === "liraa" ? "liraa" : "ciclo",
+                atividade: parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo"),
                 ano: Number(parts[1]) || new Date().getFullYear(),
                 semana: parts.slice(2).join("_"),
                 _deleted: true,
@@ -8501,7 +8618,7 @@
               est._semanasTombstones[docId] = { _deleted: true, _deletedAtMs: delTs, _ts: delTs };
               const enc = acharSemanaPorDocId(docId);
               if (enc && (Number(enc.sem?._ts) || 0) <= delTs) {
-                const col = enc.at === "liraa" ? est.semanasLiraa : est.semanas;
+                const col = enc.at === "liraa" ? est.semanasLiraa : (enc.at === "bloqueio" ? est.semanasBloqueio : est.semanas);
                 if (col) delete col[enc.sk];
               }
             }
@@ -8556,11 +8673,12 @@
         return antes !== depois;
       }
       function extrairPayloadSemana(at, sk, semObj, docIdForcado = null) {
-        const docId = docIdForcado || obterDocIdSemana(at, semObj?.ano || new Date().getFullYear(), sk);
+        const atNorm = normalizarAtividade(at);
+        const docId = docIdForcado || obterDocIdSemana(atNorm, semObj?.ano || new Date().getFullYear(), sk);
         const tomb = estado?._semanasTombstones?.[docId];
         if (!semObj || (tomb && tomb._deleted && (Number(tomb._deletedAtMs) || 0) >= (Number(semObj._ts) || 0))) {
           return {
-            atividade: at === "liraa" ? "liraa" : "ciclo",
+            atividade: atNorm,
             ano: Number(String(docId).split("_")[1]) || new Date().getFullYear(),
             semanaKey: String(sk),
             _deleted: true,
@@ -8569,7 +8687,7 @@
           };
         }
         const copia = JSON.parse(JSON.stringify(semObj));
-        copia.atividade = at === "liraa" ? "liraa" : "ciclo";
+        copia.atividade = atNorm;
         copia.semanaKey = String(sk);
         copia.ano = Number(copia.ano) || obterAnoSemana(copia) || new Date().getFullYear();
         copia._ts = Number(copia._ts) || Number(estado?._ultimaEdicaoDadosEm) || 1;
@@ -8578,13 +8696,16 @@
       function aplicarPayloadSemana(docId, remoteSem) {
         if (!remoteSem || typeof remoteSem !== "object" || !estado) return false;
         const parts = String(docId || "").split("_");
-        const at = remoteSem.atividade === "liraa" || parts[0] === "liraa" ? "liraa" : "ciclo";
+        const at = (remoteSem.atividade === "liraa" || parts[0] === "liraa")
+          ? "liraa"
+          : ((remoteSem.atividade === "bloqueio" || parts[0] === "bloqueio") ? "bloqueio" : "ciclo");
         const sk = String(remoteSem.semanaKey || remoteSem.cabecalho?.semana || parts.slice(2).join("_") || "");
         if (!sk) return false;
         if (!estado._semanasTombstones) estado._semanasTombstones = {};
         if (!estado.semanas) estado.semanas = {};
         if (!estado.semanasLiraa) estado.semanasLiraa = {};
-        const col = at === "liraa" ? estado.semanasLiraa : estado.semanas;
+        if (!estado.semanasBloqueio) estado.semanasBloqueio = {};
+        const col = at === "liraa" ? estado.semanasLiraa : (at === "bloqueio" ? estado.semanasBloqueio : estado.semanas);
         const tomb = estado._semanasTombstones[docId];
         if (remoteSem._deleted) {
           const delTs = Number(remoteSem._deletedAtMs || remoteSem._ts) || 0;
@@ -8615,6 +8736,7 @@
         if (!estado || typeof estado !== "object") estado = {};
         if (!estado.semanas) estado.semanas = {};
         if (!estado.semanasLiraa) estado.semanasLiraa = {};
+        if (!estado.semanasBloqueio) estado.semanasBloqueio = {};
         if (!estado._semanasTombstones) estado._semanasTombstones = {};
         if (!Array.isArray(estado.programacao)) estado.programacao = [];
         if (!Array.isArray(estado.usuariosPermitidos)) estado.usuariosPermitidos = [];
@@ -8674,9 +8796,9 @@
           estado._relTs = Math.max(Number(estado._relTs) || 0, now);
           eng?.enqueueSyncOp?.("principal", "dominios", "relatorios_e_resumo", { dirtyKeys: meta.dirtyKeys || ["relatorios_e_resumo"], updatedAtMs: now });
         } else if (escopo === "semana") {
-          const at = meta.atividade === "liraa" ? "liraa" : (meta.atividade === "ciclo" ? "ciclo" : (estado.atividadeAtiva || "ciclo"));
+          const at = meta.atividade ? normalizarAtividade(meta.atividade) : normalizarAtividade();
           const sk = String(meta.semanaKey || estado.semanaAtiva || "");
-          const col = at === "liraa" ? estado.semanasLiraa : estado.semanas;
+          const col = repoAtivo(at);
           const sem = col?.[sk];
           const ano = Number(meta.ano || sem?.ano || (sem ? obterAnoSemana(sem) : 0) || new Date().getFullYear());
           if (sem) sem._ts = Math.max(Number(sem._ts) || 0, now);
@@ -8691,7 +8813,7 @@
           estado._relTs = now;
           eng?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["tudo"], updatedAtMs: now });
           eng?.enqueueSyncOp?.("principal", "dominios", "relatorios_e_resumo", { dirtyKeys: ["tudo"], updatedAtMs: now });
-          [{ col: estado.semanas, at: "ciclo" }, { col: estado.semanasLiraa, at: "liraa" }].forEach(({ col, at }) => {
+          [{ col: estado.semanas, at: "ciclo" }, { col: estado.semanasLiraa, at: "liraa" }, { col: estado.semanasBloqueio, at: "bloqueio" }].forEach(({ col, at }) => {
             Object.keys(col || {}).forEach(sk => {
               const s = col[sk];
               if (!s) return;
@@ -8767,11 +8889,12 @@
           _v2ApplyingRemote = true;
           try {
             estado = {
-              semanas: {}, semanasLiraa: {}, _semanasTombstones: {}, programacao: [], usuariosPermitidos: [],
+              semanas: {}, semanasLiraa: {}, semanasBloqueio: {}, _semanasTombstones: {}, programacao: [], usuariosPermitidos: [],
               semanasInativas: {}, ciclosConfig: {}, relatoriosCampo: [], quarteiroesConcluidos: {},
               resumoReconhecimento: obterResumoReconhecimentoPadrao(),
               configEquipe: obterConfigEquipePadrao(), configEstrato: obterConfigEstratoPadrao("ciclo"), configEstratoLiraa: obterConfigEstratoPadrao("liraa"),
-              atividadeAtiva: estado?.atividadeAtiva || "ciclo", diaAtivo: "segunda"
+              atividadeAtiva: estado?.atividadeAtiva || "ciclo", diaAtivo: "segunda",
+              _ultimaSemanaPorAtividade: { ciclo: "", liraa: "", bloqueio: "" }
             };
             const api = _pmcdBridgeApi || window.PmcdFirebase;
             if (api) await coletarV2DocsDaNuvemECarregar(api);
@@ -8893,7 +9016,7 @@
             } else if (op.subcol === "semanas") {
               const enc = acharSemanaPorDocId(op.docId);
               const parts = String(op.docId).split("_");
-              const at = enc?.at || (parts[0] === "liraa" ? "liraa" : "ciclo");
+              const at = enc?.at || (parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo"));
               const sk = enc?.sk || parts.slice(2).join("_");
               await api.commitDocV2("semanas", op.docId, (remoteDoc) => {
                 const loc = extrairPayloadSemana(at, sk, enc?.sem || null, op.docId);
@@ -9018,7 +9141,7 @@
           res.relatoriosCampo = relMerged.relatoriosCampo;
           res.resumoReconhecimento = relMerged.resumoReconhecimento;
           res.quarteiroesConcluidos = relMerged.quarteiroesConcluidos;
-          ["semanas", "semanasLiraa"].forEach(tipoCol => {
+          ["semanas", "semanasLiraa", "semanasBloqueio"].forEach(tipoCol => {
             const locCol = local[tipoCol] || {};
             const nuvCol = nuvem[tipoCol] || {};
             const outCol = {};
@@ -9158,7 +9281,7 @@
         try {
           atualizarStatusNuvem("🚀 Publicando Base Oficial...", "salvando");
           normalizarEstruturaEstadoSemUI();
-          [{ col: estado.semanas }, { col: estado.semanasLiraa }].forEach(({ col }) => {
+          [{ col: estado.semanas }, { col: estado.semanasLiraa }, { col: estado.semanasBloqueio }].forEach(({ col }) => {
             if (!col) return;
             Object.keys(col).forEach(sk => {
               if (!col[sk] || typeof col[sk] !== "object") delete col[sk];
@@ -9193,7 +9316,7 @@
             return { payload: p, atualizadoEmMs: now };
           }, { baselineEpoch: novaEpoca, manual: true });
           const semTaskFns = [];
-          [{ col: estado.semanas, at: "ciclo" }, { col: estado.semanasLiraa, at: "liraa" }].forEach(({ col, at }) => {
+          [{ col: estado.semanas, at: "ciclo" }, { col: estado.semanasLiraa, at: "liraa" }, { col: estado.semanasBloqueio, at: "bloqueio" }].forEach(({ col, at }) => {
             Object.keys(col || {}).forEach(sk => {
               const s = col[sk];
               if (!s || typeof s !== "object") return;
@@ -9209,7 +9332,7 @@
           });
           Object.keys(estado._semanasTombstones || {}).forEach(docId => {
             const parts = String(docId).split("_");
-            const at = parts[0] === "liraa" ? "liraa" : "ciclo";
+            const at = parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo");
             const sk = parts.slice(2).join("_");
             semTaskFns.push(() => api.commitDocV2("semanas", docId, () => ({
               payload: extrairPayloadSemana(at, sk, null, docId),
@@ -9529,7 +9652,7 @@
         }
         if (_pendenciasSalvar.some(p => p.escopo === "tudo")) return;
         if (keyEscopo === "semana") {
-          const at = meta.atividade === "liraa" ? "liraa" : (meta.atividade === "ciclo" ? "ciclo" : (estado.atividadeAtiva || "ciclo"));
+          const at = meta.atividade ? normalizarAtividade(meta.atividade) : normalizarAtividade();
           const sk = String(meta.semanaKey || estado.semanaAtiva || "");
           const idx = _pendenciasSalvar.findIndex(p => p.escopo === "semana" && p._at === at && p._sk === sk);
           const item = { escopo: "semana", meta: Object.assign({}, meta, { atividade: at, semanaKey: sk }), _at: at, _sk: sk };
@@ -9657,6 +9780,7 @@
 
         if (!estado.semanas) estado.semanas = {};
         if (!estado.semanasLiraa) estado.semanasLiraa = {};
+        if (!estado.semanasBloqueio) estado.semanasBloqueio = {};
         if (!estado._semanasTombstones || typeof estado._semanasTombstones !== "object") estado._semanasTombstones = {};
         if (!Array.isArray(estado.programacao)) estado.programacao = [];
         if (!Array.isArray(estado.usuariosPermitidos)) estado.usuariosPermitidos = [];
@@ -9667,11 +9791,13 @@
         if (!estado.liraaFiltroConsolidado) estado.liraaFiltroConsolidado = "1";
         if (!estado.diaAtivo) estado.diaAtivo = "segunda";
         if (!estado._ultimaSemanaPorAtividade || typeof estado._ultimaSemanaPorAtividade !== "object") {
-          estado._ultimaSemanaPorAtividade = { ciclo: "", liraa: "" };
+          estado._ultimaSemanaPorAtividade = { ciclo: "", liraa: "", bloqueio: "" };
+        } else if (estado._ultimaSemanaPorAtividade.bloqueio === undefined) {
+          estado._ultimaSemanaPorAtividade.bloqueio = "";
         }
         let atPref = estado.atividadeAtiva;
-        try { const lsAt = localStorage.getItem("pmcd_atividade_usuario"); if (!atPref && (lsAt === "ciclo" || lsAt === "liraa")) atPref = lsAt; } catch(e) {}
-        estado.atividadeAtiva = atPref === "liraa" ? "liraa" : "ciclo";
+        try { const lsAt = localStorage.getItem("pmcd_atividade_usuario"); if (!atPref && (lsAt === "ciclo" || lsAt === "liraa" || lsAt === "bloqueio")) atPref = lsAt; } catch(e) {}
+        estado.atividadeAtiva = normalizarAtividade(atPref);
         estado.atividadeSelecionadaPeloUsuario = estado.atividadeAtiva;
         if (!estado.ciclo) estado.ciclo = { cabecalho: {}, rodape: {} };
         if (!estado.ciclo.rodape) estado.ciclo.rodape = {};
@@ -9689,7 +9815,7 @@
         const r = repoAtivo();
         if (Object.keys(r).length === 0) { const s = String(semanaAtualDoAno()); r[s] = criarSemana(null, s, estado.atividadeAtiva, "1"); estado.semanaAtiva = s; }
         if (!estado.semanaAtiva || !r[estado.semanaAtiva]) estado.semanaAtiva = Object.keys(r)[0];
-        [{ col: estado.semanas, at: "ciclo" }, { col: estado.semanasLiraa, at: "liraa" }].forEach(({ col, at }) => {
+        [{ col: estado.semanas, at: "ciclo" }, { col: estado.semanasLiraa, at: "liraa" }, { col: estado.semanasBloqueio, at: "bloqueio" }].forEach(({ col, at }) => {
           if (!col) return;
           Object.keys(col).forEach(k => {
             const s = col[k];
@@ -9745,7 +9871,7 @@
       }
       function exportarJSON() { salvar(); const b = new Blob([JSON.stringify(estado, null, 2)], { type: "application/json" }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = `backup_lancamentos_campo_${hojeISO()}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u); }
       function sanitizarEstadoImportado(rawObj) {
-        if (!rawObj || typeof rawObj !== "object" || (!rawObj.semanas && !rawObj.semanasLiraa)) {
+        if (!rawObj || typeof rawObj !== "object" || (!rawObj.semanas && !rawObj.semanasLiraa && !rawObj.semanasBloqueio)) {
           throw new Error("JSON inválido.");
         }
         const d = JSON.parse(JSON.stringify(rawObj));
@@ -9803,7 +9929,7 @@
             if (q && typeof q === "object" && !q._ts && !q.atualizadoEm) q._ts = agora;
           });
         }
-        [{ col: d.semanas, at: "ciclo" }, { col: d.semanasLiraa, at: "liraa" }].forEach(({ col, at }) => {
+        [{ col: d.semanas, at: "ciclo" }, { col: d.semanasLiraa, at: "liraa" }, { col: d.semanasBloqueio, at: "bloqueio" }].forEach(({ col, at }) => {
           if (!col || typeof col !== "object") return;
           Object.keys(col).forEach(k => {
             const s = col[k];
@@ -9829,11 +9955,12 @@
         const atAnterior = estado?.atividadeAtiva;
         const semAnterior = estado?.semanaAtiva;
         const d = sanitizarEstadoImportado(rawObj);
-        if (preservarAtividadeAtual && (atAnterior === "ciclo" || atAnterior === "liraa")) {
+        if (preservarAtividadeAtual && (atAnterior === "ciclo" || atAnterior === "liraa" || atAnterior === "bloqueio")) {
           d.atividadeAtiva = atAnterior;
           d.atividadeSelecionadaPeloUsuario = atAnterior;
           if (atAnterior === "ciclo" && semAnterior && d.semanas?.[semAnterior]) d.semanaAtiva = semAnterior;
           else if (atAnterior === "liraa" && semAnterior && d.semanasLiraa?.[semAnterior]) d.semanaAtiva = semAnterior;
+          else if (atAnterior === "bloqueio" && semAnterior && d.semanasBloqueio?.[semAnterior]) d.semanaAtiva = semAnterior;
         }
         carregar(d);
         try {
@@ -11814,7 +11941,7 @@
       }
       function reconciliarDepositosTodosDiasEstado(est, opcoes = { carimbarTs: false }) {
         if (!est || typeof est !== "object") return;
-        [est.semanas, est.semanasLiraa].forEach(col => {
+        [est.semanas, est.semanasLiraa, est.semanasBloqueio].forEach(col => {
           if (!col || typeof col !== "object") return;
           Object.values(col).forEach(semObj => {
             if (semObj && !semObj._deleted) reconciliarDepositosSemana(semObj, opcoes);
@@ -12012,7 +12139,7 @@
           estado.diaAtivo = "segunda";
         }
         cont.innerHTML = "";
-        if (at !== "liraa" && s) {
+        if (at === "ciclo" && s) {
           obterDiasExtrasOrdenados(s).forEach(({ key, dia }) => {
             const btn = document.createElement("button");
             btn.type = "button";
@@ -12048,7 +12175,7 @@
           });
           cont.appendChild(btn);
         });
-        if (at !== "liraa") {
+        if (at === "ciclo") {
           const btnAdd = document.createElement("button");
           btnAdd.type = "button";
           btnAdd.id = "btnAdicionarDiaExtra";
@@ -12267,7 +12394,7 @@
         if (inF && document.activeElement !== inF) inF.value = pS.terminoISO;
         if (s.cabecalho) { s.cabecalho.semanaInicio = pS.inicioBR; s.cabecalho.semanaTermino = pS.terminoBR; }
         renderizarBotoesDias();
-        const ehExtraAtivo = at !== "liraa" && ehChaveDiaExtra(estado.diaAtivo);
+        const ehExtraAtivo = at === "ciclo" && ehChaveDiaExtra(estado.diaAtivo);
         const bAuto = document.getElementById("btnAutoPreencherSemana"); if (bAuto) bAuto.style.display = ehExtraAtivo ? "none" : "";
         const bRmEx = document.getElementById("btnRemoverDiaExtra"); if (bRmEx) bRmEx.style.display = ehExtraAtivo ? "" : "none";
         const dA = diaAtual(); const inp = document.getElementById("dataDia"); if (inp && dA && document.activeElement !== inp) inp.value = dA.data || hojeISO();
@@ -12759,9 +12886,12 @@
         const footer = document.createElement("div");
         footer.className = "ocorrencias-dia-footer";
         const infoTxt = document.createElement("span");
-        infoTxt.textContent = ((estado?.atividadeAtiva || "ciclo") === "ciclo")
+        const atOcorr = normalizarAtividade();
+        infoTxt.textContent = atOcorr === "ciclo"
           ? "Registradas em Produção Individual e, para PE, em Resumo da Semana → Observação."
-          : "Registradas automaticamente em Produção Individual → Observação.";
+          : (atOcorr === "bloqueio"
+            ? "Registradas nas ocorrências do dia."
+            : "Registradas automaticamente em Produção Individual → Observação.");
         const btnLimpar = document.createElement("button");
         btnLimpar.type = "button";
         btnLimpar.className = "ocorrencias-dia-limpar";
@@ -17390,7 +17520,7 @@
         const s = semana();
         if (s) sincronizarSemanaObj(s, true);
         if (propagarExclusoesTodasSemanas) {
-          [estado.semanas, estado.semanasLiraa].forEach(col => {
+          [estado.semanas, estado.semanasLiraa, estado.semanasBloqueio].forEach(col => {
             if (!col || typeof col !== "object") return;
             Object.keys(col).forEach(sk => {
               const semItem = col[sk];
@@ -17831,9 +17961,31 @@
       }
       function adicionarAgente() { const d = diaAtual(); if (!d?.agentes) return; const n = prompt("Nome do novo agente:", `Agente ${d.agentes.length + 1}`); if (!n || !n.trim()) return; cadastrarAgenteConfig(n.trim()); }
       function navegarSemana(direcao) {
-        const at = (estado && estado.atividadeAtiva) || "ciclo";
+        const at = normalizarAtividade();
         const lista = obterSemanasProgramadas(at);
         if (lista.length === 0) {
+          if (at === "bloqueio") {
+            const listaLoc = obterSemanasDisponiveisSemProg(at);
+            if (listaLoc.length === 0) return;
+            const seAtualLoc = Number(estado.semanaAtiva);
+            const idxLoc = listaLoc.findIndex(x => x.se === seAtualLoc);
+            let alvoLoc = null;
+            if (idxLoc === -1) {
+              if (direcao < 0) alvoLoc = [...listaLoc].reverse().find(x => x.se < seAtualLoc) || listaLoc[listaLoc.length - 1];
+              else alvoLoc = listaLoc.find(x => x.se > seAtualLoc) || listaLoc[0];
+            } else {
+              const novoIdxLoc = idxLoc + (direcao < 0 ? -1 : 1);
+              if (novoIdxLoc < 0 || novoIdxLoc >= listaLoc.length) return;
+              alvoLoc = listaLoc[novoIdxLoc];
+            }
+            if (!alvoLoc) return;
+            estado.semanaAtiva = String(alvoLoc.se);
+            if (!estado._ultimaSemanaPorAtividade) estado._ultimaSemanaPorAtividade = {};
+            estado._ultimaSemanaPorAtividade[at] = String(alvoLoc.se);
+            _lancamentosDomDirty = true;
+            salvar(); renderizar(); atualizarTotais();
+            return;
+          }
           alert(`ℹ️ Nenhuma semana programada para ${obterAtividadeLabel(at)} na aba SUGARBO – Programação Anual.`);
           return;
         }
@@ -17858,16 +18010,41 @@
         if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) { try { renderizarProducaoIndividual(); } catch(e) {} }
       }
       function irParaSemana(num) {
-        const at = (estado && estado.atividadeAtiva) || "ciclo";
+        const at = normalizarAtividade();
         const nomeAt = obterAtividadeLabel(at);
+        const sAtual = semana();
+        const anoBase = Number(document.getElementById("anoLancamento")?.value) || (sAtual ? obterAnoSemana(sAtual) : new Date().getFullYear());
         const lista = obterSemanasProgramadas(at);
         const listaTodas = obterSemanasProgramadas(at, null, { incluirInativas: true });
         const itemInativo = listaTodas.find(x => x.se === Number(num) && x.inativa);
-        if (itemInativo || semanaEstaInativa(num, obterAnoSemana(semana()), at)) {
-          alert(`🚫 A SE ${pad2(num)} está inativa para ${nomeAt}.\n\nVocê pode reativá-la na aba SUGARBO – Programação Anual ou pelo botão "🗓️ Semanas Ativas/Inativas".`);
+        if (itemInativo || semanaEstaInativa(num, anoBase, at)) {
+          alert(at === "bloqueio"
+            ? `🚫 A SE ${pad2(num)} está inativa para ${nomeAt}.\n\nVocê pode reativá-la pelo botão "🗓️ Semanas Ativas/Inativas".`
+            : `🚫 A SE ${pad2(num)} está inativa para ${nomeAt}.\n\nVocê pode reativá-la na aba SUGARBO – Programação Anual ou pelo botão "🗓️ Semanas Ativas/Inativas".`);
           return false;
         }
         if (lista.length === 0) {
+          if (at === "bloqueio") {
+            const n = Number(num);
+            const mx = obterTotalSemanasEpidemiologicas(anoBase);
+            if (!n || isNaN(n) || n < 1 || n > mx) {
+              alert(`⚠️ Informe uma semana epidemiológica válida entre 1 e ${mx} para ${anoBase}.`);
+              return false;
+            }
+            const r = repoAtivo(at);
+            const sk = String(n);
+            if (!r[sk]) {
+              const seg = obterSegundaFeiraSEPadrao(anoBase, n);
+              r[sk] = criarSemana(seg, sk, at, "1");
+              r[sk].ano = anoBase;
+            }
+            estado.semanaAtiva = sk;
+            if (!estado._ultimaSemanaPorAtividade) estado._ultimaSemanaPorAtividade = {};
+            estado._ultimaSemanaPorAtividade[at] = sk;
+            _lancamentosDomDirty = true;
+            salvar(); renderizar(); atualizarTotais();
+            return true;
+          }
           alert(listaTodas.length > 0 ? "ℹ️ Todas as semanas programadas estão inativas no momento. Reative pelo menos uma semana em SUGARBO – Programação Anual." : `ℹ️ Nenhuma semana programada para ${nomeAt} na aba SUGARBO – Programação Anual.`);
           return false;
         }
@@ -17887,11 +18064,28 @@
         return true;
       }
       function novaSemana() {
-        const at = (estado && estado.atividadeAtiva) || "ciclo";
+        const at = normalizarAtividade();
         const nomeAt = obterAtividadeLabel(at);
         const lista = obterSemanasProgramadas(at);
         const listaTodas = obterSemanasProgramadas(at, null, { incluirInativas: true });
         if (lista.length === 0) {
+          if (at === "bloqueio") {
+            const anoBase = obterAnoSemana(semana()) || new Date().getFullYear();
+            const mx = obterTotalSemanasEpidemiologicas(anoBase);
+            const r = repoAtivo(at);
+            let sugestao = Math.min(mx, (Number(estado.semanaAtiva) || semanaAtualDoAno()) + 1);
+            if (r[String(sugestao)]) {
+              for (let w = 1; w <= mx; w++) {
+                if (!r[String(w)] && !semanaEstaInativa(w, anoBase, at)) { sugestao = w; break; }
+              }
+            }
+            const resp = prompt(`Informe a SE de ${nomeAt} (1 a ${mx}):`, String(sugestao));
+            if (!resp) return;
+            const nS = Number(resp);
+            if (isNaN(nS) || nS < 1 || nS > mx) { alert(`Número de semana inválido (1 a ${mx}).`); return; }
+            irParaSemana(nS);
+            return;
+          }
           alert(listaTodas.length > 0 ? "ℹ️ Todas as semanas programadas estão inativas no momento. Reative pelo menos uma semana em SUGARBO – Programação Anual." : `ℹ️ Nenhuma semana programada para ${nomeAt} na aba SUGARBO – Programação Anual. Cadastre a programação antes de abrir uma semana.`);
           return;
         }
@@ -19213,12 +19407,13 @@
           });
           function alternarAba(id) {
             if (typeof flushSalvarPendente === "function") flushSalvarPendente();
-            if (!MAPA[id]) id = "dashboard";
-            const atAtual = (estado && estado.atividadeAtiva) || "ciclo";
+            const atAtual = normalizarAtividade();
+            const abaFallback = atAtual === "bloqueio" ? "lancamentos" : "dashboard";
+            if (!MAPA[id]) id = abaFallback;
             const btnCheck = document.querySelector(`.btn-aba-nav[data-aba="${id}"]`);
             if (btnCheck && btnCheck.dataset.atividades) {
               const permitidas = btnCheck.dataset.atividades.split(",").map(s => s.trim()).filter(Boolean);
-              if (!permitidas.includes(atAtual)) id = "dashboard";
+              if (!permitidas.includes(atAtual)) id = abaFallback;
             }
             const secAnterior = document.querySelector(".conteudo-aba.ativo");
             if (secAnterior && secAnterior.id === "aba-andamento-quarteiroes" && id !== "andamento-quarteiroes") {
@@ -19482,14 +19677,15 @@
               const agora = agoraSyncMs();
               const k = inp.dataset.cab;
               const s = semana();
-              const ehLiraa = estado?.atividadeAtiva === "liraa";
+              const atCab = normalizarAtividade();
+              const ehCicloCab = atCab === "ciclo";
               if (s?.cabecalho) {
                 s.cabecalho[k] = inp.value;
-                if (!ehLiraa && k === "mes") s._cabMesManual = String(inp.value || "").trim() !== "";
+                if (atCab !== "liraa" && k === "mes") s._cabMesManual = String(inp.value || "").trim() !== "";
                 if (k === "agentesEquipe") s._cabAgentesManual = String(inp.value || "").trim() !== "";
                 if (!s._cabTs) s._cabTs = {}; s._cabTs[k] = agora; s._ts = agora;
               }
-              const tocouEquipe = !ehLiraa && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
+              const tocouEquipe = ehCicloCab && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
               if (tocouEquipe) {
                 estado.configEquipe[k] = inp.value;
                 if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
@@ -19538,11 +19734,12 @@
               const agora = agoraSyncMs();
               const k = inp.dataset.ciclocab;
               const ehLiraa = estado?.atividadeAtiva === "liraa";
+              const ehCicloCab = normalizarAtividade() === "ciclo";
               const cons = objConsolidadoAtivo();
               cons.cabecalho[k] = inp.value;
               if (k === "agentesEquipe") cons._cabAgentesManual = String(inp.value || "").trim() !== "";
               cons._ts = agora;
-              const tocouEquipe = !ehLiraa && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
+              const tocouEquipe = ehCicloCab && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
               if (tocouEquipe) {
                 estado.configEquipe[k] = inp.value;
                 if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
@@ -20117,6 +20314,8 @@
           if (btnEscolherCiclo) btnEscolherCiclo.addEventListener("click", () => selecionarAtividadeSistema("ciclo", "dashboard"));
           const btnEscolherLiraa = document.getElementById("btnEscolherLiraa");
           if (btnEscolherLiraa) btnEscolherLiraa.addEventListener("click", () => selecionarAtividadeSistema("liraa", "dashboard"));
+          const btnEscolherBloqueio = document.getElementById("btnEscolherBloqueio");
+          if (btnEscolherBloqueio) btnEscolherBloqueio.addEventListener("click", () => selecionarAtividadeSistema("bloqueio", "lancamentos"));
           const btnTrocarAt = document.getElementById("btnTrocarAtividade");
           if (btnTrocarAt) btnTrocarAt.addEventListener("click", () => abrirTelaEscolhaAtividade());
           const btnAndImprimir = document.getElementById("btnAndamentoImprimir");
@@ -20138,14 +20337,14 @@
           if (btnEscSair) btnEscSair.addEventListener("click", () => bloquearSistemaParaLogin());
 
           atualizarTextoGeracao(); obterLocalizacao().then(() => atualizarTextoGeracao()).catch(() => {});
-          atualizarInterfaceAtividade(estado.atividadeAtiva || "ciclo");
+          atualizarInterfaceAtividade(normalizarAtividade());
           renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo();
           autoDetectarProgramacaoPorData(hojeISO(), false);
           ajustarSemanaAtivaParaProgramacao(false);
           sincronizarPeriodosSemanasCiclo();
           renderizar();
           atualizarTotais();
-          alternarAba("dashboard");
+          alternarAba(normalizarAtividade() === "bloqueio" ? "lancamentos" : "dashboard");
           iniciarAnimacaoAbertura();
           if (typeof window !== "undefined") {
             window.salvar = salvar;
