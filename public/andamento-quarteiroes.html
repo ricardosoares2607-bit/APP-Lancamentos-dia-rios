@@ -8193,7 +8193,10 @@
     }
 
     // Validações individuais de linha (desconsiderando a coluna Rua / Logradouro)
-    rows.forEach(r => {
+    const primeiroPositivoIdx = rows.findIndex(r => !isNaN(r.numInt) && r.numInt > 0);
+    rows.forEach((r, idx) => {
+      const ehInicioZeroComComp = r.numInt === 0 && r.compTrim !== "" && (primeiroPositivoIdx === -1 || idx < primeiroPositivoIdx);
+      r._ehInicioZeroComComp = ehInicioZeroComComp;
       const apenasRua = r.ruaTrim !== "" && r.numTrim === "" && r.compTrim === "" && r.seqTrim === "" && r.tipoNorm === "";
       if (apenasRua) {
         adicionar(r, "invalido", "critica", `Linha sem Nº e sem Tipo preenchidos (apenas "${r.ruaTrim}" na coluna Rua, inflando o contador de imóveis).`, "numero");
@@ -8201,7 +8204,14 @@
       }
       if (r.numTrim === "") {
         adicionar(r, "invalido", "critica", `Número do imóvel em branco (Tipo: ${r.tipoNorm || "—"}).`, "numero");
-      } else if (!/^\d+$/.test(r.numTrim) || r.numInt <= 0) {
+      } else if (r.numInt === 0) {
+        if (!ehInicioZeroComComp) {
+          const msgZero = r.compTrim === ""
+            ? `Número "0" sem complemento (para pavimento superior no início do quarteirão, informe o complemento, ex: 0/1).`
+            : `Número "0" fora do início do quarteirão (só é permitido antes do imóvel nº 1 para pavimento superior).`;
+          adicionar(r, "invalido", "critica", msgZero, r.compTrim === "" ? "comp" : "numero");
+        }
+      } else if (!/^\d+$/.test(r.numTrim) || r.numInt < 0) {
         adicionar(r, "invalido", "critica", `Número "${r.numTrim}" inválido ou atípico (esperado número inteiro a partir de 1).`, "numero");
       }
       if (r.tipoNorm === "") {
@@ -8273,8 +8283,8 @@
       }
     });
 
-    // Sequência numérica global do boletim (1, 2, 3...)
-    const numRows = rows.filter(r => !isNaN(r.numInt) && r.numInt > 0);
+    // Sequência numérica global do boletim (0/comp inicial opcional -> 1, 2, 3...)
+    const numRows = rows.filter(r => !isNaN(r.numInt) && (r.numInt > 0 || r._ehInicioZeroComComp));
     const uniqSeq = [];
     numRows.forEach(r => {
       if (uniqSeq.length === 0 || uniqSeq[uniqSeq.length - 1].numInt !== r.numInt) {
