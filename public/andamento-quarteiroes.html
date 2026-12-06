@@ -1477,15 +1477,6 @@
     opacity: 0.45;
     cursor: not-allowed;
   }
-  .auditoria-toggle-semrua {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    color: #475569;
-    font-weight: 600;
-    cursor: pointer;
-  }
   .auditoria-lista {
     max-height: 320px;
     overflow-y: auto;
@@ -1545,8 +1536,6 @@
   .badge-cat-sequencia { background: #ffedd5; color: #9a3412; }
   .badge-cat-invalido { background: #fce7f3; color: #9d174d; }
   .badge-cat-complemento { background: #fef3c7; color: #92400e; }
-  .badge-cat-rua { background: #e0f2fe; color: #075985; }
-  .badge-cat-rua_total { background: #e2e8f0; color: #334155; }
   .auditoria-local {
     font-weight: 800;
     color: #0f172a;
@@ -8104,16 +8093,11 @@
   let _auditoriaBoletinsAberta = false;
   let _auditoriaBoletinsEscopo = "atual";
   let _auditoriaBoletinsCat = "todas";
-  let _auditoriaBoletinsIncluirSemRuaTotal = false;
   let _auditoriaBoletinsIdxAtual = -1;
   let _timerAuditoriaBoletins = null;
 
   function normTextoAuditoria(s) {
     return String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
-  }
-
-  function normSemAcentoAuditoria(s) {
-    return normTextoAuditoria(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   function parsePosBoletimAuditoria(key) {
@@ -8157,8 +8141,6 @@
         linear: pos ? pos.linear : 999999,
         loc: formatarLocBoletimAuditoria(pos, k),
         ruaTrim: rua.trim(),
-        ruaNorm: normTextoAuditoria(rua),
-        ruaFold: normSemAcentoAuditoria(rua),
         numTrim: numero.trim(),
         numInt: /^\d+$/.test(numero.trim()) ? parseInt(numero.trim(), 10) : NaN,
         compTrim: comp.trim(),
@@ -8210,26 +8192,12 @@
       }
     }
 
-    // Verificar omissão integral vs pontual de rua
-    const comRuaCount = rows.filter(r => r.ruaTrim !== "").length;
-    if (comRuaCount === 0) {
-      adicionar(rows[0], "rua_total", "info", `Todos os ${rows.length} imóveis deste boletim estão sem o nome da rua/logradouro preenchido.`, "rua");
-    }
-
-    // Validações individuais de linha + variação de grafia de rua
-    const grafiasRua = new Map();
+    // Validações individuais de linha (desconsiderando a coluna Rua / Logradouro)
     rows.forEach(r => {
-      if (r.ruaTrim !== "") {
-        if (!grafiasRua.has(r.ruaFold)) grafiasRua.set(r.ruaFold, new Set());
-        grafiasRua.get(r.ruaFold).add(r.ruaTrim);
-      }
       const apenasRua = r.ruaTrim !== "" && r.numTrim === "" && r.compTrim === "" && r.seqTrim === "" && r.tipoNorm === "";
       if (apenasRua) {
-        adicionar(r, "invalido", "critica", `Linha fantasma: apenas o nome da rua "${r.ruaTrim}" foi preenchido, com Nº e Tipo vazios (infla o contador de imóveis).`, "numero");
+        adicionar(r, "invalido", "critica", `Linha sem Nº e sem Tipo preenchidos (apenas "${r.ruaTrim}" na coluna Rua, inflando o contador de imóveis).`, "numero");
         return;
-      }
-      if (comRuaCount > 0 && r.ruaTrim === "") {
-        adicionar(r, "rua", "alerta", `Nome da rua em branco (outros imóveis deste boletim possuem logradouro informado).`, "rua");
       }
       if (r.numTrim === "") {
         adicionar(r, "invalido", "critica", `Número do imóvel em branco (Tipo: ${r.tipoNorm || "—"}).`, "numero");
@@ -8248,27 +8216,14 @@
       }
     });
 
-    grafiasRua.forEach(set => {
-      if (set.size > 1) {
-        const variantes = Array.from(set);
-        const primeira = rows.find(r => r.ruaTrim === variantes[1]) || rows.find(r => r.ruaTrim === variantes[0]);
-        adicionar(primeira, "rua", "alerta", `Grafia divergente para a mesma rua: ${variantes.map(v => `"${v}"`).join(" vs ")}.`, "rua");
-      }
-    });
-
-    // Duplicidade exata, repetição separada, complementos órfãos / fora de ordem
+    // Duplicidade exata (por Nº e Complemento), repetição separada, complementos órfãos / fora de ordem
     const mapExact = new Map();
     const mapNumGlobal = new Map();
-    const mapRuaNum = new Map();
     rows.forEach((r, idx) => {
       if (!r.numTrim) return;
-      const ke = `${r.ruaNorm}||${r.numTrim}||${r.compNorm}`;
+      const ke = `${r.numTrim}||${r.compNorm}`;
       if (!mapExact.has(ke)) mapExact.set(ke, []);
       mapExact.get(ke).push({ r, idx });
-
-      const krn = `${r.ruaNorm}||${r.numTrim}`;
-      if (!mapRuaNum.has(krn)) mapRuaNum.set(krn, []);
-      mapRuaNum.get(krn).push({ r, idx });
 
       if (!mapNumGlobal.has(r.numTrim)) mapNumGlobal.set(r.numTrim, []);
       mapNumGlobal.get(r.numTrim).push({ r, idx });
@@ -8340,30 +8295,6 @@
       }
     }
 
-    // Trechos de ruas fragmentados/intercalados
-    if (comRuaCount > 0) {
-      const segsPorRua = new Map();
-      let ultimoRuaFold = null;
-      rows.forEach(r => {
-        if (!r.ruaFold) return;
-        if (r.ruaFold !== ultimoRuaFold) {
-          if (!segsPorRua.has(r.ruaFold)) segsPorRua.set(r.ruaFold, []);
-          segsPorRua.get(r.ruaFold).push({ nome: r.ruaTrim, primeiro: r, count: 1 });
-          ultimoRuaFold = r.ruaFold;
-        } else {
-          const arr = segsPorRua.get(r.ruaFold);
-          arr[arr.length - 1].count++;
-        }
-      });
-      segsPorRua.forEach(listaSegs => {
-        if (listaSegs.length > 1) {
-          for (let s = 1; s < listaSegs.length; s++) {
-            adicionar(listaSegs[s].primeiro, "rua", "alerta", `Logradouro "${listaSegs[s].nome}" aparece fragmentado/intercalado com outras ruas no mesmo boletim.`, "rua");
-          }
-        }
-      });
-    }
-
     return { qKey, itens, porLinha };
   }
 
@@ -8377,19 +8308,16 @@
     const porQuarteirao = {};
     let quarteiroesComIncoerencias = 0;
     let totalIncoerenciasAtivas = 0;
-    let totalSemRuaIntegral = 0;
     chaves.forEach(q => {
       const res = auditarBoletimQuarteirao(q);
       porQuarteirao[q] = res;
-      const ativas = res.itens.filter(it => it.categoria !== "rua_total").length;
-      const semRua = res.itens.filter(it => it.categoria === "rua_total").length;
+      const ativas = res.itens.length;
       if (ativas > 0) {
         quarteiroesComIncoerencias++;
         totalIncoerenciasAtivas += ativas;
       }
-      totalSemRuaIntegral += semRua;
     });
-    return { porQuarteirao, chaves, quarteiroesComIncoerencias, totalIncoerenciasAtivas, totalSemRuaIntegral };
+    return { porQuarteirao, chaves, quarteiroesComIncoerencias, totalIncoerenciasAtivas };
   }
 
   function aplicarDestaquesAuditoriaNoBoletim(qKey) {
@@ -8444,7 +8372,6 @@
       });
     }
     return listaBase.filter(it => {
-      if (it.categoria === "rua_total" && !_auditoriaBoletinsIncluirSemRuaTotal && _auditoriaBoletinsCat !== "rua_total") return false;
       if (_auditoriaBoletinsCat === "todas") return true;
       return it.categoria === _auditoriaBoletinsCat;
     });
@@ -8456,8 +8383,6 @@
       case "sequencia": return "Sequência";
       case "invalido": return "Inválido/Lacuna";
       case "complemento": return "Complemento";
-      case "rua": return "Rua";
-      case "rua_total": return "Sem Rua";
       default: return cat;
     }
   }
@@ -8480,15 +8405,10 @@
     } else {
       aud.chaves.forEach(q => { if (aud.porQuarteirao[q]) baseEscopo.push(...aud.porQuarteirao[q].itens); });
     }
-    const counts = { todas: 0, duplicado: 0, sequencia: 0, invalido: 0, complemento: 0, rua: 0, rua_total: 0 };
+    const counts = { todas: 0, duplicado: 0, sequencia: 0, invalido: 0, complemento: 0 };
     baseEscopo.forEach(it => {
-      if (it.categoria === "rua_total") {
-        counts.rua_total++;
-        if (_auditoriaBoletinsIncluirSemRuaTotal) counts.todas++;
-      } else {
-        counts.todas++;
-        if (Object.prototype.hasOwnProperty.call(counts, it.categoria)) counts[it.categoria]++;
-      }
+      counts.todas++;
+      if (Object.prototype.hasOwnProperty.call(counts, it.categoria)) counts[it.categoria]++;
     });
 
     const itensFiltrados = obterItensAuditoriaFiltrados(aud);
@@ -8503,8 +8423,7 @@
       { id: "duplicado", label: `Duplicados (${counts.duplicado})` },
       { id: "sequencia", label: `Sequência/Saltos (${counts.sequencia})` },
       { id: "invalido", label: `Inválidos/Lacunas (${counts.invalido})` },
-      { id: "complemento", label: `Complementos (${counts.complemento})` },
-      { id: "rua", label: `Ruas (${counts.rua})` }
+      { id: "complemento", label: `Complementos (${counts.complemento})` }
     ];
 
     const itensHtml = itensFiltrados.length === 0
@@ -8545,10 +8464,6 @@
       <div class="auditoria-toolbar-filtros">
         <div class="auditoria-chips-cat">
           ${chips.map(c => `<button type="button" class="chip-cat-auditoria ${_auditoriaBoletinsCat === c.id ? "ativo" : ""}" onclick="definirFiltroCatAuditoria('${c.id}')">${c.label}</button>`).join("")}
-          <label class="auditoria-toggle-semrua" title="Exibir boletins que estão 100% sem o nome do logradouro">
-            <input type="checkbox" ${_auditoriaBoletinsIncluirSemRuaTotal ? "checked" : ""} onchange="alternarIncluirSemRuaAuditoria(this.checked)">
-            Boletins 100% sem rua (${counts.rua_total})
-          </label>
         </div>
         <div class="auditoria-nav-passo">
           <button type="button" class="btn-passo-auditoria" ${itensFiltrados.length === 0 ? "disabled" : ""} onclick="navegarIncoerenciaBoletim(-1)">◀ Anterior</button>
@@ -8579,12 +8494,6 @@
 
   function definirFiltroCatAuditoria(cat) {
     _auditoriaBoletinsCat = cat || "todas";
-    _auditoriaBoletinsIdxAtual = -1;
-    renderizarPainelAuditoriaBoletins();
-  }
-
-  function alternarIncluirSemRuaAuditoria(marcado) {
-    _auditoriaBoletinsIncluirSemRuaTotal = Boolean(marcado);
     _auditoriaBoletinsIdxAtual = -1;
     renderizarPainelAuditoriaBoletins();
   }
@@ -8733,7 +8642,7 @@
       }
       if (filtroQuarteiroesBoletinsAtivo === "incoerentes") {
         const aQ = audGlobal.porQuarteirao[q];
-        return Boolean(aQ && aQ.itens.some(it => it.categoria !== "rua_total"));
+        return Boolean(aQ && aQ.itens.length > 0);
       }
       if (filtroQuarteiroesBoletinsAtivo === "conferidos") {
         return comparativos[q] && comparativos[q].conferido && comparativos[q].temConcluidos;
