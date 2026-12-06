@@ -25,16 +25,20 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <script>
-      if ('caches' in window) {
-        caches.keys().then((chaves) => {
-          chaves.forEach((chave) => {
-            if (chave !== 'pmcd-sugarbo-v50') {
-              console.log('[Cache] Removendo cache antigo:', chave);
-              caches.delete(chave);
+      (function () {
+        try {
+          var s = sessionStorage.getItem('pmcd_sessao_usuario_v1') || localStorage.getItem('pmcd_sessao_usuario_v1');
+          var n = sessionStorage.getItem('pmcd_nav_estado_v1') || localStorage.getItem('pmcd_nav_estado_v1');
+          if (s && n) {
+            var sp = JSON.parse(s);
+            var np = JSON.parse(n);
+            if (sp && sp.usuario && np && (np.escolhaAberta || np.atividade)) {
+              document.documentElement.classList.add('pmcd-restauracao-direta');
+              if ('scrollRestoration' in history && !np.escolhaAberta) history.scrollRestoration = 'manual';
             }
-          });
-        });
-      }
+          }
+        } catch (e) {}
+      })();
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.getRegistrations().then((regs) => {
           for (let reg of regs) { reg.update(); }
@@ -47,7 +51,14 @@
               if (novoWorker) {
                 novoWorker.addEventListener('statechange', () => {
                   if (novoWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                    console.log('[PWA] Nova versão instalada. Atualizando...');
+                    const ativo = document.activeElement;
+                    const editando = ativo && (ativo.tagName === 'INPUT' || ativo.tagName === 'TEXTAREA' || ativo.tagName === 'SELECT' || ativo.isContentEditable);
+                    if (editando) {
+                      console.log('[PWA] Nova versão instalada em segundo plano; aguardando fim da edição.');
+                      return;
+                    }
+                    try { if (typeof window.__pmcdSalvarNavAntesReload === 'function') window.__pmcdSalvarNavAntesReload(); } catch (e) {}
+                    console.log('[PWA] Nova versão instalada. Atualizando preservando navegação...');
                     window.location.reload();
                   }
                 });
@@ -137,6 +148,7 @@
       body.fonte-segoe, body.fonte-segoe * { font-family: 'Segoe UI', system-ui, sans-serif !important; }
       body.fonte-arial, body.fonte-arial * { font-family: Arial, Helvetica, sans-serif !important; }
       body.fonte-trebuchet, body.fonte-trebuchet * { font-family: 'Trebuchet MS', system-ui, sans-serif !important; }
+      html, body { overscroll-behavior-y: contain; }
       body { background: #f4f6f5; color: #1f2937; min-height: 100vh; }
       header { background: #166534; color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
       header h1 { font-size: 1.2rem; }
@@ -1066,6 +1078,32 @@
       body.autenticacao-pendente {
         background: #071e12;
       }
+      html.pmcd-restauracao-direta #telaAberturaAnimada {
+        display: none !important;
+      }
+      .pmcd-pull-refresh-ind {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translate(-50%, -150%);
+        z-index: 25000;
+        background: #0f172a;
+        color: #fff;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        pointer-events: none;
+        opacity: 0;
+        transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+        white-space: nowrap;
+      }
+      .pmcd-pull-refresh-ind.visivel { opacity: 1; }
+      .pmcd-pull-refresh-ind.pronto { background: #15803d; }
+      .pmcd-pull-refresh-ind.atualizando { background: #0369a1; }
+      .pmcd-pull-refresh-ind.concluido { background: #166534; }
+      @media print { .pmcd-pull-refresh-ind { display: none !important; } }
       #modalGerenciarUsuarios.modal-overlay {
         z-index: 26000;
       }
@@ -3821,6 +3859,7 @@
         <button type="button" class="btn-banner-info" id="btnCompartilharBanner">👥 Ver Links</button>
       </div>
     </div>
+    <div id="pmcdPullRefreshIndicator" class="pmcd-pull-refresh-ind" aria-live="polite"></div>
     <div id="pmcdToastContainer" class="pmcd-toast-container"></div>
     <main>
       <section id="aba-dashboard" class="conteudo-aba ativo">
@@ -5118,7 +5157,7 @@
                   </div>
                   <div>
                     <label for="estratoQuartLivresLista" style="font-size: 0.75rem; font-weight: 700; color: #166534; display: block; margin-bottom: 3px;">Relação / Números dos Quarteirões:</label>
-                    <textarea id="estratoQuartLivresLista" data-estrato="quarteiroesLivresLista" placeholder="Ex: 001, 002, 003, 005 a 015..." style="width: 100%; min-height: 70px; padding: 6px 8px; border: 1.5px solid #86efac; border-radius: 5px; font-size: 0.78rem; resize: vertical; outline: none; background: #fff; font-family: inherit;"></textarea>
+                    <textarea id="estratoQuartLivresLista" data-estrato="quarteiroesLivresLista" placeholder="Ex: 001, 002, 003, 005 a 015..." style="width: 100%; min-height: 110px; padding: 6px 8px; border: 1.5px solid #86efac; border-radius: 5px; font-size: 0.78rem; resize: vertical; outline: none; background: #fff; font-family: inherit;"></textarea>
                   </div>
                   <span style="font-size: 0.7rem; color: #15803d;">Quarteirões com livre acesso e circulação segura da equipe.</span>
                 </div>
@@ -5158,7 +5197,7 @@
                   </div>
                   <div>
                     <label for="estratoQuartConflagradosLista" style="font-size: 0.75rem; font-weight: 700; color: #991b1b; display: block; margin-bottom: 3px;">Relação / Números dos Quarteirões:</label>
-                    <textarea id="estratoQuartConflagradosLista" data-estrato="quarteiroesConflagradosLista" placeholder="Ex: 025, 026, 028, 032..." style="width: 100%; min-height: 70px; padding: 6px 8px; border: 1.5px solid #fca5a5; border-radius: 5px; font-size: 0.78rem; resize: vertical; outline: none; background: #fff; font-family: inherit;"></textarea>
+                    <textarea id="estratoQuartConflagradosLista" data-estrato="quarteiroesConflagradosLista" placeholder="Ex: 025, 026, 028, 032..." style="width: 100%; min-height: 90px; padding: 6px 8px; border: 1.5px solid #fca5a5; border-radius: 5px; font-size: 0.78rem; resize: vertical; outline: none; background: #fff; font-family: inherit;"></textarea>
                   </div>
                   <span style="font-size: 0.7rem; color: #dc2626;">Áreas de risco crítico, conflagração ou impossibilidade temporária de trabalho.</span>
                 </div>
@@ -5880,6 +5919,12 @@
       const SEED_LIRAA_BACKUP_FLAG = "pmcd_seed_liraa_20261120_v1";
       const SEED_ANDAMENTO_CICLO_BACKUP_URL = "./assets/aistudio/backup_andamento_quarteiroes_2026-11-19_43bee3f0.json";
       const SEED_ANDAMENTO_CICLO_BACKUP_FLAG = "pmcd_seed_andamento_ciclo_20261119_v1";
+      const SEED_QUART_LIVRES_CICLO_FLAG = "pmcd_seed_quart_livres_ciclo_20261206_v1";
+      const QUARTEIROES_LIVRES_PADRAO_CICLO = "256, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 286, 287, 288, 289, 290, 291, 292, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368";
+      const SEED_QUART_PARCIAIS_CICLO_FLAG = "pmcd_seed_quart_parciais_ciclo_20261206_v1";
+      const QUARTEIROES_PARCIAIS_PADRAO_CICLO = "241, 242, 243, 244, 257, 303, 354";
+      const SEED_QUART_CONFLAGRADOS_CICLO_FLAG = "pmcd_seed_quart_conflagrados_ciclo_20261206_v1";
+      const QUARTEIROES_CONFLAGRADOS_PADRAO_CICLO = "245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 282, 283, 284, 285, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302";
       const PINNED_EXCLUDED_PROGRAMACAO_IDS = new Set(["prog_test_c1"]);
 
       function ehProgramacaoFixaExcluida(p) {
@@ -6516,10 +6561,107 @@
 
         ["dashCiclo", "progCiclo", "cicloLancamentoCiclo", "filtroCicloConsolidado"].forEach(id => atualizarSelectCicloLabels(id, alvo));
       }
+      const STORAGE_NAV_ESTADO = "pmcd_nav_estado_v1";
+      function lerEstadoNavegacaoSalvo() {
+        const validar = (raw) => {
+          if (!raw) return null;
+          try {
+            const p = JSON.parse(raw);
+            if (!p || typeof p !== "object") return null;
+            const at = (p.atividade === "liraa" || p.atividade === "bloqueio" || p.atividade === "ciclo") ? p.atividade : "";
+            if (!at && !p.escolhaAberta) return null;
+            return {
+              atividade: at,
+              aba: typeof p.aba === "string" ? p.aba : "",
+              semanaAtiva: p.semanaAtiva !== undefined && p.semanaAtiva !== null ? String(p.semanaAtiva) : "",
+              diaAtivo: typeof p.diaAtivo === "string" ? p.diaAtivo : "",
+              escolhaAberta: Boolean(p.escolhaAberta),
+              scrollY: Math.max(0, Number(p.scrollY) || 0),
+              scrollX: Math.max(0, Number(p.scrollX) || 0),
+              atualizadoEm: Number(p.atualizadoEm) || 0
+            };
+          } catch (e) { return null; }
+        };
+        try {
+          const s = validar(sessionStorage.getItem(STORAGE_NAV_ESTADO));
+          if (s) return s;
+        } catch (e) {}
+        try {
+          return validar(localStorage.getItem(STORAGE_NAV_ESTADO));
+        } catch (e) { return null; }
+      }
+      function obterAbaAtivaDOM() {
+        const ativa = document.querySelector(".conteudo-aba.ativo");
+        if (ativa && ativa.id) return ativa.id.replace(/^aba-/, "");
+        return "";
+      }
+      function resolverAbaPermitidaParaAtividade(at, abaId) {
+        const atNorm = normalizarAtividade(at);
+        const fallback = atNorm === "bloqueio" ? "lancamentos" : "dashboard";
+        if (!abaId) return fallback;
+        const sec = document.getElementById("aba-" + abaId);
+        if (!sec) return fallback;
+        const btn = document.querySelector(`.btn-aba-nav[data-aba="${abaId}"]`);
+        if (btn && btn.dataset.atividades) {
+          const perm = btn.dataset.atividades.split(",").map(s => s.trim()).filter(Boolean);
+          if (!perm.includes(atNorm)) return fallback;
+        }
+        return abaId;
+      }
+      function salvarEstadoNavegacaoAtual(parcial = {}) {
+        try {
+          if (typeof estado === "undefined" || !estado) return;
+          if (!parcial.forcar && document.body.classList.contains("autenticacao-pendente")) return;
+          const prev = lerEstadoNavegacaoSalvo() || {};
+          const at = normalizarAtividade(parcial.atividade !== undefined ? parcial.atividade : estado.atividadeAtiva);
+          const abaAtual = parcial.aba !== undefined ? parcial.aba : (obterAbaAtivaDOM() || prev.aba || (at === "bloqueio" ? "lancamentos" : "dashboard"));
+          const escolhaAberta = parcial.escolhaAberta !== undefined
+            ? Boolean(parcial.escolhaAberta)
+            : (document.body.classList.contains("atividade-pendente") || Boolean(document.getElementById("telaEscolhaAtividade")?.classList.contains("ativo")));
+          const payload = {
+            atividade: at,
+            aba: resolverAbaPermitidaParaAtividade(at, abaAtual),
+            semanaAtiva: String(parcial.semanaAtiva !== undefined ? parcial.semanaAtiva : (estado.semanaAtiva || prev.semanaAtiva || "")),
+            diaAtivo: String(parcial.diaAtivo !== undefined ? parcial.diaAtivo : (estado.diaAtivo || prev.diaAtivo || "segunda")),
+            escolhaAberta,
+            scrollY: Math.max(0, Math.round(parcial.scrollY !== undefined ? parcial.scrollY : (window.scrollY || window.pageYOffset || 0))),
+            scrollX: Math.max(0, Math.round(parcial.scrollX !== undefined ? parcial.scrollX : (window.scrollX || window.pageXOffset || 0))),
+            atualizadoEm: Date.now()
+          };
+          const serial = JSON.stringify(payload);
+          try { sessionStorage.setItem(STORAGE_NAV_ESTADO, serial); } catch (e) {}
+          try { localStorage.setItem(STORAGE_NAV_ESTADO, serial); } catch (e) {}
+        } catch (e) {}
+      }
+      function limparEstadoNavegacaoSalvo() {
+        try { sessionStorage.removeItem(STORAGE_NAV_ESTADO); } catch (e) {}
+        try { localStorage.removeItem(STORAGE_NAV_ESTADO); } catch (e) {}
+      }
+      function restaurarPosicaoScroll(navSalva) {
+        if (!navSalva) return;
+        const targetY = Math.max(0, Number(navSalva.scrollY) || 0);
+        const targetX = Math.max(0, Number(navSalva.scrollX) || 0);
+        if (targetY <= 0 && targetX <= 0) return;
+        let interagiu = false;
+        const marcarInteracao = () => { interagiu = true; };
+        window.addEventListener("touchstart", marcarInteracao, { once: true, passive: true });
+        window.addEventListener("wheel", marcarInteracao, { once: true, passive: true });
+        window.addEventListener("pointerdown", marcarInteracao, { once: true, passive: true });
+        const aplicar = () => {
+          if (interagiu) return;
+          window.scrollTo(targetX, targetY);
+        };
+        requestAnimationFrame(() => {
+          aplicar();
+          setTimeout(aplicar, 120);
+        });
+      }
+      window.__pmcdSalvarNavAntesReload = () => salvarEstadoNavegacaoAtual();
       function abrirTelaEscolhaAtividade() {
         document.body.classList.add("atividade-pendente");
         try { fecharModalGerenciarSemanasCiclo(); } catch(e) {}
         try { fecharModalCorrecao(); } catch(e) {}
+        salvarEstadoNavegacaoAtual({ escolhaAberta: true });
         const bdg = document.getElementById("escolhaUsuarioBadge");
         const btnAc = document.getElementById("btnEscolhaAcessos");
         if (_sessaoUsuarioAtual) {
@@ -6682,19 +6824,37 @@
           if (alvo === "liraa" && typeof window._sincronizarQuarteiroesLiraaComBoletins === "function") window._sincronizarQuarteiroesLiraaComBoletins();
         } catch(e) { console.error("[SelecaoAtividade]", e); }
         salvarPreferenciaLocal();
+        salvarEstadoNavegacaoAtual({ atividade: alvo, aba: abaAlvo, escolhaAberta: false, scrollY: 0, scrollX: 0 });
       }
-      function desbloquearSistemaComSessao(sessao) {
+      function desbloquearSistemaComSessao(sessao, opcoes = {}) {
         _sessaoUsuarioAtual = sessao;
         document.body.classList.remove("autenticacao-pendente");
         const loginEl = document.getElementById("telaLoginSistema");
         if (loginEl) loginEl.classList.remove("ativo");
         aplicarModoAcesso("admin", false);
         atualizarHeaderSessao();
-        abrirTelaEscolhaAtividade();
+        const navSalva = opcoes.navSalva || null;
+        if (opcoes.restaurarNavegacao && navSalva && navSalva.atividade && !navSalva.escolhaAberta) {
+          document.body.classList.remove("atividade-pendente");
+          const telaEsc = document.getElementById("telaEscolhaAtividade");
+          if (telaEsc) telaEsc.classList.remove("ativo");
+          salvarEstadoNavegacaoAtual({
+            atividade: estado.atividadeAtiva,
+            aba: resolverAbaPermitidaParaAtividade(estado.atividadeAtiva, navSalva.aba),
+            escolhaAberta: false,
+            scrollY: navSalva.scrollY || 0,
+            scrollX: navSalva.scrollX || 0
+          });
+          restaurarPosicaoScroll(navSalva);
+        } else {
+          abrirTelaEscolhaAtividade();
+        }
       }
       function bloquearSistemaParaLogin(msgErro = "") {
         _sessaoUsuarioAtual = null;
         limparSessaoArmazenada();
+        limparEstadoNavegacaoSalvo();
+        document.documentElement.classList.remove("pmcd-restauracao-direta");
         document.body.classList.add("autenticacao-pendente");
         document.body.classList.add("atividade-pendente");
         const telaEsc = document.getElementById("telaEscolhaAtividade");
@@ -6730,20 +6890,26 @@
           atualizarHeaderSessao();
         }
       }
-      function concluirTelaAbertura() {
+      function concluirTelaAbertura(opcoes = {}) {
         if (_aberturaFinalizada) return;
         _aberturaFinalizada = true;
         if (_aberturaRafId) { cancelAnimationFrame(_aberturaRafId); _aberturaRafId = null; }
         const tela = document.getElementById("telaAberturaAnimada");
         const sessaoSalva = sessaoAindaEhValida(lerSessaoArmazenada());
         if (sessaoSalva) {
-          desbloquearSistemaComSessao(sessaoSalva);
+          desbloquearSistemaComSessao(sessaoSalva, opcoes);
         } else {
           bloquearSistemaParaLogin();
         }
+        document.documentElement.classList.remove("pmcd-restauracao-direta");
         if (tela) {
-          tela.classList.add("ocultando");
-          setTimeout(() => { tela.style.display = "none"; }, 460);
+          if (opcoes.instantaneo) {
+            tela.classList.add("ocultando");
+            tela.style.display = "none";
+          } else {
+            tela.classList.add("ocultando");
+            setTimeout(() => { tela.style.display = "none"; }, 460);
+          }
         }
       }
       function iniciarAnimacaoAbertura() {
@@ -9729,6 +9895,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
         } catch(e) {}
+        if (typeof salvarEstadoNavegacaoAtual === "function") salvarEstadoNavegacaoAtual();
       }
       function carregar(estadoInicial = null) {
         if (estadoInicial && typeof estadoInicial === "object") {
@@ -9845,6 +10012,32 @@
             });
           });
         });
+        autoCompletarConfigEquipeEEstrato(estado);
+        let aplicouSeedEstratoListas = false;
+        try {
+          const seedsListasEstrato = [
+            [SEED_QUART_LIVRES_CICLO_FLAG, "quarteiroesLivresLista", QUARTEIROES_LIVRES_PADRAO_CICLO],
+            [SEED_QUART_PARCIAIS_CICLO_FLAG, "quarteiroesParciaisLista", QUARTEIROES_PARCIAIS_PADRAO_CICLO],
+            [SEED_QUART_CONFLAGRADOS_CICLO_FLAG, "quarteiroesConflagradosLista", QUARTEIROES_CONFLAGRADOS_PADRAO_CICLO]
+          ];
+          seedsListasEstrato.forEach(([flagKey, propLista, valPadrao]) => {
+            if (!localStorage.getItem(flagKey)) {
+              if (estado.configEstrato && typeof estado.configEstrato === "object") {
+                const listaAtual = String(estado.configEstrato[propLista] ?? "").trim();
+                const tsLista = Number(estado.configEstrato._fieldTs?.[propLista]) || 0;
+                if (listaAtual === valPadrao && tsLista <= 1) {
+                  const tsSeed = agoraSyncMs(Number(estado._cfgTs) || 0);
+                  if (!estado.configEstrato._fieldTs || typeof estado.configEstrato._fieldTs !== "object") estado.configEstrato._fieldTs = {};
+                  estado.configEstrato._fieldTs[propLista] = tsSeed;
+                  estado.configEstrato._ts = Math.max(Number(estado.configEstrato._ts) || 0, tsSeed);
+                  estado._cfgTs = Math.max(Number(estado._cfgTs) || 0, tsSeed);
+                  aplicouSeedEstratoListas = true;
+                }
+              }
+              localStorage.setItem(flagKey, "1");
+            }
+          });
+        } catch(e) {}
         sincronizarPeriodosSemanasCiclo();
         ajustarSemanaAtivaParaProgramacao(false);
         migrarObservacaoCiclo();
@@ -9852,6 +10045,9 @@
           const tsFix = Math.max(Number(estado._cfgTs) || 0, 1795100000000);
           estado._cfgTs = tsFix;
           try { seEngine()?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["programacao"], updatedAtMs: tsFix }); } catch(e) {}
+        }
+        if (aplicouSeedEstratoListas) {
+          try { seEngine()?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["configEstrato"], updatedAtMs: Number(estado._cfgTs) || agoraSyncMs() }); } catch(e) {}
         }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
       }
@@ -17463,6 +17659,15 @@
         if (podeAutoPreencher(es, "responsavel")) {
           atribuirAuto(es, "responsavel", eq.responsavel || eq.supervisor || buscarEmSemanas(s => s?.rodape?.responsavel));
         }
+        if (podeAutoPreencher(es, "quarteiroesLivresLista")) {
+          atribuirAuto(es, "quarteiroesLivresLista", QUARTEIROES_LIVRES_PADRAO_CICLO);
+        }
+        if (podeAutoPreencher(es, "quarteiroesParciaisLista")) {
+          atribuirAuto(es, "quarteiroesParciaisLista", QUARTEIROES_PARCIAIS_PADRAO_CICLO);
+        }
+        if (podeAutoPreencher(es, "quarteiroesConflagradosLista")) {
+          atribuirAuto(es, "quarteiroesConflagradosLista", QUARTEIROES_CONFLAGRADOS_PADRAO_CICLO);
+        }
       }
       function obterConfigEquipePadrao() {
         const s = (estado?.semanaAtiva && repoAtivo()?.[estado.semanaAtiva]) || null; const cab = s ? s.cabecalho : {}; const rod = s ? s.rodape : {};
@@ -17656,11 +17861,11 @@
           imoveisEstimadosConflagrados: "",
           quarteiroesTotal: "",
           quarteiroesLivresQtd: "",
-          quarteiroesLivresLista: "",
+          quarteiroesLivresLista: alvo === "ciclo" ? QUARTEIROES_LIVRES_PADRAO_CICLO : "",
           quarteiroesParciaisQtd: "",
-          quarteiroesParciaisLista: "",
+          quarteiroesParciaisLista: alvo === "ciclo" ? QUARTEIROES_PARCIAIS_PADRAO_CICLO : "",
           quarteiroesConflagradosQtd: "",
-          quarteiroesConflagradosLista: "",
+          quarteiroesConflagradosLista: alvo === "ciclo" ? QUARTEIROES_CONFLAGRADOS_PADRAO_CICLO : "",
           observacoes: "",
           responsavel: cEq.responsavel || cEq.supervisor || "",
           dataAtualizacao: hojeISO(),
@@ -19333,6 +19538,7 @@
             atualizarStatusNuvem("💾 Modo Offline (salvo no aparelho)", "offline");
           });
           const flushPendenteAoSairPrincipal = () => {
+            try { if (typeof salvarEstadoNavegacaoAtual === "function") salvarEstadoNavegacaoAtual(); } catch(e) {}
             if (!estado || estaModoLeitura()) return;
             try {
               const teveFlush = typeof flushSalvarPendente === "function" ? flushSalvarPendente({ semNuvem: true }) : false;
@@ -19346,6 +19552,102 @@
           };
           window.addEventListener("pagehide", flushPendenteAoSairPrincipal);
           window.addEventListener("beforeunload", flushPendenteAoSairPrincipal);
+          let _timerScrollNav = null;
+          window.addEventListener("scroll", () => {
+            if (_timerScrollNav) return;
+            _timerScrollNav = setTimeout(() => {
+              _timerScrollNav = null;
+              if (typeof salvarEstadoNavegacaoAtual === "function") salvarEstadoNavegacaoAtual();
+            }, 180);
+          }, { passive: true });
+          (function instalarPullToRefreshSeguro() {
+            const ind = document.getElementById("pmcdPullRefreshIndicator");
+            if (!ind) return;
+            let ativo = false, inicioY = 0, inicioX = 0, distY = 0, atualizando = false, hideTimer = null;
+            const esconder = (atrasoMs = 0) => {
+              clearTimeout(hideTimer);
+              const fn = () => {
+                ind.className = "pmcd-pull-refresh-ind";
+                ind.style.transform = "translate(-50%, -150%)";
+              };
+              if (atrasoMs > 0) hideTimer = setTimeout(fn, atrasoMs);
+              else fn();
+            };
+            const podeIniciarPuxada = (target) => {
+              if (atualizando) return false;
+              if (document.body.classList.contains("autenticacao-pendente") || document.body.classList.contains("atividade-pendente")) return false;
+              if (document.querySelector(".modal-overlay.ativo")) return false;
+              if ((window.scrollY || window.pageYOffset || 0) > 2) return false;
+              if (!target || target.closest("input, textarea, select, [contenteditable], .barra-abas-horizontal, .bloco-tabela, .resumo-wrapper")) return false;
+              let el = target;
+              while (el && el !== document.body && el !== document.documentElement) {
+                if (el.scrollTop > 0) return false;
+                el = el.parentElement;
+              }
+              return true;
+            };
+            document.addEventListener("touchstart", (e) => {
+              if (e.touches.length !== 1 || !podeIniciarPuxada(e.target)) { ativo = false; return; }
+              ativo = true;
+              inicioY = e.touches[0].clientY;
+              inicioX = e.touches[0].clientX;
+              distY = 0;
+            }, { passive: true });
+            document.addEventListener("touchmove", (e) => {
+              if (!ativo || e.touches.length !== 1) return;
+              const dy = e.touches[0].clientY - inicioY;
+              const dx = e.touches[0].clientX - inicioX;
+              if (dy <= 0 || Math.abs(dx) * 1.6 > dy || (window.scrollY || window.pageYOffset || 0) > 2) {
+                if (distY < 32) { ativo = false; esconder(); }
+                return;
+              }
+              distY = dy;
+              if (dy >= 30) {
+                const prog = Math.min(1, (dy - 30) / 65);
+                clearTimeout(hideTimer);
+                ind.style.transform = `translate(-50%, ${Math.round(-100 + prog * 100)}%)`;
+                if (dy >= 95) {
+                  ind.className = "pmcd-pull-refresh-ind visivel pronto";
+                  ind.textContent = "🔄 Solte para atualizar os dados";
+                } else {
+                  ind.className = "pmcd-pull-refresh-ind visivel";
+                  ind.textContent = "↓ Puxe para atualizar os dados";
+                }
+              }
+            }, { passive: true });
+            const finalizarPuxada = async () => {
+              if (!ativo) return;
+              const puxouForte = distY >= 95;
+              ativo = false;
+              distY = 0;
+              if (!puxouForte) { esconder(); return; }
+              atualizando = true;
+              ind.className = "pmcd-pull-refresh-ind visivel atualizando";
+              ind.style.transform = "translate(-50%, 0)";
+              ind.textContent = "🔄 Atualizando dados...";
+              try { if (typeof salvarEstadoNavegacaoAtual === "function") salvarEstadoNavegacaoAtual(); } catch(e) {}
+              try {
+                if (navigator.onLine && typeof window.sincronizarBidirecionalNuvem === "function") {
+                  await window.sincronizarBidirecionalNuvem(false);
+                }
+                const abaAt = obterAbaAtivaDOM();
+                if (abaAt && typeof window._alternarAbaSistema === "function") {
+                  _tabRenderSig = {};
+                  window._alternarAbaSistema(abaAt, { preservarNav: true, manterScroll: true });
+                }
+                ind.className = "pmcd-pull-refresh-ind visivel concluido";
+                ind.textContent = navigator.onLine ? "✅ Dados atualizados" : "💾 Modo offline · Dados preservados";
+              } catch (err) {
+                ind.className = "pmcd-pull-refresh-ind visivel";
+                ind.textContent = "⚠️ Falha ao sincronizar agora";
+              } finally {
+                atualizando = false;
+                esconder(1400);
+              }
+            };
+            document.addEventListener("touchend", finalizarPuxada, { passive: true });
+            document.addEventListener("touchcancel", () => { ativo = false; distY = 0; if (!atualizando) esconder(); }, { passive: true });
+          })();
           document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "hidden") {
               flushPendenteAoSairPrincipal();
@@ -19405,7 +19707,7 @@
               });
             } catch(e) {}
           });
-          function alternarAba(id) {
+          function alternarAba(id, opcoes = {}) {
             if (typeof flushSalvarPendente === "function") flushSalvarPendente();
             const atAtual = normalizarAtividade();
             const abaFallback = atAtual === "bloqueio" ? "lancamentos" : "dashboard";
@@ -19432,10 +19734,29 @@
               }
             });
             const btnAtivo = document.querySelector(`.btn-aba-nav[data-aba="${id}"]`);
-            if (btnAtivo) btnAtivo.scrollIntoView({ behavior: "auto", block: "nearest", inline: "nearest" });
+            if (btnAtivo) {
+              const navBarra = btnAtivo.closest(".barra-abas-horizontal");
+              if (navBarra) {
+                const bRect = btnAtivo.getBoundingClientRect();
+                const nRect = navBarra.getBoundingClientRect();
+                if (bRect.left < nRect.left) {
+                  navBarra.scrollLeft -= (nRect.left - bRect.left + 8);
+                } else if (bRect.right > nRect.right) {
+                  navBarra.scrollLeft += (bRect.right - nRect.right + 8);
+                }
+              }
+            }
             document.querySelectorAll(".menu-dropdown-opcao").forEach(o => { if (o.dataset.aba === id) o.classList.add("ativa"); else o.classList.remove("ativa"); });
             document.querySelectorAll(".conteudo-aba").forEach(c => c.classList.remove("ativo"));
             const sec = document.getElementById("aba-" + id); if (sec) sec.classList.add("ativo");
+            if (!opcoes.preservarNav && typeof salvarEstadoNavegacaoAtual === "function") {
+              salvarEstadoNavegacaoAtual({
+                aba: id,
+                escolhaAberta: false,
+                scrollY: opcoes.manterScroll ? (window.scrollY || window.pageYOffset || 0) : 0,
+                scrollX: opcoes.manterScroll ? (window.scrollX || window.pageXOffset || 0) : 0
+              });
+            }
             const fonteAtual = document.getElementById("selectFonte")?.value || "";
             if (id === "resumo") {
               const sigRes = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}|${estado.diaAtivo}|${fonteAtual}`;
@@ -20337,15 +20658,48 @@
           if (btnEscSair) btnEscSair.addEventListener("click", () => bloquearSistemaParaLogin());
 
           atualizarTextoGeracao(); obterLocalizacao().then(() => atualizarTextoGeracao()).catch(() => {});
-          atualizarInterfaceAtividade(normalizarAtividade());
-          renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo();
-          autoDetectarProgramacaoPorData(hojeISO(), false);
-          ajustarSemanaAtivaParaProgramacao(false);
-          sincronizarPeriodosSemanasCiclo();
-          renderizar();
-          atualizarTotais();
-          alternarAba(normalizarAtividade() === "bloqueio" ? "lancamentos" : "dashboard");
-          iniciarAnimacaoAbertura();
+          const sessaoInicial = sessaoAindaEhValida(lerSessaoArmazenada());
+          const navInicial = lerEstadoNavegacaoSalvo();
+          const deveRestaurarDireto = Boolean(sessaoInicial && navInicial && navInicial.atividade && !navInicial.escolhaAberta);
+          const deveRestaurarEscolha = Boolean(sessaoInicial && navInicial && navInicial.escolhaAberta);
+          if (deveRestaurarDireto) {
+            const atRest = normalizarAtividade(navInicial.atividade);
+            estado.atividadeAtiva = atRest;
+            estado.atividadeSelecionadaPeloUsuario = atRest;
+            const repoRest = repoAtivo(atRest);
+            if (navInicial.semanaAtiva && repoRest && repoRest[String(navInicial.semanaAtiva)]) {
+              estado.semanaAtiva = String(navInicial.semanaAtiva);
+            }
+            const semRest = semana();
+            if (navInicial.diaAtivo && semRest && typeof obterObjetoDiaSemana === "function" && obterObjetoDiaSemana(semRest, navInicial.diaAtivo)) {
+              estado.diaAtivo = navInicial.diaAtivo;
+            }
+            atualizarInterfaceAtividade(atRest);
+            renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo();
+            if (!navInicial.semanaAtiva) autoDetectarProgramacaoPorData(hojeISO(), false);
+            ajustarSemanaAtivaParaProgramacao(false);
+            sincronizarPeriodosSemanasCiclo(atRest);
+            renderizar();
+            atualizarTotais();
+            const abaRest = resolverAbaPermitidaParaAtividade(atRest, navInicial.aba);
+            alternarAba(abaRest, { preservarNav: true, manterScroll: true });
+            concluirTelaAbertura({ instantaneo: true, restaurarNavegacao: true, navSalva: navInicial });
+          } else {
+            atualizarInterfaceAtividade(normalizarAtividade());
+            renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo();
+            autoDetectarProgramacaoPorData(hojeISO(), false);
+            ajustarSemanaAtivaParaProgramacao(false);
+            sincronizarPeriodosSemanasCiclo();
+            renderizar();
+            atualizarTotais();
+            alternarAba(normalizarAtividade() === "bloqueio" ? "lancamentos" : "dashboard", { preservarNav: true });
+            if (deveRestaurarEscolha) {
+              concluirTelaAbertura({ instantaneo: true });
+            } else {
+              document.documentElement.classList.remove("pmcd-restauracao-direta");
+              iniciarAnimacaoAbertura();
+            }
+          }
           if (typeof window !== "undefined") {
             window.salvar = salvar;
             window.renderizar = renderizar;
