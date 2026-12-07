@@ -2034,6 +2034,9 @@
         gap: 8px;
         margin-top: 2px;
       }
+      #quarteiroesContainerDiarioCiclo .quarteiroes-paineis-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
       .relatorio-container .quarteiroes-concluidos-painel {
         margin-top: 8px;
         padding: 7px 10px;
@@ -2042,8 +2045,11 @@
         border-radius: 4px;
       }
       .relatorio-container .quarteiroes-paineis-grid .quarteiroes-concluidos-painel,
-      .relatorio-container .quarteiroes-paineis-grid .quarteiroes-andamento-painel {
+      .relatorio-container .quarteiroes-paineis-grid .quarteiroes-andamento-painel,
+      .relatorio-container .quarteiroes-paineis-grid .quarteiroes-restantes-painel {
         margin-top: 0;
+        display: flex;
+        flex-direction: column;
       }
       .relatorio-container .quarteiroes-concluidos-painel .titulo {
         font-weight: bold;
@@ -2052,10 +2058,12 @@
         margin-bottom: 4px;
       }
       .relatorio-container .quarteiroes-concluidos-painel .itens,
-      .relatorio-container .quarteiroes-andamento-painel .itens {
+      .relatorio-container .quarteiroes-andamento-painel .itens,
+      .relatorio-container .quarteiroes-restantes-painel .itens {
         min-height: 22px;
         display: flex;
         flex-wrap: wrap;
+        align-content: flex-start;
         gap: 4px;
       }
       .relatorio-container .quarteiroes-concluidos-painel .itens .badge {
@@ -2069,10 +2077,12 @@
         margin: 1px;
       }
       .relatorio-container .quarteiroes-concluidos-painel .total {
-        margin-top: 5px;
+        margin-top: auto;
+        padding-top: 5px;
         font-weight: bold;
         color: #166534;
         font-size: 13px;
+        font-variant-numeric: tabular-nums;
       }
       .relatorio-container .quarteiroes-andamento-painel {
         margin-top: 8px;
@@ -2098,10 +2108,47 @@
         margin: 1px;
       }
       .relatorio-container .quarteiroes-andamento-painel .total {
-        margin-top: 5px;
+        margin-top: auto;
+        padding-top: 5px;
         font-weight: bold;
         color: #92400e;
         font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .relatorio-container .quarteiroes-restantes-painel {
+        margin-top: 8px;
+        padding: 7px 10px;
+        background-color: #f5f3ff;
+        border: 1px solid #c4b5fd;
+        border-radius: 4px;
+      }
+      .relatorio-container .quarteiroes-restantes-painel .titulo {
+        font-weight: bold;
+        color: #5b21b6;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+      .relatorio-container .quarteiroes-restantes-painel .itens .badge {
+        display: inline-block;
+        background: #ede9fe;
+        color: #5b21b6;
+        padding: 2px 10px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin: 1px;
+      }
+      .relatorio-container .quarteiroes-restantes-painel .total {
+        margin-top: auto;
+        padding-top: 5px;
+        font-weight: bold;
+        color: #5b21b6;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      #quarteiroesContainerDiarioCiclo .quarteiroes-paineis-grid .itens .badge {
+        padding: 2px 7px;
+        font-size: 12px;
       }
       #formularioDiarioCiclo .linha-resumo-depositos {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2620,6 +2667,7 @@
         .relatorio-container .rodape-formulario .campo-rodape input { font-size: 11.5px; }
         .relatorio-container .resumo-tabela-container { grid-template-columns: 1fr; }
         .relatorio-container .bloco-pendencias-ciclo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #formularioDiarioCiclo:not(.capturando-pdf) #quarteiroesContainerDiarioCiclo .quarteiroes-paineis-grid { grid-template-columns: 1fr; }
         .relatorio-container .resumo-tabela-item .label { font-size: 10.5px; }
         .relatorio-container .resumo-tabela-item .valor { font-size: 13px; }
         .relatorio-container .linha-resumo-depositos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -4630,6 +4678,13 @@
                         <span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão em andamento</span>
                       </div>
                       <div class="total">Total: <span id="totalQuarteiroesAndamentoCiclo">00</span></div>
+                    </div>
+                    <div class="quarteiroes-restantes-painel">
+                      <div class="titulo">📌 Quarteirões Restantes</div>
+                      <div id="quarteiroesRestantesPainelCiclo" class="itens">
+                        <span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão restante</span>
+                      </div>
+                      <div class="total">Total: <span id="totalQuarteiroesRestantesCiclo">00</span></div>
                     </div>
                   </div>
                 </div>
@@ -13802,6 +13857,28 @@
       function aplicarColgroupBloco(t) { const cg = document.createElement("colgroup"); const c0 = document.createElement("col"); c0.style.width = "84px"; cg.appendChild(c0); for (let i = 1; i <= 8; i++) cg.appendChild(document.createElement("col")); t.insertBefore(cg, t.firstChild); }
       function normalizarQuarteirao(q) { if (q === undefined || q === null) return ""; const t = String(q).trim().replace(/[()]/g, "").trim(); if (!t) return ""; if (/^\d+$/.test(t)) return String(parseInt(t, 10)); return t.toUpperCase(); }
       function extrairQuarteiroesDeTexto(txt) { if (txt === undefined || txt === null) return []; const s = String(txt).trim().replace(/[()]/g, " "); if (!s || s === "-" || s === "—") return []; const p = s.split(/[,;\/\n\r]+|\s+e\s+/i); const r = []; p.forEach(x => { const l = x.trim(); if (!l || l === "-" || l === "—") return; const sp = l.split(/\s+/); if (sp.length > 1 && sp.every(z => /^[0-9A-Za-z_-]+$/.test(z))) sp.forEach(z => { if (z && z !== "-" && z !== "—") r.push(z); }); else r.push(l); }); return r; }
+      function extrairListaQuarteiroesEstrato(txt) {
+        if (txt === undefined || txt === null) return [];
+        const str = String(txt).trim();
+        if (!str) return [];
+        const encontrados = new Set();
+        const semFaixas = str.replace(/\b(\d+)\s*(?:a|até|-)\s*(\d+)\b/gi, (_, a, b) => {
+          const ini = parseInt(a, 10), fim = parseInt(b, 10);
+          if (!isNaN(ini) && !isNaN(fim) && Math.abs(fim - ini) <= 2000) {
+            const passo = ini <= fim ? 1 : -1;
+            for (let n = ini; passo > 0 ? n <= fim : n >= fim; n += passo) {
+              const norm = normalizarQuarteirao(String(n));
+              if (norm) encontrados.add(norm);
+            }
+          }
+          return " ";
+        });
+        extrairQuarteiroesDeTexto(semFaixas).forEach(q => {
+          const norm = normalizarQuarteirao(q);
+          if (norm) encontrados.add(norm);
+        });
+        return Array.from(encontrados);
+      }
       function extrairQuarteiroesConcluidosColuna(rawQ, concluidoSimNao) {
         if (concluidoSimNao !== "Sim") return [];
         if (rawQ === undefined || rawQ === null) return [];
@@ -17587,6 +17664,8 @@
         const total = document.getElementById("totalQuarteiroesConcluidosCiclo");
         const painelAnd = document.getElementById("quarteiroesAndamentoPainelCiclo");
         const totalAnd = document.getElementById("totalQuarteiroesAndamentoCiclo");
+        const painelRest = document.getElementById("quarteiroesRestantesPainelCiclo");
+        const totalRest = document.getElementById("totalQuarteiroesRestantesCiclo");
         if (!painel || !total) return;
 
         const concluidosSet = new Set();
@@ -17594,9 +17673,10 @@
         const consolidado = window._cicloConsolidadoCompleto;
         if (consolidado && consolidado.quarteiroes instanceof Map && consolidado.quarteiroes.size > 0) {
           consolidado.quarteiroes.forEach((conc, q) => {
-            if (!q) return;
-            if (conc) concluidosSet.add(String(q));
-            else andamentoSet.add(String(q));
+            const qNorm = normalizarQuarteirao(q);
+            if (!qNorm) return;
+            if (conc) concluidosSet.add(qNorm);
+            else andamentoSet.add(qNorm);
           });
         } else {
           const { cI, chaveCiclo } = obterCicloAtivoIndicesCiclo();
@@ -17604,9 +17684,10 @@
           const salvoCiclo = (porCiclo && (porCiclo[chaveCiclo] || porCiclo[cI])) || null;
           if (Array.isArray(salvoCiclo?.quarteiroesManuais)) {
             salvoCiclo.quarteiroesManuais.forEach(item => {
-              if (!item?.q) return;
-              if (item.concluido === "SIM") concluidosSet.add(String(item.q));
-              else andamentoSet.add(String(item.q));
+              const qNorm = normalizarQuarteirao(item?.q);
+              if (!qNorm) return;
+              if (item.concluido === "SIM") concluidosSet.add(qNorm);
+              else andamentoSet.add(qNorm);
             });
           }
         }
@@ -17629,6 +17710,31 @@
             ? '<span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão em andamento</span>'
             : emAndamento.map(q => `<span class="badge">${q}</span>`).join("");
           totalAnd.textContent = formatarInteiroFormularioLiraa(emAndamento.length);
+        }
+
+        if (painelRest && totalRest) {
+          const estCiclo = typeof estratoAtivo === "function" ? estratoAtivo("ciclo") : null;
+          const planejadosSet = new Set([
+            ...extrairListaQuarteiroesEstrato(estCiclo?.quarteiroesLivresLista),
+            ...extrairListaQuarteiroesEstrato(estCiclo?.quarteiroesParciaisLista)
+          ]);
+          const progQtd = num(estCiclo?.quarteiroesLivresQtd) + num(estCiclo?.quarteiroesParciaisQtd);
+          if (planejadosSet.size > 0) {
+            const restantes = Array.from(planejadosSet)
+              .filter(q => !concluidosSet.has(q) && !andamentoSet.has(q))
+              .sort(ordenarQ);
+            painelRest.innerHTML = restantes.length === 0
+              ? '<span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão restante</span>'
+              : restantes.map(q => `<span class="badge">${q}</span>`).join("");
+            totalRest.textContent = formatarInteiroFormularioLiraa(restantes.length);
+          } else {
+            const restQtd = Math.max(0, progQtd - concluidos.length - emAndamento.length);
+            const msg = restQtd > 0
+              ? 'Lista de quarteirões não informada no Estrato'
+              : 'Nenhum quarteirão restante';
+            painelRest.innerHTML = `<span style="color: #6b7280; font-size: 12.5px;">${msg}</span>`;
+            totalRest.textContent = formatarInteiroFormularioLiraa(restQtd);
+          }
         }
 
         if (!silencioso) salvarFormularioIndicesCiclo(Boolean(imediato));
@@ -19107,6 +19213,9 @@
             }
             recalcularIndicadoresEstrato();
             renderizarDashboard();
+            if (!ehLiraa && (k === "quarteiroesLivresLista" || k === "quarteiroesParciaisLista" || k === "quarteiroesLivresQtd" || k === "quarteiroesParciaisQtd")) {
+              if (typeof atualizarPainelConcluidosCiclo === "function") atualizarPainelConcluidosCiclo(false, true);
+            }
           };
           inp.addEventListener("input", handler);
           inp.addEventListener("change", handler);
