@@ -329,6 +329,34 @@
       .prod-obs-data { font-weight: 800; color: #166534; }
       .prod-obs-desc { font-weight: 600; color: #1e293b; }
       .prod-obs-input { width: 100%; border: none; background: transparent; padding: 4px 2px; font-size: 0.78rem; outline: none; text-align: left; color: #1e293b; }
+      .grupo-calendario-dia { background: #ffffff; border: 1px solid #cbd5e1; }
+      .grupo-calendario-dia.tem-ocorrencia { background: #fffbeb; border: 1.5px solid #f59e0b; }
+      .grupo-calendario-dia.tem-ocorrencia label { color: #92400e; }
+      .grupo-calendario-dia.tem-ocorrencia select { color: #92400e; border-color: #fbbf24; background: #ffffff; font-weight: 700; }
+      .banner-calendario-dia { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #fffbeb; border: 1px solid #f59e0b; border-left: 4px solid #d97706; border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; font-size: 0.82rem; color: #78350f; line-height: 1.4; }
+      .banner-calendario-dia.ativo { display: flex; }
+      .ocorrencias-calendario-aviso { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; padding: 7px 10px; border-radius: 6px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; font-size: 0.76rem; font-weight: 700; }
+      .ocorrencias-calendario-aviso.visivel { display: flex; }
+      .ocorrencias-dia-item.controlado-data { opacity: 0.72; background: #fffbeb; border-color: #fde68a; color: #92400e; cursor: not-allowed; }
+      .ocorrencias-licenca-box { display: none; flex-direction: column; gap: 8px; margin-top: 8px; padding: 10px 12px; border-radius: 6px; border: 1.5px solid #93c5fd; background: #eff6ff; }
+      .ocorrencias-licenca-box.visivel { display: flex; }
+      .ocorrencias-licenca-topo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+      .ocorrencias-licenca-titulo { font-size: 0.78rem; font-weight: 800; color: #1e3a8a; }
+      .ocorrencias-licenca-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 10px; align-items: end; }
+      .ocorrencias-licenca-campo { display: flex; flex-direction: column; gap: 3px; }
+      .ocorrencias-licenca-campo label { font-size: 0.73rem; font-weight: 700; color: #1e40af; }
+      .ocorrencias-licenca-campo input { min-height: 36px; padding: 5px 8px; border: 1.5px solid #60a5fa; border-radius: 5px; background: #ffffff; font-size: 0.82rem; font-weight: 700; color: #0f172a; outline: none; font-variant-numeric: tabular-nums; }
+      .ocorrencias-licenca-campo input:focus { border-color: #1d4ed8; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+      .ocorrencias-licenca-total { min-height: 36px; display: flex; align-items: center; justify-content: center; padding: 5px 10px; border-radius: 5px; background: #dbeafe; border: 1px solid #93c5fd; font-size: 0.84rem; font-weight: 800; color: #1e3a8a; font-variant-numeric: tabular-nums; }
+      .ocorrencias-licenca-erro { font-size: 0.74rem; font-weight: 700; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 4px; padding: 4px 8px; display: none; }
+      .ocorrencias-licenca-erro.visivel { display: block; }
+      .ocorrencias-licenca-vinculo { font-size: 0.74rem; color: #1e40af; font-weight: 600; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+      .prod-celula-calendario { background: #fffbeb !important; color: #92400e !important; font-weight: 700; font-size: 0.7rem !important; white-space: normal !important; line-height: 1.15; }
+      .prod-obs-ocorrencia-item.calendario { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+      .prod-obs-ocorrencia-item.calendario .prod-obs-data { color: #b45309; }
+      .prod-obs-ocorrencia-item.licenca { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+      .prod-obs-ocorrencia-item.licenca .prod-obs-data { color: #1d4ed8; }
+      .sublabel-dia-calendario { display: block; font-size: 0.65rem; font-weight: 800; color: #b45309; }
       .coluna-agente.tema-0 { border: 2px solid #86efac; border-top: 5px solid #16a34a; background: #ffffff; }
       .coluna-agente.tema-0 .cabecalho-agente { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-radius: 6px 6px 0 0; padding: 6px 10px; border-bottom: 2px solid #bbf7d0; }
       .coluna-agente.tema-0 .cabecalho-agente h3 { color: #14532d; }
@@ -605,7 +633,28 @@
       .btn-acao-cfg { border: 1px solid transparent; padding: 5px 11px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
       .btn-acao-cfg.inativar { background: #fffbeb; color: #b45309; border-color: #fde68a; }
       .btn-acao-cfg.reativar { background: #f0fdf4; color: #15803d; border-color: #86efac; }
+      .btn-acao-cfg.historico { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
+      .btn-acao-cfg.historico:hover { background: #f1f5f9; }
       .btn-acao-cfg.excluir { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+      .cfg-status-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+      .cfg-status-motivo { font-size: 0.74rem; color: #7f1d1d; font-weight: 600; line-height: 1.3; }
+      .cfg-status-periodo { font-size: 0.71rem; color: #64748b; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .motivo-opcoes-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+      .motivo-opcao-card { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 11px; border: 1.5px solid #cbd5e1; border-radius: 6px; background: #f8fafc; font-size: 0.84rem; font-weight: 700; color: #1e293b; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+      .motivo-opcao-card:hover { border-color: #94a3b8; background: #f1f5f9; }
+      .motivo-opcao-card.selecionado { border-color: #d97706; background: #fffbeb; color: #92400e; }
+      .motivo-opcao-card input[type="radio"] { accent-color: #b45309; width: 16px; height: 16px; margin: 0; flex-shrink: 0; }
+      .afastamentos-filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; }
+      .afastamentos-filtro-campo { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 170px; }
+      .afastamentos-filtro-campo label { font-size: 0.74rem; font-weight: 700; color: #334155; }
+      .afastamentos-filtro-campo select { min-height: 38px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; font-size: 0.82rem; font-weight: 600; color: #0f172a; }
+      .afastamentos-lista { display: flex; flex-direction: column; gap: 8px; max-height: 430px; overflow-y: auto; padding-right: 2px; }
+      .afastamento-item { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; background: #ffffff; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+      .afastamento-item.licenca { border-left: 4px solid #2563eb; background: #f8fafc; }
+      .afastamento-item.inatividade-ativa { border-left: 4px solid #dc2626; background: #fef2f2; }
+      .afastamento-item.inatividade-encerrada { border-left: 4px solid #64748b; background: #f8fafc; }
+      .afastamento-titulo { font-size: 0.84rem; font-weight: 800; color: #0f172a; }
+      .afastamento-meta { font-size: 0.77rem; color: #334155; margin-top: 2px; line-height: 1.4; font-variant-numeric: tabular-nums; }
       .resumo-wrapper { overflow-x: auto; margin: 8px 0 14px; overscroll-behavior-x: contain; }
       .resumo-tabela { border-collapse: collapse; font-size: 0.72rem; width: 100%; table-layout: fixed; min-width: 1380px; }
       .resumo-tabela th, .resumo-tabela td { border: 1px solid #64748b; padding: 4px 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3334,6 +3383,11 @@
           min-height: 36px;
           font-size: 14px;
         }
+        #ocorrenciaCalendarioDia {
+          flex: 1;
+          min-height: 38px;
+          font-size: 14px;
+        }
         #btnAdicionarAgente {
           width: 100%;
           min-height: 42px;
@@ -4043,6 +4097,14 @@
         <div class="barra-lancamento-dia">
           <div class="grupo-campos">
             <div class="grupo-data"><label for="dataDia">📅 Data:</label><input type="date" id="dataDia" /><span id="diaSemanaPreview">—</span><button type="button" id="btnAutoPreencherSemana" class="btn-mini">⚡ Auto-datas</button><button type="button" id="btnRemoverDiaExtra" class="btn-rm-dia-extra" style="display: none;" title="Remover este dia extra da semana">🗑️ Remover dia extra</button></div>
+            <div class="grupo-data grupo-calendario-dia" id="grupoCalendarioDia">
+              <label for="ocorrenciaCalendarioDia">📆 Ocorrência:</label>
+              <select id="ocorrenciaCalendarioDia" title="Aplicar ocorrência do dia a toda a equipe nesta data">
+                <option value="">Dia normal (expediente)</option>
+                <option value="Feriado">Feriado</option>
+                <option value="Ponto Facultativo">Ponto Facultativo</option>
+              </select>
+            </div>
             <div class="grupo-data campo-obrigatorio" id="grupoProgramadosDia">
               <label for="programadosDia">👥 Prog.:</label>
               <input type="number" id="programadosDia" min="0" placeholder="0" style="width: 65px;" required />
@@ -4050,6 +4112,7 @@
           </div>
           <button id="btnAdicionarAgente" class="btn btn-verde">+ Adicionar agente</button>
         </div>
+        <div class="banner-calendario-dia" id="bannerCalendarioDia"></div>
         <div class="aviso-prog-obrigatorio" id="avisoProgObrigatorio">
           ⚠️ Confirme a <strong>📅 Data</strong> no banner acima antes de preencher o campo 👥 Prog. e realizar os lançamentos desta semana.
         </div>
@@ -5031,8 +5094,11 @@
           <div class="config-card">
             <div class="config-card-header">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                <div><h3>🧑‍⚕️ Agentes da Equipe</h3><p>Cadastre, inative, reative ou exclua agentes.</p></div>
-                <div id="badgeTotalAgentesConfig" class="badge-contagem-agentes">—</div>
+                <div><h3>🧑‍⚕️ Agentes da Equipe</h3><p>Cadastre, inative com justificativa, reative, consulte histórico ou exclua agentes.</p></div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-cinza" id="btnAbrirConsultaAfastamentos" style="font-size:0.78rem; padding:6px 11px;">📋 Consultar Afastamentos &amp; Licenças</button>
+                  <div id="badgeTotalAgentesConfig" class="badge-contagem-agentes">—</div>
+                </div>
               </div>
             </div>
             <div class="form-cadastro-agente">
@@ -5041,7 +5107,7 @@
             </div>
             <div class="tabela-agentes-config-wrap">
               <table class="tabela-agentes-config">
-                <thead><tr><th style="width: 50px;">#</th><th>Nome</th><th style="width: 170px;">Status</th><th style="width: 220px;">Ações</th></tr></thead>
+                <thead><tr><th style="width: 50px;">#</th><th>Nome</th><th style="width: 240px;">Status / Motivo</th><th style="width: 260px;">Ações</th></tr></thead>
                 <tbody id="listaAgentesConfigTbody"></tbody>
               </table>
             </div>
@@ -5594,6 +5660,88 @@
           <div id="confAvisoRetroativo" class="confirmacao-aviso" style="display: none;"></div>
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;"><button type="button" class="btn btn-cinza" id="btnCancelarConfirmacaoData">Cancelar</button><button type="button" class="btn btn-verde" id="btnExecutarConfirmacaoData">✓ Confirmar</button></div>
+      </div>
+    </div>
+    <div class="modal-overlay" id="modalInatividadeAgente">
+      <div class="modal-conteudo" style="max-width: 540px;">
+        <div class="modal-header">
+          <h3 id="tituloModalInatividadeAgente">⏸️ Inativar Agente</h3>
+          <button type="button" class="btn-fechar-modal" id="btnFecharModalInatividade">&times;</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem; color: #1e293b;">
+          <div id="infoAgenteModalInatividade" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; font-weight: 700; color: #0f172a;"></div>
+          <div id="blocoCamposInativar" style="display: flex; flex-direction: column; gap: 10px;">
+            <div>
+              <label style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Motivo da inatividade:</label>
+              <div class="motivo-opcoes-lista" id="grupoMotivoInatividade">
+                <label class="motivo-opcao-card selecionado"><input type="radio" name="motivoInatividade" value="Férias" checked /><span>Férias</span></label>
+                <label class="motivo-opcao-card"><input type="radio" name="motivoInatividade" value="Licença-prêmio" /><span>Licença-prêmio</span></label>
+                <label class="motivo-opcao-card"><input type="radio" name="motivoInatividade" value="Outros motivos" /><span>Outros motivos</span></label>
+              </div>
+            </div>
+            <div id="grupoDescricaoOutrosMotivos" style="display: none;">
+              <label for="inputDescricaoInatividade" style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Descrição do motivo <span style="color: #dc2626;">*</span>:</label>
+              <input type="text" id="inputDescricaoInatividade" maxlength="160" placeholder="Informe o motivo da inatividade..." style="width: 100%; min-height: 40px; padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem;" />
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+              <div>
+                <label for="inputInicioInatividade" style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Data de início da inatividade:</label>
+                <input type="date" id="inputInicioInatividade" style="width: 100%; min-height: 40px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.86rem; font-weight: 700;" />
+              </div>
+              <div>
+                <label for="inputFimPrevistoInatividade" style="display: block; font-weight: 700; color: #475569; margin-bottom: 4px;">Término previsto (opcional):</label>
+                <input type="date" id="inputFimPrevistoInatividade" style="width: 100%; min-height: 40px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.86rem;" />
+              </div>
+            </div>
+            <div style="font-size: 0.77rem; color: #475569; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 7px 10px; line-height: 1.4;">
+              Os lançamentos e registros de produção anteriores à data de início permanecem preservados nos relatórios e no histórico.
+            </div>
+          </div>
+          <div id="blocoCamposReativar" style="display: none; flex-direction: column; gap: 10px;">
+            <div id="resumoPeriodoInativoReativar" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 9px 10px; font-size: 0.82rem; color: #78350f; line-height: 1.45;"></div>
+            <div>
+              <label for="inputDataRetornoReativar" style="display: block; font-weight: 700; color: #14532d; margin-bottom: 4px;">Data de retorno às atividades (fim da inatividade):</label>
+              <input type="date" id="inputDataRetornoReativar" style="width: 100%; min-height: 40px; padding: 6px 10px; border: 1.5px solid #86efac; border-radius: 6px; font-size: 0.86rem; font-weight: 700;" />
+            </div>
+            <div style="font-size: 0.77rem; color: #475569; line-height: 1.4;">
+              O período encerrado será salvo no histórico do agente e os lançamentos anteriores não serão alterados.
+            </div>
+          </div>
+          <div id="erroModalInatividade" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 6px; padding: 7px 10px; font-size: 0.8rem; font-weight: 700;"></div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-cinza" id="btnCancelarModalInatividade">Cancelar</button>
+          <button type="button" class="btn btn-verde" id="btnConfirmarModalInatividade">Confirmar</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-overlay" id="modalAfastamentosConsulta">
+      <div class="modal-conteudo" style="max-width: 720px;">
+        <div class="modal-header">
+          <h3>📋 Consulta de Afastamentos &amp; Licenças Médicas</h3>
+          <button type="button" class="btn-fechar-modal" id="btnFecharModalAfastamentos">&times;</button>
+        </div>
+        <div class="afastamentos-filtros">
+          <div class="afastamentos-filtro-campo">
+            <label for="filtroAgenteAfastamentos">Agente:</label>
+            <select id="filtroAgenteAfastamentos">
+              <option value="">Todos os agentes</option>
+            </select>
+          </div>
+          <div class="afastamentos-filtro-campo">
+            <label for="filtroTipoAfastamentos">Tipo de registro:</label>
+            <select id="filtroTipoAfastamentos">
+              <option value="todos">Todos (Inatividades e Licenças Médicas)</option>
+              <option value="licencas">Somente Licenças Médicas</option>
+              <option value="inatividades">Somente Inatividades da Equipe</option>
+            </select>
+          </div>
+        </div>
+        <div id="resumoConsultaAfastamentos" style="font-size: 0.79rem; font-weight: 700; color: #334155;"></div>
+        <div id="listaConsultaAfastamentos" class="afastamentos-lista"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
+          <button type="button" class="btn btn-cinza" id="btnFecharModalAfastamentos2">Fechar</button>
+        </div>
       </div>
     </div>
     <div class="modal-overlay" id="modalDiaExtra">
@@ -7205,7 +7353,7 @@
         atividadeAtiva: "ciclo", semanaAtiva: "1", diaAtivo: "segunda",
         cicloFiltroConsolidado: "1", liraaFiltroConsolidado: "1",
         semanas: {}, semanasLiraa: {}, semanasBloqueio: {},
-        programacao: [], ciclosConfig: {},
+        programacao: [], ciclosConfig: {}, licencasMedicas: [],
         ciclo: { cabecalho: {}, rodape: {} }, cicloLiraa: { cabecalho: {}, rodape: {} },
         configEquipe: null, configEstrato: null, configEstratoLiraa: null,
         relatoriosCampo: [], _migracaoObsCiclo: false,
@@ -7936,7 +8084,7 @@
         const p = obterPeriodoDaSemana(sN, ano, cN, at); const seg = dataSeg || p.inicioISO; ano = anoDeISO(seg);
         const dias = {}; const o = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 };
         const base = (estado.configEquipe?.agentes?.length > 0) ? estado.configEquipe.agentes : NOMES_AGENTES_PADRAO.map(n => criarAgente(n));
-        DIAS_SEMANA.forEach(d => { dias[d] = { data: adicionarDiasISO(seg, o[d]), programados: "", agentes: [] }; base.forEach(a => { dias[d].agentes.push({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", ativo: a.ativo !== false, valores: {} }); }); });
+        DIAS_SEMANA.forEach(d => { const dataDiaISO = adicionarDiasISO(seg, o[d]); dias[d] = { data: dataDiaISO, programados: "", ocorrenciaDiaGeral: "", agentes: [] }; base.filter(a => a && !a._deleted).forEach(a => { const ativoData = typeof agenteEstaAtivoNaData === "function" ? agenteEstaAtivoNaData(a, dataDiaISO) : (a.ativo !== false); dias[d].agentes.push({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", ativo: ativoData, valores: {} }); }); });
         const dc = obterDatasCicloEfetivas(ano, cN, at);
         const cab = criarCabecalhoVazio(); cab.semana = sN; cab.ciclo = cN;
         const mesDaSem = obterMesDaSemana({ ano, atividade: at, dias, cabecalho: { semana: sN, ciclo: cN } }, p);
@@ -8532,7 +8680,7 @@
         const agora = agoraSyncMs();
         if (!rd[ns]) rd[ns] = criarSemana(nd, ns, na, nc);
         const sd = rd[ns];
-        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", agentes: [] }; if (so?.dias?.[d]) { sd.dias[d].programados = so.dias[d].programados; sd.dias[d].agentes = JSON.parse(JSON.stringify(so.dias[d].agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = { ...(sd.dias[d]._fieldTs || {}), data: agora, programados: agora }; });
+        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", ocorrenciaDiaGeral: "", agentes: [] }; if (so?.dias?.[d]) { sd.dias[d].programados = so.dias[d].programados; if (so.dias[d].ocorrenciaDiaGeral !== undefined) sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaCalendarioDia(so.dias[d].ocorrenciaDiaGeral); sd.dias[d].agentes = JSON.parse(JSON.stringify(so.dias[d].agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = { ...(sd.dias[d]._fieldTs || {}), data: agora, programados: agora, ocorrenciaDiaGeral: agora }; });
         if (so?.diasExtras && typeof so.diasExtras === "object" && Object.keys(so.diasExtras).length > 0) {
           if (!sd.diasExtras) sd.diasExtras = {};
           Object.keys(so.diasExtras).forEach(ek => {
@@ -8730,6 +8878,7 @@
           configEstratoLiraa: est.configEstratoLiraa ? JSON.parse(JSON.stringify(est.configEstratoLiraa)) : obterConfigEstratoPadrao("liraa"),
           ciclosConfig: est.ciclosConfig ? JSON.parse(JSON.stringify(est.ciclosConfig)) : {},
           programacao: Array.isArray(est.programacao) ? JSON.parse(JSON.stringify(est.programacao)) : [],
+          licencasMedicas: Array.isArray(est.licencasMedicas) ? JSON.parse(JSON.stringify(est.licencasMedicas)) : [],
           usuariosPermitidos: Array.isArray(est.usuariosPermitidos) ? JSON.parse(JSON.stringify(est.usuariosPermitidos)) : [],
           semanasInativas: est.semanasInativas ? JSON.parse(JSON.stringify(est.semanasInativas)) : {},
           semanasIndex,
@@ -8752,7 +8901,7 @@
         if (!merged) return false;
         const antes = JSON.stringify({
           configEquipe: est.configEquipe, configEstrato: est.configEstrato, configEstratoLiraa: est.configEstratoLiraa,
-          ciclosConfig: est.ciclosConfig, programacao: est.programacao, usuariosPermitidos: est.usuariosPermitidos,
+          ciclosConfig: est.ciclosConfig, programacao: est.programacao, licencasMedicas: est.licencasMedicas, usuariosPermitidos: est.usuariosPermitidos,
           semanasInativas: est.semanasInativas, indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
           quarteiroesLiraaTabela: est.quarteiroesLiraaTabela, ciclo: est.ciclo, cicloLiraa: est.cicloLiraa
         });
@@ -8761,6 +8910,7 @@
         if (merged.configEstratoLiraa) est.configEstratoLiraa = merged.configEstratoLiraa;
         if (merged.ciclosConfig) est.ciclosConfig = merged.ciclosConfig;
         if (Array.isArray(merged.programacao)) est.programacao = merged.programacao;
+        if (Array.isArray(merged.licencasMedicas)) est.licencasMedicas = merged.licencasMedicas;
         if (Array.isArray(merged.usuariosPermitidos)) {
           est.usuariosPermitidos = merged.usuariosPermitidos;
           sincronizarCacheUsuariosPermitidos();
@@ -8798,7 +8948,7 @@
         }
         const depois = JSON.stringify({
           configEquipe: est.configEquipe, configEstrato: est.configEstrato, configEstratoLiraa: est.configEstratoLiraa,
-          ciclosConfig: est.ciclosConfig, programacao: est.programacao, usuariosPermitidos: est.usuariosPermitidos,
+          ciclosConfig: est.ciclosConfig, programacao: est.programacao, licencasMedicas: est.licencasMedicas, usuariosPermitidos: est.usuariosPermitidos,
           semanasInativas: est.semanasInativas, indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
           quarteiroesLiraaTabela: est.quarteiroesLiraaTabela, ciclo: est.ciclo, cicloLiraa: est.cicloLiraa
         });
@@ -8905,6 +9055,7 @@
         if (!estado.semanasBloqueio) estado.semanasBloqueio = {};
         if (!estado._semanasTombstones) estado._semanasTombstones = {};
         if (!Array.isArray(estado.programacao)) estado.programacao = [];
+        if (!Array.isArray(estado.licencasMedicas)) estado.licencasMedicas = [];
         if (!Array.isArray(estado.usuariosPermitidos)) estado.usuariosPermitidos = [];
         if (!estado.semanasInativas || typeof estado.semanasInativas !== "object") estado.semanasInativas = {};
         if (!estado.ciclosConfig) estado.ciclosConfig = {};
@@ -9055,7 +9206,7 @@
           _v2ApplyingRemote = true;
           try {
             estado = {
-              semanas: {}, semanasLiraa: {}, semanasBloqueio: {}, _semanasTombstones: {}, programacao: [], usuariosPermitidos: [],
+              semanas: {}, semanasLiraa: {}, semanasBloqueio: {}, _semanasTombstones: {}, programacao: [], licencasMedicas: [], usuariosPermitidos: [],
               semanasInativas: {}, ciclosConfig: {}, relatoriosCampo: [], quarteiroesConcluidos: {},
               resumoReconhecimento: obterResumoReconhecimentoPadrao(),
               configEquipe: obterConfigEquipePadrao(), configEstrato: obterConfigEstratoPadrao("ciclo"), configEstratoLiraa: obterConfigEstratoPadrao("liraa"),
@@ -9299,7 +9450,7 @@
           const cfgMerged = eng.mergeConfigGeralPayload(extrairPayloadConfigGeral(local), extrairPayloadConfigGeral(nuvem));
           Object.assign(res, {
             configEquipe: cfgMerged.configEquipe, configEstrato: cfgMerged.configEstrato, configEstratoLiraa: cfgMerged.configEstratoLiraa,
-            ciclosConfig: cfgMerged.ciclosConfig, programacao: cfgMerged.programacao, usuariosPermitidos: cfgMerged.usuariosPermitidos,
+            ciclosConfig: cfgMerged.ciclosConfig, programacao: cfgMerged.programacao, licencasMedicas: cfgMerged.licencasMedicas || [], usuariosPermitidos: cfgMerged.usuariosPermitidos,
             semanasInativas: cfgMerged.semanasInativas, indicesLiraaForm: cfgMerged.indicesLiraaForm, indicesCicloForm: cfgMerged.indicesCicloForm,
             quarteiroesLiraaTabela: cfgMerged.quarteiroesLiraaTabela, ciclo: cfgMerged.ciclo, cicloLiraa: cfgMerged.cicloLiraa
           });
@@ -9950,6 +10101,7 @@
         if (!estado.semanasBloqueio) estado.semanasBloqueio = {};
         if (!estado._semanasTombstones || typeof estado._semanasTombstones !== "object") estado._semanasTombstones = {};
         if (!Array.isArray(estado.programacao)) estado.programacao = [];
+        if (!Array.isArray(estado.licencasMedicas)) estado.licencasMedicas = [];
         if (!Array.isArray(estado.usuariosPermitidos)) estado.usuariosPermitidos = [];
         sincronizarCacheUsuariosPermitidos();
         if (!estado.semanasInativas || typeof estado.semanasInativas !== "object") estado.semanasInativas = {};
@@ -10107,6 +10259,8 @@
         if (Array.isArray(d.programacao)) {
           d.programacao.forEach(p => { if (p && !p.atualizadoEm) p.atualizadoEm = agora; });
         }
+        if (!Array.isArray(d.licencasMedicas)) d.licencasMedicas = [];
+        else d.licencasMedicas.forEach(l => { if (l && !l.atualizadoEm) l.atualizadoEm = agora; });
         if (Array.isArray(d.relatoriosCampo)) {
           d.relatoriosCampo.forEach(r => { if (r && !r.atualizadoEm) r.atualizadoEm = agora; });
         }
@@ -10802,16 +10956,68 @@
         const v = String(dia.programados ?? "").trim();
         return v !== "" && !isNaN(Number(v)) && Number(v) >= 0;
       }
+      function normalizarOcorrenciaCalendarioDia(v) {
+        const t = String(v || "").trim().toLowerCase();
+        if (t === "feriado") return "Feriado";
+        if (t === "ponto facultativo") return "Ponto Facultativo";
+        return "";
+      }
+      function obterOcorrenciaCalendarioDia(dia) {
+        if (!dia || typeof dia !== "object") return "";
+        if (dia.ocorrenciaDiaGeral !== undefined) {
+          return normalizarOcorrenciaCalendarioDia(dia.ocorrenciaDiaGeral);
+        }
+        if (Array.isArray(dia.agentes)) {
+          for (const a of dia.agentes) {
+            if (!a || a._deleted || a.ativo === false) continue;
+            const ocorrs = lerOcorrenciasAgenteDia(a);
+            for (const o of ocorrs) {
+              const norm = normalizarOcorrenciaCalendarioDia(o);
+              if (norm) return norm;
+            }
+          }
+        }
+        return "";
+      }
+      function atualizarBannerCalendarioDia() {
+        const d = diaAtual();
+        const sel = document.getElementById("ocorrenciaCalendarioDia");
+        const grp = document.getElementById("grupoCalendarioDia");
+        const banner = document.getElementById("bannerCalendarioDia");
+        const val = obterOcorrenciaCalendarioDia(d);
+        if (sel && document.activeElement !== sel) sel.value = val;
+        if (grp) grp.classList.toggle("tem-ocorrencia", Boolean(val));
+        if (banner) {
+          if (val && d) {
+            const dBR = formatarDataBR(d.data || "");
+            const notaProd = temDadosProducaoReais(d)
+              ? ' <span style="color:#475569; font-weight:600;">(Os lançamentos existentes nesta data foram preservados.)</span>'
+              : "";
+            banner.innerHTML = `<div><strong>📆 ${escaparHtmlSegura(val)}</strong> registrado para <strong>${escaparHtmlSegura(dBR || "esta data")}</strong> e aplicado automaticamente a toda a equipe.${notaProd}</div>`;
+            banner.classList.add("ativo");
+          } else {
+            banner.innerHTML = "";
+            banner.classList.remove("ativo");
+          }
+        }
+      }
+      function definirOcorrenciaCalendarioDia(valor) {
+        if (estaModoLeitura()) return;
+        const d = diaAtual();
+        if (!d) return;
+        const norm = normalizarOcorrenciaCalendarioDia(valor);
+        const agora = agoraSyncMs(Number(d._ts) || 0);
+        d.ocorrenciaDiaGeral = norm;
+        if (!d._fieldTs) d._fieldTs = {};
+        d._fieldTs.ocorrenciaDiaGeral = agora;
+        d._ts = agora;
+        atualizarObservacaoSupervisaoSemana();
+        salvar("semana");
+        renderizar();
+        atualizarTotais();
+      }
       function diaTemOcorrenciaSemExpediente(dia) {
-        if (!dia || !Array.isArray(dia.agentes)) return false;
-        return dia.agentes.some(a => {
-          if (!a || a._deleted || a.ativo === false) return false;
-          const ocorrs = lerOcorrenciasAgenteDia(a);
-          return ocorrs.some(o => {
-            const l = String(o || "").toLowerCase();
-            return l === "feriado" || l === "ponto facultativo";
-          });
-        });
+        return Boolean(obterOcorrenciaCalendarioDia(dia));
       }
       function atualizarEstadoCampoProg() {
         const d = diaAtual();
@@ -10820,12 +11026,13 @@
         if (!inp || !d) return;
         const dataConf = diaEstaConfirmado();
         const ok = progDiaPreenchido(d);
-        const semExp = !ok && !temDadosProducaoReais(d) && diaTemOcorrenciaSemExpediente(d);
+        const ocurrSemExp = obterOcorrenciaCalendarioDia(d);
+        const semExp = !ok && !temDadosProducaoReais(d) && Boolean(ocurrSemExp);
         if (semExp) {
           inp.classList.remove("campo-preenchido", "campo-invalido");
-          inp.title = "Dia com Feriado/Ponto Facultativo (sem expediente)";
+          inp.title = `Dia marcado como ${ocurrSemExp} (sem expediente)`;
           if (aviso) {
-            aviso.innerHTML = "ℹ️ Dia marcado como <strong>Feriado / Ponto Facultativo</strong> (sem expediente). Não é obrigatório preencher 👥 Prog. quando não há produção.";
+            aviso.innerHTML = `ℹ️ Dia marcado como <strong>${escaparHtmlSegura(ocurrSemExp)}</strong> (sem expediente). Não é obrigatório preencher 👥 Prog. quando não há produção.`;
             aviso.classList.add("ativo");
           }
         } else if (!dataConf) {
@@ -12507,7 +12714,7 @@
         const agentes = base.map(a => ({
           id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
           nome: a.nome || "Agente",
-          ativo: a.ativo !== false,
+          ativo: typeof agenteEstaAtivoNaData === "function" ? agenteEstaAtivoNaData(a, iso) : (a.ativo !== false),
           valores: {},
           _valoresTs: {},
           _ts: agora
@@ -12515,6 +12722,7 @@
         return {
           data: iso,
           programados: "",
+          ocorrenciaDiaGeral: "",
           origem: "pos_liraa",
           _deleted: false,
           agentes,
@@ -12596,6 +12804,7 @@
         const dA = diaAtual(); const inp = document.getElementById("dataDia"); if (inp && dA && document.activeElement !== inp) inp.value = dA.data || hojeISO();
         const pv = document.getElementById("diaSemanaPreview"); if (pv && dA) pv.textContent = nomeDiaExibido(dA.data, estado.diaAtivo) || "—";
         const pr = document.getElementById("programadosDia"); if (pr && dA && document.activeElement !== pr) pr.value = dA.programados || "";
+        atualizarBannerCalendarioDia();
         atualizarEstadoCampoProg();
         const ar = document.getElementById("areaTabelas");
         if (ar) {
@@ -12661,12 +12870,18 @@
               badgeTema.textContent = `${tm.icone} ${tm.nome}`;
             }
             let tagInat = cabInfo.querySelector(".tag-inativo");
-            if (!ag.ativo && !tagInat) {
-              tagInat = document.createElement("span");
-              tagInat.className = "tag-inativo";
-              tagInat.textContent = "🔒 INATIVO";
-              cabInfo.appendChild(tagInat);
-            } else if (ag.ativo && tagInat) {
+            if (!ag.ativo) {
+              const cfgAg = encontrarAgenteConfigPorReferencia(ag);
+              const inAt = cfgAg?.inatividadeAtual || null;
+              const motTxt = inAt ? formatarRotuloMotivoInatividade(inAt) : "";
+              if (!tagInat) {
+                tagInat = document.createElement("span");
+                tagInat.className = "tag-inativo";
+                cabInfo.appendChild(tagInat);
+              }
+              tagInat.textContent = motTxt ? `🔒 INATIVO · ${motTxt}` : "🔒 INATIVO";
+              tagInat.title = motTxt ? `Motivo: ${motTxt}` : "Agente inativo";
+            } else if (tagInat) {
               tagInat.remove();
             }
           }
@@ -12981,34 +13196,131 @@
         }
         return null;
       }
+      function upsertLicencaMedicaAgente({ ag, dataInicio, dataFim, licId = "" }) {
+        if (estaModoLeitura() || !ag) return null;
+        const ini = String(dataInicio || "").trim();
+        const fim = String(dataFim || "").trim();
+        const diasTotais = calcularDiasPeriodoInclusivoISO(ini, fim);
+        if (diasTotais <= 0) return null;
+        if (!Array.isArray(estado.licencasMedicas)) estado.licencasMedicas = [];
+        const cfgAg = encontrarAgenteConfigPorReferencia(ag);
+        const agenteId = cfgAg?.id || ag.id || "";
+        const agenteNome = cfgAg?.nome || ag.nome || "Agente";
+        const agora = agoraSyncMs();
+        let alvo = licId ? estado.licencasMedicas.find(l => l && l.id === licId) : null;
+        if (!alvo) {
+          alvo = estado.licencasMedicas.find(l => {
+            if (!l || l._deleted) return false;
+            const mesmoAg = (agenteId && l.agenteId === agenteId) || (agenteNome && l.agenteNome && String(l.agenteNome).trim().toLowerCase() === agenteNome.trim().toLowerCase());
+            return mesmoAg && l.dataInicio === ini && l.dataFim === fim;
+          }) || null;
+        }
+        if (alvo) {
+          alvo.agenteId = agenteId;
+          alvo.agenteNome = agenteNome;
+          alvo.dataInicio = ini;
+          alvo.dataFim = fim;
+          alvo.diasTotais = diasTotais;
+          alvo.atualizadoEm = agora;
+          alvo._deleted = false;
+          delete alvo._deletedAtMs;
+        } else {
+          alvo = {
+            id: "lic_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            agenteId,
+            agenteNome,
+            dataInicio: ini,
+            dataFim: fim,
+            diasTotais,
+            criadoEm: agora,
+            atualizadoEm: agora,
+            _deleted: false
+          };
+          estado.licencasMedicas.push(alvo);
+        }
+        salvar("config_geral", { dirtyKeys: ["licencasMedicas"] });
+        atualizarObservacaoSupervisaoSemana();
+        renderizarCabecalhoResumo();
+        renderizarRodape();
+        if (abaEstaAtiva("producao-individual")) {
+          try { renderizarProducaoIndividual(); } catch (e) {}
+        }
+        if (abaEstaAtiva("config-equipe")) {
+          try { renderizarConfigEquipe(); } catch (e) {}
+        }
+        return alvo;
+      }
+      function removerLicencaMedicaAgente(licRef) {
+        if (estaModoLeitura() || !licRef) return false;
+        const agora = agoraSyncMs(Number(licRef.atualizadoEm) || 0);
+        licRef._deleted = true;
+        licRef._deletedAtMs = agora;
+        licRef.atualizadoEm = agora;
+        salvar("config_geral", { dirtyKeys: ["licencasMedicas"] });
+        atualizarObservacaoSupervisaoSemana();
+        renderizarCabecalhoResumo();
+        renderizarRodape();
+        if (abaEstaAtiva("producao-individual")) {
+          try { renderizarProducaoIndividual(); } catch (e) {}
+        }
+        if (abaEstaAtiva("config-equipe")) {
+          try { renderizarConfigEquipe(); } catch (e) {}
+        }
+        return true;
+      }
       function obterOcorrenciasSemanaAgente(semObj, ag) {
         if (!semObj || !semObj.dias || !ag) return [];
         const registros = [];
         const chavesVistas = new Set();
         obterTodosDiasSemanaOrdenados(semObj).forEach(({ key: dk, dia: d }) => {
           if (!d) return;
-          const aD = encontrarAgenteNoDia(d, ag);
-          if (!aD) return;
-          const lista = lerOcorrenciasAgenteDia(aD);
-          if (lista.length === 0) return;
           const dataISO = d.data || "";
           const dataBR = formatarDataBR(dataISO);
           const diaSemanaNome = (nomeDiaExibido(dataISO, dk) || NOMES_DIAS[dk] || "").toLowerCase();
           const dataExibida = (diaSemanaNome && dataBR)
             ? `${diaSemanaNome}, ${dataBR}`
             : (dataBR || diaSemanaNome || dk);
+
+          const ocorrCalendario = obterOcorrenciaCalendarioDia(d);
+          if (ocorrCalendario) {
+            const chCal = `${dk}::${dataISO}::${ocorrCalendario.toLowerCase()}`;
+            if (!chavesVistas.has(chCal)) {
+              chavesVistas.add(chCal);
+              registros.push({ diaKey: dk, dataISO, dataBR, diaSemana: diaSemanaNome, dataExibida, descricao: ocorrCalendario, tipo: "calendario" });
+            }
+          }
+
+          const licDia = obterLicencaMedicaAgenteNaData(ag, dataISO);
+          if (licDia) {
+            const diasLic = licDia.diasTotais || calcularDiasPeriodoInclusivoISO(licDia.dataInicio, licDia.dataFim);
+            const iniBR = formatarDataBR(licDia.dataInicio);
+            const fimBR = formatarDataBR(licDia.dataFim);
+            const diasTxt = diasLic > 0 ? ` (${diasLic} ${diasLic === 1 ? "dia" : "dias"})` : "";
+            const descLic = `Licença Médica — ${iniBR} a ${fimBR}${diasTxt}`;
+            const chLic = `${dk}::${dataISO}::licença médica`;
+            if (!chavesVistas.has(chLic)) {
+              chavesVistas.add(chLic);
+              registros.push({ diaKey: dk, dataISO, dataBR, diaSemana: diaSemanaNome, dataExibida, descricao: descLic, tipo: "licenca" });
+            }
+          }
+
+          const aD = encontrarAgenteNoDia(d, ag);
+          if (!aD) return;
+          const lista = lerOcorrenciasAgenteDia(aD);
           lista.forEach(desc => {
+            const chLower = desc.toLowerCase();
+            if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCalendario && chLower === ocorrCalendario.toLowerCase()) return;
             let descFinal = desc;
-            if (desc.toLowerCase() === OCORRENCIA_PE_LABEL.toLowerCase()) {
+            if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
               const qtdPE = lerQtdOcorrenciaPEAgenteDia(aD);
               if (qtdPE > 0) {
                 descFinal = `${desc} — ${qtdPE} ${qtdPE === 1 ? "PE" : "PE's"}`;
               }
             }
-            const chaveUnica = `${dk}::${dataISO}::${desc.toLowerCase()}`;
+            const chaveUnica = `${dk}::${dataISO}::${chLower}`;
             if (chavesVistas.has(chaveUnica)) return;
             chavesVistas.add(chaveUnica);
-            registros.push({ diaKey: dk, dataISO, dataBR, diaSemana: diaSemanaNome, dataExibida, descricao: descFinal });
+            registros.push({ diaKey: dk, dataISO, dataBR, diaSemana: diaSemanaNome, dataExibida, descricao: descFinal, tipo: "agente" });
           });
         });
         return registros;
@@ -13016,8 +13328,13 @@
       function criarBlocoOcorrenciasDia(ag) {
         const box = document.createElement("div");
         const chToggle = chaveToggleOcorrenciasDia(ag.id);
+        const diaRef = diaAtual();
+        const dataDiaISO = String(diaRef?.data || hojeISO()).trim();
+        const ocorrCalendario = obterOcorrenciaCalendarioDia(diaRef);
+        let licAtiva = obterLicencaMedicaAgenteNaData(ag, dataDiaISO);
         let selecionadas = lerOcorrenciasAgenteDia(ag);
-        box.className = "ocorrencias-dia-box" + (_ocorrenciasDiaAbertas.has(chToggle) ? " aberto" : "") + (selecionadas.length > 0 ? " tem-selecao" : "");
+        const temAlgumaInicial = selecionadas.length > 0 || Boolean(ocorrCalendario) || Boolean(licAtiva);
+        box.className = "ocorrencias-dia-box" + (_ocorrenciasDiaAbertas.has(chToggle) ? " aberto" : "") + (temAlgumaInicial ? " tem-selecao" : "");
         box.dataset.ocorrenciasAgente = ag.id || "";
 
         const btnToggle = document.createElement("button");
@@ -13047,6 +13364,13 @@
 
         const painel = document.createElement("div");
         painel.className = "ocorrencias-dia-painel";
+
+        const avisoCalendario = document.createElement("div");
+        avisoCalendario.className = "ocorrencias-calendario-aviso" + (ocorrCalendario ? " visivel" : "");
+        if (ocorrCalendario) {
+          avisoCalendario.innerHTML = `<span>📆 Aplicado pela data: <strong>${escaparHtmlSegura(ocorrCalendario)}</strong> (equipe toda)</span>`;
+        }
+
         const grid = document.createElement("div");
         grid.className = "ocorrencias-dia-grid";
 
@@ -13079,6 +13403,78 @@
         peBox.appendChild(inpPEQtd);
         peBox.appendChild(peUnidade);
 
+        const licBox = document.createElement("div");
+        licBox.className = "ocorrencias-licenca-box";
+        const licTopo = document.createElement("div");
+        licTopo.className = "ocorrencias-licenca-topo";
+        const licTitulo = document.createElement("span");
+        licTitulo.className = "ocorrencias-licenca-titulo";
+        licTitulo.textContent = "🩺 Período da Licença Médica";
+        const btnConsultarLic = document.createElement("button");
+        btnConsultarLic.type = "button";
+        btnConsultarLic.className = "btn-mini";
+        btnConsultarLic.style.cssText = "background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;";
+        btnConsultarLic.textContent = "📋 Consultar licenças";
+        btnConsultarLic.addEventListener("click", () => {
+          const agCfg = encontrarAgenteConfigPorReferencia(resolverAgenteVivo(ag));
+          abrirModalAfastamentosConsulta(agCfg?.id || ag.id || "", "licencas");
+        });
+        licTopo.appendChild(licTitulo);
+        licTopo.appendChild(btnConsultarLic);
+
+        const licGrid = document.createElement("div");
+        licGrid.className = "ocorrencias-licenca-grid";
+        const sufId = `${ag.id || "ag"}-${estado?.diaAtivo || "dia"}`;
+
+        const wrapIni = document.createElement("div");
+        wrapIni.className = "ocorrencias-licenca-campo";
+        const lblIni = document.createElement("label");
+        lblIni.setAttribute("for", `lic-ini-${sufId}`);
+        lblIni.textContent = "Data de início";
+        const inpLicIni = document.createElement("input");
+        inpLicIni.type = "date";
+        inpLicIni.id = `lic-ini-${sufId}`;
+        inpLicIni.value = licAtiva?.dataInicio || dataDiaISO;
+        if (estaModoLeitura()) inpLicIni.disabled = true;
+        wrapIni.appendChild(lblIni);
+        wrapIni.appendChild(inpLicIni);
+
+        const wrapFim = document.createElement("div");
+        wrapFim.className = "ocorrencias-licenca-campo";
+        const lblFim = document.createElement("label");
+        lblFim.setAttribute("for", `lic-fim-${sufId}`);
+        lblFim.textContent = "Data de término";
+        const inpLicFim = document.createElement("input");
+        inpLicFim.type = "date";
+        inpLicFim.id = `lic-fim-${sufId}`;
+        inpLicFim.value = licAtiva?.dataFim || dataDiaISO;
+        if (estaModoLeitura()) inpLicFim.disabled = true;
+        wrapFim.appendChild(lblFim);
+        wrapFim.appendChild(inpLicFim);
+
+        const wrapTot = document.createElement("div");
+        wrapTot.className = "ocorrencias-licenca-campo";
+        const lblTot = document.createElement("label");
+        lblTot.textContent = "Total de dias";
+        const boxTotDias = document.createElement("div");
+        boxTotDias.className = "ocorrencias-licenca-total";
+        wrapTot.appendChild(lblTot);
+        wrapTot.appendChild(boxTotDias);
+
+        licGrid.appendChild(wrapIni);
+        licGrid.appendChild(wrapFim);
+        licGrid.appendChild(wrapTot);
+
+        const licErro = document.createElement("div");
+        licErro.className = "ocorrencias-licenca-erro";
+        const licVinculo = document.createElement("div");
+        licVinculo.className = "ocorrencias-licenca-vinculo";
+
+        licBox.appendChild(licTopo);
+        licBox.appendChild(licGrid);
+        licBox.appendChild(licErro);
+        licBox.appendChild(licVinculo);
+
         const footer = document.createElement("div");
         footer.className = "ocorrencias-dia-footer";
         const infoTxt = document.createElement("span");
@@ -13095,9 +13491,53 @@
         footer.appendChild(infoTxt);
         footer.appendChild(btnLimpar);
 
+        let licAtualId = licAtiva?.id || "";
+
+        const atualizarTotalLicencaUi = (iniVal, fimVal) => {
+          const dCnt = calcularDiasPeriodoInclusivoISO(iniVal, fimVal);
+          boxTotDias.textContent = dCnt > 0 ? `${dCnt} ${dCnt === 1 ? "dia" : "dias"}` : "—";
+          if (iniVal && fimVal && fimVal < iniVal) {
+            licErro.textContent = "⚠️ A data de término não pode ser anterior à data de início.";
+            licErro.classList.add("visivel");
+          } else {
+            licErro.textContent = "";
+            licErro.classList.remove("visivel");
+          }
+          const agNomeEx = resolverAgenteVivo(ag).nome || "Agente";
+          if (dCnt > 0) {
+            licVinculo.innerHTML = `<span>Vínculo: <strong>${escaparHtmlSegura(agNomeEx)}</strong> (${escaparHtmlSegura(formatarDataBR(iniVal))} a ${escaparHtmlSegura(formatarDataBR(fimVal))})</span>`;
+          } else {
+            licVinculo.innerHTML = `<span>Informe início e término para vincular a <strong>${escaparHtmlSegura(agNomeEx)}</strong>.</span>`;
+          }
+          return dCnt;
+        };
+
         const atualizarResumoVisual = (lista) => {
           const agV = resolverAgenteVivo(ag);
-          const qtd = lista.length;
+          const temLic = lista.some(o => o.toLowerCase() === "licença médica") || Boolean(licAtiva && !licAtiva._deleted);
+          licBox.classList.toggle("visivel", temLic);
+          if (temLic) {
+            atualizarTotalLicencaUi(inpLicIni.value, inpLicFim.value);
+          }
+
+          const itensResumo = [];
+          const vistosRes = new Set();
+          if (ocorrCalendario) {
+            vistosRes.add(ocorrCalendario.toLowerCase());
+            itensResumo.push(ocorrCalendario);
+          }
+          lista.forEach(o => {
+            const cl = o.toLowerCase();
+            if (vistosRes.has(cl)) return;
+            vistosRes.add(cl);
+            itensResumo.push(o);
+          });
+          if (licAtiva && !licAtiva._deleted && !vistosRes.has("licença médica")) {
+            vistosRes.add("licença médica");
+            itensResumo.push("Licença Médica");
+          }
+
+          const qtd = itensResumo.length;
           const temPE = lista.some(o => o.toLowerCase() === OCORRENCIA_PE_LABEL.toLowerCase());
           const ehCicloAt = (estado?.atividadeAtiva || "ciclo") === "ciclo";
           peBox.classList.toggle("visivel", temPE && ehCicloAt);
@@ -13107,15 +13547,24 @@
           if (qtd > 0) {
             badge.className = "ocorrencias-dia-badge";
             badge.textContent = qtd === 1 ? "1 selecionada" : `${qtd} selecionadas`;
-            const textoResumo = lista.map(o => {
-              if (o.toLowerCase() === OCORRENCIA_PE_LABEL.toLowerCase() && qtdPE > 0) {
+            const textoResumo = itensResumo.map(o => {
+              const ol = o.toLowerCase();
+              if (ol === OCORRENCIA_PE_LABEL.toLowerCase() && qtdPE > 0) {
                 return `${o} (${qtdPE} ${qtdPE === 1 ? "PE" : "PE's"})`;
+              }
+              if (ol === "licença médica") {
+                const iniV = inpLicIni.value;
+                const fimV = inpLicFim.value;
+                const dCnt = calcularDiasPeriodoInclusivoISO(iniV, fimV);
+                if (dCnt > 0) {
+                  return `${o} (${formatarDataBR(iniV)} a ${formatarDataBR(fimV)} · ${dCnt}d)`;
+                }
               }
               return o;
             }).join(", ");
             resumo.textContent = textoResumo;
             resumo.title = textoResumo;
-            btnLimpar.style.display = estaModoLeitura() ? "none" : "inline-block";
+            btnLimpar.style.display = (!estaModoLeitura() && (lista.length > 0 || Boolean(licAtiva && !licAtiva._deleted))) ? "inline-block" : "none";
           } else {
             badge.className = "ocorrencias-dia-badge vazio";
             badge.textContent = "Nenhuma";
@@ -13125,27 +13574,84 @@
           }
         };
 
+        const persistirLicencaDosInputs = () => {
+          if (estaModoLeitura()) return;
+          const ini = String(inpLicIni.value || "").trim();
+          const fim = String(inpLicFim.value || "").trim();
+          const dCnt = atualizarTotalLicencaUi(ini, fim);
+          if (dCnt <= 0) return;
+          const agV = resolverAgenteVivo(ag);
+          const saved = upsertLicencaMedicaAgente({ ag: agV, dataInicio: ini, dataFim: fim, licId: licAtualId });
+          if (saved) {
+            licAtiva = saved;
+            licAtualId = saved.id;
+          }
+          atualizarResumoVisual(selecionadas);
+        };
+        inpLicIni.addEventListener("change", persistirLicencaDosInputs);
+        inpLicFim.addEventListener("change", persistirLicencaDosInputs);
+        inpLicIni.addEventListener("input", () => atualizarTotalLicencaUi(inpLicIni.value, inpLicFim.value));
+        inpLicFim.addEventListener("input", () => atualizarTotalLicencaUi(inpLicIni.value, inpLicFim.value));
+
         const checkboxes = [];
         obterOpcoesOcorrenciasDia().forEach(opcao => {
+          const ehCalendarioOp = opcao === "Feriado" || opcao === "Ponto Facultativo";
+          const controladoPorData = ehCalendarioOp && Boolean(ocorrCalendario);
+          const marcadoPorData = controladoPorData && ocorrCalendario === opcao;
+          const marcadoPorLic = (opcao === "Licença Médica") && Boolean(licAtiva && !licAtiva._deleted);
+          const marcado = marcadoPorData || (!controladoPorData && selecionadas.includes(opcao)) || marcadoPorLic;
+
           const lbl = document.createElement("label");
-          const marcado = selecionadas.includes(opcao);
-          lbl.className = "ocorrencias-dia-item" + (marcado ? " selecionado" : "");
+          lbl.className = "ocorrencias-dia-item" + (marcado ? " selecionado" : "") + (controladoPorData ? " controlado-data" : "");
           const cb = document.createElement("input");
           cb.type = "checkbox";
           cb.value = opcao;
           cb.checked = marcado;
+          if (controladoPorData) {
+            cb.disabled = true;
+            cb.title = "Definido pelo seletor de ocorrência da data acima";
+          }
           cb.addEventListener("change", () => {
-            if (estaModoLeitura()) {
-              cb.checked = !cb.checked;
+            if (estaModoLeitura() || controladoPorData) {
+              cb.checked = marcado;
               return;
             }
             const agV = resolverAgenteVivo(ag);
-            const novas = checkboxes.filter(x => x.cb.checked).map(x => x.opcao);
+            if (opcao === "Licença Médica") {
+              if (!cb.checked) {
+                if (licAtiva && !licAtiva._deleted) {
+                  const iniBR = formatarDataBR(licAtiva.dataInicio);
+                  const fimBR = formatarDataBR(licAtiva.dataFim);
+                  if (!confirm(`Remover o registro de Licença Médica (${iniBR} a ${fimBR}) deste agente?`)) {
+                    cb.checked = true;
+                    return;
+                  }
+                  removerLicencaMedicaAgente(licAtiva);
+                  licAtiva = null;
+                  licAtualId = "";
+                }
+              } else {
+                if (!inpLicIni.value) inpLicIni.value = dataDiaISO;
+                if (!inpLicFim.value || inpLicFim.value < inpLicIni.value) inpLicFim.value = inpLicIni.value;
+                const saved = upsertLicencaMedicaAgente({ ag: agV, dataInicio: inpLicIni.value, dataFim: inpLicFim.value, licId: licAtualId });
+                if (saved) {
+                  licAtiva = saved;
+                  licAtualId = saved.id;
+                }
+              }
+            }
+            const novas = checkboxes.filter(x => !x.controladoPorData && x.cb.checked).map(x => x.opcao);
             selecionadas = salvarOcorrenciasAgenteDia(agV, novas);
-            checkboxes.forEach(x => x.lbl.classList.toggle("selecionado", selecionadas.includes(x.opcao)));
+            checkboxes.forEach(x => {
+              if (x.controladoPorData) return;
+              const ativoItem = selecionadas.includes(x.opcao) || (x.opcao === "Licença Médica" && Boolean(licAtiva && !licAtiva._deleted));
+              x.lbl.classList.toggle("selecionado", ativoItem);
+            });
             atualizarResumoVisual(selecionadas);
             if (opcao === OCORRENCIA_PE_LABEL && cb.checked) {
               setTimeout(() => inpPEQtd.focus(), 20);
+            } else if (opcao === "Licença Médica" && cb.checked) {
+              setTimeout(() => inpLicIni.focus(), 20);
             }
           });
           const sp = document.createElement("span");
@@ -13153,7 +13659,7 @@
           lbl.appendChild(cb);
           lbl.appendChild(sp);
           grid.appendChild(lbl);
-          checkboxes.push({ opcao, cb, lbl });
+          checkboxes.push({ opcao, cb, lbl, controladoPorData });
         });
 
         inpPEQtd.addEventListener("input", () => {
@@ -13179,7 +13685,25 @@
         btnLimpar.addEventListener("click", () => {
           if (estaModoLeitura()) return;
           const agV = resolverAgenteVivo(ag);
-          checkboxes.forEach(x => { x.cb.checked = false; x.lbl.classList.remove("selecionado"); });
+          if (licAtiva && !licAtiva._deleted) {
+            const iniBR = formatarDataBR(licAtiva.dataInicio);
+            const fimBR = formatarDataBR(licAtiva.dataFim);
+            if (confirm(`Deseja também excluir o registro de Licença Médica (${iniBR} a ${fimBR}) vinculado a este período?`)) {
+              removerLicencaMedicaAgente(licAtiva);
+              licAtiva = null;
+              licAtualId = "";
+            }
+          }
+          checkboxes.forEach(x => {
+            if (x.controladoPorData) return;
+            if (x.opcao === "Licença Médica" && licAtiva && !licAtiva._deleted) {
+              x.cb.checked = true;
+              x.lbl.classList.add("selecionado");
+              return;
+            }
+            x.cb.checked = false;
+            x.lbl.classList.remove("selecionado");
+          });
           inpPEQtd.value = "";
           selecionadas = salvarOcorrenciasAgenteDia(agV, []);
           atualizarResumoVisual(selecionadas);
@@ -13194,8 +13718,10 @@
         });
 
         atualizarResumoVisual(selecionadas);
+        painel.appendChild(avisoCalendario);
         painel.appendChild(grid);
         painel.appendChild(peBox);
+        painel.appendChild(licBox);
         painel.appendChild(footer);
         box.appendChild(painel);
         return box;
@@ -13206,8 +13732,14 @@
         const cab = document.createElement("div"); cab.className = "cabecalho-agente";
         const tm = TEMAS_CORES_AGENTES[t];
         const info = document.createElement("div"); info.style.display = "flex"; info.style.alignItems = "center"; info.style.gap = "8px"; info.style.flexWrap = "wrap";
-        info.innerHTML = `<h3>${ag.nome || "Agente"}</h3><span class="badge-tema-agente" title="Identificação visual do agente">${tm.icone} ${tm.nome}</span><span class="badge-em-lancamento">✍️ LANÇANDO NESTE AGENTE</span>`;
-        if (!ag.ativo) info.innerHTML += `<span class="tag-inativo">🔒 INATIVO</span>`;
+        info.innerHTML = `<h3>${escaparHtmlSegura(ag.nome || "Agente")}</h3><span class="badge-tema-agente" title="Identificação visual do agente">${tm.icone} ${tm.nome}</span><span class="badge-em-lancamento">✍️ LANÇANDO NESTE AGENTE</span>`;
+        if (!ag.ativo) {
+          const cfgAg = encontrarAgenteConfigPorReferencia(ag);
+          const inAt = cfgAg?.inatividadeAtual || null;
+          const motTxt = inAt ? formatarRotuloMotivoInatividade(inAt) : "";
+          const labelInat = motTxt ? `🔒 INATIVO · ${motTxt}` : "🔒 INATIVO";
+          info.innerHTML += `<span class="tag-inativo" title="${escaparHtmlSegura(motTxt ? `Motivo: ${motTxt}` : "Agente inativo")}">${escaparHtmlSegura(labelInat)}</span>`;
+        }
         cab.appendChild(info);
         const ac = document.createElement("div"); ac.className = "acoes";
         const bt = document.createElement("button"); bt.className = ag.ativo ? "btn-cinza" : "btn-verde"; bt.textContent = ag.ativo ? "Inativar" : "Reativar"; bt.addEventListener("click", () => toggleAgente(ag.id));
@@ -15073,6 +15605,7 @@
       const REGEX_LINHA_SUPERVISAO = /^Dia\s+\d{2}\/\d{2}\/\d{4},\s+[^,]+,\s+fo(?:i|ram)\s+realizada/i;
       const REGEX_LINHA_PE = /^N[ao]\s+[^,]+,\s+dia\s+\d{2}\/\d{2}\/\d{4},\s+fo(?:i|ram)\s+realizada/i;
       const REGEX_LINHA_DIAS_EXTRAS = /^Inclui trabalhos de Ciclo de Visita realizados após conclusão antecipada do LIRAa/i;
+      const REGEX_LINHA_CALENDARIO = /^Dia\s+\d{2}\/\d{2}\/\d{4},\s+[^:]+:\s+(?:Feriado|Ponto Facultativo)\b/i;
       function formatarFraseDiasExtrasSemana(extras) {
         if (!Array.isArray(extras) || extras.length === 0) return "";
         const itens = extras
@@ -15122,7 +15655,7 @@
         const linhas = textoAtual.split("\n");
         const linhasManuais = linhas.filter(l => {
           const lt = l.trim();
-          return !REGEX_LINHA_SUPERVISAO.test(lt) && !REGEX_LINHA_PE.test(lt) && !REGEX_LINHA_DIAS_EXTRAS.test(lt);
+          return !REGEX_LINHA_SUPERVISAO.test(lt) && !REGEX_LINHA_PE.test(lt) && !REGEX_LINHA_DIAS_EXTRAS.test(lt) && !REGEX_LINHA_CALENDARIO.test(lt);
         });
         const textoManual = linhasManuais.join("\n").replace(/\s+$/, "");
 
@@ -15141,6 +15674,12 @@
           const dataBR = formatarDataBR(dataISO);
           if (!dataBR) return;
           const nomeDia = (diaSemanaDeISO(dataISO) || NOMES_DIAS[dk] || "").toLowerCase();
+
+          const ocorrCal = obterOcorrenciaCalendarioDia(dia);
+          if (ocorrCal) {
+            const sufExp = temDadosProducaoReais(dia) ? "(com produção)" : "(sem expediente)";
+            novasFrases.push(`Dia ${dataBR}, ${nomeDia}: ${ocorrCal} ${sufExp}.`);
+          }
 
           const qtdOcorrenciaPE = ehCicloSem ? obterQtdOcorrenciaPEDia(dia) : 0;
           const totalPEDia = (sd.PE || 0) + qtdOcorrenciaPE;
@@ -15246,12 +15785,14 @@
           }
           const dS = diaObj?.data || ""; const nd = (nomeDiaExibido(dS, d) || "").toLowerCase(); const tx = dS ? `${formatarDataBR(dS)} (${nd})` : (nd ? `— (${nd})` : "—");
           const subExtra = isExtra ? `<span class="sublabel-dia-extra">(Pós-LIRAa)</span>` : "";
+          const ocorrCalDia = obterOcorrenciaCalendarioDia(diaObj);
+          const subCal = ocorrCalDia ? `<span class="sublabel-dia-calendario">📆 ${escaparHtmlSegura(ocorrCalDia)}</span>` : "";
           const colsPendFec = ehLiraa
             ? `<td>${fmtIntCell(s?.TRATADOS_REAIS || 0)}</td><td class="col-calculada">${fmtIntCell(s?.INFORMADOS || 0)}</td><td class="col-calculada">${s ? fmtRendimento(s.RENDIMENTO) : "—"}</td>`
             : `<td>${fmtIntCell(s?.TRATADOS_REAIS || 0)}</td><td>${fmtIntCell(s?.FECHADOS || 0)}</td><td>${fmtIntCell(s?.RECUPERADOS || 0)}</td><td>${fmtIntCell(s?.RECUSADOS || 0)}</td><td>${fmtIntCell(s?.ABANDONADOS || 0)}</td><td class="col-calculada">${fmtIntCell(s?.INFORMADOS || 0)}</td><td class="col-calculada">${fmtIntCell(s?.PENDENCIAS || 0)}</td><td class="col-calculada">${s ? fmtPct(s.IP) : "0,0%"}</td><td class="col-calculada">${s ? fmtRendimento(s.RENDIMENTO) : "—"}</td>`;
           const tr = document.createElement("tr");
           if (isExtra) tr.className = "linha-extra-resumo";
-          tr.innerHTML = `<td class="celula-data">${tx}${subExtra}</td><td>${pr ? fmtIntCell(pr) : "—"}</td><td>${fmtIntCell(s?.TRABALHADO || 0)}</td><td>${fmtIntCell(s?.QUARTEIRAO || 0)}</td><td>${fmtIntCell(s?.R || 0)}</td><td>${fmtIntCell(s?.C || 0)}</td><td>${fmtIntCell(s?.TB || 0)}</td><td>${fmtIntCell(s?.PE_CONTABILIZADO || 0)}</td><td>${fmtIntCell(s?.O || 0)}</td><td class="col-total">${fmtIntCell(s?.TOTAL || 0)}</td>${colsPendFec}${TIPOS_DEPOSITOS.map(x => `<td>${fmtIntCell(s?.DEP[x] || 0)}</td>`).join("")}<td class="col-total">${fmtIntCell(s?.DEP_TOTAL || 0)}</td><td>${fmtIntCell(s?.DEP_TRATADOS || 0)}</td><td>${fmtIntCell(s?.DEP_LITROS || 0)}</td><td>${fmtDecCell(s?.DEP_GRAMAS || 0)}</td><td>${fmtIntCell(s?.ELIMINADOS || 0)}</td><td>${fmtIntCell(s?.DEP_FOCADOS || 0)}</td><td>${fmtIntCell(s?.SUPERVISAO_REAL || 0)}</td>`;
+          tr.innerHTML = `<td class="celula-data">${tx}${subExtra}${subCal}</td><td>${pr ? fmtIntCell(pr) : "—"}</td><td>${fmtIntCell(s?.TRABALHADO || 0)}</td><td>${fmtIntCell(s?.QUARTEIRAO || 0)}</td><td>${fmtIntCell(s?.R || 0)}</td><td>${fmtIntCell(s?.C || 0)}</td><td>${fmtIntCell(s?.TB || 0)}</td><td>${fmtIntCell(s?.PE_CONTABILIZADO || 0)}</td><td>${fmtIntCell(s?.O || 0)}</td><td class="col-total">${fmtIntCell(s?.TOTAL || 0)}</td>${colsPendFec}${TIPOS_DEPOSITOS.map(x => `<td>${fmtIntCell(s?.DEP[x] || 0)}</td>`).join("")}<td class="col-total">${fmtIntCell(s?.DEP_TOTAL || 0)}</td><td>${fmtIntCell(s?.DEP_TRATADOS || 0)}</td><td>${fmtIntCell(s?.DEP_LITROS || 0)}</td><td>${fmtDecCell(s?.DEP_GRAMAS || 0)}</td><td>${fmtIntCell(s?.ELIMINADOS || 0)}</td><td>${fmtIntCell(s?.DEP_FOCADOS || 0)}</td><td>${fmtIntCell(s?.SUPERVISAO_REAL || 0)}</td>`;
           tb.appendChild(tr);
         });
         tot.QUARTEIRAO = qConcluidosResumo.size;
@@ -15760,8 +16301,14 @@
           const oCont = document.getElementById("campoOcorrencias");
           if (oCont && !oCont.contains(document.activeElement)) {
             const listaOcorrencias = Array.isArray(salvoSem?.ocorrencias)
-              ? salvoSem.ocorrencias
-              : (Array.isArray(estado?.indicesLiraaForm?.ocorrencias) ? estado.indicesLiraaForm.ocorrencias : []);
+              ? [...salvoSem.ocorrencias]
+              : (Array.isArray(estado?.indicesLiraaForm?.ocorrencias) ? [...estado.indicesLiraaForm.ocorrencias] : []);
+            if (sem) {
+              obterTodosDiasSemanaOrdenados(sem).forEach(({ dia }) => {
+                const ocCal = obterOcorrenciaCalendarioDia(dia);
+                if (ocCal && !listaOcorrencias.includes(ocCal)) listaOcorrencias.push(ocCal);
+              });
+            }
             oCont.querySelectorAll('input[type="checkbox"]').forEach(cb => {
               cb.checked = listaOcorrencias.includes(cb.value);
             });
@@ -16698,8 +17245,17 @@
           const oCont = document.getElementById("campoOcorrenciasCiclo");
           if (oCont && !oCont.contains(document.activeElement)) {
             const listaOcorrencias = Array.isArray(salvoCiclo?.ocorrencias)
-              ? salvoCiclo.ocorrencias
-              : (ehLegadoSemPorCiclo && Array.isArray(estado?.indicesCicloForm?.ocorrencias) ? estado.indicesCicloForm.ocorrencias : []);
+              ? [...salvoCiclo.ocorrencias]
+              : (ehLegadoSemPorCiclo && Array.isArray(estado?.indicesCicloForm?.ocorrencias) ? [...estado.indicesCicloForm.ocorrencias] : []);
+            const colCicloObs = (estado && estado.semanas) || {};
+            (ks || []).forEach(sN => {
+              const sObj = colCicloObs[String(sN)];
+              if (!sObj || sObj._deleted) return;
+              obterTodosDiasSemanaOrdenados(sObj).forEach(({ dia }) => {
+                const ocCal = obterOcorrenciaCalendarioDia(dia);
+                if (ocCal && !listaOcorrencias.includes(ocCal)) listaOcorrencias.push(ocCal);
+              });
+            });
             oCont.querySelectorAll('input[type="checkbox"]').forEach(cb => {
               cb.checked = listaOcorrencias.includes(cb.value);
             });
@@ -17271,12 +17827,30 @@
             const d = colDia.diaObj;
             const aD = encontrarAgenteNoDia(d, ag);
             const p = aD ? calcularProducaoAgenteDia(aD) : 0;
+            const ocorrCalDia = obterOcorrenciaCalendarioDia(d);
+            const licDia = obterLicencaMedicaAgenteNaData(ag, colDia.dataISO);
             tD[colDia.key] += p;
             tA += p;
             const td = document.createElement("td");
-            td.textContent = p > 0 ? fmtIntCell(p) : "—";
             td.style.textAlign = "center";
-            if (colDia.isExtra) td.style.background = "#eff6ff";
+            if (p > 0) {
+              td.textContent = fmtIntCell(p);
+              if (colDia.isExtra) td.style.background = "#eff6ff";
+            } else if (ocorrCalDia) {
+              td.textContent = ocorrCalDia === "Ponto Facultativo" ? "Ponto Fac." : ocorrCalDia;
+              td.classList.add("prod-celula-calendario");
+              td.title = `${ocorrCalDia} (${formatarDataBR(colDia.dataISO)})`;
+            } else if (licDia) {
+              td.textContent = "Lic. Méd.";
+              td.style.background = "#eff6ff";
+              td.style.color = "#1d4ed8";
+              td.style.fontWeight = "700";
+              td.style.fontSize = "0.7rem";
+              td.title = `Licença Médica (${formatarDataBR(licDia.dataInicio)} a ${formatarDataBR(licDia.dataFim)})`;
+            } else {
+              td.textContent = "—";
+              if (colDia.isExtra) td.style.background = "#eff6ff";
+            }
             tr.appendChild(td);
           });
           const tT = document.createElement("td"); tT.className = "col-total"; tT.style.fontWeight = "800"; tT.textContent = fmtIntCell(tA); tr.appendChild(tT); tg += tA;
@@ -17287,7 +17861,8 @@
             listaEl.className = "prod-obs-ocorrencias";
             ocorrSem.forEach(reg => {
               const itemEl = document.createElement("div");
-              itemEl.className = "prod-obs-ocorrencia-item";
+              const extraCls = reg.tipo === "calendario" ? " calendario" : (reg.tipo === "licenca" ? " licenca" : "");
+              itemEl.className = "prod-obs-ocorrencia-item" + extraCls;
               const spData = document.createElement("span");
               spData.className = "prod-obs-data";
               spData.textContent = reg.dataExibida || reg.dataBR;
@@ -17682,26 +18257,155 @@
         const s = sem || semana(); if (s?.dias) { const p = s.dias.segunda || Object.values(s.dias)[0]; if (p?.agentes) { const a = p.agentes.filter(x => x && !x._deleted && x.ativo !== false).map(x => String(x.nome || "").trim()).filter(Boolean); if (a.length > 0) return a.join(", "); } }
         return NOMES_AGENTES_PADRAO.join(", ");
       }
+      const MOTIVOS_INATIVIDADE_PADRAO = ["Férias", "Licença-prêmio", "Outros motivos"];
+      function escaparHtmlSegura(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      function calcularDiasPeriodoInclusivoISO(inicioISO, fimISO) {
+        const ini = String(inicioISO || "").trim();
+        const fim = String(fimISO || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(ini) || !/^\d{4}-\d{2}-\d{2}$/.test(fim)) return 0;
+        const [y1, m1, d1] = ini.split("-").map(Number);
+        const [y2, m2, d2] = fim.split("-").map(Number);
+        const utc1 = Date.UTC(y1, m1 - 1, d1);
+        const utc2 = Date.UTC(y2, m2 - 1, d2);
+        if (!Number.isFinite(utc1) || !Number.isFinite(utc2) || utc2 < utc1) return 0;
+        return Math.round((utc2 - utc1) / 86400000) + 1;
+      }
+      function formatarRotuloMotivoInatividade(reg) {
+        if (!reg || typeof reg !== "object") return "Inativo";
+        const mot = String(reg.motivo || "").trim();
+        const desc = String(reg.descricao || "").trim();
+        if (mot === "Outros motivos") {
+          return desc ? `Outros motivos — ${desc}` : "Outros motivos";
+        }
+        return mot || desc || "Inativo";
+      }
+      function agentePossuiLancamentoRegistradoNoDia(ag, at = null) {
+        if (!ag || ag._deleted || !ag.valores) return false;
+        const ehLiraaAt = (at || estado?.atividadeAtiva || "ciclo") === "liraa";
+        const v = ag.valores || {};
+        for (let c = 1; c <= 7; c++) {
+          if (String(v[`b1-r0-c${c}`] || "").trim() !== "") return true;
+          if (String(v[`b1-r1-c${c}`] || "").trim() !== "") return true;
+          if (num(v[`b1-r2-c${c}`]) > 0 || num(v[`b1-r3-c${c}`]) > 0 || num(v[`b1-r4-c${c}`]) > 0 || num(v[`b1-r5-c${c}`]) > 0 || num(v[`b1-r6-c${c}`]) > 0) return true;
+          if (!ehLiraaAt && (num(v[`b2-r0-c${c}`]) > 0 || num(v[`b2-r1-c${c}`]) > 0 || num(v[`b2-r2-c${c}`]) > 0 || num(v[`b2-r3-c${c}`]) > 0)) return true;
+          if (num(v[`bFocados-r0-c${c}`]) > 0) return true;
+          if (num(v[`bTratados-r0-c${c}`]) > 0) return true;
+          if (num(v[`b4-r0-c${c}`]) > 0) return true;
+        }
+        for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
+          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
+            if (c === COL_INSP) continue;
+            if (obterValorDepositoAgente(v, r, c) > 0) return true;
+          }
+        }
+        const ocorrs = lerOcorrenciasAgenteDia(ag);
+        if (ocorrs.some(o => o.toLowerCase() === OCORRENCIA_PE_LABEL.toLowerCase())) return true;
+        return false;
+      }
+      function encontrarAgenteConfigPorReferencia(agRef) {
+        const lista = Array.isArray(estado?.configEquipe?.agentes) ? estado.configEquipe.agentes : [];
+        if (!agRef) return null;
+        if (agRef.id) {
+          const porId = lista.find(x => x && !x._deleted && x.id === agRef.id);
+          if (porId) return porId;
+        }
+        const nm = String(agRef.nome || "").trim().toLowerCase();
+        if (nm) {
+          return lista.find(x => x && !x._deleted && x.nome && String(x.nome).trim().toLowerCase() === nm) || null;
+        }
+        return null;
+      }
+      function agenteEstaAtivoNaData(cfgAg, dataISO) {
+        if (!cfgAg) return true;
+        const iso = String(dataISO || "").trim();
+        if (cfgAg.ativo === false) {
+          const ini = String(cfgAg.inatividadeAtual?.dataInicio || "").trim();
+          if (ini && iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+            if (iso < ini) return true;
+            return false;
+          }
+          return false;
+        }
+        if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) && Array.isArray(cfgAg.historicoInatividade)) {
+          const encerradoCobridor = cfgAg.historicoInatividade.some(h => {
+            if (!h || h._deleted || !h.dataInicio) return false;
+            if (h.dataFim) return iso >= h.dataInicio && iso < h.dataFim;
+            return false;
+          });
+          if (encerradoCobridor) return false;
+        }
+        return true;
+      }
+      function listarLicencasMedicasAgente(agRef) {
+        const lista = Array.isArray(estado?.licencasMedicas) ? estado.licencasMedicas : [];
+        const agId = agRef?.id ? String(agRef.id) : "";
+        const agNome = String(agRef?.nome || "").trim().toLowerCase();
+        return lista
+          .filter(l => {
+            if (!l || l._deleted) return false;
+            if (agId && l.agenteId === agId) return true;
+            if (agNome && l.agenteNome && String(l.agenteNome).trim().toLowerCase() === agNome) return true;
+            return false;
+          })
+          .sort((a, b) => String(b.dataInicio || "").localeCompare(String(a.dataInicio || "")));
+      }
+      function obterLicencaMedicaAgenteNaData(agRef, dataISO) {
+        const iso = String(dataISO || "").trim();
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+        const licencas = listarLicencasMedicasAgente(agRef);
+        return licencas.find(l => l.dataInicio && l.dataFim && iso >= l.dataInicio && iso <= l.dataFim) || null;
+      }
       function sincronizarAgentesComSemanaAtiva(floorTs = 0, propagarExclusoesTodasSemanas = false) {
         if (!estado.configEquipe?.agentes) return;
         const agora = agoraSyncMs(Math.max(Number(floorTs) || 0, Number(estado.configEquipe._ts) || 0));
         const ativosCfg = estado.configEquipe.agentes.filter(a => a && !a._deleted);
         const ids = new Set(ativosCfg.map(a => a.id));
         const nms = new Set(ativosCfg.map(a => String(a.nome || "").trim().toLowerCase()).filter(Boolean));
-        const sincronizarSemanaObj = (semObj, incluirAdicoes) => {
+        const sincronizarSemanaObj = (semObj, incluirAdicoes, atualizarStatusPorData = true) => {
           if (!semObj || !semObj.dias) return;
+          const atSem = semObj.atividade || estado?.atividadeAtiva || "ciclo";
           obterTodosDiasSemanaOrdenados(semObj).forEach(({ dia: d }) => {
             if (!d) return;
             if (!Array.isArray(d.agentes)) d.agentes = [];
+            const dataDiaISO = String(d.data || "").trim();
             if (incluirAdicoes) {
               ativosCfg.forEach(a => {
                 const ex = d.agentes.find(x => x && (x.id === a.id || (x.nome && a.nome && x.nome.trim().toLowerCase() === a.nome.trim().toLowerCase())));
+                const ativoNaData = agenteEstaAtivoNaData(a, dataDiaISO);
                 if (ex) {
-                  ex.id = a.id; ex.nome = a.nome; ex.ativo = a.ativo !== false;
+                  ex.id = a.id; ex.nome = a.nome;
+                  const temLanc = agentePossuiLancamentoRegistradoNoDia(ex, atSem);
+                  if (temLanc) {
+                    ex.ativo = true;
+                  } else if (atualizarStatusPorData) {
+                    ex.ativo = ativoNaData;
+                  }
                   if (ex._deleted) { ex._deleted = false; delete ex._deletedAtMs; }
                   ex._ts = agora;
                 } else {
-                  d.agentes.push({ id: a.id, nome: a.nome, ativo: a.ativo !== false, valores: {}, _valoresTs: {}, _ts: agora });
+                  d.agentes.push({ id: a.id, nome: a.nome, ativo: ativoNaData, valores: {}, _valoresTs: {}, _ts: agora });
+                }
+              });
+            } else if (atualizarStatusPorData) {
+              ativosCfg.forEach(a => {
+                const ex = d.agentes.find(x => x && !x._deleted && (x.id === a.id || (x.nome && a.nome && x.nome.trim().toLowerCase() === a.nome.trim().toLowerCase())));
+                if (!ex) return;
+                const temLanc = agentePossuiLancamentoRegistradoNoDia(ex, atSem);
+                if (temLanc) {
+                  ex.ativo = true;
+                } else {
+                  const ativoNaData = agenteEstaAtivoNaData(a, dataDiaISO);
+                  if (ex.ativo !== ativoNaData) {
+                    ex.ativo = ativoNaData;
+                    ex._ts = agora;
+                  }
                 }
               });
             }
@@ -17723,18 +18427,381 @@
           }
         };
         const s = semana();
-        if (s) sincronizarSemanaObj(s, true);
+        if (s) sincronizarSemanaObj(s, true, true);
         if (propagarExclusoesTodasSemanas) {
           [estado.semanas, estado.semanasLiraa, estado.semanasBloqueio].forEach(col => {
             if (!col || typeof col !== "object") return;
             Object.keys(col).forEach(sk => {
               const semItem = col[sk];
               if (semItem && semItem !== s && !semItem._deleted) {
-                sincronizarSemanaObj(semItem, false);
+                sincronizarSemanaObj(semItem, false, true);
               }
             });
           });
         }
+      }
+      function gerarHtmlStatusAgenteConfig(ag) {
+        if (!ag || ag.ativo !== false) {
+          const hist = Array.isArray(ag?.historicoInatividade) ? ag.historicoInatividade.filter(h => h && !h._deleted) : [];
+          const lics = listarLicencasMedicasAgente(ag);
+          const resumoPartes = [];
+          if (hist.length > 0) resumoPartes.push(`${hist.length} inativ. ant.`);
+          if (lics.length > 0) resumoPartes.push(`${lics.length} lic. méd.`);
+          return `<div class="cfg-status-cell"><span class="tag-status-cfg ativo">🟢 Ativo</span>${resumoPartes.length > 0 ? `<span class="cfg-status-periodo">${escaparHtmlSegura(resumoPartes.join(" · "))}</span>` : ""}</div>`;
+        }
+        const inAt = ag.inatividadeAtual && typeof ag.inatividadeAtual === "object" ? ag.inatividadeAtual : null;
+        if (inAt) {
+          const motTxt = formatarRotuloMotivoInatividade(inAt);
+          const iniBR = inAt.dataInicio ? formatarDataBR(inAt.dataInicio) : "";
+          const prevBR = inAt.dataFimPrevista ? formatarDataBR(inAt.dataFimPrevista) : "";
+          const periodoTxt = [iniBR ? `Desde ${iniBR}` : "", prevBR ? `Prev. ${prevBR}` : ""].filter(Boolean).join(" · ");
+          return `<div class="cfg-status-cell"><span class="tag-status-cfg inativo">🔒 Inativo</span><span class="cfg-status-motivo">${escaparHtmlSegura(motTxt)}</span>${periodoTxt ? `<span class="cfg-status-periodo">${escaparHtmlSegura(periodoTxt)}</span>` : ""}</div>`;
+        }
+        return `<div class="cfg-status-cell"><span class="tag-status-cfg inativo">🔒 Inativo</span><span class="cfg-status-periodo">Sem motivo informado</span></div>`;
+      }
+      let _ctxModalInatividade = null;
+      function atualizarUiMotivoModalInatividade() {
+        const cont = document.getElementById("grupoMotivoInatividade");
+        const grpDesc = document.getElementById("grupoDescricaoOutrosMotivos");
+        if (!cont) return;
+        let selVal = "Férias";
+        cont.querySelectorAll('input[name="motivoInatividade"]').forEach(r => {
+          const card = r.closest(".motivo-opcao-card");
+          if (card) card.classList.toggle("selecionado", r.checked);
+          if (r.checked) selVal = r.value;
+        });
+        if (grpDesc) grpDesc.style.display = (selVal === "Outros motivos") ? "block" : "none";
+      }
+      function fecharModalInatividadeAgente() {
+        const m = document.getElementById("modalInatividadeAgente");
+        if (m) m.classList.remove("ativo");
+        _ctxModalInatividade = null;
+      }
+      function abrirModalInativarAgente(agId, opcoes = {}) {
+        if (estaModoLeitura()) return;
+        const ag = (estado.configEquipe?.agentes || []).find(x => x && !x._deleted && x.id === agId);
+        if (!ag) return;
+        const m = document.getElementById("modalInatividadeAgente");
+        if (!m) return;
+        const dataSug = (opcoes.dataSugerida && /^\d{4}-\d{2}-\d{2}$/.test(opcoes.dataSugerida)) ? opcoes.dataSugerida : hojeISO();
+        _ctxModalInatividade = { modo: "inativar", agId: ag.id, origem: opcoes.origem || "config", dataSugerida: dataSug };
+        const tit = document.getElementById("tituloModalInatividadeAgente");
+        const info = document.getElementById("infoAgenteModalInatividade");
+        const blInat = document.getElementById("blocoCamposInativar");
+        const blReat = document.getElementById("blocoCamposReativar");
+        const btnConf = document.getElementById("btnConfirmarModalInatividade");
+        const err = document.getElementById("erroModalInatividade");
+        if (tit) tit.textContent = "⏸️ Inativar Agente";
+        if (info) info.textContent = `Agente: ${ag.nome || "Agente"}`;
+        if (blInat) blInat.style.display = "flex";
+        if (blReat) blReat.style.display = "none";
+        if (btnConf) { btnConf.className = "btn btn-pdf"; btnConf.style.background = "#b45309"; btnConf.textContent = "✓ Confirmar Inativação"; }
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+        const rPadrao = m.querySelector('input[name="motivoInatividade"][value="Férias"]');
+        if (rPadrao) rPadrao.checked = true;
+        const inpDesc = document.getElementById("inputDescricaoInatividade");
+        const inpIni = document.getElementById("inputInicioInatividade");
+        const inpFim = document.getElementById("inputFimPrevistoInatividade");
+        if (inpDesc) inpDesc.value = "";
+        if (inpIni) inpIni.value = dataSug;
+        if (inpFim) inpFim.value = "";
+        atualizarUiMotivoModalInatividade();
+        m.classList.add("ativo");
+      }
+      function abrirModalReativarAgente(agId, opcoes = {}) {
+        if (estaModoLeitura()) return;
+        const ag = (estado.configEquipe?.agentes || []).find(x => x && !x._deleted && x.id === agId);
+        if (!ag) return;
+        const m = document.getElementById("modalInatividadeAgente");
+        if (!m) return;
+        const dataSug = (opcoes.dataSugerida && /^\d{4}-\d{2}-\d{2}$/.test(opcoes.dataSugerida)) ? opcoes.dataSugerida : hojeISO();
+        _ctxModalInatividade = { modo: "reativar", agId: ag.id, origem: opcoes.origem || "config", dataSugerida: dataSug };
+        const tit = document.getElementById("tituloModalInatividadeAgente");
+        const info = document.getElementById("infoAgenteModalInatividade");
+        const blInat = document.getElementById("blocoCamposInativar");
+        const blReat = document.getElementById("blocoCamposReativar");
+        const resReat = document.getElementById("resumoPeriodoInativoReativar");
+        const inpRet = document.getElementById("inputDataRetornoReativar");
+        const btnConf = document.getElementById("btnConfirmarModalInatividade");
+        const err = document.getElementById("erroModalInatividade");
+        if (tit) tit.textContent = "▶️ Reativar Agente";
+        if (info) info.textContent = `Agente: ${ag.nome || "Agente"}`;
+        if (blInat) blInat.style.display = "none";
+        if (blReat) blReat.style.display = "flex";
+        if (btnConf) { btnConf.className = "btn btn-verde"; btnConf.style.background = ""; btnConf.textContent = "✓ Confirmar Reativação"; }
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+        const inAt = ag.inatividadeAtual;
+        if (resReat) {
+          if (inAt) {
+            const motTxt = formatarRotuloMotivoInatividade(inAt);
+            const iniTxt = inAt.dataInicio ? formatarDataBR(inAt.dataInicio) : "não informada";
+            const prevTxt = inAt.dataFimPrevista ? ` · Término previsto: ${formatarDataBR(inAt.dataFimPrevista)}` : "";
+            resReat.innerHTML = `<strong>Período em andamento:</strong> ${escaparHtmlSegura(motTxt)}<br><strong>Início:</strong> ${escaparHtmlSegura(iniTxt)}${escaparHtmlSegura(prevTxt)}`;
+          } else {
+            resReat.innerHTML = "<strong>Inatividade anterior</strong> sem motivo detalhado. Ao confirmar, o retorno será registrado no histórico do agente.";
+          }
+        }
+        if (inpRet) inpRet.value = dataSug;
+        m.classList.add("ativo");
+      }
+      function confirmarModalInatividadeAgente() {
+        if (!_ctxModalInatividade || estaModoLeitura()) return;
+        const ag = (estado.configEquipe?.agentes || []).find(x => x && !x._deleted && x.id === _ctxModalInatividade.agId);
+        if (!ag) { fecharModalInatividadeAgente(); return; }
+        const err = document.getElementById("erroModalInatividade");
+        const mostrarErro = (msg) => {
+          if (err) { err.style.display = "block"; err.textContent = "⚠️ " + msg; }
+        };
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+        const agora = agoraSyncMs(Math.max(Number(ag.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0));
+        if (_ctxModalInatividade.modo === "inativar") {
+          const rSel = document.querySelector('#grupoMotivoInatividade input[name="motivoInatividade"]:checked');
+          const motivo = rSel ? rSel.value : "Férias";
+          const descricao = String(document.getElementById("inputDescricaoInatividade")?.value || "").trim();
+          const dataInicio = String(document.getElementById("inputInicioInatividade")?.value || "").trim();
+          const dataFimPrevista = String(document.getElementById("inputFimPrevistoInatividade")?.value || "").trim();
+          if (motivo === "Outros motivos" && !descricao) {
+            mostrarErro("Informe a descrição para 'Outros motivos'.");
+            document.getElementById("inputDescricaoInatividade")?.focus();
+            return;
+          }
+          if (!dataInicio) {
+            mostrarErro("Informe a data de início da inatividade.");
+            document.getElementById("inputInicioInatividade")?.focus();
+            return;
+          }
+          if (dataFimPrevista && dataFimPrevista < dataInicio) {
+            mostrarErro("O término previsto não pode ser anterior à data de início.");
+            document.getElementById("inputFimPrevistoInatividade")?.focus();
+            return;
+          }
+          const regInat = {
+            id: "inat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            motivo,
+            descricao: motivo === "Outros motivos" ? descricao : "",
+            dataInicio,
+            dataFimPrevista,
+            criadoEm: agora,
+            atualizadoEm: agora
+          };
+          ag.ativo = false;
+          ag.inatividadeAtual = regInat;
+          if (!Array.isArray(ag.historicoInatividade)) ag.historicoInatividade = [];
+          ag.historicoInatividade.push({
+            id: regInat.id,
+            motivo: regInat.motivo,
+            descricao: regInat.descricao,
+            dataInicio: regInat.dataInicio,
+            dataFimPrevista: regInat.dataFimPrevista,
+            dataFim: "",
+            encerradoEm: 0,
+            atualizadoEm: agora,
+            _deleted: false
+          });
+          ag.atualizadoEm = agora;
+          estado.configEquipe._ts = agora;
+          sincronizarAgentesComSemanaAtiva(agora, true);
+          salvar("tudo");
+          fecharModalInatividadeAgente();
+          renderizar();
+          atualizarTotais();
+          renderizarConfigEquipe();
+          return;
+        }
+        // Modo reativar
+        const dataRetorno = String(document.getElementById("inputDataRetornoReativar")?.value || "").trim() || hojeISO();
+        const inAt = ag.inatividadeAtual && typeof ag.inatividadeAtual === "object" ? ag.inatividadeAtual : null;
+        if (inAt?.dataInicio && dataRetorno < inAt.dataInicio) {
+          mostrarErro(`A data de retorno (${formatarDataBR(dataRetorno)}) não pode ser anterior ao início da inatividade (${formatarDataBR(inAt.dataInicio)}).`);
+          document.getElementById("inputDataRetornoReativar")?.focus();
+          return;
+        }
+        if (!Array.isArray(ag.historicoInatividade)) ag.historicoInatividade = [];
+        if (inAt && inAt.id) {
+          const histExist = ag.historicoInatividade.find(h => h && h.id === inAt.id);
+          if (histExist) {
+            histExist.dataFim = dataRetorno;
+            histExist.encerradoEm = agora;
+            histExist.atualizadoEm = agora;
+            histExist._deleted = false;
+          } else {
+            ag.historicoInatividade.push({
+              id: inAt.id,
+              motivo: inAt.motivo || "Inativo",
+              descricao: inAt.descricao || "",
+              dataInicio: inAt.dataInicio || "",
+              dataFimPrevista: inAt.dataFimPrevista || "",
+              dataFim: dataRetorno,
+              encerradoEm: agora,
+              atualizadoEm: agora,
+              _deleted: false
+            });
+          }
+        } else {
+          ag.historicoInatividade.push({
+            id: "inat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            motivo: "Inatividade anterior",
+            descricao: "",
+            dataInicio: "",
+            dataFimPrevista: "",
+            dataFim: dataRetorno,
+            encerradoEm: agora,
+            atualizadoEm: agora,
+            _deleted: false
+          });
+        }
+        ag.inatividadeAtual = null;
+        ag.ativo = true;
+        ag.atualizadoEm = agora;
+        estado.configEquipe._ts = agora;
+        sincronizarAgentesComSemanaAtiva(agora, true);
+        salvar("tudo");
+        fecharModalInatividadeAgente();
+        renderizar();
+        atualizarTotais();
+        renderizarConfigEquipe();
+      }
+      function abrirModalAfastamentosConsulta(agIdFiltro = "", tipoFiltro = "todos") {
+        const m = document.getElementById("modalAfastamentosConsulta");
+        if (!m) return;
+        const selAg = document.getElementById("filtroAgenteAfastamentos");
+        const selTipo = document.getElementById("filtroTipoAfastamentos");
+        if (selAg) {
+          const ags = Array.isArray(estado.configEquipe?.agentes) ? estado.configEquipe.agentes.filter(a => a && !a._deleted) : [];
+          selAg.innerHTML = `<option value="">Todos os agentes</option>` + ags.map(a => `<option value="${escaparHtmlSegura(a.id)}">${escaparHtmlSegura(a.nome || "Agente")}</option>`).join("");
+          selAg.value = agIdFiltro || "";
+        }
+        if (selTipo && tipoFiltro) selTipo.value = tipoFiltro;
+        renderizarListaConsultaAfastamentos();
+        m.classList.add("ativo");
+      }
+      function fecharModalAfastamentosConsulta() {
+        document.getElementById("modalAfastamentosConsulta")?.classList.remove("ativo");
+      }
+      function renderizarListaConsultaAfastamentos() {
+        const cont = document.getElementById("listaConsultaAfastamentos");
+        const resEl = document.getElementById("resumoConsultaAfastamentos");
+        if (!cont) return;
+        const agFiltroId = document.getElementById("filtroAgenteAfastamentos")?.value || "";
+        const tipoFiltro = document.getElementById("filtroTipoAfastamentos")?.value || "todos";
+        const cfgAgentes = Array.isArray(estado.configEquipe?.agentes) ? estado.configEquipe.agentes.filter(a => a && !a._deleted) : [];
+        const agFiltroObj = agFiltroId ? cfgAgentes.find(a => a.id === agFiltroId) : null;
+        const agFiltroNome = agFiltroObj ? String(agFiltroObj.nome || "").trim().toLowerCase() : "";
+        const registros = [];
+
+        if (tipoFiltro === "todos" || tipoFiltro === "licencas") {
+          (estado.licencasMedicas || []).forEach(l => {
+            if (!l || l._deleted) return;
+            if (agFiltroId) {
+              const mesmoId = l.agenteId === agFiltroId;
+              const mesmoNome = agFiltroNome && l.agenteNome && String(l.agenteNome).trim().toLowerCase() === agFiltroNome;
+              if (!mesmoId && !mesmoNome) return;
+            }
+            const diasCalc = l.diasTotais || calcularDiasPeriodoInclusivoISO(l.dataInicio, l.dataFim);
+            registros.push({
+              tipo: "licenca",
+              id: l.id,
+              agenteId: l.agenteId,
+              agenteNome: l.agenteNome || (cfgAgentes.find(a => a.id === l.agenteId)?.nome) || "Agente",
+              dataSort: l.dataInicio || "",
+              dataInicio: l.dataInicio || "",
+              dataFim: l.dataFim || "",
+              diasTotais: diasCalc,
+              licRef: l
+            });
+          });
+        }
+
+        if (tipoFiltro === "todos" || tipoFiltro === "inatividades") {
+          cfgAgentes.forEach(ag => {
+            if (agFiltroId && ag.id !== agFiltroId) return;
+            const hist = Array.isArray(ag.historicoInatividade) ? ag.historicoInatividade.filter(h => h && !h._deleted) : [];
+            const idsHist = new Set(hist.map(h => h.id));
+            hist.forEach(h => {
+              const ativa = ag.ativo === false && ag.inatividadeAtual && ag.inatividadeAtual.id === h.id && !h.dataFim;
+              registros.push({
+                tipo: ativa ? "inatividade-ativa" : "inatividade-encerrada",
+                id: h.id,
+                agenteId: ag.id,
+                agenteNome: ag.nome || "Agente",
+                dataSort: h.dataInicio || h.dataFim || "",
+                motivoTexto: formatarRotuloMotivoInatividade(h),
+                dataInicio: h.dataInicio || "",
+                dataFim: h.dataFim || "",
+                dataFimPrevista: h.dataFimPrevista || "",
+                ativa
+              });
+            });
+            if (ag.ativo === false && ag.inatividadeAtual && !idsHist.has(ag.inatividadeAtual.id)) {
+              const inAt = ag.inatividadeAtual;
+              registros.push({
+                tipo: "inatividade-ativa",
+                id: inAt.id || ("in_" + ag.id),
+                agenteId: ag.id,
+                agenteNome: ag.nome || "Agente",
+                dataSort: inAt.dataInicio || "",
+                motivoTexto: formatarRotuloMotivoInatividade(inAt),
+                dataInicio: inAt.dataInicio || "",
+                dataFim: "",
+                dataFimPrevista: inAt.dataFimPrevista || "",
+                ativa: true
+              });
+            }
+          });
+        }
+
+        registros.sort((a, b) => String(b.dataSort || "").localeCompare(String(a.dataSort || "")));
+        const qtdLic = registros.filter(r => r.tipo === "licenca").length;
+        const qtdInat = registros.length - qtdLic;
+        if (resEl) {
+          resEl.textContent = registros.length > 0
+            ? `${registros.length} registro(s) encontrado(s) · ${qtdLic} licença(s) médica(s) · ${qtdInat} inatividade(s)`
+            : "Nenhum registro de afastamento ou licença médica para o filtro selecionado.";
+        }
+        cont.innerHTML = "";
+        if (registros.length === 0) {
+          cont.innerHTML = `<div style="text-align:center; padding: 24px 12px; color:#64748b; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px;">Nenhum registro encontrado.</div>`;
+          return;
+        }
+        registros.forEach(reg => {
+          const card = document.createElement("div");
+          card.className = `afastamento-item ${reg.tipo}`;
+          const left = document.createElement("div");
+          left.style.flex = "1";
+          if (reg.tipo === "licenca") {
+            const dIniBR = reg.dataInicio ? formatarDataBR(reg.dataInicio) : "—";
+            const dFimBR = reg.dataFim ? formatarDataBR(reg.dataFim) : "—";
+            const dTxt = reg.diasTotais > 0 ? `${reg.diasTotais} ${reg.diasTotais === 1 ? "dia" : "dias"}` : "—";
+            left.innerHTML = `<div class="afastamento-titulo">🩺 Licença Médica · ${escaparHtmlSegura(reg.agenteNome)}</div><div class="afastamento-meta">Período: <strong>${escaparHtmlSegura(dIniBR)} a ${escaparHtmlSegura(dFimBR)}</strong> · Duração: <strong>${escaparHtmlSegura(dTxt)}</strong></div>`;
+            card.appendChild(left);
+            if (!estaModoLeitura() && reg.licRef) {
+              const btnRm = document.createElement("button");
+              btnRm.type = "button";
+              btnRm.className = "btn-acao-cfg excluir";
+              btnRm.textContent = "🗑️ Excluir";
+              btnRm.addEventListener("click", () => {
+                if (!confirm(`Excluir o registro de Licença Médica de ${reg.agenteNome} (${dIniBR} a ${dFimBR})?`)) return;
+                const agora = agoraSyncMs();
+                reg.licRef._deleted = true;
+                reg.licRef._deletedAtMs = agora;
+                reg.licRef.atualizadoEm = agora;
+                salvar("config_geral", { dirtyKeys: ["licencasMedicas"] });
+                renderizarListaConsultaAfastamentos();
+                renderizar();
+                renderizarConfigEquipe();
+                if (abaEstaAtiva("producao-individual")) renderizarProducaoIndividual();
+              });
+              card.appendChild(btnRm);
+            }
+          } else {
+            const dIniBR = reg.dataInicio ? formatarDataBR(reg.dataInicio) : "não informada";
+            const statusTxt = reg.ativa ? "Em andamento" : "Encerrada";
+            const fimTxt = reg.dataFim ? ` · Retorno: ${formatarDataBR(reg.dataFim)}` : (reg.dataFimPrevista ? ` · Prev.: ${formatarDataBR(reg.dataFimPrevista)}` : "");
+            left.innerHTML = `<div class="afastamento-titulo">🔒 Inatividade (${statusTxt}) · ${escaparHtmlSegura(reg.agenteNome)}</div><div class="afastamento-meta">Motivo: <strong>${escaparHtmlSegura(reg.motivoTexto)}</strong><br>Início: <strong>${escaparHtmlSegura(dIniBR)}</strong>${escaparHtmlSegura(fimTxt)}</div>`;
+            card.appendChild(left);
+          }
+          cont.appendChild(card);
+        });
       }
       function cadastrarAgenteConfig(nome) {
         const n = (nome || "").trim(); if (!n) { alert("Informe o nome."); return; }
@@ -17742,7 +18809,7 @@
         if (!Array.isArray(estado.configEquipe.agentes)) estado.configEquipe.agentes = [];
         if (estado.configEquipe.agentes.some(a => a && !a._deleted && a.nome && a.nome.trim().toLowerCase() === n.toLowerCase())) { alert(`Agente "${n}" já existe.`); return; }
         const agora = agoraSyncMs();
-        estado.configEquipe.agentes.push({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome: n, ativo: true, _deleted: false, atualizadoEm: agora });
+        estado.configEquipe.agentes.push({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome: n, ativo: true, inatividadeAtual: null, historicoInatividade: [], _deleted: false, atualizadoEm: agora });
         estado.configEquipe._ts = agora;
         sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe();
       }
@@ -17763,16 +18830,16 @@
             const inp = inputsAtuais[i];
             const tr = inp.closest("tr");
             if (!tr) return;
-            tr.className = ag.ativo ? "" : "linha-inativo";
+            tr.className = ag.ativo !== false ? "" : "linha-inativo";
             if (tr.children[0]) tr.children[0].textContent = pad2(i + 1);
             if (document.activeElement !== inp) inp.value = ag.nome || "";
             if (tr.children[2]) {
-              tr.children[2].innerHTML = ag.ativo ? '<span class="tag-status-cfg ativo">🟢 Ativo</span>' : '<span class="tag-status-cfg inativo">🔒 Inativo</span>';
+              tr.children[2].innerHTML = gerarHtmlStatusAgenteConfig(ag);
             }
             const btnT = tr.querySelector('[data-acao="toggle"]');
             if (btnT) {
-              btnT.className = `btn-acao-cfg ${ag.ativo ? "inativar" : "reativar"}`;
-              btnT.textContent = ag.ativo ? "⏸️ Inativar" : "▶️ Reativar";
+              btnT.className = `btn-acao-cfg ${ag.ativo !== false ? "inativar" : "reativar"}`;
+              btnT.textContent = ag.ativo !== false ? "⏸️ Inativar" : "▶️ Reativar";
             }
           });
           return;
@@ -17780,15 +18847,37 @@
         tb.innerHTML = "";
         a.forEach((ag, i) => {
           const resolverAgCfg = () => (estado.configEquipe?.agentes || []).find(x => x && !x._deleted && x.id === ag.id) || ag;
-          const tr = document.createElement("tr"); if (!ag.ativo) tr.className = "linha-inativo";
-          tr.innerHTML = `<td style="font-weight: 700; color: #64748b; text-align: center;">${pad2(i+1)}</td><td><input type="text" class="input-nome-ag-cfg" value="${ag.nome || ""}" data-id="${ag.id}" style="border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-weight: 600; width: 100%; max-width: 280px; font-size: 0.84rem;" /></td><td>${ag.ativo ? '<span class="tag-status-cfg ativo">🟢 Ativo</span>' : '<span class="tag-status-cfg inativo">🔒 Inativo</span>'}</td><td><div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">${ag.ativo ? `<button type="button" class="btn-acao-cfg inativar" data-acao="toggle" data-id="${ag.id}">⏸️ Inativar</button>` : `<button type="button" class="btn-acao-cfg reativar" data-acao="toggle" data-id="${ag.id}">▶️ Reativar</button>`}<button type="button" class="btn-acao-cfg excluir" data-acao="excluir" data-id="${ag.id}">🗑️ Excluir</button></div></td>`;
-          tr.querySelector(".input-nome-ag-cfg").addEventListener("change", e => { const agAlvo = resolverAgCfg(); const nv = e.target.value.trim(); if (nv) { const agora = agoraSyncMs(agAlvo.atualizadoEm); agAlvo.nome = nv; agAlvo.atualizadoEm = agora; estado.configEquipe._ts = agora; sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe(); } });
-          tr.querySelector('[data-acao="toggle"]').addEventListener("click", () => { const agAlvo = resolverAgCfg(); const agora = agoraSyncMs(agAlvo.atualizadoEm); agAlvo.ativo = !agAlvo.ativo; agAlvo.atualizadoEm = agora; estado.configEquipe._ts = agora; sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe(); });
-          tr.querySelector('[data-acao="excluir"]').addEventListener("click", () => { const agAlvo = resolverAgCfg(); if (confirm(`Excluir "${agAlvo.nome}"?`)) { const agora = agoraSyncMs(Math.max(Number(agAlvo.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0)); agAlvo._deleted = true; agAlvo._deletedAtMs = agora; agAlvo.atualizadoEm = agora; estado.configEquipe._ts = agora; sincronizarAgentesComSemanaAtiva(agora, true); salvar("tudo", { imediato: true }); renderizar(); atualizarTotais(); renderizarConfigEquipe(); } });
+          const tr = document.createElement("tr"); if (ag.ativo === false) tr.className = "linha-inativo";
+          const ehAtivo = ag.ativo !== false;
+          tr.innerHTML = `<td style="font-weight: 700; color: #64748b; text-align: center;">${pad2(i+1)}</td><td><input type="text" class="input-nome-ag-cfg" data-id="${escaparHtmlSegura(ag.id)}" style="border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-weight: 600; width: 100%; max-width: 280px; font-size: 0.84rem;" /></td><td>${gerarHtmlStatusAgenteConfig(ag)}</td><td><div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">${ehAtivo ? `<button type="button" class="btn-acao-cfg inativar" data-acao="toggle" data-id="${escaparHtmlSegura(ag.id)}">⏸️ Inativar</button>` : `<button type="button" class="btn-acao-cfg reativar" data-acao="toggle" data-id="${escaparHtmlSegura(ag.id)}">▶️ Reativar</button>`}<button type="button" class="btn-acao-cfg historico" data-acao="historico" data-id="${escaparHtmlSegura(ag.id)}">📋 Histórico</button><button type="button" class="btn-acao-cfg excluir" data-acao="excluir" data-id="${escaparHtmlSegura(ag.id)}">🗑️ Excluir</button></div></td>`;
+          const inpNomeEl = tr.querySelector(".input-nome-ag-cfg");
+          if (inpNomeEl) inpNomeEl.value = ag.nome || "";
+          inpNomeEl?.addEventListener("change", e => { const agAlvo = resolverAgCfg(); const nv = e.target.value.trim(); if (nv) { const agora = agoraSyncMs(agAlvo.atualizadoEm); agAlvo.nome = nv; agAlvo.atualizadoEm = agora; estado.configEquipe._ts = agora; sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe(); } });
+          tr.querySelector('[data-acao="toggle"]')?.addEventListener("click", () => {
+            const agAlvo = resolverAgCfg();
+            if (agAlvo.ativo !== false) abrirModalInativarAgente(agAlvo.id, { origem: "config", dataSugerida: hojeISO() });
+            else abrirModalReativarAgente(agAlvo.id, { origem: "config", dataSugerida: hojeISO() });
+          });
+          tr.querySelector('[data-acao="historico"]')?.addEventListener("click", () => {
+            const agAlvo = resolverAgCfg();
+            abrirModalAfastamentosConsulta(agAlvo.id, "todos");
+          });
+          tr.querySelector('[data-acao="excluir"]')?.addEventListener("click", () => { const agAlvo = resolverAgCfg(); if (confirm(`Excluir "${agAlvo.nome}"?`)) { const agora = agoraSyncMs(Math.max(Number(agAlvo.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0)); agAlvo._deleted = true; agAlvo._deletedAtMs = agora; agAlvo.atualizadoEm = agora; estado.configEquipe._ts = agora; sincronizarAgentesComSemanaAtiva(agora, true); salvar("tudo", { imediato: true }); renderizar(); atualizarTotais(); renderizarConfigEquipe(); } });
           tb.appendChild(tr);
         });
       }
       function configurarListenersConfigEquipe() {
+        document.querySelectorAll('#grupoMotivoInatividade input[name="motivoInatividade"]').forEach(r => {
+          r.addEventListener("change", atualizarUiMotivoModalInatividade);
+        });
+        document.getElementById("btnFecharModalInatividade")?.addEventListener("click", fecharModalInatividadeAgente);
+        document.getElementById("btnCancelarModalInatividade")?.addEventListener("click", fecharModalInatividadeAgente);
+        document.getElementById("btnConfirmarModalInatividade")?.addEventListener("click", confirmarModalInatividadeAgente);
+        document.getElementById("btnAbrirConsultaAfastamentos")?.addEventListener("click", () => abrirModalAfastamentosConsulta("", "todos"));
+        document.getElementById("btnFecharModalAfastamentos")?.addEventListener("click", fecharModalAfastamentosConsulta);
+        document.getElementById("btnFecharModalAfastamentos2")?.addEventListener("click", fecharModalAfastamentosConsulta);
+        document.getElementById("filtroAgenteAfastamentos")?.addEventListener("change", renderizarListaConsultaAfastamentos);
+        document.getElementById("filtroTipoAfastamentos")?.addEventListener("change", renderizarListaConsultaAfastamentos);
         const b = [["cfgBairro","bairro","bairro"],["cfgEstrato","estrato","estrato"],["cfgEquipe","equipe","equipe"],["cfgSupervisor","supervisor","supervisor"],["cfgResponsavel","responsavel",null,null,"responsavel"]];
         b.forEach(([id, prop, cab, _, rod]) => {
           const el = document.getElementById(id); if (!el) return;
@@ -18148,14 +19237,23 @@
       function toggleAgente(id) {
         const d = diaAtual(); if (!d?.agentes) return;
         const ag = d.agentes.find(x => x && !x._deleted && x.id === id); if (!ag) return;
+        const cfgAg = encontrarAgenteConfigPorReferencia(ag);
+        const dataSug = d.data || hojeISO();
+        if (ag.ativo !== false) {
+          if (cfgAg) {
+            abrirModalInativarAgente(cfgAg.id, { origem: "lancamentos", dataSugerida: dataSug });
+            return;
+          }
+        } else {
+          if (cfgAg && cfgAg.ativo === false) {
+            abrirModalReativarAgente(cfgAg.id, { origem: "lancamentos", dataSugerida: dataSug });
+            return;
+          }
+        }
         const agora = agoraSyncMs();
         ag.ativo = !ag.ativo;
         ag._ts = agora;
         d._ts = agora;
-        if (estado.configEquipe?.agentes) {
-          const c = estado.configEquipe.agentes.find(x => x && !x._deleted && (x.id === id || (x.nome && ag.nome && x.nome.trim().toLowerCase() === ag.nome.trim().toLowerCase())));
-          if (c) { c.ativo = ag.ativo; c.atualizadoEm = agora; estado.configEquipe._ts = agora; }
-        }
         const s = semana();
         if (s?.cabecalho && !s._cabAgentesManual) {
           s.cabecalho.agentesEquipe = obterAgentesQueTrabalharamNaSemana(s).join(", ");
@@ -19938,6 +21036,7 @@
           const eSI2 = document.getElementById("semanaDataInicio"); if (eSI2) eSI2.addEventListener("change", e => { const s = semana(); if (s?.cabecalho) { const agora = agoraSyncMs(); s.cabecalho.semanaInicio = formatarDataBR(e.target.value); if (!s._cabTs) s._cabTs = {}; s._cabTs.semanaInicio = agora; s._ts = agora; } salvar("semana"); renderizarCabecalhoResumo(); });
           const eSF2 = document.getElementById("semanaDataTermino"); if (eSF2) eSF2.addEventListener("change", e => { const s = semana(); if (s?.cabecalho) { const agora = agoraSyncMs(); s.cabecalho.semanaTermino = formatarDataBR(e.target.value); if (!s._cabTs) s._cabTs = {}; s._cabTs.semanaTermino = agora; s._ts = agora; } salvar("semana"); renderizarCabecalhoResumo(); });
           const eDD = document.getElementById("dataDia"); if (eDD) eDD.addEventListener("change", e => { const d = diaAtual(); if (!d) return; const s = semana(); const novaData = String(e.target.value || "").trim(); if (ehChaveDiaExtra(estado.diaAtivo)) { const v = validarDataDiaExtraNaSemana(s, novaData, estado.diaAtivo); if (!v.ok) { alert("⚠️ " + v.msg); e.target.value = d.data || ""; return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; atualizarObservacaoSupervisaoSemana(); salvar("semana"); renderizar(); atualizarTotais(); return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; if (!autoDetectarProgramacaoPorData(novaData, true)) { salvar("semana"); renderizar(); atualizarTotais(); } });
+          const sOC = document.getElementById("ocorrenciaCalendarioDia"); if (sOC) sOC.addEventListener("change", e => { if (estaModoLeitura()) { e.target.value = obterOcorrenciaCalendarioDia(diaAtual()); return; } definirOcorrenciaCalendarioDia(e.target.value); });
           const ePD = document.getElementById("programadosDia");
           if (ePD) {
             ePD.addEventListener("click", () => {

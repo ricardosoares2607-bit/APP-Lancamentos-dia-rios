@@ -536,7 +536,7 @@
         delete out._deletedAtMs;
       }
       out._fieldTs = { ...(out._fieldTs || {}) };
-      ['data', 'programados', '_dataConfirmada', 'origem'].forEach((fk) => {
+      ['data', 'programados', '_dataConfirmada', 'origem', 'ocorrenciaDiaGeral'].forEach((fk) => {
         if (dL[fk] === undefined) return;
         const tL = toMs(dL._fieldTs?.[fk], dLBase);
         const hasR = out[fk] !== undefined || out._fieldTs?.[fk] !== undefined;
@@ -691,10 +691,52 @@
             eqR._fieldTs[fk] = fR;
           }
         });
-        eqR.agentes = mergeArrayByIdWithTombstones(eqL.agentes, eqR.agentes, {
+        const origAgL = Array.isArray(eqL.agentes) ? eqL.agentes : [];
+        const origAgR = Array.isArray(eqR.agentes) ? eqR.agentes : [];
+        const findAgIn = (arr, target) => {
+          if (!Array.isArray(arr) || !target) return null;
+          if (target.id) {
+            const byId = arr.find((x) => x && x.id === target.id);
+            if (byId) return byId;
+          }
+          if (target.nome) {
+            const nm = String(target.nome).trim().toLowerCase();
+            if (nm) return arr.find((x) => x && x.nome && String(x.nome).trim().toLowerCase() === nm) || null;
+          }
+          return null;
+        };
+        eqR.agentes = mergeArrayByIdWithTombstones(origAgL, origAgR, {
           idField: 'id',
           tsField: 'atualizadoEm',
           matchByNameFallback: true
+        }).map((agM) => {
+          if (!agM || isRecordDeleted(agM)) return agM;
+          const agL = findAgIn(origAgL, agM);
+          const agR = findAgIn(origAgR, agM);
+          const histMerged = mergeArrayByIdWithTombstones(
+            agL?.historicoInatividade,
+            agR?.historicoInatividade,
+            { idField: 'id', tsField: 'atualizadoEm' }
+          );
+          if (histMerged.length > 0 || Array.isArray(agM.historicoInatividade)) {
+            agM.historicoInatividade = histMerged;
+          }
+          if (agM.ativo === false) {
+            const inL = agL?.inatividadeAtual && typeof agL.inatividadeAtual === 'object' ? agL.inatividadeAtual : null;
+            const inR = agR?.inatividadeAtual && typeof agR.inatividadeAtual === 'object' ? agR.inatividadeAtual : null;
+            if (inL && inR) {
+              const tInL = toMs(inL.atualizadoEm || inL.criadoEm, eqLTs);
+              const tInR = toMs(inR.atualizadoEm || inR.criadoEm, eqRTs);
+              agM.inatividadeAtual = cloneDeep(tInL > tInR ? inL : inR);
+            } else if (inL && !inR) {
+              agM.inatividadeAtual = cloneDeep(inL);
+            } else if (inR && !inL) {
+              agM.inatividadeAtual = cloneDeep(inR);
+            }
+          } else {
+            agM.inatividadeAtual = null;
+          }
+          return agM;
         });
         eqR._ts = Math.max(eqLTs, eqRTs);
       }
@@ -761,9 +803,13 @@
       }
     });
 
-    // 4. programacao & usuariosPermitidos com tombstones
+    // 4. programacao, usuariosPermitidos & licencasMedicas com tombstones
     res.programacao = mergeArrayByIdWithTombstones(localCfg.programacao, res.programacao, { tsField: 'atualizadoEm' });
     res.usuariosPermitidos = mergeArrayByIdWithTombstones(localCfg.usuariosPermitidos, res.usuariosPermitidos, { tsField: 'atualizadoEm' });
+    res.licencasMedicas = mergeArrayByIdWithTombstones(localCfg.licencasMedicas, res.licencasMedicas, {
+      idField: 'id',
+      tsField: 'atualizadoEm'
+    });
 
     // 5. semanasInativas
     res.semanasInativas = { ...(res.semanasInativas || {}) };
