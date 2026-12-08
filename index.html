@@ -915,9 +915,19 @@
       .dash-legenda-pizza-3d { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; width: 100%; margin-top: 6px; }
       .legenda-item-3d { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 6px 12px; }
       .grafico-svg-3d { }
-      .qd-checkbox { width: 20px; height: 20px; cursor: pointer; accent-color: #16a34a; }
+      .qd-checkbox { width: 18px; height: 18px; cursor: pointer; accent-color: #16a34a; flex-shrink: 0; }
+      .qd-status-cell { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 2px 4px; }
+      .qd-status-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800; cursor: pointer; line-height: 1.25; user-select: none; }
+      .qd-status-inline[data-status-opt="concluido"] { color: #166534; }
+      .qd-status-inline[data-status-opt="concluido"] .qd-checkbox { accent-color: #16a34a; }
+      .qd-status-inline[data-status-opt="em_andamento"] { color: #b45309; }
+      .qd-status-inline[data-status-opt="em_andamento"] .qd-checkbox { accent-color: #d97706; }
+      .qd-status-inline[data-status-opt="nao_designado"] { color: #475569; font-weight: 700; }
+      .qd-status-inline[data-status-opt="nao_designado"] .qd-checkbox { accent-color: #64748b; }
       .qd-linha-concluida td { background: #dcfce7 !important; }
       .qd-linha-revisao td { background: #fef3c7 !important; }
+      .qd-linha-andamento td { background: #fffbeb !important; }
+      .qd-linha-nao-designado td { background: #f8fafc !important; color: #475569; }
       .qd-badge-revisao { display: inline-flex; align-items: center; gap: 3px; font-size: 0.68rem; font-weight: 800; color: #92400e; background: #fef3c7; border: 1px solid #fde047; border-radius: 9999px; padding: 1px 6px; margin-left: 4px; }
       .qd-btn-regularizar { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 3px 9px; font-size: 0.72rem; font-weight: 800; color: #ffffff; background: #15803d; border: 1px solid #166534; border-radius: 5px; cursor: pointer; transition: background 0.15s ease; }
       .qd-btn-regularizar:hover { background: #166534; }
@@ -3364,8 +3374,12 @@
           flex-shrink: 0;
         }
         .qd-checkbox {
-          width: 24px;
-          height: 24px;
+          width: 21px;
+          height: 21px;
+        }
+        .qd-status-inline {
+          min-height: 32px;
+          font-size: 0.8rem;
         }
         #aba-indices-liraa #formularioDiario:not(.capturando-pdf) .btn-adicionar,
         #aba-indices-liraa #formularioDiario:not(.capturando-pdf) .btn-remover,
@@ -7786,6 +7800,15 @@
 
           const sourceClone = el.cloneNode(true);
           sourceClone.querySelectorAll(".qd-badge-auto, .qd-btn-regularizar, .qd-aviso-revisao-topo").forEach(rm => rm.remove());
+          sourceClone.querySelectorAll("label.qd-status-inline input[type=\"checkbox\"]").forEach(inp => {
+            const optLbl = inp.closest(".qd-status-inline");
+            const tipo = optLbl?.dataset?.statusOpt || "";
+            const corAtiva = tipo === "concluido" ? "#166534" : (tipo === "em_andamento" ? "#b45309" : "#475569");
+            const rep = document.createElement("span");
+            rep.textContent = inp.checked ? "☑" : "☐";
+            rep.style.cssText = `font-size:1rem;line-height:1;color:${inp.checked ? corAtiva : "#64748b"};display:inline-block;flex-shrink:0;`;
+            inp.parentNode.replaceChild(rep, inp);
+          });
           sourceClone.querySelectorAll('input[type="checkbox"]').forEach(inp => {
             const rep = document.createElement("div");
             rep.textContent = inp.checked ? "☑" : "☐";
@@ -9889,9 +9912,13 @@
             try {
               if (aplicarPayloadRelatoriosEResumo(estado, docData.payload)) {
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+                marcarEstadoMutado();
                 renderizarListaRelatoriosCampo();
                 renderizarRelatorioCampo();
                 renderizarResumoReconhecimento();
+                try { if (abaEstaAtiva("quarteiroes-designados")) renderizarQuarteiroesDesignados(); } catch(e) {}
+                try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
+                try { if (abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch(e) {}
               }
             } finally {
               _v2ApplyingRemote = false;
@@ -11272,7 +11299,36 @@
         });
         return mapa;
       }
-      // Calcula status; respeita _desmarcadoManual (permite desmarcar quarteirões que vieram auto-concluídos)
+      function obterQuarteiroesPlanejadosAtividade(atParam = null, estParam = null) {
+        const at = atParam || (estado && estado.atividadeAtiva) || "ciclo";
+        const estAt = estParam || estratoAtivo(at);
+        const planejadosSet = new Set();
+        if (at === "liraa") {
+          let ql = estado?.quarteiroesLiraaTabela;
+          if (!ql || typeof ql !== "object") {
+            try {
+              const rawQl = localStorage.getItem("LIRAA_FORM_DATA_STORAGE");
+              if (rawQl) ql = JSON.parse(rawQl);
+            } catch (e) {}
+          }
+          const linhasQl = Array.isArray(ql?.linhas) ? ql.linhas : [];
+          linhasQl.forEach(item => {
+            if (!item || !item.isSel || !Array.isArray(item.celulas)) return;
+            const qNorm = normalizarQuarteirao(item.celulas[0]);
+            if (qNorm) planejadosSet.add(qNorm);
+          });
+          if (typeof extrairListaQuarteiroesEstrato === "function") {
+            extrairListaQuarteiroesEstrato(estAt?.quarteiroesLivresLista).forEach(q => planejadosSet.add(q));
+          }
+        } else {
+          if (typeof extrairListaQuarteiroesEstrato === "function") {
+            extrairListaQuarteiroesEstrato(estAt?.quarteiroesLivresLista).forEach(q => planejadosSet.add(q));
+            extrairListaQuarteiroesEstrato(estAt?.quarteiroesParciaisLista).forEach(q => planejadosSet.add(q));
+          }
+        }
+        return planejadosSet;
+      }
+      // Calcula status; respeita _desmarcadoManual e statusManual (inclui quarteirões ainda não designados)
       function calcularStatusQuarteiroes(ctxParam = null) {
         const ctxVig = obterContextoCicloVigente();
         const ctx = ctxParam ? {
@@ -11290,7 +11346,8 @@
         const programados = ehLiraa
           ? (num(estAt?.quarteiroesTotal) || num(estAt?.quarteiroesLivresQtd))
           : (num(estAt?.quarteiroesLivresQtd) + num(estAt?.quarteiroesParciaisQtd));
-        let concluidos = 0, emAndamento = 0, precisaRevisao = 0;
+        const planejadosSet = obterQuarteiroesPlanejadosAtividade(ctx.atividade, estAt);
+        let concluidos = 0, emAndamento = 0, naoDesignados = 0, precisaRevisao = 0;
         const detalhes = [];
         mapa.forEach((info, q) => {
           const chave = `ciclo_${ctx.atividade}_${q}`;
@@ -11298,7 +11355,22 @@
           const marcadoManual = !!reg.concluido;
           const marcadoAuto = !!info.temConcluido;
           const foiDesmarcadoManual = !!reg._desmarcadoManual;
-          const concluido = foiDesmarcadoManual ? false : (marcadoManual || marcadoAuto);
+          const stMan = reg.statusManual;
+          let status = "em_andamento";
+          let concluido = false;
+          if (stMan === "nao_designado") {
+            status = "nao_designado";
+            concluido = false;
+          } else if (stMan === "em_andamento") {
+            status = "em_andamento";
+            concluido = false;
+          } else if (stMan === "concluido") {
+            status = "concluido";
+            concluido = true;
+          } else {
+            concluido = foiDesmarcadoManual ? false : (marcadoManual || marcadoAuto);
+            status = concluido ? "concluido" : "em_andamento";
+          }
           const ultimaOcorrencia = info.ultima;
           const dataConclusaoEfetiva = concluido
             ? (reg.dataConclusao || info.ultimaConclusao || ultimaOcorrencia || hojeISO())
@@ -11320,7 +11392,7 @@
           );
           const revisao = Boolean(temOcorrenciaPosterior && !jaRegularizado);
           const regularizado = Boolean(concluido && !revisao && temOcorrenciaPosterior && jaRegularizado);
-          if (concluido) {
+          if (status === "concluido") {
             concluidos++;
             if (revisao) precisaRevisao++;
             if (!somenteLeitura && ehCicloVigente) {
@@ -11333,10 +11405,15 @@
                 precisaRevisao: revisao
               };
             }
-          } else {
+          } else if (status === "em_andamento") {
             emAndamento++;
             if (!somenteLeitura && ehCicloVigente) {
               estado.quarteiroesConcluidos[chave] = { ...reg, concluido: false, ultimaOcorrencia, precisaRevisao: false };
+            }
+          } else {
+            naoDesignados++;
+            if (!somenteLeitura && ehCicloVigente) {
+              estado.quarteiroesConcluidos[chave] = { ...reg, statusManual: "nao_designado", concluido: false, ultimaOcorrencia, precisaRevisao: false };
             }
           }
           detalhes.push({
@@ -11349,28 +11426,96 @@
             ultimaConclusaoSemana: info.ultimaConclusaoSemana || "",
             qtdPosConclusao,
             concluido,
+            status,
+            naoDesignado: status === "nao_designado",
             revisao,
             regularizado,
             auto: marcadoAuto
           });
         });
+        planejadosSet.forEach(q => {
+          if (mapa.has(q)) return;
+          const chave = `ciclo_${ctx.atividade}_${q}`;
+          const reg = (ehCicloVigente && estado.quarteiroesConcluidos && estado.quarteiroesConcluidos[chave]) || null;
+          let status = "nao_designado";
+          let concluido = false;
+          if (reg) {
+            if (reg.statusManual === "concluido" || (!reg.statusManual && reg.concluido && !reg._desmarcadoManual)) {
+              status = "concluido";
+              concluido = true;
+            } else if (reg.statusManual === "em_andamento") {
+              status = "em_andamento";
+              concluido = false;
+            }
+          }
+          if (status === "concluido") concluidos++;
+          else if (status === "em_andamento") emAndamento++;
+          else naoDesignados++;
+          detalhes.push({
+            quarteirao: q,
+            agentes: [],
+            primeira: "",
+            ultima: reg?.ultimaOcorrencia || "",
+            ultimaSemana: "",
+            dataConclusao: concluido ? (reg?.dataConclusao || hojeISO()) : "",
+            ultimaConclusaoSemana: "",
+            qtdPosConclusao: 0,
+            concluido,
+            status,
+            naoDesignado: status === "nao_designado",
+            revisao: false,
+            regularizado: false,
+            auto: false
+          });
+        });
         const restantes = Math.max(0, programados - concluidos - emAndamento);
-        return { programados, concluidos, emAndamento, restantes, precisaRevisao, detalhes, totalTrabalhados: mapa.size };
+        return {
+          programados,
+          concluidos,
+          emAndamento,
+          restantes,
+          naoDesignados,
+          precisaRevisao,
+          detalhes,
+          totalTrabalhados: concluidos + emAndamento
+        };
       }
-      function marcarQuarteiraoConcluido(q, marcado) {
+      function alterarStatusQuarteirao(q, novoStatus) {
+        const qNorm = normalizarQuarteirao(q);
+        if (!qNorm) return;
+        const statusAlvo = (novoStatus === "concluido" || novoStatus === "em_andamento" || novoStatus === "nao_designado")
+          ? novoStatus
+          : "nao_designado";
         if (!estado.quarteiroesConcluidos) estado.quarteiroesConcluidos = {};
-        const chave = chaveQuarteiraoConcluido(q);
+        const chave = chaveQuarteiraoConcluido(qNorm);
         const reg = estado.quarteiroesConcluidos[chave] || {};
-        const info = extrairQuarteiroesCiclo().get(q) || {};
+        const info = extrairQuarteiroesCiclo().get(qNorm) || null;
         const agora = agoraSyncMs();
-        if (marcado) {
-          const dataConc = info.ultimaConclusao || info.ultima || hojeISO();
+        if (statusAlvo === "concluido") {
+          const dataConc = reg.dataConclusao || info?.ultimaConclusao || info?.ultima || hojeISO();
           estado.quarteiroesConcluidos[chave] = {
             ...reg,
+            statusManual: "concluido",
             concluido: true,
             _desmarcadoManual: false,
             dataConclusao: dataConc,
-            ultimaOcorrencia: info.ultima || dataConc,
+            ultimaOcorrencia: info?.ultima || reg.ultimaOcorrencia || dataConc,
+            precisaRevisao: false,
+            revisaoRegularizadaAte: "",
+            revisaoRegularizadaPosQtd: 0,
+            revisaoRegularizadaEm: 0,
+            atualizadoEm: agora,
+            _ts: agora
+          };
+        } else if (statusAlvo === "em_andamento") {
+          const eraConcluido = Boolean(reg.concluido || info?.temConcluido);
+          estado.quarteiroesConcluidos[chave] = {
+            ...reg,
+            statusManual: "em_andamento",
+            concluido: false,
+            _desmarcadoManual: eraConcluido,
+            dataConclusao: "",
+            ultimaOcorrencia: info?.ultima || reg.ultimaOcorrencia || "",
             precisaRevisao: false,
             revisaoRegularizadaAte: "",
             revisaoRegularizadaPosQtd: 0,
@@ -11379,11 +11524,14 @@
             _ts: agora
           };
         } else {
+          const eraConcluido = Boolean(reg.concluido || info?.temConcluido);
           estado.quarteiroesConcluidos[chave] = {
             ...reg,
+            statusManual: "nao_designado",
             concluido: false,
-            _desmarcadoManual: true,
+            _desmarcadoManual: eraConcluido,
             dataConclusao: "",
+            ultimaOcorrencia: info?.ultima || "",
             precisaRevisao: false,
             revisaoRegularizadaAte: "",
             revisaoRegularizadaPosQtd: 0,
@@ -11392,12 +11540,16 @@
             _ts: agora
           };
         }
+        estado._relTs = agora;
         salvar("relatorios_e_resumo", { dirtyKeys: ["quarteiroesConcluidos"] });
         renderizarQuarteiroesDesignados();
         renderizarDashboard();
         try { if (document.getElementById("aba-ciclo")?.classList.contains("ativo")) renderizarCiclo(); } catch (e) {}
         try { if (document.getElementById("aba-resumo")?.classList.contains("ativo")) renderizarResumo(); } catch (e) {}
         try { if (document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch (e) {}
+      }
+      function marcarQuarteiraoConcluido(q, marcado) {
+        alterarStatusQuarteirao(q, marcado ? "concluido" : "em_andamento");
       }
       function regularizarQuarteiraoConcluido(q) {
         if (!estado.quarteiroesConcluidos) estado.quarteiroesConcluidos = {};
@@ -11411,6 +11563,7 @@
         const agora = agoraSyncMs();
         estado.quarteiroesConcluidos[chave] = {
           ...reg,
+          statusManual: "concluido",
           concluido: true,
           _desmarcadoManual: false,
           dataConclusao: dataConclusaoOriginal,
@@ -11422,6 +11575,7 @@
           atualizadoEm: agora,
           _ts: agora
         };
+        estado._relTs = agora;
         salvar("relatorios_e_resumo", { dirtyKeys: ["quarteiroesConcluidos"], imediato: true });
         renderizarQuarteiroesDesignados();
         renderizarDashboard();
@@ -17115,8 +17269,21 @@
           res.quarteiroes.forEach((autoConc, q) => {
             const reg = estado.quarteiroesConcluidos[`ciclo_ciclo_${q}`];
             if (!reg) return;
-            if (reg._desmarcadoManual) res.quarteiroes.set(q, false);
-            else if (reg.concluido) res.quarteiroes.set(q, true);
+            if (reg.statusManual === "nao_designado") res.quarteiroes.delete(q);
+            else if (reg.statusManual === "em_andamento" || reg._desmarcadoManual) res.quarteiroes.set(q, false);
+            else if (reg.statusManual === "concluido" || reg.concluido) res.quarteiroes.set(q, true);
+          });
+          Object.keys(estado.quarteiroesConcluidos).forEach(qk => {
+            if (!qk.startsWith("ciclo_ciclo_")) return;
+            const q = normalizarQuarteirao(qk.slice("ciclo_ciclo_".length));
+            if (!q || res.quarteiroes.has(q)) return;
+            const reg = estado.quarteiroesConcluidos[qk];
+            if (!reg) return;
+            if (reg.statusManual === "concluido" || (!reg.statusManual && reg.concluido && !reg._desmarcadoManual)) {
+              res.quarteiroes.set(q, true);
+            } else if (reg.statusManual === "em_andamento") {
+              res.quarteiroes.set(q, false);
+            }
           });
         }
 
@@ -18063,7 +18230,7 @@
           let imoveisFocadosQd = 0;
           if (ehLiraaQd) {
             const semsLiraaQd = dashSemanasDoCiclo(ctx.ano, ctx.ciclo);
-            const repoLiraaQd = repoAtividade("liraa");
+            const repoLiraaQd = repoAtivo("liraa");
             semsLiraaQd.forEach(sk => {
               const dadosSem = consolidarDadosSemanaLiraa(sk, repoLiraaQd?.[sk] || null);
               if (dadosSem.imoveisFocados > 0) {
@@ -18174,19 +18341,19 @@
         }
         const t = document.createElement("table");
         t.className = "resumo-tabela";
-        t.style.minWidth = "780px";
+        t.style.minWidth = "760px";
         t.style.width = "100%";
         t.style.tableLayout = "fixed";
         const cg = document.createElement("colgroup");
-        ["9%","9%","23%","15%","13%","15%","16%"].forEach(x => { const c = document.createElement("col"); c.style.width = x; cg.appendChild(c); });
+        ["18%","10%","24%","16%","16%","16%"].forEach(x => { const c = document.createElement("col"); c.style.width = x; cg.appendChild(c); });
         t.appendChild(cg);
         const th = document.createElement("thead");
         const trH = document.createElement("tr");
-        ["Concluído","Quarteirão","Agente(s)","Data do Primeiro Lançamento","Data de Conclusão","Data do Último Lançamento","Status"].forEach(x => { const e = document.createElement("th"); e.className = "cabecalho-titulo"; e.textContent = x; trH.appendChild(e); });
+        ["Status","Quarteirão","Agente(s)","Data do Primeiro Lançamento","Data de Conclusão","Data do Último Lançamento"].forEach(x => { const e = document.createElement("th"); e.className = "cabecalho-titulo"; e.textContent = x; trH.appendChild(e); });
         th.appendChild(trH); t.appendChild(th);
         const tb = document.createElement("tbody");
         if (st.detalhes.length === 0) {
-          tb.innerHTML = `<tr><td colspan="7" style="padding:18px;color:#64748b;font-weight:600;text-align:center;">Nenhum quarteirão identificado no ciclo vigente com os lançamentos atuais.</td></tr>`;
+          tb.innerHTML = `<tr><td colspan="6" style="padding:18px;color:#64748b;font-weight:600;text-align:center;">Nenhum quarteirão identificado no ciclo vigente com os lançamentos atuais ou na programação do estrato.</td></tr>`;
         } else {
           st.detalhes.sort((a, b) => {
             const qa = isNaN(Number(a.quarteirao)) ? Infinity : Number(a.quarteirao);
@@ -18196,25 +18363,90 @@
           });
           st.detalhes.forEach(l => {
             const tr = document.createElement("tr");
-            if (l.concluido && l.revisao) tr.className = "qd-linha-revisao";
-            else if (l.concluido) tr.className = "qd-linha-concluida";
-            const tdCheck = document.createElement("td");
+            const statusAtual = l.status || (l.concluido ? "concluido" : "em_andamento");
+            if (statusAtual === "concluido" && l.revisao) tr.className = "qd-linha-revisao";
+            else if (statusAtual === "concluido") tr.className = "qd-linha-concluida";
+            else if (statusAtual === "em_andamento") tr.className = "qd-linha-andamento";
+            else tr.className = "qd-linha-nao-designado";
+
+            const tdStatus = document.createElement("td");
+            const statusWrap = document.createElement("div");
+            statusWrap.className = "qd-status-cell";
+            const rotuloStatus = statusAtual === "concluido"
+              ? "Concluído"
+              : (statusAtual === "em_andamento" ? "⏳ Em andamento" : "Não designado");
+            const lbl = document.createElement("label");
+            lbl.className = "qd-status-inline";
+            lbl.dataset.statusOpt = statusAtual;
             const cb = document.createElement("input");
-            cb.type = "checkbox"; cb.className = "qd-checkbox"; cb.checked = !!l.concluido;
-            cb.title = l.concluido
+            cb.type = "checkbox";
+            cb.className = "qd-checkbox";
+            cb.checked = (statusAtual === "concluido");
+            cb.setAttribute("aria-label", `Status do quarteirão ${l.quarteirao}: ${rotuloStatus}`);
+            cb.title = statusAtual === "concluido"
               ? (l.auto ? "Desmarcar (veio marcado pelo lançamento 'Concluído? = Sim')" : "Desmarcar conclusão")
               : "Marcar como concluído";
             cb.addEventListener("change", () => {
-              if (confirm(l.concluido ? `Desmarcar conclusão do quarteirão ${l.quarteirao}?` : `Marcar o quarteirão ${l.quarteirao} como concluído?`)) {
-                marcarQuarteiraoConcluido(l.quarteirao, cb.checked);
-              } else { cb.checked = !cb.checked; }
+              const temLancamento = (l.agentes && l.agentes.length > 0) || Boolean(l.primeira);
+              const proximoStatus = cb.checked
+                ? "concluido"
+                : (temLancamento ? "em_andamento" : "nao_designado");
+              alterarStatusQuarteirao(l.quarteirao, proximoStatus);
             });
-            tdCheck.appendChild(cb); tr.appendChild(tdCheck);
-            const tdQ = document.createElement("td"); tdQ.style.fontWeight = "800"; tdQ.style.color = "#14532d"; tdQ.textContent = l.quarteirao; tr.appendChild(tdQ);
-            const tdA = document.createElement("td"); tdA.style.textAlign = "left"; tdA.style.paddingLeft = "10px"; tdA.textContent = l.agentes.join(", "); tr.appendChild(tdA);
-            const tdP = document.createElement("td"); tdP.textContent = formatarDataBR(l.primeira); tr.appendChild(tdP);
+            const txtSpan = document.createElement("span");
+            txtSpan.textContent = rotuloStatus;
+            lbl.appendChild(cb);
+            lbl.appendChild(txtSpan);
+            statusWrap.appendChild(lbl);
+
+            if (statusAtual === "concluido" && l.revisao) {
+              const revEl = document.createElement("div");
+              revEl.innerHTML = `<span style="color:#92400e; font-weight:800; font-size:0.72rem;">⚠️ Revisar</span><span class="qd-badge-revisao">nova ocorrência</span>`;
+              statusWrap.appendChild(revEl);
+              const btnReg = document.createElement("button");
+              btnReg.type = "button";
+              btnReg.className = "qd-btn-regularizar";
+              btnReg.textContent = "✓ Regularizar";
+              btnReg.title = "Confirmar que os imóveis pendentes foram lançados e remover o destaque amarelo preservando a data original de conclusão";
+              btnReg.addEventListener("click", () => abrirModalRegularizarQuarteirao(l));
+              statusWrap.appendChild(btnReg);
+            } else if (statusAtual === "concluido" && (l.auto || l.regularizado)) {
+              const metaEl = document.createElement("div");
+              metaEl.innerHTML = `${l.auto ? '<small class="qd-badge-auto" style="color:#64748b">(auto)</small>' : ""}${l.regularizado ? ' <small class="qd-badge-regularizado" title="Lançamentos adicionais regularizados mantendo a data original de conclusão">regularizado</small>' : ""}`;
+              statusWrap.appendChild(metaEl);
+            }
+            tdStatus.appendChild(statusWrap);
+            tr.appendChild(tdStatus);
+
+            const tdQ = document.createElement("td");
+            tdQ.style.fontWeight = "800";
+            tdQ.style.color = statusAtual === "nao_designado" ? "#475569" : "#14532d";
+            tdQ.textContent = l.quarteirao;
+            tr.appendChild(tdQ);
+
+            const tdA = document.createElement("td");
+            tdA.style.textAlign = "left";
+            tdA.style.paddingLeft = "10px";
+            if (l.agentes.length > 0) {
+              tdA.textContent = l.agentes.join(", ");
+            } else {
+              tdA.textContent = "—";
+              tdA.style.textAlign = "center";
+              tdA.style.color = "#94a3b8";
+            }
+            tr.appendChild(tdA);
+
+            const tdP = document.createElement("td");
+            if (l.primeira) {
+              tdP.textContent = formatarDataBR(l.primeira);
+            } else {
+              tdP.textContent = "—";
+              tdP.style.color = "#94a3b8";
+            }
+            tr.appendChild(tdP);
+
             const tdConc = document.createElement("td");
-            if (l.concluido && l.dataConclusao) {
+            if (statusAtual === "concluido" && l.dataConclusao) {
               tdConc.textContent = formatarDataBR(l.dataConclusao);
               tdConc.style.fontWeight = "700";
               tdConc.style.color = "#166534";
@@ -18226,25 +18458,16 @@
               tdConc.style.color = "#94a3b8";
             }
             tr.appendChild(tdConc);
-            const tdU = document.createElement("td"); tdU.textContent = formatarDataBR(l.ultima); tr.appendChild(tdU);
-            const tdS = document.createElement("td");
-            if (l.concluido && l.revisao) {
-              tdS.innerHTML = `<div><span style="color:#92400e; font-weight:800">⚠️ Revisar</span><span class="qd-badge-revisao">nova ocorrência</span></div>`;
-              const btnReg = document.createElement("button");
-              btnReg.type = "button";
-              btnReg.className = "qd-btn-regularizar";
-              btnReg.textContent = "✓ Regularizar";
-              btnReg.title = "Confirmar que os imóveis pendentes foram lançados e remover o destaque amarelo preservando a data original de conclusão";
-              btnReg.addEventListener("click", () => abrirModalRegularizarQuarteirao(l));
-              tdS.appendChild(btnReg);
-            } else if (l.concluido && l.auto) {
-              tdS.innerHTML = `<span style="color:#166534; font-weight:800">✓ Concluído</span> <small class="qd-badge-auto" style="color:#64748b">(auto)</small>${l.regularizado ? ` <small class="qd-badge-regularizado" title="Lançamentos adicionais regularizados mantendo a data original de conclusão">regularizado</small>` : ""}`;
-            } else if (l.concluido) {
-              tdS.innerHTML = `<span style="color:#166534; font-weight:800">✓ Concluído</span>${l.regularizado ? ` <small class="qd-badge-regularizado" title="Lançamentos adicionais regularizados mantendo a data original de conclusão">regularizado</small>` : ""}`;
+
+            const tdU = document.createElement("td");
+            if (l.ultima) {
+              tdU.textContent = formatarDataBR(l.ultima);
             } else {
-              tdS.innerHTML = `<span style="color:#b45309; font-weight:700">⏳ Em andamento</span>`;
+              tdU.textContent = "—";
+              tdU.style.color = "#94a3b8";
             }
-            tr.appendChild(tdS);
+            tr.appendChild(tdU);
+
             tb.appendChild(tr);
           });
         }
