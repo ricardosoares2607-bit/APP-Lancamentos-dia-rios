@@ -816,7 +816,8 @@
   .tabela-boletins-imoveis .col-seq    { width: 16%; }
   .tabela-boletins-imoveis .col-tipo   { width: 16%; }
   .tabela-boletins-imoveis td.col-rua { position: relative; }
-  .tabela-boletins-imoveis td.col-rua input { text-align: left; padding-left: 3px; }
+  .tabela-boletins-imoveis td.col-rua input { text-align: left; padding-left: 3px; color: #111827; }
+  .tabela-boletins-imoveis td.col-rua input.rua-auto { color: #0369a1 !important; }
   .tabela-boletins-imoveis td.col-rua:hover input,
   .tabela-boletins-imoveis tr:focus-within td.col-rua input { padding-right: 20px; }
   .tabela-boletins-imoveis td.col-comp input { text-align: center; padding-left: 0; }
@@ -2485,7 +2486,8 @@
   .pdf-export-wrapper .tabela-boletins-imoveis th { font-size: 8.5px !important; }
   .pdf-export-wrapper .tabela-boletins-imoveis td input,
   .pdf-export-wrapper .tabela-boletins-imoveis td .pdf-text-mirror { font-size: 9.5px !important; white-space: normal !important; word-break: break-word !important; }
-  .pdf-export-wrapper .tabela-boletins-imoveis td.col-rua .pdf-text-mirror { text-align: left !important; padding-left: 3px !important; }
+  .pdf-export-wrapper .tabela-boletins-imoveis td.col-rua .pdf-text-mirror { text-align: left !important; padding-left: 3px !important; color: #111827; }
+  .pdf-export-wrapper .tabela-boletins-imoveis td.col-rua .pdf-text-mirror.rua-auto { color: #0369a1 !important; }
   .pdf-export-wrapper .tabela-boletins-imoveis td.col-tipo input,
   .pdf-export-wrapper .tabela-boletins-imoveis td.col-tipo .pdf-text-mirror { font-size: 10px !important; font-weight: bold !important; }
 
@@ -2613,6 +2615,7 @@
     .tabela-boletins-imoveis td { height: 19px !important; font-size: 8.5px !important; padding: 1px !important; line-height: 1.1 !important; }
     .tabela-boletins-imoveis th { font-size: 8px !important; }
     .tabela-boletins-imoveis td input { font-size: 8.5px !important; }
+    .tabela-boletins-imoveis td.col-rua input.rua-auto { color: #0369a1 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .tabela-boletins-imoveis td.col-tipo input { font-size: 9.5px !important; }
     .tabela-boletins-imoveis td.col-tipo input.invalido { background: #fff; color: inherit; }
     .tabela-boletins-imoveis thead th,
@@ -8922,7 +8925,9 @@
             const dadosLinha = (form.imoveis && form.imoveis[k]) || {};
             const val = campo === "seq" ? formatarSeq2Digitos(dadosLinha.seq || "") : String(dadosLinha[campo] || "");
             if (inp.value !== val) inp.value = val;
-            if (campo === "tipo") {
+            if (campo === "rua") {
+              inp.classList.toggle("rua-auto", Boolean(dadosLinha.ruaAuto && val.trim() !== ""));
+            } else if (campo === "tipo") {
               if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
               else inp.classList.remove("invalido");
             }
@@ -9321,12 +9326,14 @@
       const rowKey = `${paginaIdx}_${tabelaNum}_${i}`;
       const dadosLinha = form.imoveis[rowKey] || {};
 
+      const ruaVal = String(dadosLinha.rua || "");
+      const ruaAuto = Boolean(dadosLinha.ruaAuto && ruaVal.trim() !== "");
       const tipoVal = String(dadosLinha.tipo || "");
       const tipoInvalido = tipoVal !== "" && !isTipoBoletimValido(tipoVal);
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td class="col-rua"><input type="text" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="rua" value="${escapeHtmlAttr(dadosLinha.rua || "")}" placeholder=""><button type="button" class="btn-inserir-linha-inline no-print" tabindex="-1" data-row-key="${rowKey}" title="Inserir linha abaixo desta (Alt+Enter)" aria-label="Inserir linha abaixo">+</button></td>
+        <td class="col-rua"><input type="text" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="rua" value="${escapeHtmlAttr(ruaVal)}" placeholder="" class="${ruaAuto ? 'rua-auto' : ''}"><button type="button" class="btn-inserir-linha-inline no-print" tabindex="-1" data-row-key="${rowKey}" title="Inserir linha abaixo desta (Alt+Enter)" aria-label="Inserir linha abaixo">+</button></td>
         <td class="col-numero"><input type="text" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="numero" value="${escapeHtmlAttr(dadosLinha.numero || "")}" placeholder=""></td>
         <td class="col-comp"><input type="text" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="comp" value="${escapeHtmlAttr(dadosLinha.comp || "")}" placeholder=""></td>
         <td class="col-seq"><input type="text" inputmode="numeric" data-boletins-imovel="1" data-quarteirao="${escapeHtmlAttr(qKey)}" data-pagina="${paginaIdx}" data-key="${rowKey}" data-campo="seq" value="${escapeHtmlAttr(formatarSeq2Digitos(dadosLinha.seq || ""))}" placeholder=""></td>
@@ -9375,6 +9382,8 @@
           f._ts = agoraIm;
           if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[q];
 
+          propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true });
+
           recalcularResumoBoletins(q, pg);
           atualizarTotaisQuarteirao(q);
 
@@ -9391,16 +9400,46 @@
           if (!f.imoveis) f.imoveis = {};
           if (!f.imoveis[k]) f.imoveis[k] = {};
           f.imoveis[k][campo] = inp.value;
+          if (campo === "rua") {
+            delete f.imoveis[k].ruaAuto;
+            inp.classList.remove("rua-auto");
+          }
           if (!f._imoveisTs) f._imoveisTs = {};
           const agoraIm = agoraSyncMs();
           f._imoveisTs[k] = agoraIm;
           f._ts = agoraIm;
           if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[q];
+
+          if (campo === "rua") {
+            propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true, ignorarRowKey: k });
+          } else {
+            propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true });
+          }
+
           salvarFormularios();
           salvarComAtraso({ scope: "bucket", qKey: q, resumo: true });
           atualizarContadorBoletins();
           agendarAtualizacaoAuditoriaBoletins();
         });
+
+        if (campo === "rua") {
+          inp.addEventListener("focusout", () => {
+            const k = inp.dataset.key;
+            if (inp.value.trim() === "") {
+              const mudou = propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true });
+              if (mudou) {
+                salvarFormularios();
+                salvarComAtraso({ scope: "bucket", qKey: q, resumo: true });
+                atualizarContadorBoletins();
+                agendarAtualizacaoAuditoriaBoletins();
+              }
+            } else {
+              const f = dadosFormularios.boletins.porQuarteirao[q];
+              const reg = f && f.imoveis && f.imoveis[k];
+              if (reg && !reg.ruaAuto) inp.classList.remove("rua-auto");
+            }
+          });
+        }
 
         if (campo === "seq") {
           inp.addEventListener("focusout", () => {
@@ -9443,6 +9482,116 @@
     });
 
     return table;
+  }
+
+  function linhaImovelTemDadosNaoRua(reg) {
+    if (!reg || typeof reg !== "object") return false;
+    return Boolean(
+      String(reg.numero || "").trim() !== "" ||
+      String(reg.comp || "").trim() !== "" ||
+      String(reg.seq || "").trim() !== "" ||
+      String(reg.tipo || "").trim() !== ""
+    );
+  }
+
+  function propagarRuasBoletins(qKey, opcoes = {}) {
+    const form = dadosFormularios.boletins &&
+                 dadosFormularios.boletins.porQuarteirao &&
+                 dadosFormularios.boletins.porQuarteirao[qKey];
+    if (!form) return false;
+    if (!form.imoveis) form.imoveis = {};
+
+    const numPaginas = Math.max(1, form.paginas || 1);
+    const porPagina = 2 * LINHAS_IMOVEIS_BOLETINS;
+    const totalSlots = numPaginas * porPagina;
+
+    const ignorarRowKey = opcoes.ignorarRowKey || null;
+    const syncTs = opcoes.syncTimestamps !== false && !_v2ApplyingRemote;
+    const atualizarDom = opcoes.atualizarDom !== false;
+    const agoraProp = syncTs ? agoraSyncMs() : 0;
+    if (!form._imoveisTs) form._imoveisTs = {};
+
+    let ruaAtual = "";
+    let alterouAlguma = false;
+
+    for (let idx = 0; idx < totalSlots; idx++) {
+      const rk = obterRowKeyPorIndiceBoletim(idx);
+      const reg = form.imoveis[rk];
+      const temDados = linhaImovelTemDadosNaoRua(reg);
+      const ruaStr = reg ? String(reg.rua || "") : "";
+      const ruaTrim = ruaStr.trim();
+      const ehAuto = Boolean(reg && reg.ruaAuto);
+
+      if (ignorarRowKey && rk === ignorarRowKey) {
+        if (ruaTrim !== "" && !ehAuto) {
+          ruaAtual = ruaStr;
+        }
+        continue;
+      }
+
+      if (ruaTrim !== "" && !ehAuto) {
+        ruaAtual = ruaStr;
+        continue;
+      }
+
+      if (temDados) {
+        if (ruaAtual !== "") {
+          if (!reg) {
+            form.imoveis[rk] = { rua: ruaAtual, numero: "", comp: "", seq: "", tipo: "", ruaAuto: true };
+            if (syncTs) form._imoveisTs[rk] = agoraProp;
+            alterouAlguma = true;
+          } else {
+            const mudou = String(reg.rua || "") !== ruaAtual || reg.ruaAuto !== true;
+            if (mudou) {
+              reg.rua = ruaAtual;
+              reg.ruaAuto = true;
+              delete reg._clearedAtMs;
+              if (syncTs) form._imoveisTs[rk] = agoraProp;
+              alterouAlguma = true;
+            }
+          }
+        } else {
+          if (reg && (reg.ruaAuto || ruaTrim !== "")) {
+            reg.rua = "";
+            delete reg.ruaAuto;
+            if (syncTs) form._imoveisTs[rk] = agoraProp;
+            alterouAlguma = true;
+          }
+        }
+      } else {
+        if (reg && ehAuto) {
+          reg.rua = "";
+          delete reg.ruaAuto;
+          if (syncTs) {
+            reg._clearedAtMs = agoraProp;
+            form._imoveisTs[rk] = agoraProp;
+          }
+          alterouAlguma = true;
+        }
+      }
+    }
+
+    if (alterouAlguma && syncTs) {
+      form._ts = agoraProp;
+      if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[qKey];
+    }
+
+    if (atualizarDom) {
+      const bloco = obterBlocoQuarteiraoBoletim(qKey);
+      if (bloco) {
+        bloco.querySelectorAll('input[data-boletins-imovel="1"][data-campo="rua"]').forEach(inp => {
+          const k = inp.dataset.key;
+          if (ignorarRowKey && k === ignorarRowKey) return;
+          const dadosLinha = (form.imoveis && form.imoveis[k]) || {};
+          const val = String(dadosLinha.rua || "");
+          const ehAuto = Boolean(dadosLinha.ruaAuto && val.trim() !== "");
+          if (inp.value !== val) inp.value = val;
+          inp.classList.toggle("rua-auto", ehAuto);
+        });
+      }
+    }
+
+    return alterouAlguma;
   }
 
   let _boletimLinhaPendenteNumero = null;
@@ -9517,6 +9666,7 @@
         origIdx: idx,
         rowKey,
         rua,
+        ruaAuto: Boolean(reg.ruaAuto),
         numero,
         comp,
         seq,
@@ -9525,6 +9675,8 @@
         tinhaObj: Boolean(form.imoveis[rowKey])
       });
     }
+
+    const syncTs = opcoes.syncTimestamps !== false && !_v2ApplyingRemote;
 
     if (slots.every(s => s.vazia)) {
       if (typeof opcoes.aoConcluir === "function" && opcoes.rastrearOrigIdx != null) {
@@ -9536,6 +9688,7 @@
     const ordenadas = slots.slice().sort(compararNumeroImovelBoletim);
     const mudouOrdem = ordenadas.some((item, idx) => item.origIdx !== idx);
     if (!mudouOrdem) {
+      propagarRuasBoletins(qKey, { syncTimestamps: syncTs, atualizarDom: opcoes.atualizarDom !== false });
       if (typeof opcoes.aoConcluir === "function" && opcoes.rastrearOrigIdx != null) {
         opcoes.aoConcluir(opcoes.rastrearOrigIdx);
       }
@@ -9571,7 +9724,6 @@
       }
     }
 
-    const syncTs = opcoes.syncTimestamps !== false && !_v2ApplyingRemote;
     const agoraSort = syncTs ? agoraSyncMs() : 0;
     if (!form._imoveisTs) form._imoveisTs = {};
 
@@ -9595,11 +9747,16 @@
           seq: item.seq,
           tipo: item.tipo
         };
+        if (item.ruaAuto && item.rua.trim() !== "") {
+          form.imoveis[rk].ruaAuto = true;
+        }
         if (syncTs && mudouConteudo) {
           form._imoveisTs[rk] = agoraSort;
         }
       }
     }
+
+    propagarRuasBoletins(qKey, { syncTimestamps: syncTs, atualizarDom: false });
 
     if (syncTs) {
       form._resumoTs = agoraSort;
@@ -9614,7 +9771,9 @@
         const dadosLinha = (form.imoveis && form.imoveis[k]) || {};
         const val = campo === "seq" ? formatarSeq2Digitos(dadosLinha.seq || "") : String(dadosLinha[campo] || "");
         if (inp.value !== val) inp.value = val;
-        if (campo === "tipo") {
+        if (campo === "rua") {
+          inp.classList.toggle("rua-auto", Boolean(dadosLinha.ruaAuto && val.trim() !== ""));
+        } else if (campo === "tipo") {
           if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
           else inp.classList.remove("invalido");
         }
@@ -9981,9 +10140,12 @@
         ["rua", "numero", "comp", "seq", "tipo"].forEach(campo => {
           const inp = bloco.querySelector(`input[data-boletins-imovel="1"][data-key="${emptyRowKey}"][data-campo="${campo}"]`);
           if (inp) {
-            const val = campo === "seq" ? formatarSeq2Digitos(seq) : (form.imoveis[emptyRowKey][campo] || "");
+            const dadosLinha = (form.imoveis && form.imoveis[emptyRowKey]) || {};
+            const val = campo === "seq" ? formatarSeq2Digitos(seq) : (dadosLinha[campo] || "");
             inp.value = val;
-            if (campo === "tipo") {
+            if (campo === "rua") {
+              inp.classList.toggle("rua-auto", Boolean(dadosLinha.ruaAuto && val.trim() !== ""));
+            } else if (campo === "tipo") {
               if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
               else inp.classList.remove("invalido");
             }
@@ -10044,7 +10206,7 @@
         const seq = String(reg.seq || "");
         const tipo = String(reg.tipo || "");
         const vazia = !rua.trim() && !numero.trim() && !comp.trim() && !seq.trim() && !tipo.trim();
-        lista.push({ rowKey: rk, rua, numero, comp, seq, tipo, vazia, tinhaObj: Boolean(form.imoveis[rk]) });
+        lista.push({ rowKey: rk, rua, ruaAuto: Boolean(reg.ruaAuto), numero, comp, seq, tipo, vazia, tinhaObj: Boolean(form.imoveis[rk]) });
       }
       return lista;
     };
@@ -10088,6 +10250,9 @@
           seq: origem.seq,
           tipo: origem.tipo
         };
+        if (origem.ruaAuto && origem.rua.trim() !== "") {
+          form.imoveis[rkDest].ruaAuto = true;
+        }
         if (mudou) form._imoveisTs[rkDest] = agoraIns;
       }
     }
@@ -10098,6 +10263,8 @@
     form._resumoTs = agoraIns;
     form._ts = agoraIns;
     if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[qKey];
+
+    propagarRuasBoletins(qKey, { syncTimestamps: true, atualizarDom: false });
 
     if (typeof limparSelecaoCelulas === "function") limparSelecaoCelulas();
 
@@ -10114,7 +10281,9 @@
           const dadosLinha = (form.imoveis && form.imoveis[k]) || {};
           const val = campo === "seq" ? formatarSeq2Digitos(dadosLinha.seq || "") : String(dadosLinha[campo] || "");
           if (inp.value !== val) inp.value = val;
-          if (campo === "tipo") {
+          if (campo === "rua") {
+            inp.classList.toggle("rua-auto", Boolean(dadosLinha.ruaAuto && val.trim() !== ""));
+          } else if (campo === "tipo") {
             if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
             else inp.classList.remove("invalido");
           }
@@ -10472,6 +10641,7 @@
         }
 
         form.imoveis[rowKey][campo] = valor;
+        if (campo === 'rua') delete form.imoveis[rowKey].ruaAuto;
         form._imoveisTs[rowKey] = agoraCol;
         celulasPreenchidas++;
         linhaTemDados = true;
@@ -12357,6 +12527,13 @@
           const formQ = dadosFormularios.boletins.porQuarteirao[q];
           if (formQ.imoveis && formQ.imoveis[k]) {
             formQ.imoveis[k][campo] = "";
+            if (campo === "rua") {
+              delete formQ.imoveis[k].ruaAuto;
+              inp.classList.remove("rua-auto");
+            } else if (!linhaImovelTemDadosNaoRua(formQ.imoveis[k]) && formQ.imoveis[k].ruaAuto) {
+              formQ.imoveis[k].rua = "";
+              delete formQ.imoveis[k].ruaAuto;
+            }
             const im = formQ.imoveis[k];
             const imVazio = !String(im.rua || "").trim() && !String(im.numero || "").trim() && !String(im.comp || "").trim() && !String(im.seq || "").trim() && !String(im.tipo || "").trim();
             if (imVazio) im._clearedAtMs = agoraLimp;
@@ -12514,6 +12691,10 @@
           const formQ = dadosFormularios.boletins.porQuarteirao[q];
           if (formQ.imoveis && formQ.imoveis[k]) {
             formQ.imoveis[k][campo] = inp.value;
+            if (campo === "rua") {
+              delete formQ.imoveis[k].ruaAuto;
+              inp.classList.remove("rua-auto");
+            }
             if (!formQ._imoveisTs) formQ._imoveisTs = {};
             formQ._imoveisTs[k] = agoraPre;
             formQ._resumoTs = agoraPre;
