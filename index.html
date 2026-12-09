@@ -6976,6 +6976,10 @@
                 }
               })();
             }
+          } else {
+            try {
+              iframe.contentWindow?.atualizarDestaquesParciaisEstrato?.();
+            } catch (e) {}
           }
         }
       }
@@ -19357,6 +19361,11 @@
           inImvTotal.value = totalImov > 0 ? formatarNumeroMilhar(totalImov) : "";
         }
         recalcularIndicadoresEstrato();
+        if (!ehLiraa) {
+          try {
+            document.getElementById("iframeAndamentoQuarteiroes")?.contentWindow?.atualizarDestaquesParciaisEstrato?.();
+          } catch (e) {}
+        }
       }
       function configurarListenersConfigEstrato() {
         estratoAtivo("ciclo");

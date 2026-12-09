@@ -3199,8 +3199,10 @@
 
 <div class="painel oculto" id="painel-livres">
   <div class="contador" id="contadorLivres"></div>
+  <div class="info-regra-bases">
+    📌 Preenchida automaticamente com os quarteirões da relação de <b>Quarteirões Livres</b> da aba <b>Configuração do estrato</b> que constam na aba <b>Concluídos</b>.
+  </div>
   <div class="barra-botoes-tabelas">
-    <button class="acao info btn-toggle-selecao" id="btnModoSelecaoLivres" onclick="alternarModoSelecao('livres')">🔲 Selecionar Células</button>
     <button class="acao" onclick="adicionarPagina('livres')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('livres')">📄 Gerar PDF</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
@@ -3211,8 +3213,10 @@
 
 <div class="painel oculto" id="painel-parciais">
   <div class="contador" id="contadorParciais"></div>
+  <div class="info-regra-bases">
+    📌 Preenchida automaticamente com os quarteirões da relação de <b>Quarteirões Parcialmente Conflagrados</b> da aba <b>Configuração do estrato</b> que constam na aba <b>Concluídos</b>.
+  </div>
   <div class="barra-botoes-tabelas">
-    <button class="acao info btn-toggle-selecao" id="btnModoSelecaoParciais" onclick="alternarModoSelecao('parciais')">🔲 Selecionar Células</button>
     <button class="acao" onclick="adicionarPagina('parciais')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('parciais')">📄 Gerar PDF</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
@@ -3591,22 +3595,29 @@
     return t.toUpperCase();
   }
 
-  function obterSetQuarteiroesParciaisEstrato() {
-    let txt = "";
+  function obterTextoCampoEstrato(campo) {
     try {
-      if (window.parent && window.parent !== window && window.parent.estado?.configEstrato?.quarteiroesParciaisLista) {
-        txt = window.parent.estado.configEstrato.quarteiroesParciaisLista;
+      if (
+        window.parent &&
+        window.parent !== window &&
+        window.parent.estado &&
+        window.parent.estado.configEstrato &&
+        Object.prototype.hasOwnProperty.call(window.parent.estado.configEstrato, campo)
+      ) {
+        return window.parent.estado.configEstrato[campo] || "";
       }
     } catch (e) {}
-    if (!txt) {
-      try {
-        const raw = localStorage.getItem("lancamentos_campo_v27");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          txt = parsed?.configEstrato?.quarteiroesParciaisLista || "";
-        }
-      } catch (e) {}
-    }
+    try {
+      const raw = localStorage.getItem("lancamentos_campo_v27");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return parsed?.configEstrato?.[campo] || "";
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function parseListaQuarteiroesEstrato(txt) {
     const str = String(txt || "").trim();
     if (!str) return new Set();
     const encontrados = new Set();
@@ -3632,14 +3643,32 @@
     return encontrados;
   }
 
+  function obterSetQuarteiroesLivresEstrato() {
+    return parseListaQuarteiroesEstrato(obterTextoCampoEstrato("quarteiroesLivresLista"));
+  }
+
+  function obterSetQuarteiroesParciaisEstrato() {
+    return parseListaQuarteiroesEstrato(obterTextoCampoEstrato("quarteiroesParciaisLista"));
+  }
+
   window.atualizarDestaquesParciaisEstrato = function() {
     try {
       if (typeof renderizarResumoIntegrado === "function") renderizarResumoIntegrado();
       if (typeof renderizarBasesIntegrado === "function") renderizarBasesIntegrado();
       if (typeof renderizarBasesLiraaIntegrado === "function") renderizarBasesLiraaIntegrado();
+      if (typeof renderizarLivres === "function") renderizarLivres();
+      if (typeof renderizarParciais === "function") renderizarParciais();
       if (typeof renderizarResumoGeral === "function") renderizarResumoGeral();
     } catch (e) {}
   };
+
+  window.addEventListener("storage", function(ev) {
+    if (ev && ev.key === "lancamentos_campo_v27") {
+      if (typeof window.atualizarDestaquesParciaisEstrato === "function") {
+        window.atualizarDestaquesParciaisEstrato();
+      }
+    }
+  });
 
   function aplicarFormatacaoInicialNosInputsNumericos(root) {
     const scope = root || document;
@@ -6449,27 +6478,118 @@
     return resultado;
   }
 
+  function coletarQuarteiroesEstratoConcluidos(tipo) {
+    const estratoSet = tipo === "livres"
+      ? obterSetQuarteiroesLivresEstrato()
+      : (tipo === "parciais" ? obterSetQuarteiroesParciaisEstrato() : new Set());
+    const resultado = {};
+    if (!estratoSet || estratoSet.size === 0) return resultado;
+
+    const mapa = coletarQuarteiroesAgrupados();
+    Object.keys(mapa)
+      .filter(q => statusQuarteiroes[q] === "concluido" && estratoSet.has(normalizarQuarteiraoEstrato(q)))
+      .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }))
+      .forEach(q => {
+        const d = mapa[q] || {};
+        const R = d.R || 0, C = d.C || 0, TB = d.TB || 0, PE = d.PE || 0, O = d.O || 0;
+        resultado[q] = { R, C, TB, PE, O, total: R + C + TB + PE + O };
+      });
+    return resultado;
+  }
+
+  function coletarLinhasSecaoEstratoConcluidos(tipo) {
+    const autoMap = coletarQuarteiroesEstratoConcluidos(tipo);
+    const quarteiroesAuto = Object.keys(autoMap).sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
+    const setAutoNorm = new Set(quarteiroesAuto.map(normalizarQuarteiraoEstrato).filter(Boolean));
+
+    const legacy = [];
+    const seenNorm = new Set();
+    const reg = (dadosFormularios && dadosFormularios[tipo]) || {};
+    Object.keys(reg).forEach(rowKey => {
+      const l = reg[rowKey] || {};
+      if (l._deleted) return;
+      const q = String(l.q || "").trim();
+      if (!q) return;
+      const norm = normalizarQuarteiraoEstrato(q);
+      if (norm && setAutoNorm.has(norm)) return;
+      const dedupeKey = norm || q;
+      if (seenNorm.has(dedupeKey)) return;
+      seenNorm.add(dedupeKey);
+      const R = parseInt(l.r, 10) || 0;
+      const C = parseInt(l.c, 10) || 0;
+      const TB = parseInt(l.tb, 10) || 0;
+      const PE = parseInt(l.pe, 10) || 0;
+      const O = parseInt(l.o, 10) || 0;
+      legacy.push({ q, tipo: "legacy", R, C, TB, PE, O, total: R + C + TB + PE + O });
+    });
+    legacy.sort((a, b) => a.q.localeCompare(b.q, "pt-BR", { numeric: true }));
+
+    const todasLinhas = [];
+    quarteiroesAuto.forEach(q => {
+      const d = autoMap[q];
+      todasLinhas.push({ q, tipo: "auto", R: d.R, C: d.C, TB: d.TB, PE: d.PE, O: d.O, total: d.total });
+    });
+    legacy.forEach(e => {
+      todasLinhas.push(e);
+    });
+    return { todasLinhas, autoCount: quarteiroesAuto.length, legacyCount: legacy.length };
+  }
+
   function coletarResumosGerais() {
     const resultado = {};
+    const chavePorNorm = {};
+    const obterChaveDestino = (qRaw) => {
+      const q = String(qRaw || "").trim();
+      if (!q) return "";
+      const norm = normalizarQuarteiraoEstrato(q);
+      if (norm && chavePorNorm[norm]) return chavePorNorm[norm];
+      if (norm) chavePorNorm[norm] = q;
+      return q;
+    };
+
     const resumosB = coletarResumosBoletins();
     Object.keys(resumosB).forEach(q => {
       const d = resumosB[q];
-      resultado[q] = { R: d.R, C: d.C, TB: d.TB, PE: d.PE, O: d.O, total: d.total };
+      const dest = obterChaveDestino(q);
+      if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+      resultado[dest].R += d.R || 0;
+      resultado[dest].C += d.C || 0;
+      resultado[dest].TB += d.TB || 0;
+      resultado[dest].PE += d.PE || 0;
+      resultado[dest].O += d.O || 0;
     });
 
-    ["livres", "parciais", "coflagrados"].forEach(sec => {
-      const reg = (dadosFormularios && dadosFormularios[sec]) || {};
-      Object.keys(reg).forEach(k => {
-        const l = reg[k] || {};
-        const q = String(l.q || "").trim();
+    const adicionadosEstratoNorm = new Set();
+    ["livres", "parciais"].forEach(sec => {
+      const { todasLinhas } = coletarLinhasSecaoEstratoConcluidos(sec);
+      todasLinhas.forEach(item => {
+        const q = String(item.q || "").trim();
         if (!q) return;
-        if (!resultado[q]) resultado[q] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
-        resultado[q].R += parseInt(l.r, 10) || 0;
-        resultado[q].C += parseInt(l.c, 10) || 0;
-        resultado[q].TB += parseInt(l.tb, 10) || 0;
-        resultado[q].PE += parseInt(l.pe, 10) || 0;
-        resultado[q].O += parseInt(l.o, 10) || 0;
+        const norm = normalizarQuarteiraoEstrato(q);
+        if (norm && adicionadosEstratoNorm.has(norm)) return;
+        if (norm) adicionadosEstratoNorm.add(norm);
+        const dest = obterChaveDestino(q);
+        if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+        resultado[dest].R += item.R || 0;
+        resultado[dest].C += item.C || 0;
+        resultado[dest].TB += item.TB || 0;
+        resultado[dest].PE += item.PE || 0;
+        resultado[dest].O += item.O || 0;
       });
+    });
+
+    const regCoflagrados = (dadosFormularios && dadosFormularios.coflagrados) || {};
+    Object.keys(regCoflagrados).forEach(k => {
+      const l = regCoflagrados[k] || {};
+      const q = String(l.q || "").trim();
+      if (!q) return;
+      const dest = obterChaveDestino(q);
+      if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+      resultado[dest].R += parseInt(l.r, 10) || 0;
+      resultado[dest].C += parseInt(l.c, 10) || 0;
+      resultado[dest].TB += parseInt(l.tb, 10) || 0;
+      resultado[dest].PE += parseInt(l.pe, 10) || 0;
+      resultado[dest].O += parseInt(l.o, 10) || 0;
     });
 
     const setBoletins = new Set(Object.keys(resumosB));
@@ -6483,12 +6603,13 @@
       if (setBoletins.has(q)) return;
       if (seenLegacy.has(q)) return;
       seenLegacy.add(q);
-      if (!resultado[q]) resultado[q] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
-      resultado[q].R += parseInt(l.r, 10) || 0;
-      resultado[q].C += parseInt(l.c, 10) || 0;
-      resultado[q].TB += parseInt(l.tb, 10) || 0;
-      resultado[q].PE += parseInt(l.pe, 10) || 0;
-      resultado[q].O += parseInt(l.o, 10) || 0;
+      const dest = obterChaveDestino(q);
+      if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+      resultado[dest].R += parseInt(l.r, 10) || 0;
+      resultado[dest].C += parseInt(l.c, 10) || 0;
+      resultado[dest].TB += parseInt(l.tb, 10) || 0;
+      resultado[dest].PE += parseInt(l.pe, 10) || 0;
+      resultado[dest].O += parseInt(l.o, 10) || 0;
     });
 
     Object.keys(resultado).forEach(q => {
@@ -7299,16 +7420,6 @@
   }
 
   const CONFIG_SECOES_QUARTEROES_MANUAIS = {
-    livres: {
-      containerId: "tabelaLivres",
-      contadorId: "contadorLivres",
-      labelAviso: "Quarteirões Livres"
-    },
-    parciais: {
-      containerId: "tabelaParciais",
-      contadorId: "contadorParciais",
-      labelAviso: "Quarteirões Parcialmente Conflagrados"
-    },
     coflagrados: {
       containerId: "tabelaCoflagrados",
       contadorId: "contadorCoflagrados",
@@ -7316,10 +7427,94 @@
     }
   };
 
+  function renderizarSecaoEstratoConcluidos(tipo) {
+    const isLivres = tipo === "livres";
+    const containerId = isLivres ? "tabelaLivres" : "tabelaParciais";
+    const contadorId = isLivres ? "contadorLivres" : "contadorParciais";
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    if (adiarReconstrucaoSeFocoAtivo(container, () => renderizarSecaoEstratoConcluidos(tipo), tipo)) return;
+    container.innerHTML = "";
+
+    const { todasLinhas, autoCount, legacyCount } = coletarLinhasSecaoEstratoConcluidos(tipo);
+
+    if (todasLinhas.length === 0) {
+      const nomeRelacao = isLivres ? "Quarteirões Livres" : "Quarteirões Parcialmente Conflagrados";
+      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão encontrado ainda.<br>Os quarteirões da relação de <b>${nomeRelacao}</b> da aba <b>Configuração do estrato</b> que já estiverem ou entrarem na aba <b>Concluídos</b> aparecerão aqui automaticamente.</div>`;
+      const cont = document.getElementById(contadorId);
+      if (cont) cont.textContent = "";
+      return;
+    }
+
+    const ROWS_PER_TABLE = LINHAS_DUPLA;
+    const ROWS_PER_PAGE = ROWS_PER_TABLE * 2;
+    const computedPaginas = Math.max(1, Math.ceil(todasLinhas.length / ROWS_PER_PAGE));
+    const numPaginas = Math.max(computedPaginas, paginas[tipo] || 1);
+
+    const cont = document.getElementById(contadorId);
+    if (cont) {
+      cont.textContent = legacyCount > 0
+        ? `${todasLinhas.length} quarteirão(ões) | ${numPaginas} página(s) | ${autoCount} concluído(s) + ${legacyCount} legado(s)`
+        : `${todasLinhas.length} quarteirão(ões) concluído(s) | ${numPaginas} página(s)`;
+    }
+
+    for (let p = 0; p < numPaginas; p++) {
+      const divPagina = document.createElement("div");
+      divPagina.className = "pagina-a4";
+
+      const divCabTitulo = document.createElement("div");
+      divCabTitulo.className = "folha-cabecalho-titulo";
+      const h2Titulo = document.createElement("h2");
+      h2Titulo.textContent = TITULO_PRINCIPAL;
+      const spanSub = document.createElement("span");
+      spanSub.textContent = `${SUBTITULOS[tipo] || "Resumo de Reconhecimento"} • Página ${p + 1} de ${numPaginas}`;
+      divCabTitulo.appendChild(h2Titulo);
+      divCabTitulo.appendChild(spanSub);
+      divPagina.appendChild(divCabTitulo);
+
+      const cabecalho = criarCabecalho(tipo, p);
+      divPagina.appendChild(cabecalho);
+
+      const divDupla = document.createElement("div");
+      divDupla.className = "dupla-tabelas";
+
+      const offset = p * ROWS_PER_PAGE;
+      const linhasT1 = todasLinhas.slice(offset, offset + ROWS_PER_TABLE);
+      const linhasT2 = todasLinhas.slice(offset + ROWS_PER_TABLE, offset + ROWS_PER_PAGE);
+
+      const divT1 = document.createElement("div");
+      divT1.className = "tabela-dupla";
+      const t1 = criarTabelaResumoIntegrada(linhasT1, offset + 1, "concl.");
+      divT1.appendChild(t1);
+
+      const divT2 = document.createElement("div");
+      divT2.className = "tabela-dupla";
+      const t2 = criarTabelaResumoIntegrada(linhasT2, offset + ROWS_PER_TABLE + 1, "concl.");
+      divT2.appendChild(t2);
+
+      divDupla.appendChild(divT1);
+      divDupla.appendChild(divT2);
+      divPagina.appendChild(divDupla);
+
+      const totalQ = (parseInt(t1.dataset.contagem) || 0) + (parseInt(t2.dataset.contagem) || 0);
+      const spanTotal = cabecalho.querySelector(`[data-total-quarteiroes="${tipo}-${p}"]`);
+      if (spanTotal) spanTotal.textContent = totalQ;
+
+      const rodape = criarRodape(tipo, p);
+      divPagina.appendChild(rodape);
+
+      container.appendChild(divPagina);
+    }
+
+    vincularEventosCabecalhoRodape();
+  }
+
   function renderizarFormularioGenerico(tipo) {
     if (tipo === "resumo") return renderizarResumoIntegrado();
     if (tipo === "bases") return renderizarBasesIntegrado();
     if (tipo === "basesliraa") return renderizarBasesLiraaIntegrado();
+    if (tipo === "livres") return renderizarLivres();
+    if (tipo === "parciais") return renderizarParciais();
     if (CONFIG_SECOES_QUARTEROES_MANUAIS[tipo]) return renderizarSecaoManualQuarteiroes(tipo);
     if (tipo === "resumogeral") return renderizarResumoGeral();
   }
@@ -7505,11 +7700,11 @@
   }
 
   function renderizarLivres() {
-    renderizarSecaoManualQuarteiroes("livres");
+    renderizarSecaoEstratoConcluidos("livres");
   }
 
   function renderizarParciais() {
-    renderizarSecaoManualQuarteiroes("parciais");
+    renderizarSecaoEstratoConcluidos("parciais");
   }
 
   function renderizarCoflagrados() {
@@ -11471,6 +11666,8 @@
     else if (tipo === "resumo") renderizarResumoIntegrado();
     else if (tipo === "bases") renderizarBasesIntegrado();
     else if (tipo === "basesliraa") renderizarBasesLiraaIntegrado();
+    else if (tipo === "livres") renderizarLivres();
+    else if (tipo === "parciais") renderizarParciais();
     else if (CONFIG_SECOES_QUARTEROES_MANUAIS[tipo]) renderizarSecaoManualQuarteiroes(tipo);
     else if (tipo === "resumogeral") renderizarResumoGeral();
     else renderizarFormularioGenerico(tipo);
@@ -11518,6 +11715,7 @@
         _v2Meta.statusTs[quart] = agoraSyncMs();
         salvarV2Meta();
         salvarStatus(); salvar(false, { scope: "meta" }); atualizarAndamento(); atualizarConcluidos();
+        renderizarLivres(); renderizarParciais(); renderizarResumoGeral();
         if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
         if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
       }
@@ -11529,6 +11727,7 @@
           _v2Meta.statusTs[quart] = agoraSyncMs();
           salvarV2Meta();
           salvarStatus(); salvar(true, { scope: "meta" }); atualizarAndamento(); atualizarConcluidos();
+          renderizarLivres(); renderizarParciais(); renderizarResumoGeral();
           if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
           if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
         }
@@ -12306,12 +12505,10 @@
     const table = tbody.closest("table");
     if (!table) return null;
 
-    // Restrito EXCLUSIVAMENTE às abas: Diário, Boletins, Livres, Parcialmente Conflagrados e Conflagrados
+    // Restrito EXCLUSIVAMENTE às abas editáveis: Diário, Boletins e Conflagrados
     let aba = null;
     if (td.closest("#painel-diario")) aba = "diario";
     else if (td.closest("#painel-boletins")) aba = "boletins";
-    else if (td.closest("#painel-livres")) aba = "livres";
-    else if (td.closest("#painel-parciais")) aba = "parciais";
     else if (td.closest("#painel-coflagrados")) aba = "coflagrados";
     else return null;
 
@@ -14011,12 +14208,24 @@
     }
 
     [
-      { sec: "livres", titulo: "QUARTEIRÕES LIVRES" },
-      { sec: "parciais", titulo: "QUARTEIRÕES PARCIALMENTE CONFLAGRADOS" },
-      { sec: "coflagrados", titulo: "QUARTEIRÕES CONFLAGRADOS" }
+      { sec: "livres", titulo: "QUARTEIRÕES LIVRES (Estrato + Concluídos)" },
+      { sec: "parciais", titulo: "QUARTEIRÕES PARCIALMENTE CONFLAGRADOS (Estrato + Concluídos)" }
     ].forEach(({ sec, titulo }) => {
       csv += `\n\n=== ${titulo} ===\n\n`;
-      const reg = dadosFormularios[sec] || {};
+      const { todasLinhas } = coletarLinhasSecaoEstratoConcluidos(sec);
+      csv += "Quarteirão,R,C,TB,PE,O,Total\n";
+      const g = { R: 0, C: 0, TB: 0, PE: 0, O: 0, Total: 0 };
+      todasLinhas.forEach(d => {
+        const tot = d.total !== undefined ? d.total : (d.R + d.C + d.TB + d.PE + d.O);
+        g.R += d.R; g.C += d.C; g.TB += d.TB; g.PE += d.PE; g.O += d.O; g.Total += tot;
+        csv += `"${formatarIdentificador2Digitos(d.q)}",${d.R},${d.C},${d.TB},${d.PE},${d.O},${tot}\n`;
+      });
+      csv += `"TOTAL",${g.R},${g.C},${g.TB},${g.PE},${g.O},${g.Total}\n`;
+    });
+
+    csv += "\n\n=== QUARTEIRÕES CONFLAGRADOS ===\n\n";
+    {
+      const reg = dadosFormularios.coflagrados || {};
       const chaves = Object.keys(reg).sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
       csv += "Chave,Quarteirão,R,C,TB,PE,O\n";
       chaves.forEach(k => {
@@ -14025,7 +14234,7 @@
           csv += `"${k}","${l.q || ""}","${l.r || ""}","${l.c || ""}","${l.tb || ""}","${l.pe || ""}","${l.o || ""}"\n`;
         }
       });
-    });
+    }
 
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
