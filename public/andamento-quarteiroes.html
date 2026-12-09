@@ -1627,6 +1627,7 @@
 
   .tabela-resumo-integrada td.auto { background: #f8fbff; }
   .tabela-resumo-integrada td.legacy { background: #fffbea; }
+  .tabela-resumo-integrada tbody tr td.col-q.parcial { background: #fffbeb !important; color: #92400e !important; box-shadow: inset 3px 0 0 #f59e0b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .tabela-resumo-integrada td.auto .badge-auto {
     display: inline-block;
     font-size: 8px;
@@ -2422,6 +2423,7 @@
   .pdf-export-wrapper .tabela-dupla td .pdf-text-mirror { font-size: 9.5px !important; line-height: 1.15 !important; white-space: normal !important; word-break: break-word !important; }
   .pdf-export-wrapper .tabela-dupla .col-num-linha { width: 8% !important; }
   .pdf-export-wrapper .tabela-dupla .col-q { width: 32% !important; }
+  .pdf-export-wrapper .tabela-dupla tbody tr td.col-q.parcial { background: #fffbeb !important; color: #92400e !important; box-shadow: inset 3px 0 0 #f59e0b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pdf-export-wrapper .tabela-dupla .col-n { width: 9% !important; }
   .pdf-export-wrapper .tabela-dupla .col-t { width: 15% !important; }
   .pdf-export-wrapper .tabela-dupla.com-liraa .col-num-linha { width: 10% !important; }
@@ -3446,6 +3448,64 @@
     }
     return s;
   }
+
+  function normalizarQuarteiraoEstrato(q) {
+    if (q === undefined || q === null) return "";
+    const t = String(q).trim().replace(/[()]/g, "").trim();
+    if (!t) return "";
+    if (/^\d+$/.test(t)) return String(parseInt(t, 10));
+    return t.toUpperCase();
+  }
+
+  function obterSetQuarteiroesParciaisEstrato() {
+    let txt = "";
+    try {
+      if (window.parent && window.parent !== window && window.parent.estado?.configEstrato?.quarteiroesParciaisLista) {
+        txt = window.parent.estado.configEstrato.quarteiroesParciaisLista;
+      }
+    } catch (e) {}
+    if (!txt) {
+      try {
+        const raw = localStorage.getItem("lancamentos_campo_v27");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          txt = parsed?.configEstrato?.quarteiroesParciaisLista || "";
+        }
+      } catch (e) {}
+    }
+    const str = String(txt || "").trim();
+    if (!str) return new Set();
+    const encontrados = new Set();
+    const semFaixas = str.replace(/\b(\d+)\s*(?:a|até|-)\s*(\d+)\b/gi, (_, a, b) => {
+      const ini = parseInt(a, 10), fim = parseInt(b, 10);
+      if (!isNaN(ini) && !isNaN(fim) && Math.abs(fim - ini) <= 2000) {
+        const passo = ini <= fim ? 1 : -1;
+        for (let n = ini; passo > 0 ? n <= fim : n >= fim; n += passo) {
+          const norm = normalizarQuarteiraoEstrato(String(n));
+          if (norm) encontrados.add(norm);
+        }
+      }
+      return " ";
+    });
+    semFaixas.split(/[,;\/\n\r]+|\s+e\s+/i).forEach(part => {
+      const l = part.trim();
+      if (!l || l === "-" || l === "—") return;
+      l.split(/\s+/).forEach(tok => {
+        const norm = normalizarQuarteiraoEstrato(tok);
+        if (norm) encontrados.add(norm);
+      });
+    });
+    return encontrados;
+  }
+
+  window.atualizarDestaquesParciaisEstrato = function() {
+    try {
+      if (typeof renderizarResumoIntegrado === "function") renderizarResumoIntegrado();
+      if (typeof renderizarBasesIntegrado === "function") renderizarBasesIntegrado();
+      if (typeof renderizarBasesLiraaIntegrado === "function") renderizarBasesLiraaIntegrado();
+      if (typeof renderizarResumoGeral === "function") renderizarResumoGeral();
+    } catch (e) {}
+  };
 
   function aplicarFormatacaoInicialNosInputsNumericos(root) {
     const scope = root || document;
@@ -6315,6 +6375,7 @@
     table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
+    const parciaisEstratoSet = obterSetQuarteiroesParciaisEstrato();
     const geral = { R: 0, C: 0, TB: 0, PE: 0, O: 0, liraa: 0 };
     let contagem = 0;
 
@@ -6335,6 +6396,9 @@
 
         const clsOrigem = linha.tipo === "auto" ? "auto" : "legacy";
         const quartExibido = formatarIdentificador2Digitos(linha.q);
+        const ehParcial = parciaisEstratoSet.has(normalizarQuarteiraoEstrato(linha.q));
+        const clsParcial = ehParcial ? " parcial" : "";
+        const titleParcial = ehParcial ? ' title="Quarteirão parcialmente conflagrado"' : "";
 
         const tdPosicao = incluirLiraa ? `
           <td class="col-num-linha col-posicao-clicavel" onclick="alternarSelecaoLiraa('${escapeAttr(linha.q)}')" title="${isSelecionado ? 'Clique para desmarcar a Posição ' + numeroLinha + ' (Quarteirão ' + escapeHtmlAttr(quartExibido) + ')' : 'Clique para selecionar a Posição ' + numeroLinha + ' (Quarteirão ' + escapeHtmlAttr(quartExibido) + ') para o LIRAa'}">
@@ -6348,7 +6412,7 @@
 
         tr.innerHTML = `
           ${tdPosicao}
-          <td class="col-q ${clsOrigem}">${escapeHtmlAttr(quartExibido)}${linha.tipo === "auto" ? `<span class="badge-auto">${escapeHtmlAttr(badge)}</span>` : ''}</td>
+          <td class="col-q ${clsOrigem}${clsParcial}"${titleParcial}>${escapeHtmlAttr(quartExibido)}${linha.tipo === "auto" ? `<span class="badge-auto">${escapeHtmlAttr(badge)}</span>` : ''}</td>
           <td class="col-n calculado">${formatarInteiro2Digitos(R)}</td>
           <td class="col-n calculado">${formatarInteiro2Digitos(C)}</td>
           <td class="col-n calculado">${formatarInteiro2Digitos(TB)}</td>

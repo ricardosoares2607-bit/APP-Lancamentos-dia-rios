@@ -933,6 +933,13 @@
       .qd-restantes-total { font-size: 0.82rem; font-weight: 800; color: #6d28d9; font-variant-numeric: tabular-nums; }
       .qd-restantes-lista { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
       .qd-restante-item { display: inline-block; background: #ede9fe; border: 1px solid #ddd6fe; color: #5b21b6; font-weight: 800; font-size: 0.82rem; padding: 3px 9px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+      .qd-restante-item.parcial { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+      .qd-legenda-parcial { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 2px 7px; }
+      .qd-legenda-parcial-dot { width: 8px; height: 8px; border-radius: 2px; background: #f59e0b; border: 1px solid #d97706; display: inline-block; flex-shrink: 0; }
+      #qdWrapper .resumo-tabela td.qd-celula-parcial,
+      #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela td.qd-celula-parcial,
+      .qd-pdf-page.capturando-pdf .resumo-tabela td.qd-celula-parcial { background: #fffbeb !important; color: #92400e !important; box-shadow: inset 3px 0 0 #f59e0b; }
+      .quart-parcial-inline { color: #b45309; font-weight: 700; background: #fffbeb; padding: 0 4px; border-radius: 4px; border: 1px solid #fde68a; display: inline-block; line-height: 1.35; }
       .qd-restantes-vazio { font-size: 0.82rem; font-weight: 600; color: #64748b; }
       /* Resumo de Reconhecimento (Espelho exato de Andamento dos Quarteirões) */
       .reconhecimento-consolidado-card { background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #86efac; border-radius: 8px; padding: 10px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
@@ -975,6 +982,7 @@
       #aba-resumo-reconhecimento .tabela-dupla tbody tr:nth-child(even):not(.linha-total) td { background: #f8fafc; }
       #aba-resumo-reconhecimento .tabela-dupla td.auto { background: #f8fbff; }
       #aba-resumo-reconhecimento .tabela-dupla td.legacy { background: #fffbea; }
+      #aba-resumo-reconhecimento .tabela-dupla tbody tr td.col-q.parcial { background: #fffbeb !important; color: #92400e !important; box-shadow: inset 3px 0 0 #f59e0b; }
       #aba-resumo-reconhecimento .tabela-dupla td.auto .badge-auto { display: inline-block; font-size: 8px; background: #0277bd; color: #fff; padding: 0 4px; border-radius: 3px; margin-left: 3px; vertical-align: middle; font-weight: 700; }
       #aba-resumo-reconhecimento .tabela-dupla tr.linha-total td { background: #0f172a !important; color: #fff !important; font-weight: 700; border: 1px solid #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       #aba-resumo-reconhecimento .tabela-dupla tr.linha-total td.col-t { background: #334155 !important; color: #fff !important; }
@@ -1057,6 +1065,7 @@
       .rec-pdf-host-page .tabela-dupla .col-t { width: 15% !important; font-weight: 800 !important; }
       .rec-pdf-host-page .tabela-dupla td.col-t { background: #e2e8f0 !important; }
       .rec-pdf-host-page .tabela-dupla tbody tr:nth-child(even):not(.linha-total) td { background: #f8fafc !important; }
+      .rec-pdf-host-page .tabela-dupla tbody tr td.col-q.parcial { background: #fffbeb !important; color: #92400e !important; box-shadow: inset 3px 0 0 #f59e0b; }
       .rec-pdf-host-page .tabela-dupla tr.linha-total td { background: #0f172a !important; color: #fff !important; font-weight: 700 !important; }
       .rec-pdf-host-page .tabela-dupla tr.linha-total td.col-t { background: #334155 !important; color: #fff !important; }
       .rec-pdf-host-page .rodape-pagina { margin-top: 8px !important; padding-top: 5px !important; border-top: 1.5px solid #000 !important; display: flex !important; justify-content: space-around !important; gap: 20px !important; width: 100% !important; }
@@ -2144,6 +2153,17 @@
         font-size: 12.5px;
         font-weight: 600;
         margin: 1px;
+      }
+      .relatorio-container .quarteiroes-concluidos-painel .itens .badge.parcial,
+      .relatorio-container .quarteiroes-restantes-painel .itens .badge.parcial {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+      }
+      .relatorio-container .quarteiroes-andamento-painel .itens .badge.parcial {
+        background: #ffedd5;
+        color: #9a3412;
+        border: 1px solid #fdba74;
       }
       .relatorio-container .quarteiroes-restantes-painel .total {
         margin-top: auto;
@@ -12252,6 +12272,7 @@
                 tS.innerHTML = `<thead><tr><th>Semana</th><th>Total</th><th>Quarteirões concluídos</th><th>Quarteirões</th><th>Rend.</th><th>IP</th><th>Pend.</th></tr></thead><tbody><tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">Nenhuma semana registrada ${sufixoPer}.</td></tr></tbody>`;
               } else {
                 const mapaQuartConcluidos = obterMapaQuarteiroesConcluidosPorSemana(ano, ciclo);
+                const parciaisDashSet = obterSetQuarteiroesParciais("ciclo");
                 tS.innerHTML = `<thead>
                   <tr>
                     <th style="min-width:70px;">Semana</th>
@@ -12266,11 +12287,12 @@
                 <tbody>
                   ${agg.porSemana.map(x => {
                     const infoQ = obterQuarteiroesConcluidosDaSemana(x.semana, ano, ciclo, mapaQuartConcluidos);
+                    const htmlQ = formatarListaQuarteiroesHtml(infoQ.lista, parciaisDashSet);
                     return `<tr>
                       <td><strong>SE ${pad2(x.semana)}</strong></td>
                       <td style="font-weight:700;">${formatarNumeroMilhar(x.total)}</td>
                       <td style="text-align:center;font-weight:800;color:#14532d;"><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:#dcfce7;border:1px solid #86efac;">${formatarNumeroMilhar(infoQ.qtd)}</span></td>
-                      <td style="text-align:left;font-size:0.8rem;color:#334155;max-width:320px;word-break:break-word;" title="${infoQ.texto}">${infoQ.texto}</td>
+                      <td style="text-align:left;font-size:0.8rem;color:#334155;max-width:320px;word-break:break-word;" title="${escaparHtmlSegura(infoQ.texto)}">${htmlQ}</td>
                       <td>${fmtRendimento(x.rendimento)}</td>
                       <td>${fmtPct(x.ip)}</td>
                       <td style="color:${x.pend > 0 ? '#dc2626' : '#14532d'};font-weight:800;">${formatarNumeroMilhar(x.pend)}</td>
@@ -13909,6 +13931,30 @@
           if (norm) encontrados.add(norm);
         });
         return Array.from(encontrados);
+      }
+      function obterSetQuarteiroesParciais(atParam = null) {
+        const at = atParam || (estado && estado.atividadeAtiva) || "ciclo";
+        if (at === "liraa") return new Set();
+        const est = typeof estratoAtivo === "function" ? estratoAtivo("ciclo") : (estado?.configEstrato || null);
+        if (!est) return new Set();
+        return new Set(extrairListaQuarteiroesEstrato(est.quarteiroesParciaisLista));
+      }
+      function ehQuarteiraoParcial(q, parciaisSet = null) {
+        const norm = normalizarQuarteirao(q);
+        if (!norm) return false;
+        const set = parciaisSet || obterSetQuarteiroesParciais();
+        return set.has(norm);
+      }
+      function formatarListaQuarteiroesHtml(lista, parciaisSet = null) {
+        if (!Array.isArray(lista) || lista.length === 0) return "—";
+        const setP = parciaisSet || obterSetQuarteiroesParciais();
+        return lista.map(q => {
+          const qStr = escaparHtmlSegura(String(q));
+          if (setP.has(normalizarQuarteirao(q))) {
+            return `<span class="quart-parcial-inline" title="Quarteirão parcialmente conflagrado">${qStr}</span>`;
+          }
+          return qStr;
+        }).join(", ");
       }
       function extrairQuarteiroesConcluidosColuna(rawQ, concluidoSimNao) {
         if (concluidoSimNao !== "Sim") return [];
@@ -17731,20 +17777,27 @@
         const concluidos = Array.from(concluidosSet).sort(ordenarQ);
         const emAndamento = Array.from(andamentoSet).filter(q => !concluidosSet.has(q)).sort(ordenarQ);
 
+        const estCicloPainel = typeof estratoAtivo === "function" ? estratoAtivo("ciclo") : null;
+        const parciaisCicloSet = new Set(extrairListaQuarteiroesEstrato(estCicloPainel?.quarteiroesParciaisLista));
+        const renderBadgeCiclo = (q) => {
+          const ehP = parciaisCicloSet.has(normalizarQuarteirao(q));
+          return `<span class="badge${ehP ? " parcial" : ""}"${ehP ? ' title="Quarteirão parcialmente conflagrado"' : ""}>${escaparHtmlSegura(q)}</span>`;
+        };
+
         painel.innerHTML = concluidos.length === 0
           ? '<span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão concluído</span>'
-          : concluidos.map(q => `<span class="badge">${q}</span>`).join("");
+          : concluidos.map(renderBadgeCiclo).join("");
         total.textContent = formatarInteiroFormularioLiraa(concluidos.length);
 
         if (painelAnd && totalAnd) {
           painelAnd.innerHTML = emAndamento.length === 0
             ? '<span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão em andamento</span>'
-            : emAndamento.map(q => `<span class="badge">${q}</span>`).join("");
+            : emAndamento.map(renderBadgeCiclo).join("");
           totalAnd.textContent = formatarInteiroFormularioLiraa(emAndamento.length);
         }
 
         if (painelRest && totalRest) {
-          const estCiclo = typeof estratoAtivo === "function" ? estratoAtivo("ciclo") : null;
+          const estCiclo = estCicloPainel;
           const planejadosSet = new Set([
             ...extrairListaQuarteiroesEstrato(estCiclo?.quarteiroesLivresLista),
             ...extrairListaQuarteiroesEstrato(estCiclo?.quarteiroesParciaisLista)
@@ -17756,7 +17809,7 @@
               .sort(ordenarQ);
             painelRest.innerHTML = restantes.length === 0
               ? '<span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão restante</span>'
-              : restantes.map(q => `<span class="badge">${q}</span>`).join("");
+              : restantes.map(renderBadgeCiclo).join("");
             totalRest.textContent = formatarInteiroFormularioLiraa(restantes.length);
           } else {
             const restQtd = Math.max(0, progQtd - concluidos.length - emAndamento.length);
@@ -18242,7 +18295,13 @@
 
             const tdQ = document.createElement("td");
             tdQ.style.fontWeight = "800";
-            tdQ.style.color = "#14532d";
+            const parciaisQdSet = ctx.atividade === "liraa" ? new Set() : obterSetQuarteiroesParciais("ciclo");
+            if (parciaisQdSet.has(normalizarQuarteirao(l.quarteirao))) {
+              tdQ.className = "qd-celula-parcial";
+              tdQ.title = "Quarteirão parcialmente conflagrado";
+            } else {
+              tdQ.style.color = "#14532d";
+            }
             tdQ.textContent = l.quarteirao;
             tr.appendChild(tdQ);
 
@@ -18339,10 +18398,20 @@
           const restantesLista = Array.from(planejadosSet).filter(q => !trabalhadosSet.has(q)).sort(ordenarQ);
           const totalRestExibir = planejadosSet.size > 0 ? restantesLista.length : st.restantes;
 
+          const parciaisRestSet = ctx.atividade === "liraa" ? new Set() : obterSetQuarteiroesParciais("ciclo");
+          const temParcialNosRestantes = restantesLista.some(q => parciaisRestSet.has(q));
+          const temParcialNaTabela = (st.detalhes || []).some(d => parciaisRestSet.has(normalizarQuarteirao(d.quarteirao)));
+          const legendaParcialHtml = (temParcialNosRestantes || temParcialNaTabela)
+            ? `<span class="qd-legenda-parcial"><span class="qd-legenda-parcial-dot"></span>Parcialmente conflagrado</span>`
+            : "";
+
           let corpoHtml = "";
           if (planejadosSet.size > 0) {
             corpoHtml = restantesLista.length > 0
-              ? `<div class="qd-restantes-lista">${restantesLista.map(q => `<span class="qd-restante-item">${escaparHtmlSegura(q)}</span>`).join("")}</div>`
+              ? `<div class="qd-restantes-lista">${restantesLista.map(q => {
+                  const ehP = parciaisRestSet.has(q);
+                  return `<span class="qd-restante-item${ehP ? " parcial" : ""}"${ehP ? ' title="Quarteirão parcialmente conflagrado"' : ""}>${escaparHtmlSegura(q)}</span>`;
+                }).join("")}</div>`
               : `<div class="qd-restantes-vazio">Nenhum quarteirão restante no ciclo vigente.</div>`;
           } else {
             const msg = st.restantes > 0
@@ -18354,7 +18423,10 @@
           restEl.innerHTML = `
             <div class="qd-restantes-topo">
               <div class="qd-restantes-titulo">📌 Quarteirões Restantes</div>
-              <div class="qd-restantes-total">Total: ${fmtIntCell(totalRestExibir)}</div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${legendaParcialHtml}
+                <div class="qd-restantes-total">Total: ${fmtIntCell(totalRestExibir)}</div>
+              </div>
             </div>
             ${corpoHtml}
           `;
@@ -19317,6 +19389,11 @@
             renderizarDashboard();
             if (!ehLiraa && (k === "quarteiroesLivresLista" || k === "quarteiroesParciaisLista" || k === "quarteiroesLivresQtd" || k === "quarteiroesParciaisQtd")) {
               if (typeof atualizarPainelConcluidosCiclo === "function") atualizarPainelConcluidosCiclo(false, true);
+              if (typeof renderizarQuarteiroesDesignados === "function") renderizarQuarteiroesDesignados();
+              if (typeof renderizarResumoReconhecimento === "function" && abaEstaAtiva("resumo-reconhecimento")) renderizarResumoReconhecimento();
+              try {
+                document.getElementById("iframeAndamentoQuarteiroes")?.contentWindow?.atualizarDestaquesParciaisEstrato?.();
+              } catch (e) {}
             }
           };
           inp.addEventListener("input", handler);
@@ -20230,7 +20307,7 @@
         } catch (e) {}
       }
 
-      function criarTabelaResumoEspelho(linhas, numInicial) {
+      function criarTabelaResumoEspelho(linhas, numInicial, parciaisSet = null) {
         const table = document.createElement("table");
         const thead = document.createElement("thead");
         const trHead = document.createElement("tr");
@@ -20268,12 +20345,16 @@
 
             const isAuto = linha.tipo === "auto" || linha.origem === "boletins";
             const clsOrigem = isAuto ? "auto" : "legacy";
-            const quartExibido = recFormatarIdentificador2Digitos(linha.q || linha.quarteirao || "");
+            const qRawRec = linha.q || linha.quarteirao || "";
+            const quartExibido = recFormatarIdentificador2Digitos(qRawRec);
             const badgeHtml = isAuto ? `<span class="badge-auto">auto</span>` : "";
+            const ehParcialRec = Boolean(parciaisSet && parciaisSet.has(normalizarQuarteirao(qRawRec)));
+            const clsParcialRec = ehParcialRec ? " parcial" : "";
+            const titleParcialRec = ehParcialRec ? ' title="Quarteirão parcialmente conflagrado"' : "";
 
             tr.innerHTML = `
               <td class="col-num-linha">${numeroLinha}</td>
-              <td class="col-q ${clsOrigem}">${recEscapeHtml(quartExibido)}${badgeHtml}</td>
+              <td class="col-q ${clsOrigem}${clsParcialRec}"${titleParcialRec}>${recEscapeHtml(quartExibido)}${badgeHtml}</td>
               <td class="col-n calculado">${recFormatarInteiro2Digitos(R)}</td>
               <td class="col-n calculado">${recFormatarInteiro2Digitos(C)}</td>
               <td class="col-n calculado">${recFormatarInteiro2Digitos(TB)}</td>
@@ -20466,13 +20547,14 @@
           const divDupla = document.createElement("div");
           divDupla.className = "dupla-tabelas";
 
+          const parciaisRecSet = obterSetQuarteiroesParciais("ciclo");
           const divT1 = document.createElement("div");
           divT1.className = "tabela-dupla";
-          divT1.appendChild(criarTabelaResumoEspelho(linhasT1, offset + 1));
+          divT1.appendChild(criarTabelaResumoEspelho(linhasT1, offset + 1, parciaisRecSet));
 
           const divT2 = document.createElement("div");
           divT2.className = "tabela-dupla";
-          divT2.appendChild(criarTabelaResumoEspelho(linhasT2, offset + ROWS_PER_TABLE + 1));
+          divT2.appendChild(criarTabelaResumoEspelho(linhasT2, offset + ROWS_PER_TABLE + 1, parciaisRecSet));
 
           divDupla.appendChild(divT1);
           divDupla.appendChild(divT2);
