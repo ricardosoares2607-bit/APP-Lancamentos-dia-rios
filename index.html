@@ -10654,11 +10654,13 @@
           const concluidos = status && typeof status === "object" ? Object.values(status).filter(v => v === "concluido" || v?.concluido === true).length : 0;
           const boletins = Object.keys((forms && forms.boletins && forms.boletins.porQuarteirao) || {}).length;
           const resumo = Object.keys((forms && forms.resumo) || {}).length;
+          const livres = Object.keys((forms && forms.livres) || {}).length;
+          const parciais = Object.keys((forms && forms.parciais) || {}).length;
           const coflagrados = Object.keys((forms && forms.coflagrados) || {}).length;
-          const temDados = semanas > 0 || concluidos > 0 || boletins > 0 || resumo > 0 || coflagrados > 0;
-          return { temDados, semanas, concluidos, boletins, resumo, coflagrados };
+          const temDados = semanas > 0 || concluidos > 0 || boletins > 0 || resumo > 0 || livres > 0 || parciais > 0 || coflagrados > 0;
+          return { temDados, semanas, concluidos, boletins, resumo, livres, parciais, coflagrados };
         } catch(e) {
-          return { temDados: false, semanas: 0, concluidos: 0, boletins: 0, resumo: 0, coflagrados: 0 };
+          return { temDados: false, semanas: 0, concluidos: 0, boletins: 0, resumo: 0, livres: 0, parciais: 0, coflagrados: 0 };
         }
       }
       function aplicarBackupAndamentoCicloNoStorage(rawDados, opcoes = {}) {
@@ -10669,7 +10671,7 @@
         const agoraImp = agoraSyncMs();
         const meta = {
           statusTs: {}, liraaSelMap: {}, paginasTs: {}, cabecalhosTs: {}, rodapesTs: {},
-          secoesTs: { resumo: {}, bases: {}, coflagrados: {} }, resumoCabTs: {},
+          secoesTs: { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} }, resumoCabTs: {},
           semanasTombstones: {}, boletinsTombstones: {}, versoesDoc: {}, diarioSemanaMeta: {}
         };
         const rawSem = Array.isArray(rawDados.semanas) ? rawDados.semanas : (Array.isArray(rawDados) ? rawDados : Object.values(rawDados.semanas || {}));
@@ -10685,11 +10687,11 @@
         const statusQ = Object.assign({}, rawDados.statusQuarteiroes || {});
         Object.keys(statusQ).forEach(qk => { meta.statusTs[qk] = agoraImp; });
 
-        const paginasObj = Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, coflagrados: 1, resumogeral: 1 }, rawDados.paginas || {});
+        const paginasObj = Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, livres: 1, parciais: 1, coflagrados: 1, resumogeral: 1 }, rawDados.paginas || {});
         Object.keys(paginasObj).forEach(pk => { meta.paginasTs[pk] = agoraImp; });
 
-        const cabObj = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, rawDados.cabecalhos || {});
-        const rodObj = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, rawDados.rodapes || {});
+        const cabObj = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, rawDados.cabecalhos || {});
+        const rodObj = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, rawDados.rodapes || {});
         const cabPadraoAnd = {
           uf: "BA - 29",
           distrito: "Cabula-Beiru (A)",
@@ -10705,7 +10707,7 @@
             if (!String(obj[k] ?? "").trim()) obj[k] = cabPadraoAnd[k];
           });
         };
-        ["andamento", "concluidos", "resumo", "bases", "basesliraa", "coflagrados", "resumogeral"].forEach(sec => {
+        ["andamento", "concluidos", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"].forEach(sec => {
           meta.cabecalhosTs[sec] = agoraImp;
           meta.rodapesTs[sec] = agoraImp;
           if (!cabObj[sec] || typeof cabObj[sec] !== "object") cabObj[sec] = {};
@@ -10719,9 +10721,11 @@
           }
         });
 
-        const df = Object.assign({ boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, coflagrados: {} }, rawDados.dadosFormularios || {});
+        const df = Object.assign({ boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} }, rawDados.dadosFormularios || {});
         if (!df.boletins) df.boletins = { porQuarteirao: {} };
         if (!df.boletins.porQuarteirao) df.boletins.porQuarteirao = {};
+        if (!df.livres) df.livres = {};
+        if (!df.parciais) df.parciais = {};
         if (!df.coflagrados) df.coflagrados = {};
         if (!df.resumo) df.resumo = {};
         if (!df.bases) df.bases = {};
@@ -10745,7 +10749,7 @@
           fq._imoveisTs = {};
           Object.keys(fq.imoveis || {}).forEach(ik => { fq._imoveisTs[ik] = agoraImp; });
         });
-        ["resumo", "bases", "coflagrados"].forEach(sec => {
+        ["resumo", "bases", "livres", "parciais", "coflagrados"].forEach(sec => {
           Object.keys(df[sec] || {}).forEach(rk => {
             meta.secoesTs[sec][rk] = agoraImp;
             if (df[sec][rk] && typeof df[sec][rk] === "object") df[sec][rk]._ts = agoraImp;
@@ -10825,7 +10829,7 @@
           delete pagCop.boletins;
           const cabCop = {};
           const rodCop = {};
-          ["andamento", "concluidos", "resumo", "bases", "basesliraa", "coflagrados", "resumogeral"].forEach(sec => {
+          ["andamento", "concluidos", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"].forEach(sec => {
             cabCop[sec] = (cabObj && cabObj[sec]) || {};
             rodCop[sec] = (rodObj && rodObj[sec]) || {};
           });
@@ -10838,7 +10842,7 @@
           });
 
           const dadosSecoes = {};
-          ["resumo", "bases", "coflagrados"].forEach(sec => {
+          ["resumo", "bases", "livres", "parciais", "coflagrados"].forEach(sec => {
             const secObj = Object.assign({}, (df && df[sec]) || {});
             secObj._tsMap = Object.assign({}, (v2Meta.secoesTs && v2Meta.secoesTs[sec]) || {});
             dadosSecoes[sec] = secObj;

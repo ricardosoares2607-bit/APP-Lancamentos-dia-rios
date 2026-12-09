@@ -88,6 +88,8 @@
   .aba[data-aba="resumo"] { --aba-bg: #a21caf; --aba-accent: #f0abfc; --aba-text-active: #86198f; --aba-active-bg: #fae8ff; }
   .aba[data-aba="bases"] { --aba-bg: #475569; --aba-accent: #cbd5e1; --aba-text-active: #334155; --aba-active-bg: #e2e8f0; }
   .aba[data-aba="basesliraa"] { --aba-bg: #0f766e; --aba-accent: #5eead4; --aba-text-active: #115e59; --aba-active-bg: #ccfbf1; }
+  .aba[data-aba="livres"] { --aba-bg: #15803d; --aba-accent: #86efac; --aba-text-active: #166534; --aba-active-bg: #dcfce7; }
+  .aba[data-aba="parciais"] { --aba-bg: #d97706; --aba-accent: #fde68a; --aba-text-active: #92400e; --aba-active-bg: #fef3c7; }
   .aba[data-aba="coflagrados"] { --aba-bg: #b91c1c; --aba-accent: #fca5a5; --aba-text-active: #991b1b; --aba-active-bg: #fee2e2; }
   .aba[data-aba="resumogeral"] { --aba-bg: #be123c; --aba-accent: #fda4af; --aba-text-active: #9f1239; --aba-active-bg: #ffe4e6; }
 
@@ -194,6 +196,10 @@
   .tabela-dupla { flex: 1 1 0; min-width: 0; }
   .tabela-dupla table { font-size: 10px; table-layout: fixed; width: 100%; }
   .tabela-dupla th, .tabela-dupla td { border: 1px solid #777; padding: 2px 1px; text-align: center; height: 18px; line-height: 1.1; overflow: hidden; word-break: break-word; }
+  #painel-livres .tabela-dupla td.col-q,
+  #painel-livres .tabela-dupla td.col-n,
+  #painel-parciais .tabela-dupla td.col-q,
+  #painel-parciais .tabela-dupla td.col-n,
   #painel-coflagrados .tabela-dupla td.col-q,
   #painel-coflagrados .tabela-dupla td.col-n,
   #painel-boletins .tabela-dupla td { padding: 0; }
@@ -208,12 +214,14 @@
   .tabela-dupla td.calculado { font-weight: bold; }
   .tabela-dupla td.vazio { color: #ccc; }
 
-  /* ===== PADRÃO VISUAL EXCLUSIVO DAS 7 ABAS SOLICITADAS (MODELO QUARTEIRÕES PARA O LIRAA) ===== */
+  /* ===== PADRÃO VISUAL EXCLUSIVO DAS ABAS SOLICITADAS (MODELO QUARTEIRÕES PARA O LIRAA) ===== */
   #painel-andamento .pagina-a4,
   #painel-concluidos .pagina-a4,
   #painel-resumo .pagina-a4,
   #painel-bases .pagina-a4,
   #painel-basesliraa .pagina-a4,
+  #painel-livres .pagina-a4,
+  #painel-parciais .pagina-a4,
   #painel-coflagrados .pagina-a4,
   #painel-resumogeral .pagina-a4 {
     background: #fff;
@@ -310,6 +318,8 @@
   #painel-resumo .tabela-dupla table,
   #painel-bases .tabela-dupla table,
   #painel-basesliraa .tabela-dupla table,
+  #painel-livres .tabela-dupla table,
+  #painel-parciais .tabela-dupla table,
   #painel-coflagrados .tabela-dupla table,
   #painel-resumogeral .tabela-dupla table,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla table {
@@ -322,6 +332,8 @@
   #painel-resumo .tabela-dupla th, #painel-resumo .tabela-dupla td,
   #painel-bases .tabela-dupla th, #painel-bases .tabela-dupla td,
   #painel-basesliraa .tabela-dupla th, #painel-basesliraa .tabela-dupla td,
+  #painel-livres .tabela-dupla th, #painel-livres .tabela-dupla td,
+  #painel-parciais .tabela-dupla th, #painel-parciais .tabela-dupla td,
   #painel-coflagrados .tabela-dupla th, #painel-coflagrados .tabela-dupla td,
   #painel-resumogeral .tabela-dupla th, #painel-resumogeral .tabela-dupla td,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla th,
@@ -334,16 +346,22 @@
   #painel-resumo .tabela-dupla td input,
   #painel-bases .tabela-dupla td input,
   #painel-basesliraa .tabela-dupla td input,
+  #painel-livres .tabela-dupla td input,
+  #painel-parciais .tabela-dupla td input,
   #painel-coflagrados .tabela-dupla td input,
   #painel-resumogeral .tabela-dupla td input,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla td input {
     color: #000;
   }
+  #painel-livres .tabela-dupla td input:focus,
+  #painel-parciais .tabela-dupla td input:focus,
   #painel-coflagrados .tabela-dupla td input:focus {
     background: #eff6ff;
     outline: 1.5px solid #0f172a;
     outline-offset: -1.5px;
   }
+  #painel-livres .tabela-dupla td.col-q input,
+  #painel-parciais .tabela-dupla td.col-q input,
   #painel-coflagrados .tabela-dupla td.col-q input {
     font-weight: 700;
   }
@@ -352,6 +370,8 @@
   #painel-resumo .tabela-dupla thead th,
   #painel-bases .tabela-dupla thead th,
   #painel-basesliraa .tabela-dupla thead th,
+  #painel-livres .tabela-dupla thead th,
+  #painel-parciais .tabela-dupla thead th,
   #painel-coflagrados .tabela-dupla thead th,
   #painel-resumogeral .tabela-dupla thead th,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla thead th {
@@ -367,6 +387,8 @@
   #painel-resumo .tabela-dupla thead th.col-t,
   #painel-bases .tabela-dupla thead th.col-t,
   #painel-basesliraa .tabela-dupla thead th.col-t,
+  #painel-livres .tabela-dupla thead th.col-t,
+  #painel-parciais .tabela-dupla thead th.col-t,
   #painel-coflagrados .tabela-dupla thead th.col-t,
   #painel-resumogeral .tabela-dupla thead th.col-t,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla thead th.col-t {
@@ -378,6 +400,8 @@
   #painel-resumo .tabela-dupla tbody tr:nth-child(even):not(.linha-total):not(.linha-liraa-selecionada) td,
   #painel-bases .tabela-dupla tbody tr:nth-child(even):not(.linha-total):not(.linha-liraa-selecionada) td,
   #painel-basesliraa .tabela-dupla tbody tr:nth-child(even):not(.linha-total):not(.linha-liraa-selecionada) td,
+  #painel-livres .tabela-dupla tbody tr:nth-child(even):not(.linha-total):not(.linha-liraa-selecionada) td,
+  #painel-parciais .tabela-dupla tbody tr:nth-child(even):not(.linha-total):not(.linha-liraa-selecionada) td,
   #painel-coflagrados .tabela-dupla tbody tr:nth-child(even):not(.linha-total):not(.linha-liraa-selecionada) td,
   #painel-resumogeral .tabela-dupla tbody tr:nth-child(even):not(.linha-total):not(.linha-liraa-selecionada) td,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla tbody tr:nth-child(even):not(.linha-total):not(.linha-liraa-selecionada) td {
@@ -388,6 +412,8 @@
   #painel-resumo .tabela-dupla td.col-num-linha,
   #painel-bases .tabela-dupla td.col-num-linha,
   #painel-basesliraa .tabela-dupla td.col-num-linha,
+  #painel-livres .tabela-dupla td.col-num-linha,
+  #painel-parciais .tabela-dupla td.col-num-linha,
   #painel-coflagrados .tabela-dupla td.col-num-linha,
   #painel-resumogeral .tabela-dupla td.col-num-linha,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla td.col-num-linha {
@@ -399,6 +425,8 @@
   #painel-concluidos .tabela-dupla .col-q,
   #painel-resumo .tabela-dupla .col-q,
   #painel-bases .tabela-dupla .col-q,
+  #painel-livres .tabela-dupla .col-q,
+  #painel-parciais .tabela-dupla .col-q,
   #painel-coflagrados .tabela-dupla .col-q,
   #painel-resumogeral .tabela-dupla .col-q,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla .col-q {
@@ -409,6 +437,8 @@
   #painel-resumo .tabela-dupla td.col-t,
   #painel-bases .tabela-dupla td.col-t,
   #painel-basesliraa .tabela-dupla td.col-t,
+  #painel-livres .tabela-dupla td.col-t,
+  #painel-parciais .tabela-dupla td.col-t,
   #painel-coflagrados .tabela-dupla td.col-t,
   #painel-resumogeral .tabela-dupla td.col-t,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla td.col-t {
@@ -421,6 +451,8 @@
   #painel-resumo .tabela-dupla tr.linha-total td,
   #painel-bases .tabela-dupla tr.linha-total td,
   #painel-basesliraa .tabela-dupla tr.linha-total td,
+  #painel-livres .tabela-dupla tr.linha-total td,
+  #painel-parciais .tabela-dupla tr.linha-total td,
   #painel-coflagrados .tabela-dupla tr.linha-total td,
   #painel-resumogeral .tabela-dupla tr.linha-total td,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla tr.linha-total td {
@@ -436,6 +468,8 @@
   #painel-resumo .tabela-dupla tr.linha-total td.col-t,
   #painel-bases .tabela-dupla tr.linha-total td.col-t,
   #painel-basesliraa .tabela-dupla tr.linha-total td.col-t,
+  #painel-livres .tabela-dupla tr.linha-total td.col-t,
+  #painel-parciais .tabela-dupla tr.linha-total td.col-t,
   #painel-coflagrados .tabela-dupla tr.linha-total td.col-t,
   #painel-resumogeral .tabela-dupla tr.linha-total td.col-t,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla tr.linha-total td.col-t {
@@ -447,6 +481,8 @@
   #painel-resumo .tabela-dupla td.vazio,
   #painel-bases .tabela-dupla td.vazio,
   #painel-basesliraa .tabela-dupla td.vazio,
+  #painel-livres .tabela-dupla td.vazio,
+  #painel-parciais .tabela-dupla td.vazio,
   #painel-coflagrados .tabela-dupla td.vazio,
   #painel-resumogeral .tabela-dupla td.vazio,
   .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla td.vazio {
@@ -736,6 +772,8 @@
   #painel-resumo .rodape-pagina,
   #painel-bases .rodape-pagina,
   #painel-basesliraa .rodape-pagina,
+  #painel-livres .rodape-pagina,
+  #painel-parciais .rodape-pagina,
   #painel-coflagrados .rodape-pagina,
   #painel-resumogeral .rodape-pagina,
   .pdf-export-wrapper.pdf-modelo-liraa .rodape-pagina {
@@ -748,6 +786,8 @@
   #painel-resumo .rodape-pagina .campo-rodape label,
   #painel-bases .rodape-pagina .campo-rodape label,
   #painel-basesliraa .rodape-pagina .campo-rodape label,
+  #painel-livres .rodape-pagina .campo-rodape label,
+  #painel-parciais .rodape-pagina .campo-rodape label,
   #painel-coflagrados .rodape-pagina .campo-rodape label,
   #painel-resumogeral .rodape-pagina .campo-rodape label,
   .pdf-export-wrapper.pdf-modelo-liraa .rodape-pagina .campo-rodape label {
@@ -761,6 +801,8 @@
   #painel-resumo .rodape-pagina .campo-rodape input,
   #painel-bases .rodape-pagina .campo-rodape input,
   #painel-basesliraa .rodape-pagina .campo-rodape input,
+  #painel-livres .rodape-pagina .campo-rodape input,
+  #painel-parciais .rodape-pagina .campo-rodape input,
   #painel-coflagrados .rodape-pagina .campo-rodape input,
   #painel-resumogeral .rodape-pagina .campo-rodape input,
   .pdf-export-wrapper.pdf-modelo-liraa .rodape-pagina .campo-rodape input {
@@ -774,6 +816,8 @@
   #painel-resumo .rodape-pagina .campo-rodape input:focus,
   #painel-bases .rodape-pagina .campo-rodape input:focus,
   #painel-basesliraa .rodape-pagina .campo-rodape input:focus,
+  #painel-livres .rodape-pagina .campo-rodape input:focus,
+  #painel-parciais .rodape-pagina .campo-rodape input:focus,
   #painel-coflagrados .rodape-pagina .campo-rodape input:focus,
   #painel-resumogeral .rodape-pagina .campo-rodape input:focus {
     background: #eff6ff;
@@ -1646,7 +1690,9 @@
      - Resumo de Reconhecimento  (#painel-resumo)
      - Bases                     (#painel-bases)
      - Bases+LIRAa               (#painel-basesliraa)
-     - Conflagrados              (#painel-coflagrados)
+     - Quarteirões Livres        (#painel-livres)
+     - Parcialmente Conflagrados (#painel-parciais)
+     - Quarteirões Conflagrados  (#painel-coflagrados)
      - Resumo Geral              (#painel-resumogeral)
      ========================================================================== */
 
@@ -1657,6 +1703,8 @@
   #painel-bases .tabela-dupla,
   #painel-basesliraa .tabela-dupla,
   #painel-basesliraa .tabela-liraa-exclusiva-wrapper,
+  #painel-livres .tabela-dupla,
+  #painel-parciais .tabela-dupla,
   #painel-coflagrados .tabela-dupla,
   #painel-resumogeral .tabela-dupla {
     overflow-x: auto;
@@ -1670,6 +1718,8 @@
   #painel-bases .tabela-dupla::-webkit-scrollbar,
   #painel-basesliraa .tabela-dupla::-webkit-scrollbar,
   #painel-basesliraa .tabela-liraa-exclusiva-wrapper::-webkit-scrollbar,
+  #painel-livres .tabela-dupla::-webkit-scrollbar,
+  #painel-parciais .tabela-dupla::-webkit-scrollbar,
   #painel-coflagrados .tabela-dupla::-webkit-scrollbar,
   #painel-resumogeral .tabela-dupla::-webkit-scrollbar {
     height: 6px;
@@ -1680,6 +1730,8 @@
   #painel-bases .tabela-dupla::-webkit-scrollbar-track,
   #painel-basesliraa .tabela-dupla::-webkit-scrollbar-track,
   #painel-basesliraa .tabela-liraa-exclusiva-wrapper::-webkit-scrollbar-track,
+  #painel-livres .tabela-dupla::-webkit-scrollbar-track,
+  #painel-parciais .tabela-dupla::-webkit-scrollbar-track,
   #painel-coflagrados .tabela-dupla::-webkit-scrollbar-track,
   #painel-resumogeral .tabela-dupla::-webkit-scrollbar-track {
     background: #f1f5f9;
@@ -1691,6 +1743,8 @@
   #painel-bases .tabela-dupla::-webkit-scrollbar-thumb,
   #painel-basesliraa .tabela-dupla::-webkit-scrollbar-thumb,
   #painel-basesliraa .tabela-liraa-exclusiva-wrapper::-webkit-scrollbar-thumb,
+  #painel-livres .tabela-dupla::-webkit-scrollbar-thumb,
+  #painel-parciais .tabela-dupla::-webkit-scrollbar-thumb,
   #painel-coflagrados .tabela-dupla::-webkit-scrollbar-thumb,
   #painel-resumogeral .tabela-dupla::-webkit-scrollbar-thumb {
     background: #94a3b8;
@@ -1704,6 +1758,8 @@
   #painel-bases .tabela-dupla thead th,
   #painel-basesliraa .tabela-dupla thead th,
   #painel-basesliraa .tabela-liraa-exclusiva thead th,
+  #painel-livres .tabela-dupla thead th,
+  #painel-parciais .tabela-dupla thead th,
   #painel-coflagrados .tabela-dupla thead th,
   #painel-resumogeral .tabela-dupla thead th {
     position: sticky;
@@ -1717,6 +1773,8 @@
   #painel-bases .tabela-dupla td.col-num-linha,
   #painel-basesliraa .tabela-dupla td.col-num-linha,
   #painel-basesliraa .tabela-liraa-exclusiva td.col-pos,
+  #painel-livres .tabela-dupla td.col-num-linha,
+  #painel-parciais .tabela-dupla td.col-num-linha,
   #painel-coflagrados .tabela-dupla td.col-num-linha,
   #painel-resumogeral .tabela-dupla td.col-num-linha {
     position: sticky;
@@ -1729,6 +1787,8 @@
   #painel-bases .tabela-dupla tr.linha-total td.col-num-linha,
   #painel-basesliraa .tabela-dupla tr.linha-total td.col-num-linha,
   #painel-basesliraa .tabela-liraa-exclusiva tr.linha-total td.col-pos,
+  #painel-livres .tabela-dupla tr.linha-total td.col-num-linha,
+  #painel-parciais .tabela-dupla tr.linha-total td.col-num-linha,
   #painel-coflagrados .tabela-dupla tr.linha-total td.col-num-linha,
   #painel-resumogeral .tabela-dupla tr.linha-total td.col-num-linha {
     background: #0f172a !important;
@@ -1744,6 +1804,8 @@
   #painel-bases .tabela-dupla thead th.col-num-linha,
   #painel-basesliraa .tabela-dupla thead th.col-num-linha,
   #painel-basesliraa .tabela-liraa-exclusiva thead th.col-pos,
+  #painel-livres .tabela-dupla thead th.col-num-linha,
+  #painel-parciais .tabela-dupla thead th.col-num-linha,
   #painel-coflagrados .tabela-dupla thead th.col-num-linha,
   #painel-resumogeral .tabela-dupla thead th.col-num-linha {
     position: sticky;
@@ -1771,6 +1833,8 @@
   #painel-bases .tabela-dupla th,
   #painel-basesliraa .tabela-dupla th,
   #painel-basesliraa .tabela-liraa-exclusiva th,
+  #painel-livres .tabela-dupla th,
+  #painel-parciais .tabela-dupla th,
   #painel-coflagrados .tabela-dupla th,
   #painel-resumogeral .tabela-dupla th {
     height: 28px;
@@ -1783,6 +1847,8 @@
   #painel-bases .tabela-dupla td,
   #painel-basesliraa .tabela-dupla td,
   #painel-basesliraa .tabela-liraa-exclusiva td,
+  #painel-livres .tabela-dupla td,
+  #painel-parciais .tabela-dupla td,
   #painel-coflagrados .tabela-dupla td,
   #painel-resumogeral .tabela-dupla td {
     height: 24px;
@@ -1795,6 +1861,8 @@
   #painel-resumo .tabela-dupla td input,
   #painel-bases .tabela-dupla td input,
   #painel-basesliraa .tabela-dupla td input,
+  #painel-livres .tabela-dupla td input,
+  #painel-parciais .tabela-dupla td input,
   #painel-coflagrados .tabela-dupla td input,
   #painel-resumogeral .tabela-dupla td input {
     font-size: 11px;
@@ -1832,6 +1900,8 @@
     #painel-resumo .dupla-tabelas,
     #painel-bases .dupla-tabelas,
     #painel-basesliraa .dupla-tabelas,
+    #painel-livres .dupla-tabelas,
+    #painel-parciais .dupla-tabelas,
     #painel-coflagrados .dupla-tabelas,
     #painel-resumogeral .dupla-tabelas {
       flex-direction: column !important;
@@ -1846,6 +1916,8 @@
     #painel-resumo .tabela-dupla,
     #painel-bases .tabela-dupla,
     #painel-basesliraa .tabela-dupla,
+    #painel-livres .tabela-dupla,
+    #painel-parciais .tabela-dupla,
     #painel-coflagrados .tabela-dupla,
     #painel-resumogeral .tabela-dupla,
     #painel-basesliraa .tabela-liraa-exclusiva-wrapper {
@@ -1864,6 +1936,8 @@
     #painel-concluidos .tabela-dupla table,
     #painel-resumo .tabela-dupla table,
     #painel-bases .tabela-dupla table,
+    #painel-livres .tabela-dupla table,
+    #painel-parciais .tabela-dupla table,
     #painel-coflagrados .tabela-dupla table,
     #painel-resumogeral .tabela-dupla table {
       min-width: 480px;
@@ -1890,6 +1964,8 @@
     #painel-resumo .pagina-a4,
     #painel-bases .pagina-a4,
     #painel-basesliraa .pagina-a4,
+    #painel-livres .pagina-a4,
+    #painel-parciais .pagina-a4,
     #painel-coflagrados .pagina-a4,
     #painel-resumogeral .pagina-a4 {
       padding: 10px 8px !important;
@@ -1908,6 +1984,8 @@
     #painel-bases .tabela-dupla th,
     #painel-basesliraa .tabela-dupla th,
     #painel-basesliraa .tabela-liraa-exclusiva th,
+    #painel-livres .tabela-dupla th,
+    #painel-parciais .tabela-dupla th,
     #painel-coflagrados .tabela-dupla th,
     #painel-resumogeral .tabela-dupla th {
       height: 32px !important;
@@ -1921,6 +1999,8 @@
     #painel-bases .tabela-dupla td,
     #painel-basesliraa .tabela-dupla td,
     #painel-basesliraa .tabela-liraa-exclusiva td,
+    #painel-livres .tabela-dupla td,
+    #painel-parciais .tabela-dupla td,
     #painel-coflagrados .tabela-dupla td,
     #painel-resumogeral .tabela-dupla td {
       height: 28px !important;
@@ -1928,6 +2008,10 @@
       font-size: 11.5px !important;
     }
     #painel-boletins .tabela-boletins-imoveis td,
+    #painel-livres .tabela-dupla td.col-q,
+    #painel-livres .tabela-dupla td.col-n,
+    #painel-parciais .tabela-dupla td.col-q,
+    #painel-parciais .tabela-dupla td.col-n,
     #painel-coflagrados .tabela-dupla td.col-q,
     #painel-coflagrados .tabela-dupla td.col-n {
       padding: 0 !important;
@@ -1939,6 +2023,8 @@
     #painel-resumo .tabela-dupla td input,
     #painel-bases .tabela-dupla td input,
     #painel-basesliraa .tabela-dupla td input,
+    #painel-livres .tabela-dupla td input,
+    #painel-parciais .tabela-dupla td input,
     #painel-coflagrados .tabela-dupla td input,
     #painel-resumogeral .tabela-dupla td input {
       font-size: 12px !important;
@@ -1968,6 +2054,8 @@
     #painel-concluidos .tabela-dupla .col-num-linha,
     #painel-resumo .tabela-dupla .col-num-linha,
     #painel-bases .tabela-dupla .col-num-linha,
+    #painel-livres .tabela-dupla .col-num-linha,
+    #painel-parciais .tabela-dupla .col-num-linha,
     #painel-coflagrados .tabela-dupla .col-num-linha,
     #painel-resumogeral .tabela-dupla .col-num-linha {
       width: 46px !important;
@@ -1977,6 +2065,8 @@
     #painel-concluidos .tabela-dupla .col-q,
     #painel-resumo .tabela-dupla .col-q,
     #painel-bases .tabela-dupla .col-q,
+    #painel-livres .tabela-dupla .col-q,
+    #painel-parciais .tabela-dupla .col-q,
     #painel-coflagrados .tabela-dupla .col-q,
     #painel-resumogeral .tabela-dupla .col-q {
       min-width: 105px !important;
@@ -1997,6 +2087,8 @@
     #painel-concluidos .tabela-dupla .col-n,
     #painel-resumo .tabela-dupla .col-n,
     #painel-bases .tabela-dupla .col-n,
+    #painel-livres .tabela-dupla .col-n,
+    #painel-parciais .tabela-dupla .col-n,
     #painel-coflagrados .tabela-dupla .col-n,
     #painel-resumogeral .tabela-dupla .col-n {
       min-width: 38px !important;
@@ -2007,6 +2099,8 @@
     #painel-concluidos .tabela-dupla .col-t,
     #painel-resumo .tabela-dupla .col-t,
     #painel-bases .tabela-dupla .col-t,
+    #painel-livres .tabela-dupla .col-t,
+    #painel-parciais .tabela-dupla .col-t,
     #painel-coflagrados .tabela-dupla .col-t,
     #painel-resumogeral .tabela-dupla .col-t {
       min-width: 50px !important;
@@ -2090,6 +2184,8 @@
     #painel-resumo table.tabela-identificacao tr,
     #painel-bases table.tabela-identificacao tr,
     #painel-basesliraa table.tabela-identificacao tr,
+    #painel-livres table.tabela-identificacao tr,
+    #painel-parciais table.tabela-identificacao tr,
     #painel-coflagrados table.tabela-identificacao tr,
     #painel-resumogeral table.tabela-identificacao tr {
       display: grid;
@@ -2106,6 +2202,10 @@
     #painel-bases table.tabela-identificacao td.campo-valor,
     #painel-basesliraa table.tabela-identificacao td.campo-label,
     #painel-basesliraa table.tabela-identificacao td.campo-valor,
+    #painel-livres table.tabela-identificacao td.campo-label,
+    #painel-livres table.tabela-identificacao td.campo-valor,
+    #painel-parciais table.tabela-identificacao td.campo-label,
+    #painel-parciais table.tabela-identificacao td.campo-valor,
     #painel-coflagrados table.tabela-identificacao td.campo-label,
     #painel-coflagrados table.tabela-identificacao td.campo-valor,
     #painel-resumogeral table.tabela-identificacao td.campo-label,
@@ -2120,6 +2220,8 @@
     #painel-resumo .rodape-pagina,
     #painel-bases .rodape-pagina,
     #painel-basesliraa .rodape-pagina,
+    #painel-livres .rodape-pagina,
+    #painel-parciais .rodape-pagina,
     #painel-coflagrados .rodape-pagina,
     #painel-resumogeral .rodape-pagina {
       gap: 10px !important;
@@ -2131,6 +2233,8 @@
     #painel-resumo .rodape-pagina .campo-rodape,
     #painel-bases .rodape-pagina .campo-rodape,
     #painel-basesliraa .rodape-pagina .campo-rodape,
+    #painel-livres .rodape-pagina .campo-rodape,
+    #painel-parciais .rodape-pagina .campo-rodape,
     #painel-coflagrados .rodape-pagina .campo-rodape,
     #painel-resumogeral .rodape-pagina .campo-rodape {
       flex: 1 1 100% !important;
@@ -2663,9 +2767,11 @@
     td.celula-selecionada { background-color: transparent !important; outline: none !important; }
   }
 
-  /* ===== SELEÇÃO MÚLTIPLA E AÇÕES ESTILO PLANILHA (DIÁRIO, BOLETINS E CONFLAGRADOS) ===== */
+  /* ===== SELEÇÃO MÚLTIPLA E AÇÕES ESTILO PLANILHA (DIÁRIO, BOLETINS E RESUMOS MANUAIS) ===== */
   #painel-diario table tbody td,
   #painel-boletins table tbody td,
+  #painel-livres table tbody td,
+  #painel-parciais table tbody td,
   #painel-coflagrados table tbody td {
     cursor: cell;
   }
@@ -2899,7 +3005,9 @@
   <button class="aba" data-aba="resumo" onclick="trocarAba('resumo')">📑 Resumo de Reconhecimento</button>
   <button class="aba" data-aba="bases" onclick="trocarAba('bases')">🏢 Bases</button>
   <button class="aba" data-aba="basesliraa" onclick="trocarAba('basesliraa')">🏢 Bases+LIRAa</button>
-  <button class="aba" data-aba="coflagrados" onclick="trocarAba('coflagrados')">⚠️ Coflagrados</button>
+  <button class="aba" data-aba="livres" onclick="trocarAba('livres')">🟢 Quarteirões Livres</button>
+  <button class="aba" data-aba="parciais" onclick="trocarAba('parciais')">🟡 Quarteirões Parcialmente Conflagrados</button>
+  <button class="aba" data-aba="coflagrados" onclick="trocarAba('coflagrados')">⚠️ Quarteirões Conflagrados</button>
   <button class="aba" data-aba="resumogeral" onclick="trocarAba('resumogeral')">📊 Resumo Geral</button>
 </div>
 
@@ -3089,6 +3197,30 @@
   </div>
 </div>
 
+<div class="painel oculto" id="painel-livres">
+  <div class="contador" id="contadorLivres"></div>
+  <div class="barra-botoes-tabelas">
+    <button class="acao info btn-toggle-selecao" id="btnModoSelecaoLivres" onclick="alternarModoSelecao('livres')">🔲 Selecionar Células</button>
+    <button class="acao" onclick="adicionarPagina('livres')">➕ Nova Dupla de Tabelas</button>
+    <button class="acao sucesso" onclick="gerarPDF('livres')">📄 Gerar PDF</button>
+    <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
+  </div>
+  <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
+  <div id="tabelaLivres"></div>
+</div>
+
+<div class="painel oculto" id="painel-parciais">
+  <div class="contador" id="contadorParciais"></div>
+  <div class="barra-botoes-tabelas">
+    <button class="acao info btn-toggle-selecao" id="btnModoSelecaoParciais" onclick="alternarModoSelecao('parciais')">🔲 Selecionar Células</button>
+    <button class="acao" onclick="adicionarPagina('parciais')">➕ Nova Dupla de Tabelas</button>
+    <button class="acao sucesso" onclick="gerarPDF('parciais')">📄 Gerar PDF</button>
+    <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
+  </div>
+  <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
+  <div id="tabelaParciais"></div>
+</div>
+
 <div class="painel oculto" id="painel-coflagrados">
   <div class="contador" id="contadorCoflagrados"></div>
   <div class="barra-botoes-tabelas">
@@ -3160,10 +3292,10 @@
   })();
 
   let statusQuarteiroes = {};
-  let paginas = { andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, coflagrados: 1, resumogeral: 1 };
-  let cabecalhos = { andamento: {}, concluidos: {}, boletins: {}, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} };
-  let rodapes = { andamento: {}, concluidos: {}, boletins: {}, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} };
-  let dadosFormularios = { boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, coflagrados: {} };
+  let paginas = { andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, livres: 1, parciais: 1, coflagrados: 1, resumogeral: 1 };
+  let cabecalhos = { andamento: {}, concluidos: {}, boletins: {}, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} };
+  let rodapes = { andamento: {}, concluidos: {}, boletins: {}, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} };
+  let dadosFormularios = { boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
 
   let quarteiraoBoletinsSelecionado = (function() {
     try {
@@ -3192,7 +3324,7 @@
       paginasTs: {},
       cabecalhosTs: {},
       rodapesTs: {},
-      secoesTs: { resumo: {}, bases: {}, coflagrados: {} },
+      secoesTs: { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} },
       resumoCabTs: {},
       semanasTombstones: {},
       boletinsTombstones: {},
@@ -3205,7 +3337,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
           return Object.assign(base, parsed, {
-            secoesTs: Object.assign({ resumo: {}, bases: {}, coflagrados: {} }, parsed.secoesTs || {})
+            secoesTs: Object.assign({ resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} }, parsed.secoesTs || {})
           });
         }
       }
@@ -3285,6 +3417,8 @@
     "resumo",
     "bases",
     "basesliraa",
+    "livres",
+    "parciais",
     "coflagrados",
     "resumogeral"
   ];
@@ -3535,7 +3669,9 @@
     resumo: "Resumo de Reconhecimento",
     bases: "Resumo de Reconhecimento - Bases",
     basesliraa: "Resumo de Reconhecimento - Bases + LIRAa",
-    coflagrados: "Resumo de Reconhecimento - Coflagrados",
+    livres: "Resumo de Reconhecimento - Quarteirões Livres",
+    parciais: "Resumo de Reconhecimento - Quarteirões Parcialmente Conflagrados",
+    coflagrados: "Resumo de Reconhecimento - Quarteirões Conflagrados",
     resumogeral: "Resumo de Reconhecimento - Geral"
   };
 
@@ -4066,7 +4202,7 @@
             }
           }
         }
-        for (const secao of ["resumo", "bases", "coflagrados"]) {
+        for (const secao of ["resumo", "bases", "livres", "parciais", "coflagrados"]) {
           if (df[secao] && typeof df[secao] === "object") {
             for (const rk of Object.keys(df[secao])) {
               const row = df[secao][rk];
@@ -4141,7 +4277,7 @@
     delete pagCop.boletins;
     const cabCop = {};
     const rodCop = {};
-    ["andamento", "concluidos", "resumo", "bases", "basesliraa", "coflagrados", "resumogeral"].forEach(sec => {
+    ["andamento", "concluidos", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"].forEach(sec => {
       cabCop[sec] = (cabecalhos && cabecalhos[sec]) || {};
       rodCop[sec] = (rodapes && rodapes[sec]) || {};
     });
@@ -4154,7 +4290,7 @@
     });
 
     const dadosSecoes = {};
-    ["resumo", "bases", "coflagrados"].forEach(sec => {
+    ["resumo", "bases", "livres", "parciais", "coflagrados"].forEach(sec => {
       const secObj = Object.assign({}, (dadosFormularios && dadosFormularios[sec]) || {});
       secObj._tsMap = Object.assign({}, (_v2Meta.secoesTs && _v2Meta.secoesTs[sec]) || {});
       dadosSecoes[sec] = secObj;
@@ -4266,25 +4402,27 @@
       boletins: { porQuarteirao },
       resumo: {},
       bases: {},
+      livres: {},
+      parciais: {},
       coflagrados: {}
     };
-    ["resumo", "bases", "coflagrados"].forEach(sec => {
+    ["resumo", "bases", "livres", "parciais", "coflagrados"].forEach(sec => {
       const src = secDados[sec] || {};
       Object.keys(src).forEach(k => {
         if (k !== "_tsMap") dfOut[sec][k] = src[k];
       });
     });
 
-    const cabOut = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: cabsBoletins }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, m.cabecalhos || {});
+    const cabOut = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: cabsBoletins }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, m.cabecalhos || {});
     cabOut.boletins = { porQuarteirao: cabsBoletins };
-    const rodOut = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: rodsBoletins }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, m.rodapes || {});
+    const rodOut = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: rodsBoletins }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, m.rodapes || {});
     rodOut.boletins = { porQuarteirao: rodsBoletins };
 
     return {
       semanas: (m.semanas || []),
       statusQuarteiroes: m.statusQuarteiroes || {},
       _statusTs: m._statusTs || {},
-      paginas: Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, coflagrados: 1, resumogeral: 1 }, m.paginas || {}),
+      paginas: Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, livres: 1, parciais: 1, coflagrados: 1, resumogeral: 1 }, m.paginas || {}),
       _paginasTs: m._paginasTs || {},
       cabecalhos: cabOut,
       _cabecalhosTs: m._cabecalhosTs || {},
@@ -4294,6 +4432,8 @@
       _secoesTs: {
         resumo: (secDados.resumo && secDados.resumo._tsMap) || {},
         bases: (secDados.bases && secDados.bases._tsMap) || {},
+        livres: (secDados.livres && secDados.livres._tsMap) || {},
+        parciais: (secDados.parciais && secDados.parciais._tsMap) || {},
         coflagrados: (secDados.coflagrados && secDados.coflagrados._tsMap) || {}
       },
       liraaSelecionados: m.liraaSelecionados || [],
@@ -4335,10 +4475,10 @@
       if (estadoRemotoMerged._secoesTs) _v2Meta.secoesTs = estadoRemotoMerged._secoesTs;
 
       statusQuarteiroes = estadoRemotoMerged.statusQuarteiroes || {};
-      paginas = Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, coflagrados: 1, resumogeral: 1 }, estadoRemotoMerged.paginas || {});
-      cabecalhos = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, estadoRemotoMerged.cabecalhos || {});
-      rodapes = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, estadoRemotoMerged.rodapes || {});
-      dadosFormularios = Object.assign({ boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, coflagrados: {} }, estadoRemotoMerged.dadosFormularios || {});
+      paginas = Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, livres: 1, parciais: 1, coflagrados: 1, resumogeral: 1 }, estadoRemotoMerged.paginas || {});
+      cabecalhos = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, estadoRemotoMerged.cabecalhos || {});
+      rodapes = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, estadoRemotoMerged.rodapes || {});
+      dadosFormularios = Object.assign({ boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} }, estadoRemotoMerged.dadosFormularios || {});
 
       if (estadoRemotoMerged._liraaSelMap && Object.keys(estadoRemotoMerged._liraaSelMap).length > 0) {
         const ativoLiraa = Object.keys(estadoRemotoMerged._liraaSelMap).filter(q => estadoRemotoMerged._liraaSelMap[q]?.sel === true);
@@ -4383,6 +4523,8 @@
       renderizarResumoIntegrado();
       renderizarBasesIntegrado();
       renderizarBasesLiraaIntegrado();
+      renderizarLivres();
+      renderizarParciais();
       renderizarCoflagrados();
       renderizarResumoGeral();
 
@@ -4661,13 +4803,13 @@
       try {
         statusQuarteiroes = {};
         quarteiroesLiraaSelecionados = new Set();
-        cabecalhos = { andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} };
-        rodapes = { andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} };
-        dadosFormularios = { boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, coflagrados: {} };
-        paginas = { andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, coflagrados: 1, resumogeral: 1 };
+        cabecalhos = { andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} };
+        rodapes = { andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} };
+        dadosFormularios = { boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
+        paginas = { andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, livres: 1, parciais: 1, coflagrados: 1, resumogeral: 1 };
         _v2Meta = {
           statusTs: {}, liraaSelMap: {}, paginasTs: {}, cabecalhosTs: {}, rodapesTs: {},
-          secoesTs: { resumo: {}, bases: {}, coflagrados: {} }, resumoCabTs: {},
+          secoesTs: { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} }, resumoCabTs: {},
           semanasTombstones: {}, boletinsTombstones: {}, versoesDoc: {}, diarioSemanaMeta: {}
         };
         ultimoTimestampLocal = 0;
@@ -4784,6 +4926,8 @@
           dadosSecoes: {
             resumo: (legacyPayload.dadosFormularios && legacyPayload.dadosFormularios.resumo) || {},
             bases: (legacyPayload.dadosFormularios && legacyPayload.dadosFormularios.bases) || {},
+            livres: (legacyPayload.dadosFormularios && legacyPayload.dadosFormularios.livres) || {},
+            parciais: (legacyPayload.dadosFormularios && legacyPayload.dadosFormularios.parciais) || {},
             coflagrados: (legacyPayload.dadosFormularios && legacyPayload.dadosFormularios.coflagrados) || {}
           },
           liraaSelecionados: legacyPayload.liraaSelecionados || [],
@@ -5070,7 +5214,7 @@
     if (typeof limparSelecaoCelulas === "function") limparSelecaoCelulas();
     if (typeof desativarModoSelecao === "function") desativarModoSelecao();
     document.querySelectorAll(".aba").forEach(b => b.classList.toggle("ativa", b.dataset.aba === nome));
-    ["diario", "semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "coflagrados", "resumogeral"].forEach(p => {
+    ["diario", "semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"].forEach(p => {
       const el = document.getElementById("painel-" + p);
       if (el) el.classList.toggle("oculto", p !== nome);
     });
@@ -5094,6 +5238,8 @@
     if (nome === "resumo") renderizarResumoIntegrado();
     if (nome === "bases") renderizarBasesIntegrado();
     if (nome === "basesliraa") renderizarBasesLiraaIntegrado();
+    if (nome === "livres") renderizarLivres();
+    if (nome === "parciais") renderizarParciais();
     if (nome === "coflagrados") renderizarCoflagrados();
     if (nome === "resumogeral") renderizarResumoGeral();
     if (typeof atualizarOrientacaoImpressao === "function") atualizarOrientacaoImpressao(nome);
@@ -6311,17 +6457,19 @@
       resultado[q] = { R: d.R, C: d.C, TB: d.TB, PE: d.PE, O: d.O, total: d.total };
     });
 
-    const reg = dadosFormularios.coflagrados || {};
-    Object.keys(reg).forEach(k => {
-      const l = reg[k] || {};
-      const q = String(l.q || "").trim();
-      if (!q) return;
-      if (!resultado[q]) resultado[q] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
-      resultado[q].R += parseInt(l.r, 10) || 0;
-      resultado[q].C += parseInt(l.c, 10) || 0;
-      resultado[q].TB += parseInt(l.tb, 10) || 0;
-      resultado[q].PE += parseInt(l.pe, 10) || 0;
-      resultado[q].O += parseInt(l.o, 10) || 0;
+    ["livres", "parciais", "coflagrados"].forEach(sec => {
+      const reg = (dadosFormularios && dadosFormularios[sec]) || {};
+      Object.keys(reg).forEach(k => {
+        const l = reg[k] || {};
+        const q = String(l.q || "").trim();
+        if (!q) return;
+        if (!resultado[q]) resultado[q] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+        resultado[q].R += parseInt(l.r, 10) || 0;
+        resultado[q].C += parseInt(l.c, 10) || 0;
+        resultado[q].TB += parseInt(l.tb, 10) || 0;
+        resultado[q].PE += parseInt(l.pe, 10) || 0;
+        resultado[q].O += parseInt(l.o, 10) || 0;
+      });
     });
 
     const setBoletins = new Set(Object.keys(resumosB));
@@ -7078,7 +7226,7 @@
     });
 
     if (chaves.length === 0) {
-      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> e/ou a aba <b>Coflagrados</b> para que o resumo geral seja alimentado automaticamente.</div>`;
+      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> e/ou as abas <b>Quarteirões Livres</b>, <b>Parcialmente Conflagrados</b> ou <b>Conflagrados</b> para que o resumo geral seja alimentado automaticamente.</div>`;
       const cont = document.getElementById("contadorResumoGeral");
       if (cont) cont.textContent = "";
       return;
@@ -7150,24 +7298,43 @@
     vincularEventosCabecalhoRodape();
   }
 
+  const CONFIG_SECOES_QUARTEROES_MANUAIS = {
+    livres: {
+      containerId: "tabelaLivres",
+      contadorId: "contadorLivres",
+      labelAviso: "Quarteirões Livres"
+    },
+    parciais: {
+      containerId: "tabelaParciais",
+      contadorId: "contadorParciais",
+      labelAviso: "Quarteirões Parcialmente Conflagrados"
+    },
+    coflagrados: {
+      containerId: "tabelaCoflagrados",
+      contadorId: "contadorCoflagrados",
+      labelAviso: "Quarteirões Conflagrados"
+    }
+  };
+
   function renderizarFormularioGenerico(tipo) {
     if (tipo === "resumo") return renderizarResumoIntegrado();
     if (tipo === "bases") return renderizarBasesIntegrado();
     if (tipo === "basesliraa") return renderizarBasesLiraaIntegrado();
-    if (tipo === "coflagrados") return renderizarCoflagrados();
+    if (CONFIG_SECOES_QUARTEROES_MANUAIS[tipo]) return renderizarSecaoManualQuarteiroes(tipo);
     if (tipo === "resumogeral") return renderizarResumoGeral();
   }
 
-  let _reconstrucaoCoflagradosPendente = false;
-  function renderizarCoflagrados() {
-    const container = document.getElementById("tabelaCoflagrados");
+  const _reconstrucaoManualPendente = {};
+  function renderizarSecaoManualQuarteiroes(tipo) {
+    const cfg = CONFIG_SECOES_QUARTEROES_MANUAIS[tipo];
+    if (!cfg) return;
+    const container = document.getElementById(cfg.containerId);
     if (!container) return;
 
-    if (!dadosFormularios.coflagrados || typeof dadosFormularios.coflagrados !== "object") {
-      dadosFormularios.coflagrados = {};
+    if (!dadosFormularios[tipo] || typeof dadosFormularios[tipo] !== "object") {
+      dadosFormularios[tipo] = {};
     }
 
-    const tipo = "coflagrados";
     const numPaginas = paginas[tipo] || 1;
     const paginasExistentes = Array.from(container.querySelectorAll(".pagina-a4"));
 
@@ -7223,7 +7390,7 @@
                 }
               }
             });
-            const qVal = String(inputs[0].value || dadosLinha.q || "").trim();
+            const qVal = String((document.activeElement === inputs[0] ? inputs[0].value : dadosLinha.q) || "").trim();
             if (qVal !== "") contagem++;
             const valCampo = (f, idxInp) => {
               const el = inputs[idxInp];
@@ -7255,27 +7422,27 @@
         const spanTotal = divPagina.querySelector(`[data-total-quarteiroes="${tipo}-${p}"]`);
         if (spanTotal) spanTotal.textContent = totalPaginaQ;
       }
-      const contadorEl = document.getElementById("contadorCoflagrados");
+      const contadorEl = document.getElementById(cfg.contadorId);
       if (contadorEl) contadorEl.textContent = `${totalQuarteiroesGlobais} quarteirão(ões) preenchido(s)`;
       return;
     }
 
     if (container.contains(document.activeElement)) {
-      _reconstrucaoCoflagradosPendente = true;
+      _reconstrucaoManualPendente[tipo] = true;
       if (!container.dataset.boundDeferRebuild) {
         container.dataset.boundDeferRebuild = "1";
         container.addEventListener("focusout", () => {
           setTimeout(() => {
-            if (_reconstrucaoCoflagradosPendente && !container.contains(document.activeElement)) {
-              _reconstrucaoCoflagradosPendente = false;
-              renderizarCoflagrados();
+            if (_reconstrucaoManualPendente[tipo] && !container.contains(document.activeElement)) {
+              _reconstrucaoManualPendente[tipo] = false;
+              renderizarSecaoManualQuarteiroes(tipo);
             }
           }, 60);
         });
       }
       return;
     }
-    _reconstrucaoCoflagradosPendente = false;
+    _reconstrucaoManualPendente[tipo] = false;
     container.innerHTML = "";
     let totalQuarteiroesGlobais = 0;
 
@@ -7331,10 +7498,22 @@
       container.appendChild(divPagina);
     }
 
-    const contadorEl = document.getElementById("contadorCoflagrados");
+    const contadorEl = document.getElementById(cfg.contadorId);
     if (contadorEl) contadorEl.textContent = `${totalQuarteiroesGlobais} quarteirão(ões) preenchido(s)`;
 
     vincularEventosCabecalhoRodape();
+  }
+
+  function renderizarLivres() {
+    renderizarSecaoManualQuarteiroes("livres");
+  }
+
+  function renderizarParciais() {
+    renderizarSecaoManualQuarteiroes("parciais");
+  }
+
+  function renderizarCoflagrados() {
+    renderizarSecaoManualQuarteiroes("coflagrados");
   }
 
   function garantirEstruturaBoletins() {
@@ -10762,9 +10941,11 @@
     executarColagemBoletins(target, texto);
   }
 
-  function executarColagemCoflagrados(target, texto) {
+  function executarColagemSecaoManual(target, texto) {
     if (!target || !(target instanceof HTMLInputElement)) return;
-    if (target.dataset.tipo !== 'coflagrados') return;
+    const tipoSec = target.dataset.tipo;
+    const cfg = CONFIG_SECOES_QUARTEROES_MANUAIS[tipoSec];
+    if (!cfg) return;
     if (!texto) return;
 
     const campoInicial = target.dataset.campo;
@@ -10791,7 +10972,7 @@
     const linearFinal = linearInicial + matriz.length - 1;
     const paginaFinal = Math.floor(linearFinal / REGISTROS_POR_PAGINA);
     const paginasNecessarias = paginaFinal + 1;
-    const paginasAtuais = paginas.coflagrados || 1;
+    const paginasAtuais = paginas[tipoSec] || 1;
     const paginasACriar = Math.max(0, paginasNecessarias - paginasAtuais);
 
     if (paginasACriar > 100) {
@@ -10799,15 +10980,15 @@
       return;
     }
 
-    if (!dadosFormularios.coflagrados || typeof dadosFormularios.coflagrados !== "object") {
-      dadosFormularios.coflagrados = {};
+    if (!dadosFormularios[tipoSec] || typeof dadosFormularios[tipoSec] !== "object") {
+      dadosFormularios[tipoSec] = {};
     }
 
     let linhasPreenchidas = 0;
     let celulasPreenchidas = 0;
-    const agoraCof = agoraSyncMs();
-    if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, coflagrados: {} };
-    if (!_v2Meta.secoesTs.coflagrados) _v2Meta.secoesTs.coflagrados = {};
+    const agoraSec = agoraSyncMs();
+    if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
+    if (!_v2Meta.secoesTs[tipoSec]) _v2Meta.secoesTs[tipoSec] = {};
 
     for (let r = 0; r < matriz.length; r++) {
       const linhaDados = matriz[r];
@@ -10818,7 +10999,7 @@
       const linhaNaTabela = indexNaPagina % LINHAS_DUPLA;
 
       const rowKey = `${pagina}_${tabelaNum}_${linhaNaTabela}`;
-      if (!dadosFormularios.coflagrados[rowKey]) dadosFormularios.coflagrados[rowKey] = {};
+      if (!dadosFormularios[tipoSec][rowKey]) dadosFormularios[tipoSec][rowKey] = {};
 
       let linhaTemDados = false;
       for (let c = 0; c < linhaDados.length; c++) {
@@ -10837,9 +11018,10 @@
           if (valor === '') continue;
         }
 
-        dadosFormularios.coflagrados[rowKey][campo] = valor;
-        dadosFormularios.coflagrados[rowKey]._ts = agoraCof;
-        _v2Meta.secoesTs.coflagrados[rowKey] = agoraCof;
+        dadosFormularios[tipoSec][rowKey][campo] = valor;
+        delete dadosFormularios[tipoSec][rowKey]._clearedAtMs;
+        dadosFormularios[tipoSec][rowKey]._ts = agoraSec;
+        _v2Meta.secoesTs[tipoSec][rowKey] = agoraSec;
         celulasPreenchidas++;
         linhaTemDados = true;
       }
@@ -10853,8 +11035,8 @@
     }
 
     if (paginasACriar > 0) {
-      paginas.coflagrados = paginasNecessarias;
-      _v2Meta.paginasTs.coflagrados = agoraCof;
+      paginas[tipoSec] = paginasNecessarias;
+      _v2Meta.paginasTs[tipoSec] = agoraSec;
       salvarPaginas();
     }
 
@@ -10863,18 +11045,22 @@
     salvarComAtraso({ scope: "meta" });
 
     const scrollY = window.scrollY;
-    renderizarCoflagrados();
+    renderizarSecaoManualQuarteiroes(tipoSec);
     window.scrollTo(0, scrollY);
 
-    let msg = `✅ Colado em Conflagrados: ${linhasPreenchidas} linha(s), ${celulasPreenchidas} célula(s)`;
+    let msg = `✅ Colado em ${cfg.labelAviso}: ${linhasPreenchidas} linha(s), ${celulasPreenchidas} célula(s)`;
     if (paginasACriar > 0) msg += ` · ${paginasACriar} nova(s) página(s)`;
     mostrarAviso(msg);
   }
 
-  function tratarColagemCoflagrados(e, inputForcado) {
+  function executarColagemCoflagrados(target, texto) {
+    return executarColagemSecaoManual(target, texto);
+  }
+
+  function tratarColagemSecaoManual(e, inputForcado) {
     const target = inputForcado || e.target;
     if (!(target instanceof HTMLInputElement)) return;
-    if (target.dataset.tipo !== 'coflagrados') return;
+    if (!CONFIG_SECOES_QUARTEROES_MANUAIS[target.dataset.tipo]) return;
 
     const clipboardData = e.clipboardData || window.clipboardData;
     if (!clipboardData) return;
@@ -10888,7 +11074,11 @@
     if (!temTab && !temNovaLinha && !temPontoEVirgula) return;
 
     e.preventDefault();
-    executarColagemCoflagrados(target, texto);
+    executarColagemSecaoManual(target, texto);
+  }
+
+  function tratarColagemCoflagrados(e, inputForcado) {
+    return tratarColagemSecaoManual(e, inputForcado);
   }
 
   const COLUNAS_DIARIO_ORDEM = ["ag", "q", "r", "c", "tb", "pe", "o"];
@@ -11182,11 +11372,12 @@
           });
         if (rowVazia) rowObj._clearedAtMs = agoraM;
         else delete rowObj._clearedAtMs;
-        if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, coflagrados: {} };
+        if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
         if (!_v2Meta.secoesTs[t]) _v2Meta.secoesTs[t] = {};
         _v2Meta.secoesTs[t][k] = agoraM;
         salvarV2Meta();
         salvarFormularios();
+        if (CONFIG_SECOES_QUARTEROES_MANUAIS[t]) renderizarSecaoManualQuarteiroes(t);
         salvarComAtraso({ scope: "meta", resumo: t === "resumo" });
         if (t === "resumo") salvarResumoReconhecimentoPMCDComAtraso();
       });
@@ -11280,7 +11471,7 @@
     else if (tipo === "resumo") renderizarResumoIntegrado();
     else if (tipo === "bases") renderizarBasesIntegrado();
     else if (tipo === "basesliraa") renderizarBasesLiraaIntegrado();
-    else if (tipo === "coflagrados") renderizarCoflagrados();
+    else if (CONFIG_SECOES_QUARTEROES_MANUAIS[tipo]) renderizarSecaoManualQuarteiroes(tipo);
     else if (tipo === "resumogeral") renderizarResumoGeral();
     else renderizarFormularioGenerico(tipo);
   }
@@ -11289,21 +11480,21 @@
   function carregarPaginas() {
     try {
       const dados = localStorage.getItem(STORAGE_PAGINAS);
-      if (dados) paginas = Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, coflagrados: 1, resumogeral: 1 }, JSON.parse(dados));
+      if (dados) paginas = Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, livres: 1, parciais: 1, coflagrados: 1, resumogeral: 1 }, JSON.parse(dados));
     } catch (e) {}
   }
   function salvarCabecalhos() { try { localStorage.setItem(STORAGE_CABECALHOS, JSON.stringify(cabecalhos)); } catch (e) {} }
   function carregarCabecalhos() {
     try {
       const dados = localStorage.getItem(STORAGE_CABECALHOS);
-      if (dados) cabecalhos = Object.assign({ andamento: {}, concluidos: {}, boletins: {}, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, JSON.parse(dados));
+      if (dados) cabecalhos = Object.assign({ andamento: {}, concluidos: {}, boletins: {}, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, JSON.parse(dados));
     } catch (e) {}
   }
   function salvarRodapes() { try { localStorage.setItem(STORAGE_RODAPES, JSON.stringify(rodapes)); } catch (e) {} }
   function carregarRodapes() {
     try {
       const dados = localStorage.getItem(STORAGE_RODAPES);
-      if (dados) rodapes = Object.assign({ andamento: {}, concluidos: {}, boletins: {}, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, JSON.parse(dados));
+      if (dados) rodapes = Object.assign({ andamento: {}, concluidos: {}, boletins: {}, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, JSON.parse(dados));
     } catch (e) {}
   }
   function salvarFormularios() { try { localStorage.setItem(STORAGE_FORMULARIOS, JSON.stringify(dadosFormularios)); } catch (e) {} }
@@ -11311,8 +11502,10 @@
     try {
       const dados = localStorage.getItem(STORAGE_FORMULARIOS);
       const parsed = dados ? JSON.parse(dados) : {};
-      dadosFormularios = Object.assign({ boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, coflagrados: {} }, parsed);
+      dadosFormularios = Object.assign({ boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} }, parsed);
       if (!dadosFormularios.boletins) dadosFormularios.boletins = { porQuarteirao: {} };
+      if (!dadosFormularios.livres) dadosFormularios.livres = {};
+      if (!dadosFormularios.parciais) dadosFormularios.parciais = {};
       if (!dadosFormularios.coflagrados) dadosFormularios.coflagrados = {};
     } catch (e) {}
   }
@@ -11511,6 +11704,9 @@
       if (!document.getElementById("painel-resumo").classList.contains("oculto")) renderizarResumoIntegrado();
       if (!document.getElementById("painel-bases").classList.contains("oculto")) renderizarBasesIntegrado();
       if (!document.getElementById("painel-basesliraa").classList.contains("oculto")) renderizarBasesLiraaIntegrado();
+      if (!document.getElementById("painel-livres").classList.contains("oculto")) renderizarLivres();
+      if (!document.getElementById("painel-parciais").classList.contains("oculto")) renderizarParciais();
+      if (!document.getElementById("painel-coflagrados").classList.contains("oculto")) renderizarCoflagrados();
       if (!document.getElementById("painel-resumogeral").classList.contains("oculto")) renderizarResumoGeral();
       if (!document.getElementById("painel-boletins").classList.contains("oculto") || document.getElementById("selectQuarteiraoBoletins")) {
         if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
@@ -11835,6 +12031,8 @@
       bases: "tabelaBases",
       basesliraa: "tabelaBasesLiraa",
       basesliraaselecionados: "tabelaLiraaSelecionados",
+      livres: "tabelaLivres",
+      parciais: "tabelaParciais",
       coflagrados: "tabelaCoflagrados",
       resumogeral: "tabelaResumoGeral",
       semanal: "semanasResumo",
@@ -11855,7 +12053,7 @@
     }
 
     const orientacao = (tipo === "total" || tipo === "informados") ? "landscape" : "portrait";
-    const tiposPadraoLiraa = new Set(["andamento", "concluidos", "resumo", "bases", "basesliraa", "basesliraaselecionados", "coflagrados", "resumogeral"]);
+    const tiposPadraoLiraa = new Set(["andamento", "concluidos", "resumo", "bases", "basesliraa", "basesliraaselecionados", "livres", "parciais", "coflagrados", "resumogeral"]);
     const nomeArquivo = `${tipo}_${new Date().toISOString().slice(0, 10)}.pdf`;
     await exportarParaPDF(el, nomeArquivo, orientacao, tiposPadraoLiraa.has(tipo));
   }
@@ -11905,22 +12103,24 @@
     _v2Meta.statusTs = {};
     Object.keys(statusQuarteiroes).forEach(qk => { _v2Meta.statusTs[qk] = agoraImp; });
 
-    paginas = Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, coflagrados: 1, resumogeral: 1 }, dados.paginas || {});
+    paginas = Object.assign({ andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, livres: 1, parciais: 1, coflagrados: 1, resumogeral: 1 }, dados.paginas || {});
     _v2Meta.paginasTs = {};
     Object.keys(paginas).forEach(pk => { _v2Meta.paginasTs[pk] = agoraImp; });
 
-    cabecalhos = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, dados.cabecalhos || {});
-    rodapes = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} }, dados.rodapes || {});
+    cabecalhos = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, dados.cabecalhos || {});
+    rodapes = Object.assign({ andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} }, dados.rodapes || {});
     _v2Meta.cabecalhosTs = {};
     _v2Meta.rodapesTs = {};
-    ["andamento", "concluidos", "resumo", "bases", "basesliraa", "coflagrados", "resumogeral"].forEach(sec => {
+    ["andamento", "concluidos", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"].forEach(sec => {
       _v2Meta.cabecalhosTs[sec] = agoraImp;
       _v2Meta.rodapesTs[sec] = agoraImp;
     });
 
-    dadosFormularios = Object.assign({ boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, coflagrados: {} }, dados.dadosFormularios || {});
+    dadosFormularios = Object.assign({ boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} }, dados.dadosFormularios || {});
     if (!dadosFormularios.boletins) dadosFormularios.boletins = { porQuarteirao: {} };
     if (!dadosFormularios.boletins.porQuarteirao) dadosFormularios.boletins.porQuarteirao = {};
+    if (!dadosFormularios.livres) dadosFormularios.livres = {};
+    if (!dadosFormularios.parciais) dadosFormularios.parciais = {};
     if (!dadosFormularios.coflagrados) dadosFormularios.coflagrados = {};
 
     Object.keys(dadosFormularios.boletins.porQuarteirao || {}).forEach(qKey => {
@@ -11937,8 +12137,8 @@
 
     _v2Meta.boletinsTombstones = {};
     _v2Meta.semanasTombstones = {};
-    _v2Meta.secoesTs = { resumo: {}, bases: {}, coflagrados: {} };
-    ["resumo", "bases", "coflagrados"].forEach(sec => {
+    _v2Meta.secoesTs = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
+    ["resumo", "bases", "livres", "parciais", "coflagrados"].forEach(sec => {
       Object.keys(dadosFormularios[sec] || {}).forEach(rk => {
         _v2Meta.secoesTs[sec][rk] = agoraImp;
         if (dadosFormularios[sec][rk] && typeof dadosFormularios[sec][rk] === "object") {
@@ -11996,6 +12196,8 @@
     renderizarResumoIntegrado();
     renderizarBasesIntegrado();
     renderizarBasesLiraaIntegrado();
+    renderizarLivres();
+    renderizarParciais();
     renderizarCoflagrados();
     renderizarResumoGeral();
 
@@ -12011,6 +12213,8 @@
       semanas: semanas.length,
       concluidos: Object.values(statusQuarteiroes).filter(v => v === "concluido").length,
       boletins: Object.keys(dadosFormularios.boletins.porQuarteirao || {}).length,
+      livres: Object.keys(dadosFormularios.livres || {}).length,
+      parciais: Object.keys(dadosFormularios.parciais || {}).length,
       coflagrados: Object.keys(dadosFormularios.coflagrados || {}).length
     };
   }
@@ -12102,10 +12306,12 @@
     const table = tbody.closest("table");
     if (!table) return null;
 
-    // Restrito EXCLUSIVAMENTE às abas: Diário, Boletins e Conflagrados
+    // Restrito EXCLUSIVAMENTE às abas: Diário, Boletins, Livres, Parcialmente Conflagrados e Conflagrados
     let aba = null;
     if (td.closest("#painel-diario")) aba = "diario";
     else if (td.closest("#painel-boletins")) aba = "boletins";
+    else if (td.closest("#painel-livres")) aba = "livres";
+    else if (td.closest("#painel-parciais")) aba = "parciais";
     else if (td.closest("#painel-coflagrados")) aba = "coflagrados";
     else return null;
 
@@ -12263,8 +12469,8 @@
         }
       }
 
-      // 3. Se for Boletins ou Conflagrados na Tabela 1: passar para a Tabela 2
-      if (aba === "boletins" || aba === "coflagrados") {
+      // 3. Se for Boletins ou tabela dupla manual na Tabela 1: passar para a Tabela 2
+      if (aba === "boletins" || aba === "livres" || aba === "parciais" || aba === "coflagrados") {
         const metade = td.closest(".tabela-dupla-metade");
         const containerDuplo = metade ? metade.parentElement : null;
         if (containerDuplo) {
@@ -12330,8 +12536,8 @@
         }
       }
 
-      // 3. Se for Boletins ou Conflagrados na Tabela 2: passar para o final da Tabela 1
-      if (aba === "boletins" || aba === "coflagrados") {
+      // 3. Se for Boletins ou tabela dupla manual na Tabela 2: passar para o final da Tabela 1
+      if (aba === "boletins" || aba === "livres" || aba === "parciais" || aba === "coflagrados") {
         const metade = td.closest(".tabela-dupla-metade");
         const containerDuplo = metade ? metade.parentElement : null;
         if (containerDuplo) {
@@ -12361,7 +12567,7 @@
       }
 
       // 2. Se for tabela dupla na metade esquerda: passar para a metade direita na mesma linha
-      if (aba === "boletins" || aba === "coflagrados") {
+      if (aba === "boletins" || aba === "livres" || aba === "parciais" || aba === "coflagrados") {
         const metade = td.closest(".tabela-dupla-metade");
         const containerDuplo = metade ? metade.parentElement : null;
         if (containerDuplo) {
@@ -12405,7 +12611,7 @@
       }
 
       // 2. Se for tabela dupla na metade direita: passar para a metade esquerda na mesma linha
-      if (aba === "boletins" || aba === "coflagrados") {
+      if (aba === "boletins" || aba === "livres" || aba === "parciais" || aba === "coflagrados") {
         const metade = td.closest(".tabela-dupla-metade");
         const containerDuplo = metade ? metade.parentElement : null;
         if (containerDuplo) {
@@ -12558,7 +12764,7 @@
     const diasAfetadosDiario = new Set();
     let alterouDiario = false;
     let alterouSecoesMeta = false;
-    let alterouCoflagrados = false;
+    const secoesManuaisAlteradas = new Set();
     let alterouResumo = false;
     const agoraLimp = agoraSyncMs(ultimoTimestampLocal);
 
@@ -12612,7 +12818,7 @@
       }
 
       const tipoSec = inp.dataset.tipo;
-      if (tipoSec === "coflagrados" || tipoSec === "resumo" || tipoSec === "bases") {
+      if (CONFIG_SECOES_QUARTEROES_MANUAIS[tipoSec] || tipoSec === "resumo" || tipoSec === "bases") {
         const k = inp.dataset.key;
         const campo = inp.dataset.campo;
         if (dadosFormularios[tipoSec]) {
@@ -12627,11 +12833,11 @@
             });
           if (rowVazia) rowObj._clearedAtMs = agoraLimp;
           else delete rowObj._clearedAtMs;
-          if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, coflagrados: {} };
+          if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
           if (!_v2Meta.secoesTs[tipoSec]) _v2Meta.secoesTs[tipoSec] = {};
           _v2Meta.secoesTs[tipoSec][k] = agoraLimp;
           alterouSecoesMeta = true;
-          if (tipoSec === "coflagrados") alterouCoflagrados = true;
+          if (CONFIG_SECOES_QUARTEROES_MANUAIS[tipoSec]) secoesManuaisAlteradas.add(tipoSec);
           if (tipoSec === "resumo") alterouResumo = true;
         }
       }
@@ -12663,7 +12869,7 @@
     if (alterouSecoesMeta) {
       salvarV2Meta();
       salvarFormularios();
-      if (alterouCoflagrados) renderizarCoflagrados();
+      secoesManuaisAlteradas.forEach(sec => renderizarSecaoManualQuarteiroes(sec));
       if (alterouResumo) renderizarResumoIntegrado();
     }
 
@@ -12699,7 +12905,7 @@
     const quarteiroesAfetadosBoletins = new Set();
     const diasAfetadosDiario = new Set();
     let alterouDiario = false;
-    let alterouCoflagrados = false;
+    const secoesManuaisPreenchidas = new Set();
     const agoraPre = agoraSyncMs();
 
     celulasSelecionadas.forEach(td => {
@@ -12768,18 +12974,19 @@
         }
       }
 
-      if (inp.dataset.tipo === "coflagrados") {
+      const tipoSecManual = inp.dataset.tipo;
+      if (CONFIG_SECOES_QUARTEROES_MANUAIS[tipoSecManual]) {
         const k = inp.dataset.key;
         const campo = inp.dataset.campo;
-        if (dadosFormularios.coflagrados) {
-          if (!dadosFormularios.coflagrados[k]) dadosFormularios.coflagrados[k] = {};
-          dadosFormularios.coflagrados[k][campo] = inp.value;
-          dadosFormularios.coflagrados[k]._ts = agoraPre;
-          if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, coflagrados: {} };
-          if (!_v2Meta.secoesTs.coflagrados) _v2Meta.secoesTs.coflagrados = {};
-          _v2Meta.secoesTs.coflagrados[k] = agoraPre;
-          alterouCoflagrados = true;
-        }
+        if (!dadosFormularios[tipoSecManual]) dadosFormularios[tipoSecManual] = {};
+        if (!dadosFormularios[tipoSecManual][k]) dadosFormularios[tipoSecManual][k] = {};
+        dadosFormularios[tipoSecManual][k][campo] = inp.value;
+        delete dadosFormularios[tipoSecManual][k]._clearedAtMs;
+        dadosFormularios[tipoSecManual][k]._ts = agoraPre;
+        if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
+        if (!_v2Meta.secoesTs[tipoSecManual]) _v2Meta.secoesTs[tipoSecManual] = {};
+        _v2Meta.secoesTs[tipoSecManual][k] = agoraPre;
+        secoesManuaisPreenchidas.add(tipoSecManual);
       }
     });
 
@@ -12808,10 +13015,10 @@
       salvarComAtraso({ scope: "bucket", qKeys: Array.from(quarteiroesAfetadosBoletins), resumo: true });
     }
 
-    if (alterouCoflagrados) {
+    if (secoesManuaisPreenchidas.size > 0) {
       salvarV2Meta();
       salvarFormularios();
-      renderizarCoflagrados();
+      secoesManuaisPreenchidas.forEach(sec => renderizarSecaoManualQuarteiroes(sec));
       salvarComAtraso({ scope: "meta" });
     }
 
@@ -12947,8 +13154,8 @@
       executarColagemDiario(targetInp, texto);
     } else if (targetInp.dataset.boletinsImovel === "1") {
       executarColagemBoletins(targetInp, texto);
-    } else if (targetInp.dataset.tipo === "coflagrados") {
-      executarColagemCoflagrados(targetInp, texto);
+    } else if (CONFIG_SECOES_QUARTEROES_MANUAIS[targetInp.dataset.tipo]) {
+      executarColagemSecaoManual(targetInp, texto);
     } else {
       mostrarAviso("⚠️ Célula inicial inválida para colagem.");
     }
@@ -13470,11 +13677,12 @@
             const agoraFQ = agoraSyncMs();
             dadosFormularios[t][k].q = formatado;
             dadosFormularios[t][k]._ts = agoraFQ;
-            if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, coflagrados: {} };
+            if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
             if (!_v2Meta.secoesTs[t]) _v2Meta.secoesTs[t] = {};
             _v2Meta.secoesTs[t][k] = agoraFQ;
             salvarV2Meta();
             salvarFormularios();
+            if (CONFIG_SECOES_QUARTEROES_MANUAIS[t]) renderizarSecaoManualQuarteiroes(t);
             salvarComAtraso({ scope: "meta", resumo: t === "resumo" });
           }
         }
@@ -13533,15 +13741,15 @@
     Object.keys(_v2Meta.liraaSelMap || {}).forEach(q => { selT[q] = { sel: false, atualizadoEm: agoraL }; });
     _v2Meta.liraaSelMap = selT;
     _v2Meta.diarioSemanaMeta = {};
-    ["andamento", "concluidos", "resumo", "bases", "basesliraa", "coflagrados", "resumogeral"].forEach(sec => {
+    ["andamento", "concluidos", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"].forEach(sec => {
       _v2Meta.paginasTs[sec] = agoraL;
       _v2Meta.cabecalhosTs[sec] = agoraL;
       _v2Meta.rodapesTs[sec] = agoraL;
     });
 
-    const secoesLimpas = { resumo: {}, bases: {}, coflagrados: {} };
-    const secoesTsLimpos = { resumo: {}, bases: {}, coflagrados: {} };
-    ["resumo", "bases", "coflagrados"].forEach(sec => {
+    const secoesLimpas = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
+    const secoesTsLimpos = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
+    ["resumo", "bases", "livres", "parciais", "coflagrados"].forEach(sec => {
       const regSec = dadosFormularios[sec] || {};
       Object.keys(regSec).forEach(rk => {
         if (rk === "_tsMap") return;
@@ -13565,10 +13773,10 @@
     statusQuarteiroes = {};
     Object.keys(_v2Meta.statusTs).forEach(qk => { statusQuarteiroes[qk] = ""; });
     quarteiroesLiraaSelecionados = new Set();
-    cabecalhos = { andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} };
-    rodapes = { andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, coflagrados: {}, resumogeral: {} };
-    dadosFormularios = { boletins: { porQuarteirao: {} }, resumo: secoesLimpas.resumo, bases: secoesLimpas.bases, coflagrados: secoesLimpas.coflagrados };
-    paginas = { andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, coflagrados: 1, resumogeral: 1 };
+    cabecalhos = { andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} };
+    rodapes = { andamento: {}, concluidos: {}, boletins: { porQuarteirao: {} }, resumo: {}, bases: {}, basesliraa: {}, livres: {}, parciais: {}, coflagrados: {}, resumogeral: {} };
+    dadosFormularios = { boletins: { porQuarteirao: {} }, resumo: secoesLimpas.resumo, bases: secoesLimpas.bases, livres: secoesLimpas.livres, parciais: secoesLimpas.parciais, coflagrados: secoesLimpas.coflagrados };
+    paginas = { andamento: 1, concluidos: 1, boletins: 1, resumo: 1, bases: 1, basesliraa: 1, livres: 1, parciais: 1, coflagrados: 1, resumogeral: 1 };
     quarteiraoBoletinsSelecionado = null;
     salvarV2Meta();
     document.getElementById("semanas").innerHTML = "";
@@ -13581,6 +13789,8 @@
     renderizarResumoIntegrado();
     renderizarBasesIntegrado();
     renderizarBasesLiraaIntegrado();
+    renderizarLivres();
+    renderizarParciais();
     renderizarCoflagrados();
     renderizarResumoGeral();
   }
@@ -13782,7 +13992,7 @@
       csv += `"","TOTAL (${gSel.count} Q)",${gSel.R},${gSel.C},${gSel.TB},${gSel.PE},${gSel.O},${gSel.Total},${gSel.LIRAa}\n`;
     }
 
-    csv += "\n\n=== RESUMO GERAL (Boletins + Coflagrados) ===\n\n";
+    csv += "\n\n=== RESUMO GERAL (Boletins + Livres + Parcialmente Conflagrados + Conflagrados) ===\n\n";
     {
       const gerais = coletarResumosGerais();
       const chaves = Object.keys(gerais).sort((a, b) => {
@@ -13800,9 +14010,13 @@
       csv += `"TOTAL",${g.R},${g.C},${g.TB},${g.PE},${g.O},${g.Total}\n`;
     }
 
-    csv += `\n\n=== COFLAGRADOS ===\n\n`;
-    {
-      const reg = dadosFormularios.coflagrados || {};
+    [
+      { sec: "livres", titulo: "QUARTEIRÕES LIVRES" },
+      { sec: "parciais", titulo: "QUARTEIRÕES PARCIALMENTE CONFLAGRADOS" },
+      { sec: "coflagrados", titulo: "QUARTEIRÕES CONFLAGRADOS" }
+    ].forEach(({ sec, titulo }) => {
+      csv += `\n\n=== ${titulo} ===\n\n`;
+      const reg = dadosFormularios[sec] || {};
       const chaves = Object.keys(reg).sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
       csv += "Chave,Quarteirão,R,C,TB,PE,O\n";
       chaves.forEach(k => {
@@ -13811,7 +14025,7 @@
           csv += `"${k}","${l.q || ""}","${l.r || ""}","${l.c || ""}","${l.tb || ""}","${l.pe || ""}","${l.o || ""}"\n`;
         }
       });
-    }
+    });
 
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -13846,6 +14060,8 @@
   renderizarResumoIntegrado();
   renderizarBasesIntegrado();
   renderizarBasesLiraaIntegrado();
+  renderizarLivres();
+  renderizarParciais();
   renderizarCoflagrados();
   renderizarResumoGeral();
 
@@ -13879,8 +14095,8 @@
       tratarColagemBoletins(event, target);
       return;
     }
-    if (target.dataset.tipo === 'coflagrados') {
-      tratarColagemCoflagrados(event, target);
+    if (CONFIG_SECOES_QUARTEROES_MANUAIS[target.dataset.tipo]) {
+      tratarColagemSecaoManual(event, target);
       return;
     }
   });

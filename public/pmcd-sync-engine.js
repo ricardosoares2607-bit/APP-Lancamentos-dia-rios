@@ -1229,7 +1229,7 @@
     res._liraaSelMap = selMap;
     res.liraaSelecionados = Object.keys(selMap).filter((q) => selMap[q] && selMap[q].sel === true);
 
-    // 4. Paginas, cabeçalhos, rodapés e subformulários (resumo, bases, coflagrados)
+    // 4. Paginas, cabeçalhos, rodapés e subformulários (resumo, bases, livres, parciais, coflagrados)
     ['paginas', 'cabecalhos', 'rodapes'].forEach((sec) => {
       const lObj = localMeta[sec] || {};
       const rObj = res[sec] || {};
@@ -1249,7 +1249,7 @@
 
     res.dadosSecoes = res.dadosSecoes || {};
     const lSec = localMeta.dadosSecoes || {};
-    ['resumo', 'bases', 'coflagrados'].forEach((sec) => {
+    ['resumo', 'bases', 'livres', 'parciais', 'coflagrados'].forEach((sec) => {
       const lData = lSec[sec] || {};
       const rData = res.dadosSecoes[sec] || {};
       const lTsMap = lData._tsMap || {};
