@@ -827,7 +827,7 @@
       #aba-ciclo .area-impressao.capturando-pdf .campo-rodape { max-width: 440px !important; width: auto !important; flex: 1 1 0 !important; flex-wrap: nowrap !important; }
       #aba-relatorio-campo .area-impressao { width: 100%; max-width: 1000px; margin: 0 auto 14px; }
       #areaRelatorioCampo.capturando-pdf { padding: 20px 16px !important; display: block !important; }
-      #formularioDiario.capturando-pdf, #formularioDiarioCiclo.capturando-pdf { padding: 8mm 10mm 6mm 10mm !important; display: block !important; }
+      #formularioDiario.capturando-pdf, #formularioDiarioCiclo.capturando-pdf { padding: 8mm 10mm 6mm 10mm !important; display: block !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; }
       #areaImpressao.capturando-pdf { padding: 24px 22px 28px !important; display: block !important; }
       #areaImpressaoCiclo.capturando-pdf { padding: 24px 22px 28px !important; display: block !important; }
       #qdWrapper .resumo-tabela { min-width: 780px; width: 100%; table-layout: fixed; }
@@ -1891,7 +1891,7 @@
         width: 100%;
         background: #ffffff;
         padding: 8mm 10mm 6mm 10mm;
-        border: 2px solid #1e5a3a;
+        border: none;
         border-radius: 4px;
         box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       }
@@ -2051,7 +2051,7 @@
         margin-top: 2px;
       }
       #quarteiroesContainerDiarioCiclo .quarteiroes-paineis-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: 1fr;
       }
       .relatorio-container .quarteiroes-concluidos-painel {
         margin-top: 8px;
