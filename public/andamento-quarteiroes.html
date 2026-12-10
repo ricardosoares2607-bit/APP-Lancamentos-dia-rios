@@ -106,17 +106,17 @@
   button.perigo { background: #b00020; }
   button.perigo:hover { background: #d32f2f; }
 
-  .semana { background: #fff; border: 3px solid #333; border-radius: 8px; padding: 12px; margin-bottom: 25px; overflow-x: auto; }
+  .semana { background: #fff; border: 3px solid #333; border-radius: 8px; padding: 12px; margin-bottom: 25px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .semana-header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; padding: 10px; background: #333; color: #fff; border-radius: 5px; flex-wrap: wrap; }
   .semana-header label { font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
-  .select-semana { padding: 6px 12px; font-size: 14px; font-weight: bold; border-radius: 4px; border: 2px solid #fff; background: #fff; color: #333; cursor: pointer; outline: none; transition: 0.2s; }
+  .select-semana { padding: 6px 12px; font-size: 14px; font-weight: bold; border-radius: 4px; border: 2px solid #fff; background: #fff; color: #333; cursor: pointer; outline: none; transition: border-color 0.2s, background-color 0.2s; }
   .select-semana.invalido { border-color: #ff5252; background: #ffebee; }
   .status-semana { font-size: 12px; padding: 4px 10px; border-radius: 12px; font-weight: bold; }
   .status-pendente { background: #ffd54f; color: #333; }
   .status-ok { background: #4caf50; color: #fff; }
 
-  .container { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; }
-  .dia { background: #fafafa; border: 2px solid #666; border-radius: 6px; padding: 8px; min-width: 340px; flex-shrink: 0; transition: all 0.25s ease; position: relative; }
+  .container { display: flex; gap: 15px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
+  .dia { background: #fafafa; border: 2px solid #666; border-radius: 6px; padding: 8px; min-width: 340px; flex-shrink: 0; transition: background-color 0.2s ease, border-color 0.2s ease; position: relative; }
   .dia h3 { text-align: center; margin: 0 0 6px 0; padding: 6px; background: #666; color: #fff; border-radius: 4px; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .dia h3 input[type="date"] { border: 2px solid #ccc; border-radius: 3px; padding: 2px 4px; font-size: 12px; background: #fff; color: #333; cursor: pointer; outline: none; }
   .dia h3 input[type="date"].obrigatorio { border-color: #e53935; background: #fff8e1; }
@@ -528,7 +528,7 @@
     font-size: 10px;
     color: #000;
     background: #f1f5f9;
-    transition: all 0.15s ease-in-out;
+    transition: background-color 0.15s ease, color 0.15s ease;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -612,7 +612,7 @@
     font-weight: bold;
     cursor: pointer;
     color: #334155;
-    transition: all 0.2s;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   }
   .btn-vis-liraa:hover { background: #e2e8f0; }
   .btn-vis-liraa.ativo {
@@ -716,10 +716,9 @@
   .rodape-assinaturas { display: flex; justify-content: space-around; gap: 20px; flex-wrap: wrap; width: 100%; }
   .modal-divergencia-overlay {
     position: fixed; inset: 0; z-index: 99999;
-    background: rgba(15, 23, 42, 0.62);
+    background: rgba(15, 23, 42, 0.72);
     display: none; align-items: center; justify-content: center;
     padding: 16px; box-sizing: border-box;
-    backdrop-filter: blur(2px);
   }
   .modal-divergencia-card {
     background: #ffffff;
@@ -1072,7 +1071,7 @@
     padding: 8px 12px; font-size: 13.5px; font-weight: bold;
     border: 2px solid #fff; border-radius: 6px; background: #fff;
     color: #1e293b; cursor: pointer; outline: none; min-width: 320px;
-    max-width: 100%; transition: all 0.2s;
+    max-width: 100%; transition: border-color 0.2s, background-color 0.2s;
   }
   .barra-selecao-quarteirao select:focus { box-shadow: 0 0 0 3px rgba(255,255,255,0.4); }
   .barra-selecao-quarteirao select.com-imoveis {
@@ -1098,7 +1097,7 @@
     box-sizing: border-box;
     border-radius: 8px;
     font-size: 13px;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
   .badge-resumo-quarteirao.neutro {
     padding: 10px 14px;
@@ -1359,7 +1358,7 @@
     font-size: 11.5px;
     font-weight: bold;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .btn-filtro-q:hover {
     background: rgba(255, 255, 255, 0.35);
@@ -2856,10 +2855,13 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    transition: all 0.12s ease;
+    transition: background-color 0.12s ease, transform 0.12s ease;
     white-space: nowrap;
     user-select: none;
     -webkit-user-select: none;
+  }
+  .painel.modo-selecao-ativo table {
+    touch-action: none;
   }
   .barra-flutuante-selecao button:hover {
     background: #475569;
@@ -3653,12 +3655,9 @@
 
   window.atualizarDestaquesParciaisEstrato = function() {
     try {
-      if (typeof renderizarResumoIntegrado === "function") renderizarResumoIntegrado();
-      if (typeof renderizarBasesIntegrado === "function") renderizarBasesIntegrado();
-      if (typeof renderizarBasesLiraaIntegrado === "function") renderizarBasesLiraaIntegrado();
-      if (typeof renderizarLivres === "function") renderizarLivres();
-      if (typeof renderizarParciais === "function") renderizarParciais();
-      if (typeof renderizarResumoGeral === "function") renderizarResumoGeral();
+      if (typeof marcarAbasSujas === "function") {
+        marcarAbasSujas(["resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"], true);
+      }
     } catch (e) {}
   };
 
@@ -4542,20 +4541,12 @@
 
       sincronizarSemanasDiarioEmLugar(semsAtivas);
 
+      if (typeof invalidarCacheDiario === "function") invalidarCacheDiario();
+      if (typeof invalidarMemoBoletim === "function") invalidarMemoBoletim();
       recalcular();
-      atualizarResumoSemanal();
-      atualizarTotalImoveis();
-      atualizarInformados();
-      atualizarAndamento();
-      atualizarConcluidos();
-      renderizarFormularioBoletins();
-      renderizarResumoIntegrado();
-      renderizarBasesIntegrado();
-      renderizarBasesLiraaIntegrado();
-      renderizarLivres();
-      renderizarParciais();
-      renderizarCoflagrados();
-      renderizarResumoGeral();
+      if (typeof marcarTodasAbasSujas === "function") {
+        marcarTodasAbasSujas(true);
+      }
 
       if (focoId && focoDentroSemanas && document.activeElement !== document.getElementById(focoId)) {
         try {
@@ -5236,26 +5227,27 @@
     }
   }
 
-  function trocarAba(nome) {
-    flushOrdenacoesPendentesDia();
-    flushOrdenacoesPendentesBoletins();
-    if (typeof fecharModalDivergenciasResolvidas === "function") fecharModalDivergenciasResolvidas();
-    if (typeof limparSelecaoCelulas === "function") limparSelecaoCelulas();
-    if (typeof desativarModoSelecao === "function") desativarModoSelecao();
-    document.querySelectorAll(".aba").forEach(b => b.classList.toggle("ativa", b.dataset.aba === nome));
-    ["diario", "semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"].forEach(p => {
-      const el = document.getElementById("painel-" + p);
-      if (el) el.classList.toggle("oculto", p !== nome);
-    });
+  let _abaAtivaAtual = "diario";
+  const _TODAS_ABAS_SECUNDARIAS = ["semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"];
+  const _abasSujas = new Set(_TODAS_ABAS_SECUNDARIAS);
+
+  function abaEstaVisivel(nome) {
+    const el = document.getElementById("painel-" + nome);
+    return Boolean(el && !el.classList.contains("oculto"));
+  }
+
+  function renderizarAbaPorNome(nome) {
+    if (!nome || nome === "diario") return;
     if (["boletins", "resumo", "bases", "basesliraa", "resumogeral"].includes(nome) && typeof sincronizarQuarteiroesInformados === "function") {
       sincronizarQuarteiroesInformados();
     }
+    _abasSujas.delete(nome);
     if (nome === "semanal") atualizarResumoSemanal();
-    if (nome === "total") atualizarTotalImoveis();
-    if (nome === "informados") atualizarInformados();
-    if (nome === "andamento") atualizarAndamento();
-    if (nome === "concluidos") atualizarConcluidos();
-    if (nome === "boletins") {
+    else if (nome === "total") atualizarTotalImoveis();
+    else if (nome === "informados") atualizarInformados();
+    else if (nome === "andamento") atualizarAndamento();
+    else if (nome === "concluidos") atualizarConcluidos();
+    else if (nome === "boletins") {
       _suprimirAvisoDivergenciaTransicao = true;
       try {
         renderizarFormularioBoletins();
@@ -5264,13 +5256,48 @@
         sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
       }
     }
-    if (nome === "resumo") renderizarResumoIntegrado();
-    if (nome === "bases") renderizarBasesIntegrado();
-    if (nome === "basesliraa") renderizarBasesLiraaIntegrado();
-    if (nome === "livres") renderizarLivres();
-    if (nome === "parciais") renderizarParciais();
-    if (nome === "coflagrados") renderizarCoflagrados();
-    if (nome === "resumogeral") renderizarResumoGeral();
+    else if (nome === "resumo") renderizarResumoIntegrado();
+    else if (nome === "bases") renderizarBasesIntegrado();
+    else if (nome === "basesliraa") renderizarBasesLiraaIntegrado();
+    else if (nome === "livres") renderizarLivres();
+    else if (nome === "parciais") renderizarParciais();
+    else if (nome === "coflagrados") renderizarCoflagrados();
+    else if (nome === "resumogeral") renderizarResumoGeral();
+  }
+
+  function marcarAbasSujas(lista, renderizarSeVisivel = false) {
+    (lista || []).forEach(n => _abasSujas.add(n));
+    if (renderizarSeVisivel && _abaAtivaAtual !== "diario" && _abasSujas.has(_abaAtivaAtual)) {
+      renderizarAbaPorNome(_abaAtivaAtual);
+    }
+  }
+
+  function marcarTodasAbasSujas(renderizarAtiva = false) {
+    _TODAS_ABAS_SECUNDARIAS.forEach(n => _abasSujas.add(n));
+    if (renderizarAtiva && _abaAtivaAtual !== "diario") {
+      renderizarAbaPorNome(_abaAtivaAtual);
+    }
+  }
+
+  function trocarAba(nome) {
+    flushOrdenacoesPendentesDia();
+    flushOrdenacoesPendentesBoletins();
+    if (typeof fecharModalDivergenciasResolvidas === "function") fecharModalDivergenciasResolvidas();
+    if (typeof limparSelecaoCelulas === "function") limparSelecaoCelulas();
+    if (typeof desativarModoSelecao === "function") desativarModoSelecao();
+    _abaAtivaAtual = nome;
+    document.querySelectorAll(".aba").forEach(b => b.classList.toggle("ativa", b.dataset.aba === nome));
+    ["diario", ..._TODAS_ABAS_SECUNDARIAS].forEach(p => {
+      const el = document.getElementById("painel-" + p);
+      if (el) el.classList.toggle("oculto", p !== nome);
+    });
+    if (nome !== "diario") {
+      if (_abasSujas.has(nome)) {
+        renderizarAbaPorNome(nome);
+      } else if (nome === "boletins") {
+        sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
+      }
+    }
     if (typeof atualizarOrientacaoImpressao === "function") atualizarOrientacaoImpressao(nome);
   }
 
@@ -5680,11 +5707,16 @@
       }
     }
 
-    if (opcoes.recalcular !== false) recalcular();
+    if (opcoes.recalcular !== false) {
+      invalidarCacheDiario();
+      recalcular();
+    }
     if (opcoes.atualizarPaineis !== false) {
-      atualizarResumoSemanal();
-      atualizarTotalImoveis();
-      atualizarInformados();
+      invalidarCacheDiario();
+      marcarAbasSujas(["semanal", "total", "informados", "andamento", "concluidos", "livres", "parciais", "coflagrados", "resumo", "bases", "basesliraa", "resumogeral"]);
+      if (abaEstaVisivel("semanal")) renderizarAbaPorNome("semanal");
+      if (abaEstaVisivel("total")) renderizarAbaPorNome("total");
+      if (abaEstaVisivel("informados")) renderizarAbaPorNome("informados");
     }
     if (opcoes.salvar !== false && !_v2ApplyingRemote) {
       salvarComAtraso({ scope: "meta" });
@@ -5746,81 +5778,184 @@
     });
   }
 
-  function recalcular() {
-    document.querySelectorAll('input[data-formula]').forEach(inpTotal => {
-      const ids = inpTotal.dataset.formula.split(",");
-      let soma = 0;
-      ids.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) { const v = parseInt(String(el.value).replace(/\D/g, ""), 10); if (!isNaN(v)) soma += v; }
-      });
-      inpTotal.value = formatarInteiro2Digitos(soma);
-      if (soma === 0) inpTotal.classList.add("vazio-visual"); else inpTotal.classList.remove("vazio-visual");
-    });
-    document.querySelectorAll('[data-totaldia]').forEach(span => {
-      const [idSemana, dIdx] = span.dataset.totaldia.split("-");
-      let somaDia = 0;
-      for (let i = 0; i < linhas; i++) {
-        [`r-${idSemana}-${dIdx}-${i}`, `c-${idSemana}-${dIdx}-${i}`, `tb-${idSemana}-${dIdx}-${i}`, `o-${idSemana}-${dIdx}-${i}`].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) { const v = parseInt(String(el.value).replace(/\D/g, ""), 10); if (!isNaN(v)) somaDia += v; }
-        });
+  let _diarioIndiceCache = null;
+
+  function invalidarCacheDiario() {
+    _diarioIndiceCache = null;
+  }
+
+  function _lerIntDiarioStr(val) {
+    if (!val || val === "00" || val === "0") return 0;
+    const n = parseInt(String(val).replace(/\D/g, ""), 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function _construirIndiceDiario(ignorarInpQ = null) {
+    const mapa = {};
+    const registros = [];
+    const rodapePorNorm = {};
+    const semanasEls = document.querySelectorAll("#semanas .semana");
+
+    for (let s = 0; s < semanasEls.length; s++) {
+      const diasBlocos = semanasEls[s].querySelectorAll(".dia");
+      for (let d = 0; d < diasBlocos.length; d++) {
+        const blocoDia = diasBlocos[d];
+        const dataInput = blocoDia.querySelector('input[type="date"]');
+        const dataValor = (dataInput && dataInput.value) ? dataInput.value : "";
+        const tbody = blocoDia.querySelector("tbody");
+        if (!tbody) continue;
+        const rows = tbody.rows;
+        for (let i = 0; i < rows.length; i++) {
+          const cells = rows[i].cells;
+          if (!cells || cells.length < 7) continue;
+          const agEl = cells[0].firstElementChild;
+          const qEl = cells[1].firstElementChild;
+          if (!qEl) continue;
+          if (ignorarInpQ && ignorarInpQ === qEl) continue;
+          const quart = qEl.value.trim();
+          if (!quart) continue;
+
+          const rEl = cells[2].firstElementChild;
+          const cEl = cells[3].firstElementChild;
+          const tbEl = cells[4].firstElementChild;
+          const peEl = cells[5].firstElementChild;
+          const oEl = cells[6].firstElementChild;
+
+          const R = rEl ? _lerIntDiarioStr(rEl.value) : 0;
+          const C = cEl ? _lerIntDiarioStr(cEl.value) : 0;
+          const TB = tbEl ? _lerIntDiarioStr(tbEl.value) : 0;
+          const PE = peEl ? _lerIntDiarioStr(peEl.value) : 0;
+          const O = oEl ? _lerIntDiarioStr(oEl.value) : 0;
+
+          if (!mapa[quart]) mapa[quart] = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
+          const mq = mapa[quart];
+          mq.R += R; mq.C += C; mq.TB += TB; mq.PE += PE; mq.O += O;
+
+          const agente = agEl ? agEl.value.trim() : "";
+          registros.push({ data: dataValor, agente, quart, R, C, TB, PE, O, total: R + C + TB + O });
+
+          const normQ = normalizarChaveQuarteirao(quart);
+          if (normQ) {
+            let rd = rodapePorNorm[normQ];
+            if (!rd) {
+              rd = { agentesSet: new Set(), primeiraData: "", ultimaData: "" };
+              rodapePorNorm[normQ] = rd;
+            }
+            if (agente) rd.agentesSet.add(agente);
+            if (dataValor) {
+              const dt = dataValor.trim();
+              if (dt) {
+                if (!rd.primeiraData || dt < rd.primeiraData) rd.primeiraData = dt;
+                if (!rd.ultimaData || dt > rd.ultimaData) rd.ultimaData = dt;
+              }
+            }
+          }
+        }
       }
-      span.textContent = formatarInteiro2Digitos(somaDia);
+    }
+
+    const concluidosPorNorm = {};
+    const statusPorNorm = {};
+    Object.keys(mapa).forEach(k => {
+      if (statusQuarteiroes[k] === "concluido") {
+        const nk = normalizarChaveQuarteirao(k);
+        if (!nk) return;
+        statusPorNorm[nk] = true;
+        if (!concluidosPorNorm[nk]) {
+          concluidosPorNorm[nk] = { encontrou: true, estaConcluido: true, chaveEncontrada: k, R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+        }
+        const dst = concluidosPorNorm[nk];
+        const item = mapa[k];
+        dst.R += item.R; dst.C += item.C; dst.TB += item.TB; dst.PE += item.PE; dst.O += item.O;
+        dst.total = dst.R + dst.C + dst.TB + dst.O;
+      }
+    });
+    Object.keys(statusQuarteiroes || {}).forEach(k => {
+      if (statusQuarteiroes[k] === "concluido") {
+        const nk = normalizarChaveQuarteirao(k);
+        if (nk) statusPorNorm[nk] = true;
+      }
+    });
+
+    return { mapa, registros, rodapePorNorm, concluidosPorNorm, statusPorNorm };
+  }
+
+  function obterIndiceDiario() {
+    if (!_diarioIndiceCache) {
+      _diarioIndiceCache = _construirIndiceDiario(null);
+    }
+    return _diarioIndiceCache;
+  }
+
+  function recalcular(alvoInp = null) {
+    if (alvoInp && alvoInp instanceof HTMLInputElement) {
+      const tr = alvoInp.closest("tr");
+      const blocoDia = tr ? tr.closest(".dia") : null;
+      if (tr && blocoDia && blocoDia.closest("#semanas")) {
+        const cells = tr.cells;
+        if (cells && cells.length >= 8) {
+          const rV = _lerIntDiarioStr(cells[2].firstElementChild?.value);
+          const cV = _lerIntDiarioStr(cells[3].firstElementChild?.value);
+          const tbV = _lerIntDiarioStr(cells[4].firstElementChild?.value);
+          const oV = _lerIntDiarioStr(cells[6].firstElementChild?.value);
+          const somaLinha = rV + cV + tbV + oV;
+          const inpTotal = cells[7].firstElementChild;
+          if (inpTotal) {
+            inpTotal.value = formatarInteiro2Digitos(somaLinha);
+            if (somaLinha === 0) inpTotal.classList.add("vazio-visual"); else inpTotal.classList.remove("vazio-visual");
+          }
+        }
+        const spanDia = blocoDia.querySelector("[data-totaldia]");
+        if (spanDia) {
+          let somaDia = 0;
+          const rowsDia = blocoDia.querySelector("tbody")?.rows || [];
+          for (let i = 0; i < rowsDia.length; i++) {
+            const cTot = rowsDia[i].cells[7]?.firstElementChild;
+            if (cTot) somaDia += _lerIntDiarioStr(cTot.value);
+          }
+          spanDia.textContent = formatarInteiro2Digitos(somaDia);
+        }
+        return;
+      }
+    }
+
+    document.querySelectorAll("#semanas .dia").forEach(blocoDia => {
+      let somaDia = 0;
+      const tbody = blocoDia.querySelector("tbody");
+      if (tbody) {
+        const rows = tbody.rows;
+        for (let i = 0; i < rows.length; i++) {
+          const cells = rows[i].cells;
+          if (!cells || cells.length < 8) continue;
+          const soma = _lerIntDiarioStr(cells[2].firstElementChild?.value) +
+                       _lerIntDiarioStr(cells[3].firstElementChild?.value) +
+                       _lerIntDiarioStr(cells[4].firstElementChild?.value) +
+                       _lerIntDiarioStr(cells[6].firstElementChild?.value);
+          const inpTotal = cells[7].firstElementChild;
+          if (inpTotal) {
+            inpTotal.value = formatarInteiro2Digitos(soma);
+            if (soma === 0) inpTotal.classList.add("vazio-visual"); else inpTotal.classList.remove("vazio-visual");
+          }
+          somaDia += soma;
+        }
+      }
+      const span = blocoDia.querySelector("[data-totaldia]");
+      if (span) span.textContent = formatarInteiro2Digitos(somaDia);
     });
   }
 
   function coletarQuarteiroesAgrupados(opcoes = {}) {
     const ignorarEmEdicao = Boolean(opcoes && opcoes.ignorarEmEdicao);
     const ativoEl = ignorarEmEdicao ? document.activeElement : null;
-    const mapa = {};
-    document.querySelectorAll("#semanas .semana").forEach(semana => {
-      const idSemana = parseInt(semana.dataset.semana);
-      const diasBlocos = semana.querySelectorAll(".dia");
-      diasBlocos.forEach((blocoDia, dIdx) => {
-        for (let i = 0; i < linhas; i++) {
-          const qEl = document.getElementById(`q-${idSemana}-${dIdx}-${i}`);
-          if (!qEl) continue;
-          if (ignorarEmEdicao && ativoEl === qEl) continue;
-          const quart = qEl.value.trim();
-          if (!quart) continue;
-          if (!mapa[quart]) mapa[quart] = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
-          ["r", "c", "tb", "pe", "o"].forEach(letra => {
-            const el = document.getElementById(`${letra}-${idSemana}-${dIdx}-${i}`);
-            if (el) { const v = parseInt(String(el.value).replace(/\D/g, ""), 10); if (!isNaN(v)) mapa[quart][letra.toUpperCase()] += v; }
-          });
-        }
-      });
-    });
-    return mapa;
+    if (ignorarEmEdicao && ativoEl && ativoEl.id && ativoEl.id.startsWith("q-")) {
+      return _construirIndiceDiario(ativoEl).mapa;
+    }
+    return obterIndiceDiario().mapa;
   }
 
   // ==== Fonte única de dados detalhados (usada por "Total de imóveis" e "Informados") ====
   function coletarRegistrosDetalhados() {
-    const registros = [];
-    document.querySelectorAll("#semanas .semana").forEach(semana => {
-      const idSemana = parseInt(semana.dataset.semana);
-      const diasBlocos = semana.querySelectorAll(".dia");
-      diasBlocos.forEach((blocoDia, dIdx) => {
-        const dataInput = document.getElementById(`data-${idSemana}-${dIdx}`);
-        const dataValor = dataInput && dataInput.value ? dataInput.value : "";
-        for (let i = 0; i < linhas; i++) {
-          const qEl = document.getElementById(`q-${idSemana}-${dIdx}-${i}`);
-          if (!qEl) continue;
-          const quart = qEl.value.trim();
-          if (!quart) continue;
-          const agEl = document.getElementById(`ag-${idSemana}-${dIdx}-${i}`);
-          const agente = agEl ? agEl.value.trim() : "";
-          const val = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
-          ["r", "c", "tb", "pe", "o"].forEach(letra => {
-            const el = document.getElementById(`${letra}-${idSemana}-${dIdx}-${i}`);
-            if (el) { const v = parseInt(String(el.value).replace(/\D/g, ""), 10); if (!isNaN(v)) val[letra.toUpperCase()] = v; }
-          });
-          registros.push({ data: dataValor, agente, quart, ...val, total: val.R + val.C + val.TB + val.O });
-        }
-      });
-    });
-    return registros;
+    return obterIndiceDiario().registros;
   }
 
   function atualizarResumoSemanal() {
@@ -6421,29 +6556,55 @@
     vincularEventosCabecalhoRodape();
   }
 
+  function _obterTotaisImoveisBoletimMemo(qKey, form) {
+    if (!form || form._deleted) return null;
+    const entry = _obterEntryMemoBoletim(qKey, form);
+    if (entry.totaisMemo) return entry.totaisMemo;
+
+    const countsTodos = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
+    const countsSemComp = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
+    const numPag = Math.max(1, form.paginas || 1);
+    const imoveis = form.imoveis || {};
+    const chavesIm = Object.keys(imoveis);
+
+    for (let idx = 0; idx < chavesIm.length; idx++) {
+      const k = chavesIm[idx];
+      const m = /^(\d+)_([12])_(\d+)$/.exec(k);
+      if (!m) continue;
+      const p = parseInt(m[1], 10);
+      const i = parseInt(m[3], 10);
+      if (p >= numPag || i >= LINHAS_IMOVEIS_BOLETINS) continue;
+      const l = imoveis[k];
+      if (!l) continue;
+      const tipo = String(l.tipo || "").trim().toUpperCase();
+      if (!tipo || !Object.prototype.hasOwnProperty.call(countsTodos, tipo)) continue;
+      countsTodos[tipo]++;
+      if (String(l.comp || "").trim() === "") {
+        countsSemComp[tipo]++;
+      }
+    }
+
+    entry.totaisMemo = {
+      resumo: {
+        R: countsTodos.R, C: countsTodos.C, TB: countsTodos.TB, PE: countsTodos.PE, O: countsTodos.O,
+        total: countsTodos.R + countsTodos.C + countsTodos.TB + countsTodos.PE + countsTodos.O
+      },
+      bases: {
+        R: countsSemComp.R, C: countsSemComp.C, TB: countsSemComp.TB, PE: countsSemComp.PE, O: countsSemComp.O,
+        total: countsSemComp.R + countsSemComp.C + countsSemComp.TB + countsSemComp.PE + countsSemComp.O
+      }
+    };
+    return entry.totaisMemo;
+  }
+
   function coletarResumosBoletins() {
     const resultado = {};
     const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
     Object.keys(pQ).forEach(q => {
       const form = pQ[q];
       if (!form || form._deleted) return;
-      const counts = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
-      const numPag = form.paginas || 1;
-      for (let p = 0; p < numPag; p++) {
-        for (let t = 1; t <= 2; t++) {
-          for (let i = 0; i < LINHAS_IMOVEIS_BOLETINS; i++) {
-            const k = `${p}_${t}_${i}`;
-            const l = form.imoveis && form.imoveis[k];
-            if (!l) continue;
-            const tipo = String(l.tipo || "").trim().toUpperCase();
-            if (tipo && Object.prototype.hasOwnProperty.call(counts, tipo)) counts[tipo]++;
-          }
-        }
-      }
-      resultado[q] = {
-        R: counts.R, C: counts.C, TB: counts.TB, PE: counts.PE, O: counts.O,
-        total: counts.R + counts.C + counts.TB + counts.PE + counts.O
-      };
+      const t = _obterTotaisImoveisBoletimMemo(q, form);
+      if (t) resultado[q] = t.resumo;
     });
     return resultado;
   }
@@ -6453,27 +6614,9 @@
     const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
     Object.keys(pQ).forEach(q => {
       const form = pQ[q];
-      if (!form) return;
-      const counts = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
-      const numPag = form.paginas || 1;
-      for (let p = 0; p < numPag; p++) {
-        for (let t = 1; t <= 2; t++) {
-          for (let i = 0; i < LINHAS_IMOVEIS_BOLETINS; i++) {
-            const k = `${p}_${t}_${i}`;
-            const l = form.imoveis && form.imoveis[k];
-            if (!l) continue;
-            const tipo = String(l.tipo || "").trim().toUpperCase();
-            if (!tipo || !Object.prototype.hasOwnProperty.call(counts, tipo)) continue;
-            const comp = String(l.comp || "").trim();
-            if (comp !== "") continue;
-            counts[tipo]++;
-          }
-        }
-      }
-      resultado[q] = {
-        R: counts.R, C: counts.C, TB: counts.TB, PE: counts.PE, O: counts.O,
-        total: counts.R + counts.C + counts.TB + counts.PE + counts.O
-      };
+      if (!form || form._deleted) return;
+      const t = _obterTotaisImoveisBoletimMemo(q, form);
+      if (t) resultado[q] = t.bases;
     });
     return resultado;
   }
@@ -7933,23 +8076,19 @@
         avisoEl.textContent = "";
       }
     }
+    return criados > 0 || atualizados > 0 || removidos > 0;
   }
 
   function sincronizarAgora() {
-    const antes = JSON.stringify(dadosFormularios.boletins.porQuarteirao || {});
-    sincronizarQuarteiroesInformados();
-    const depois = JSON.stringify(dadosFormularios.boletins.porQuarteirao || {});
-    renderizarFormularioBoletins();
-    if (!document.getElementById("painel-resumo").classList.contains("oculto")) {
-      renderizarResumoIntegrado();
-    }
-    if (!document.getElementById("painel-bases").classList.contains("oculto")) {
-      renderizarBasesIntegrado();
-    }
-    if (!document.getElementById("painel-resumogeral").classList.contains("oculto")) {
-      renderizarResumoGeral();
-    }
-    if (antes === depois) {
+    invalidarCacheDiario();
+    const houveMudanca = Boolean(sincronizarQuarteiroesInformados());
+    if (houveMudanca) invalidarMemoBoletim();
+    marcarAbasSujas(["boletins", "resumo", "bases", "basesliraa", "resumogeral"]);
+    if (abaEstaVisivel("boletins")) renderizarAbaPorNome("boletins");
+    if (abaEstaVisivel("resumo")) renderizarAbaPorNome("resumo");
+    if (abaEstaVisivel("bases")) renderizarAbaPorNome("bases");
+    if (abaEstaVisivel("resumogeral")) renderizarAbaPorNome("resumogeral");
+    if (!houveMudanca) {
       mostrarAviso("✅ Todos os quarteirões já possuem formulário");
     } else {
       mostrarAviso("🔄 Formulários sincronizados com a aba Informados");
@@ -7957,9 +8096,36 @@
   }
 
   let filtroQuarteiroesBoletinsAtivo = "todos";
+  const _boletimMemoMap = new Map();
+
+  function _chaveVersaoBoletim(form) {
+    if (!form) return "0:1:0";
+    const imLen = form.imoveis ? Object.keys(form.imoveis).length : 0;
+    return `${Number(form._ts) || 0}:${Number(form.paginas) || 1}:${imLen}`;
+  }
+
+  function _obterEntryMemoBoletim(qKey, form) {
+    const sig = _chaveVersaoBoletim(form);
+    const cur = _boletimMemoMap.get(qKey);
+    if (cur && cur.sig === sig && cur.formRef === form) return cur;
+    const novo = { sig, formRef: form, resumoCalc: null, totaisMemo: null, auditoria: null };
+    _boletimMemoMap.set(qKey, novo);
+    return novo;
+  }
+
+  function invalidarMemoBoletim(qKey = null) {
+    if (qKey === null || qKey === undefined || qKey === "") {
+      _boletimMemoMap.clear();
+    } else {
+      _boletimMemoMap.delete(String(qKey));
+    }
+  }
 
   function calcularResumoQuarteiraoBoletins(qKey) {
     const form = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao && dadosFormularios.boletins.porQuarteirao[qKey]) || {};
+    const entry = _obterEntryMemoBoletim(qKey, form);
+    if (entry.resumoCalc) return entry.resumoCalc;
+
     const countsImoveis = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
     let preenchidos = 0;
 
@@ -7997,15 +8163,19 @@
 
     const totalFinal = Math.max(preenchidos, totalImoveisCounts, countsResumo.total, counts.R + counts.C + counts.TB + counts.PE + counts.O);
     const temImoveis = totalFinal > 0;
-    return {
+    const res = {
       R: counts.R,
       C: counts.C,
       TB: counts.TB,
       PE: counts.PE,
       O: counts.O,
+      preenchidos,
+      totalResumo: countsResumo.total,
       total: totalFinal,
       temImoveis
     };
+    entry.resumoCalc = res;
+    return res;
   }
 
   function normalizarChaveQuarteirao(val) {
@@ -8023,41 +8193,7 @@
   function obterDadosConcluidosParaQuarteirao(qKey) {
     const normTarget = normalizarChaveQuarteirao(qKey);
     if (!normTarget) return null;
-
-    const mapa = coletarQuarteiroesAgrupados();
-    let encontrou = false;
-    let estaConcluido = false;
-    const soma = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
-    let chaveEncontrada = "";
-
-    Object.keys(mapa).forEach(k => {
-      if (normalizarChaveQuarteirao(k) === normTarget && statusQuarteiroes[k] === "concluido") {
-        encontrou = true;
-        chaveEncontrada = k;
-        estaConcluido = true;
-        const item = mapa[k];
-        soma.R += parseInt(String(item.R || 0).replace(/\D/g, ""), 10) || 0;
-        soma.C += parseInt(String(item.C || 0).replace(/\D/g, ""), 10) || 0;
-        soma.TB += parseInt(String(item.TB || 0).replace(/\D/g, ""), 10) || 0;
-        soma.PE += parseInt(String(item.PE || 0).replace(/\D/g, ""), 10) || 0;
-        soma.O += parseInt(String(item.O || 0).replace(/\D/g, ""), 10) || 0;
-      }
-    });
-
-    if (!encontrou) return null;
-
-    const total = soma.R + soma.C + soma.TB + soma.O;
-    return {
-      encontrou: true,
-      estaConcluido,
-      chaveEncontrada,
-      R: soma.R,
-      C: soma.C,
-      TB: soma.TB,
-      PE: soma.PE,
-      O: soma.O,
-      total: total
-    };
+    return obterIndiceDiario().concluidosPorNorm[normTarget] || null;
   }
 
   function compararBoletimComConcluidos(qKey) {
@@ -8558,6 +8694,8 @@
   function auditarBoletimQuarteirao(qKey) {
     const form = dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao && dadosFormularios.boletins.porQuarteirao[qKey];
     if (!form || form._deleted) return { qKey, itens: [], porLinha: {} };
+    const entryMemo = _obterEntryMemoBoletim(qKey, form);
+    if (entryMemo.auditoria) return entryMemo.auditoria;
     const imoveis = form.imoveis || {};
     const paginasQ = Math.max(1, parseInt(form.paginas || 1, 10) || 1);
     const rows = [];
@@ -8746,7 +8884,9 @@
       }
     }
 
-    return { qKey, itens, porLinha };
+    const resAud = { qKey, itens, porLinha };
+    entryMemo.auditoria = resAud;
+    return resAud;
   }
 
   function auditarTodosBoletins() {
@@ -9161,6 +9301,7 @@
       }
     }
 
+    let selecaoMudou = false;
     if (quarteiraoBoletinsSelecionado && chavesParaExibir.indexOf(quarteiraoBoletinsSelecionado) !== -1) {
       sel.value = quarteiraoBoletinsSelecionado;
     } else {
@@ -9169,23 +9310,31 @@
       if (saved && chavesParaExibir.indexOf(saved) !== -1) {
         quarteiraoBoletinsSelecionado = saved;
         sel.value = saved;
+        selecaoMudou = true;
       } else if (chavesParaExibir.length > 0) {
         const primeiro = chavesParaExibir.find(q => q !== "_legacy") || chavesParaExibir[0];
         quarteiraoBoletinsSelecionado = primeiro;
         sel.value = primeiro;
         try { localStorage.setItem(STORAGE_SELECAO_BOLETINS, primeiro); } catch (e) {}
+        selecaoMudou = true;
       } else {
         quarteiraoBoletinsSelecionado = "";
         sel.value = "";
+        selecaoMudou = true;
       }
       sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
-      aplicarVisibilidadeQuarteirao();
+      if (filtroExplicitamenteAlterado) {
+        renderizarBlocoBoletimSelecionado(false);
+      } else {
+        aplicarVisibilidadeQuarteirao();
+      }
     }
 
     atualizarBadgeResumoQuarteiraoSelecionado(quarteiraoBoletinsSelecionado);
     if (quarteiraoBoletinsSelecionado) {
       verificarTransicaoDivergenciaResolvida(quarteiraoBoletinsSelecionado);
     }
+    return selecaoMudou;
   }
 
   function filtrarListaQuarteiroes(filtro) {
@@ -9199,7 +9348,7 @@
     quarteiraoBoletinsSelecionado = String(qKey || "");
     try { localStorage.setItem(STORAGE_SELECAO_BOLETINS, quarteiraoBoletinsSelecionado); } catch (e) {}
     sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
-    aplicarVisibilidadeQuarteirao();
+    renderizarBlocoBoletimSelecionado(true);
     atualizarBadgeResumoQuarteiraoSelecionado(quarteiraoBoletinsSelecionado);
     if (quarteiraoBoletinsSelecionado && filtroQuarteiroesBoletinsAtivo !== "todos") {
       popularSelectQuarteiroes();
@@ -9232,31 +9381,37 @@
     chaves.forEach(q => {
       const form = pQ[q];
       totalPaginas += form.paginas || 1;
-      Object.keys(form.imoveis || {}).forEach(k => {
-        const l = form.imoveis[k];
-        if (l && (l.rua || l.numero || l.comp || l.seq || l.tipo)) totalPreenchidos++;
-      });
+      const rc = calcularResumoQuarteiraoBoletins(q);
+      totalPreenchidos += rc.preenchidos || 0;
     });
 
     contadorEl.textContent = `${numQuarteiroes} quarteirão(ões)${temLegacy ? " + 1 legado" : ""} | ${totalPaginas} página(s) | ${totalPreenchidos} imóvel(is) preenchido(s)`;
   }
 
-  function recalcularResumoBoletins(qKey, paginaIdx) {
+  function recalcularResumoBoletins(qKey, paginaIdx, blocoOpt = null) {
     const form = dadosFormularios.boletins.porQuarteirao && dadosFormularios.boletins.porQuarteirao[qKey];
     if (!form) return;
 
-    let bloco;
-    try { bloco = document.querySelector(`.bloco-quarteirao[data-quarteirao="${CSS.escape(qKey)}"]`); }
-    catch (e) { bloco = Array.from(document.querySelectorAll(".bloco-quarteirao")).find(b => b.dataset.quarteirao === qKey); }
-    if (!bloco) return;
-    const paginaEl = bloco.querySelector(`.pagina-a4[data-pagina="${paginaIdx}"]`);
-    if (!paginaEl) return;
+    const bloco = blocoOpt || obterBlocoQuarteiraoBoletim(qKey);
+    const paginaEl = bloco ? bloco.querySelector(`.pagina-a4[data-pagina="${paginaIdx}"]`) : null;
 
     const counts = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
-    paginaEl.querySelectorAll('input[data-boletins-imovel="1"][data-campo="tipo"]').forEach(inp => {
-      const tipo = String(inp.value || "").trim().toUpperCase();
-      if (tipo !== "" && Object.prototype.hasOwnProperty.call(counts, tipo)) counts[tipo]++;
-    });
+    if (paginaEl) {
+      paginaEl.querySelectorAll('input[data-boletins-imovel="1"][data-campo="tipo"]').forEach(inp => {
+        const tipo = String(inp.value || "").trim().toUpperCase();
+        if (tipo !== "" && Object.prototype.hasOwnProperty.call(counts, tipo)) counts[tipo]++;
+      });
+    } else {
+      const imoveis = form.imoveis || {};
+      for (let t = 1; t <= 2; t++) {
+        for (let i = 0; i < LINHAS_IMOVEIS_BOLETINS; i++) {
+          const l = imoveis[`${paginaIdx}_${t}_${i}`];
+          if (!l) continue;
+          const tipo = String(l.tipo || "").trim().toUpperCase();
+          if (tipo !== "" && Object.prototype.hasOwnProperty.call(counts, tipo)) counts[tipo]++;
+        }
+      }
+    }
 
     const total = counts.R + counts.C + counts.TB + counts.PE + counts.O;
     if (!form.resumo) form.resumo = {};
@@ -9268,15 +9423,19 @@
       outros:     String(counts.O).padStart(2, "0"),
       total:      String(total).padStart(2, "0")
     };
+    invalidarMemoBoletim(qKey);
 
-    const map = { residencia: counts.R, comercio: counts.C, terreno: counts.TB, ponto: counts.PE, outros: counts.O, total: total };
-    Object.keys(map).forEach(campo => {
-      const inp = paginaEl.querySelector(`input[data-boletins-resumo="1"][data-campo="${campo}"]`);
-      if (inp) inp.value = form.resumo[paginaIdx][campo];
-    });
+    if (paginaEl) {
+      const map = { residencia: counts.R, comercio: counts.C, terreno: counts.TB, ponto: counts.PE, outros: counts.O, total: total };
+      Object.keys(map).forEach(campo => {
+        const inp = paginaEl.querySelector(`input[data-boletins-resumo="1"][data-campo="${campo}"]`);
+        if (inp) inp.value = form.resumo[paginaIdx][campo];
+      });
+    }
   }
 
-  function atualizarTotaisQuarteirao(qKey) {
+  let _timerSyncComparativoBoletim = null;
+  function atualizarTotaisQuarteirao(qKey, blocoOpt = null, imediato = false) {
     const form = dadosFormularios.boletins.porQuarteirao && dadosFormularios.boletins.porQuarteirao[qKey];
     if (!form) return;
     const totals = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
@@ -9289,9 +9448,10 @@
       totals.O += parseInt(r.outros || "0", 10) || 0;
       totals.total += parseInt(r.total || "0", 10) || 0;
     }
-    let el;
-    try { el = document.querySelector(`.totais-quarteirao[data-quarteirao="${CSS.escape(qKey)}"]`); }
-    catch (e) { el = Array.from(document.querySelectorAll(".totais-quarteirao")).find(e => e.dataset.quarteirao === qKey); }
+    const escopoTotais = blocoOpt || document;
+    let el = null;
+    try { el = escopoTotais.querySelector(`.totais-quarteirao[data-quarteirao="${CSS.escape(qKey)}"]`); }
+    catch (e) { el = Array.from(escopoTotais.querySelectorAll(".totais-quarteirao")).find(e => e.dataset.quarteirao === qKey); }
     if (el) {
       el.innerHTML = `
         <b>Total do Quarteirão ${qKey === "_legacy" ? "(legado)" : qKey}:</b>
@@ -9303,122 +9463,34 @@
         <b>Total: ${String(totals.total).padStart(2, "0")}</b>
       `;
     }
-    atualizarOptionQuarteirao(qKey);
-    if (quarteiraoBoletinsSelecionado === qKey) {
-      atualizarBadgeResumoQuarteiraoSelecionado(qKey);
-      verificarTransicaoDivergenciaResolvida(qKey);
-      agendarAtualizacaoAuditoriaBoletins();
+    if (blocoOpt && blocoOpt !== document) return;
+    const executarComparativo = () => {
+      atualizarOptionQuarteirao(qKey);
+      if (quarteiraoBoletinsSelecionado === qKey) {
+        atualizarBadgeResumoQuarteiraoSelecionado(qKey);
+        verificarTransicaoDivergenciaResolvida(qKey);
+        agendarAtualizacaoAuditoriaBoletins();
+      }
+    };
+    if (imediato) {
+      clearTimeout(_timerSyncComparativoBoletim);
+      executarComparativo();
+    } else {
+      clearTimeout(_timerSyncComparativoBoletim);
+      _timerSyncComparativoBoletim = setTimeout(executarComparativo, 160);
     }
   }
 
   let _reconstrucaoBoletinsPendente = false;
   const _estadoBarraRapidaBoletins = {};
 
-  function renderizarFormularioBoletins(forcarReconstrucao = false) {
-    const container = document.getElementById("tabelaBoletins");
-    if (!container) return;
+  function criarBlocoQuarteiraoBoletim(q, form, opcoes = {}) {
+    const numPaginas = form.paginas || 1;
+    const divQuarteirao = document.createElement("div");
+    divQuarteirao.className = "bloco-quarteirao";
+    divQuarteirao.dataset.quarteirao = q;
 
-    garantirEstruturaBoletins();
-    sincronizarQuarteiroesInformados();
-
-    const pQ = dadosFormularios.boletins.porQuarteirao || {};
-    const quarteiroes = Object.keys(pQ).sort((a, b) => {
-      if (a === "_legacy") return 1;
-      if (b === "_legacy") return -1;
-      return a.localeCompare(b, "pt-BR", { numeric: true });
-    });
-
-    if (!forcarReconstrucao && quarteiroes.length > 0) {
-      const blocosAtuais = Array.from(container.querySelectorAll(".bloco-quarteirao"));
-      const mesmaEstruturaBoletins = blocosAtuais.length === quarteiroes.length && blocosAtuais.every((b, idx) => {
-        const q = quarteiroes[idx];
-        const f = pQ[q];
-        return b.dataset.quarteirao === q && f && b.querySelectorAll(".pagina-a4").length === (f.paginas || 1);
-      });
-      if (mesmaEstruturaBoletins) {
-        blocosAtuais.forEach((bloco, idx) => {
-          const q = quarteiroes[idx];
-          const form = pQ[q];
-          if (!form) return;
-          const dadosCab = (cabecalhos.boletins && cabecalhos.boletins.porQuarteirao && cabecalhos.boletins.porQuarteirao[q]) || {};
-          bloco.querySelectorAll('.cabecalho-tabelas input:not([readonly])').forEach(inp => {
-            const campo = inp.dataset.campo;
-            if (campo && document.activeElement !== inp) {
-              const val = dadosCab[campo] || "";
-              if (inp.value !== val) inp.value = val;
-            }
-          });
-          const dadosRod = (rodapes.boletins && rodapes.boletins.porQuarteirao && rodapes.boletins.porQuarteirao[q]) || {};
-          bloco.querySelectorAll('.rodape-pagina input').forEach(inp => {
-            const campo = inp.dataset.campo;
-            if (campo && document.activeElement !== inp) {
-              const val = dadosRod[campo] || "";
-              if (inp.value !== val) inp.value = val;
-            }
-          });
-          bloco.querySelectorAll('input[data-boletins-imovel="1"]').forEach(inp => {
-            if (document.activeElement === inp) return;
-            const k = inp.dataset.key;
-            const campo = inp.dataset.campo;
-            const dadosLinha = (form.imoveis && form.imoveis[k]) || {};
-            const val = campo === "seq" ? formatarSeq2Digitos(dadosLinha.seq || "") : String(dadosLinha[campo] || "");
-            if (inp.value !== val) inp.value = val;
-            if (campo === "rua") {
-              inp.classList.toggle("rua-auto", Boolean(dadosLinha.ruaAuto && val.trim() !== ""));
-            } else if (campo === "tipo") {
-              if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
-              else inp.classList.remove("invalido");
-            }
-          });
-          for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(q, p);
-          atualizarTotaisQuarteirao(q);
-        });
-        atualizarInfoRodapeBoletins();
-        atualizarContadorBoletins();
-        popularSelectQuarteiroes();
-        aplicarVisibilidadeQuarteirao();
-        if (quarteiraoBoletinsSelecionado) aplicarDestaquesAuditoriaNoBoletim(quarteiraoBoletinsSelecionado);
-        if (_auditoriaBoletinsAberta) renderizarPainelAuditoriaBoletins();
-        salvarFormularios();
-        return;
-      }
-    }
-
-    if (!forcarReconstrucao && container.contains(document.activeElement)) {
-      _reconstrucaoBoletinsPendente = true;
-      if (!container.dataset.boundDeferRebuild) {
-        container.dataset.boundDeferRebuild = "1";
-        container.addEventListener("focusout", () => {
-          setTimeout(() => {
-            if (_reconstrucaoBoletinsPendente && !container.contains(document.activeElement)) {
-              _reconstrucaoBoletinsPendente = false;
-              renderizarFormularioBoletins();
-            }
-          }, 60);
-        });
-      }
-      return;
-    }
-
-    _reconstrucaoBoletinsPendente = false;
-    container.innerHTML = "";
-
-    if (quarteiroes.length === 0) {
-      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão encontrado na aba Informados.<br>Lance quarteirões no Diário para gerar os formulários automaticamente.</div>`;
-      atualizarContadorBoletins();
-      popularSelectQuarteiroes();
-      return;
-    }
-
-    quarteiroes.forEach(q => {
-      const form = pQ[q];
-      if (!form) return;
-      const numPaginas = form.paginas || 1;
-
-      const divQuarteirao = document.createElement("div");
-      divQuarteirao.className = "bloco-quarteirao";
-      divQuarteirao.dataset.quarteirao = q;
-
+    if (!opcoes.somenteImpressao) {
       const tituloQ = document.createElement("div");
       tituloQ.className = "titulo-bloco-quarteirao" + (q === "_legacy" ? " legado" : "");
       const rotulo = q === "_legacy" ? "Sem quarteirão (legado)" : `Quarteirão ${formatarIdentificador2Digitos(q)}`;
@@ -9438,30 +9510,121 @@
       divQuarteirao.appendChild(barraQ);
 
       divQuarteirao.appendChild(criarBarraInsercaoRapidaBoletim(q));
+    }
 
-      for (let p = 0; p < numPaginas; p++) {
-        divQuarteirao.appendChild(criarPaginaBoletim(q, p, numPaginas));
-      }
+    for (let p = 0; p < numPaginas; p++) {
+      divQuarteirao.appendChild(criarPaginaBoletim(q, p, numPaginas));
+    }
+    return divQuarteirao;
+  }
 
-      container.appendChild(divQuarteirao);
-    });
+  function renderizarBlocoBoletimSelecionado(forcarReconstrucao = false) {
+    const container = document.getElementById("tabelaBoletins");
+    if (!container) return;
+    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const qAtivo = quarteiraoBoletinsSelecionado;
 
+    if (!qAtivo || !pQ[qAtivo] || pQ[qAtivo]._deleted) {
+      const temQuarteiroes = Object.keys(pQ).some(k => pQ[k] && !pQ[k]._deleted);
+      container.innerHTML = temQuarteiroes
+        ? `<div class="info-vazia">🔍 Selecione um quarteirão na lista acima para visualizar ou preencher o Boletim de Reconhecimento.</div>`
+        : `<div class="info-vazia">Nenhum quarteirão encontrado na aba Informados.<br>Lance quarteirões no Diário para gerar os formulários automaticamente.</div>`;
+      return;
+    }
+
+    const form = pQ[qAtivo];
+    const blocosAtuais = Array.from(container.querySelectorAll(".bloco-quarteirao"));
+    const mesmoBlocoUnico = !forcarReconstrucao &&
+      blocosAtuais.length === 1 &&
+      blocosAtuais[0].dataset.quarteirao === qAtivo &&
+      blocosAtuais[0].querySelectorAll(".pagina-a4").length === (form.paginas || 1);
+
+    if (mesmoBlocoUnico) {
+      const bloco = blocosAtuais[0];
+      const dadosCab = (cabecalhos.boletins && cabecalhos.boletins.porQuarteirao && cabecalhos.boletins.porQuarteirao[qAtivo]) || {};
+      bloco.querySelectorAll('.cabecalho-tabelas input:not([readonly])').forEach(inp => {
+        const campo = inp.dataset.campo;
+        if (campo && document.activeElement !== inp) {
+          const val = dadosCab[campo] || "";
+          if (inp.value !== val) inp.value = val;
+        }
+      });
+      const dadosRod = (rodapes.boletins && rodapes.boletins.porQuarteirao && rodapes.boletins.porQuarteirao[qAtivo]) || {};
+      bloco.querySelectorAll('.rodape-pagina input').forEach(inp => {
+        const campo = inp.dataset.campo;
+        if (campo && document.activeElement !== inp) {
+          const val = dadosRod[campo] || "";
+          if (inp.value !== val) inp.value = val;
+        }
+      });
+      bloco.querySelectorAll('input[data-boletins-imovel="1"]').forEach(inp => {
+        if (document.activeElement === inp) return;
+        const k = inp.dataset.key;
+        const campo = inp.dataset.campo;
+        const dadosLinha = (form.imoveis && form.imoveis[k]) || {};
+        const val = campo === "seq" ? formatarSeq2Digitos(dadosLinha.seq || "") : String(dadosLinha[campo] || "");
+        if (inp.value !== val) inp.value = val;
+        if (campo === "rua") {
+          inp.classList.toggle("rua-auto", Boolean(dadosLinha.ruaAuto && val.trim() !== ""));
+        } else if (campo === "tipo") {
+          if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
+          else inp.classList.remove("invalido");
+        }
+      });
+      for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(qAtivo, p, bloco);
+      atualizarTotaisQuarteirao(qAtivo, null, true);
+      atualizarInfoRodapeBoletins(qAtivo);
+      return;
+    }
+
+    container.innerHTML = "";
+    const blocoNovo = criarBlocoQuarteiraoBoletim(qAtivo, form);
+    container.appendChild(blocoNovo);
     vincularEventosCabecalhoRodapeBoletins();
-    atualizarContadorBoletins();
+    for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(qAtivo, p, blocoNovo);
+    atualizarTotaisQuarteirao(qAtivo, null, true);
+  }
 
-    quarteiroes.forEach(q => {
-      const form = pQ[q];
-      if (!form) return;
-      for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(q, p);
-      atualizarTotaisQuarteirao(q);
-    });
+  function renderizarFormularioBoletins(forcarReconstrucao = false) {
+    const container = document.getElementById("tabelaBoletins");
+    if (!container) return;
+
+    garantirEstruturaBoletins();
+    sincronizarQuarteiroesInformados();
+
+    const pQ = dadosFormularios.boletins.porQuarteirao || {};
+    const quarteiroes = Object.keys(pQ).filter(k => pQ[k] && !pQ[k]._deleted);
+
+    if (!forcarReconstrucao && container.contains(document.activeElement)) {
+      _reconstrucaoBoletinsPendente = true;
+      if (!container.dataset.boundDeferRebuild) {
+        container.dataset.boundDeferRebuild = "1";
+        container.addEventListener("focusout", () => {
+          setTimeout(() => {
+            if (_reconstrucaoBoletinsPendente && !container.contains(document.activeElement)) {
+              _reconstrucaoBoletinsPendente = false;
+              renderizarFormularioBoletins();
+            }
+          }, 60);
+        });
+      }
+      return;
+    }
+
+    _reconstrucaoBoletinsPendente = false;
+
+    if (quarteiroes.length === 0) {
+      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão encontrado na aba Informados.<br>Lance quarteirões no Diário para gerar os formulários automaticamente.</div>`;
+      atualizarContadorBoletins();
+      popularSelectQuarteiroes();
+      return;
+    }
 
     popularSelectQuarteiroes();
-    aplicarVisibilidadeQuarteirao();
+    renderizarBlocoBoletimSelecionado(forcarReconstrucao);
+    atualizarContadorBoletins();
     if (quarteiraoBoletinsSelecionado) aplicarDestaquesAuditoriaNoBoletim(quarteiraoBoletinsSelecionado);
     if (_auditoriaBoletinsAberta) renderizarPainelAuditoriaBoletins();
-
-    salvarFormularios();
   }
 
   function criarPaginaBoletim(qKey, paginaIdx, totalPaginas) {
@@ -9602,29 +9765,14 @@
       return { dataInicio: "—", dataConclusao: "—", agentes: "—" };
     }
     const normTarget = normalizarChaveQuarteirao(qKey);
-    const registros = coletarRegistrosDetalhados();
-    const agentesSet = new Set();
-    let primeiraData = "";
-    let ultimaData = "";
+    const idx = obterIndiceDiario();
+    const rd = idx.rodapePorNorm[normTarget];
+    const estaConcluido = Boolean(idx.statusPorNorm[normTarget]);
 
-    registros.forEach(r => {
-      if (!r || !r.quart) return;
-      if (normalizarChaveQuarteirao(r.quart) !== normTarget) return;
-      if (r.agente && r.agente.trim()) {
-        agentesSet.add(r.agente.trim());
-      }
-      if (r.data && r.data.trim()) {
-        const d = r.data.trim();
-        if (!primeiraData || d < primeiraData) primeiraData = d;
-        if (!ultimaData || d > ultimaData) ultimaData = d;
-      }
-    });
+    const primeiraData = rd ? rd.primeiraData : "";
+    const ultimaData = rd ? rd.ultimaData : "";
+    const agentesList = rd ? Array.from(rd.agentesSet).sort((a, b) => a.localeCompare(b, "pt-BR")) : [];
 
-    const estaConcluido = Object.keys(statusQuarteiroes || {}).some(
-      k => normalizarChaveQuarteirao(k) === normTarget && statusQuarteiroes[k] === "concluido"
-    );
-
-    const agentesList = Array.from(agentesSet).sort((a, b) => a.localeCompare(b, "pt-BR"));
     const dataInicio = formatarDataRodapeBR(primeiraData);
     let dataConclusao = "—";
     if (estaConcluido) {
@@ -9811,24 +9959,27 @@
           const f = dadosFormularios.boletins.porQuarteirao[q];
           if (!f) return;
           if (!f.imoveis) f.imoveis = {};
+          const tinhaDadosAntes = linhaImovelTemDadosNaoRua(f.imoveis[k]);
           if (!f.imoveis[k]) f.imoveis[k] = {};
           f.imoveis[k][campo] = inp.value;
+          const temDadosDepois = linhaImovelTemDadosNaoRua(f.imoveis[k]);
           if (!f._imoveisTs) f._imoveisTs = {};
           const agoraIm = agoraSyncMs();
           f._imoveisTs[k] = agoraIm;
           f._resumoTs = agoraIm;
           f._ts = agoraIm;
           if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[q];
+          invalidarMemoBoletim(q);
+          marcarAbasSujas(["resumo", "bases", "basesliraa", "resumogeral"]);
 
-          propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true });
+          if (tinhaDadosAntes !== temDadosDepois) {
+            propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true });
+          }
 
           recalcularResumoBoletins(q, pg);
           atualizarTotaisQuarteirao(q);
-
-          salvarFormularios();
           salvarComAtraso({ scope: "bucket", qKey: q, resumo: true });
-          atualizarContadorBoletins();
-          agendarAtualizacaoAuditoriaBoletins();
+          agendarAtualizacaoContadorEAuditoriaBoletins();
         });
       } else {
         inp.addEventListener("input", () => {
@@ -9836,28 +9987,30 @@
           const f = dadosFormularios.boletins.porQuarteirao[q];
           if (!f) return;
           if (!f.imoveis) f.imoveis = {};
+          const tinhaDadosAntes = campo !== "rua" ? linhaImovelTemDadosNaoRua(f.imoveis[k]) : false;
           if (!f.imoveis[k]) f.imoveis[k] = {};
           f.imoveis[k][campo] = inp.value;
           if (campo === "rua") {
             delete f.imoveis[k].ruaAuto;
             inp.classList.remove("rua-auto");
           }
+          const temDadosDepois = campo !== "rua" ? linhaImovelTemDadosNaoRua(f.imoveis[k]) : false;
           if (!f._imoveisTs) f._imoveisTs = {};
           const agoraIm = agoraSyncMs();
           f._imoveisTs[k] = agoraIm;
           f._ts = agoraIm;
           if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[q];
+          invalidarMemoBoletim(q);
+          marcarAbasSujas(["resumo", "bases", "basesliraa", "resumogeral"]);
 
           if (campo === "rua") {
             propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true, ignorarRowKey: k });
-          } else {
+          } else if (tinhaDadosAntes !== temDadosDepois) {
             propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true });
           }
 
-          salvarFormularios();
           salvarComAtraso({ scope: "bucket", qKey: q, resumo: true });
-          atualizarContadorBoletins();
-          agendarAtualizacaoAuditoriaBoletins();
+          agendarAtualizacaoContadorEAuditoriaBoletins();
         });
 
         if (campo === "rua") {
@@ -9866,10 +10019,10 @@
             if (inp.value.trim() === "") {
               const mudou = propagarRuasBoletins(q, { syncTimestamps: true, atualizarDom: true });
               if (mudou) {
-                salvarFormularios();
+                invalidarMemoBoletim(q);
+                marcarAbasSujas(["resumo", "bases", "basesliraa", "resumogeral"]);
                 salvarComAtraso({ scope: "bucket", qKey: q, resumo: true });
-                atualizarContadorBoletins();
-                agendarAtualizacaoAuditoriaBoletins();
+                agendarAtualizacaoContadorEAuditoriaBoletins();
               }
             } else {
               const f = dadosFormularios.boletins.porQuarteirao[q];
@@ -9894,7 +10047,7 @@
                   const agoraIm = agoraSyncMs();
                   f._imoveisTs[k] = agoraIm;
                   f._ts = agoraIm;
-                  salvarFormularios();
+                  invalidarMemoBoletim(q);
                   salvarComAtraso({ scope: "bucket", qKey: q, resumo: true });
                 }
               }
@@ -9920,6 +10073,16 @@
     });
 
     return table;
+  }
+
+  let _timerContadorBoletins = null;
+  function agendarAtualizacaoContadorEAuditoriaBoletins() {
+    clearTimeout(_timerContadorBoletins);
+    _timerContadorBoletins = setTimeout(() => {
+      _timerContadorBoletins = null;
+      atualizarContadorBoletins();
+    }, 180);
+    agendarAtualizacaoAuditoriaBoletins();
   }
 
   function linhaImovelTemDadosNaoRua(reg) {
@@ -10009,9 +10172,12 @@
       }
     }
 
-    if (alterouAlguma && syncTs) {
-      form._ts = agoraProp;
-      if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[qKey];
+    if (alterouAlguma) {
+      invalidarMemoBoletim(qKey);
+      if (syncTs) {
+        form._ts = agoraProp;
+        if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[qKey];
+      }
     }
 
     if (atualizarDom) {
@@ -10195,6 +10361,7 @@
     }
 
     propagarRuasBoletins(qKey, { syncTimestamps: syncTs, atualizarDom: false });
+    invalidarMemoBoletim(qKey);
 
     if (syncTs) {
       form._resumoTs = agoraSort;
@@ -10600,6 +10767,8 @@
     const blocoFinal = obterBlocoQuarteiraoBoletim(qKey);
     destacarLinhaBoletim(blocoFinal, destRowKey);
 
+    invalidarMemoBoletim(qKey);
+    marcarAbasSujas(["resumo", "bases", "basesliraa", "resumogeral"]);
     salvarFormularios();
     salvarComAtraso({ scope: "bucket", qKey, resumo: true });
 
@@ -10815,6 +10984,7 @@
     form.paginasExtra = form.paginas;
     form._paginasTs = agoraPg;
     form._ts = agoraPg;
+    invalidarMemoBoletim(qKey);
     salvarFormularios();
     salvarComAtraso({ scope: "bucket", qKey, resumo: true });
     renderizarFormularioBoletins(true);
@@ -10843,6 +11013,8 @@
     form._paginasTs = agoraPg;
     form._resumoTs = agoraPg;
     form._ts = agoraPg;
+    invalidarMemoBoletim(qKey);
+    marcarAbasSujas(["resumo", "bases", "basesliraa", "resumogeral"]);
     salvarFormularios();
     clearTimeout(timeoutSalvar);
     salvar(true, { scope: "bucket", qKey, resumo: true });
@@ -10884,10 +11056,12 @@
           }
         });
       });
+      invalidarCacheDiario();
       recalcular();
     }
 
     delete porQuart[qKey];
+    invalidarMemoBoletim(qKey);
     if (cabecalhos.boletins && cabecalhos.boletins.porQuarteirao) {
       delete cabecalhos.boletins.porQuarteirao[qKey];
     }
@@ -10936,16 +11110,7 @@
     clearTimeout(timeoutSalvar);
     salvar(true, { scope: "bucket", qKey, meta: true, resumo: true });
 
-    atualizarResumoSemanal();
-    atualizarTotalImoveis();
-    atualizarInformados();
-    atualizarAndamento();
-    atualizarConcluidos();
-    renderizarFormularioBoletins();
-    renderizarResumoIntegrado();
-    renderizarBasesIntegrado();
-    renderizarBasesLiraaIntegrado();
-    renderizarResumoGeral();
+    marcarTodasAbasSujas(true);
 
     mostrarAviso(`🗑️ Quarteirão ${rotulo} excluído.`);
   }
@@ -11102,6 +11267,8 @@
     form._ts = agoraCol;
     if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[qKey];
 
+    invalidarMemoBoletim(qKey);
+    marcarAbasSujas(["resumo", "bases", "basesliraa", "resumogeral"]);
     ordenarBoletinsPorNumero(qKey, { salvar: false, atualizarDom: false, preservarFoco: false });
 
     salvarFormularios();
@@ -11396,10 +11563,9 @@
       if (diaBloco) {
         ordenarDiaPorAgente(diaBloco, { recalcular: false, atualizarPaineis: false, salvar: false, preservarFoco: false });
       }
+      invalidarCacheDiario();
       recalcular();
-      atualizarResumoSemanal();
-      atualizarTotalImoveis();
-      atualizarInformados();
+      marcarAbasSujas(["semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"]);
       salvarComAtraso({ scope: "meta" });
       mostrarAviso(`✅ Colado no Diário: ${linhasPreenchidas} linha(s), ${celulasPreenchidas} célula(s)`);
     } else {
@@ -11429,14 +11595,23 @@
 
   async function gerarPDFQuarteirao(qKey) {
     flushOrdenacoesPendentesBoletins();
-    let bloco = Array.from(document.querySelectorAll(".bloco-quarteirao")).find(b => b.dataset.quarteirao === qKey);
-    if (!bloco) return;
+    let bloco = obterBlocoQuarteiraoBoletim(qKey);
+    if (!bloco) {
+      const form = dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao && dadosFormularios.boletins.porQuarteirao[qKey];
+      if (!form) return;
+      bloco = criarBlocoQuarteiraoBoletim(qKey, form, { somenteImpressao: true });
+      for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(qKey, p, bloco);
+      atualizarTotaisQuarteirao(qKey, bloco, true);
+    }
     const nomeArquivo = `boletim_${qKey === "_legacy" ? "legado" : qKey}_${new Date().toISOString().slice(0, 10)}.pdf`;
     await exportarParaPDF(bloco, nomeArquivo, "portrait");
   }
 
   function imprimirQuarteirao(qKey) {
     flushOrdenacoesPendentesBoletins();
+    if (quarteiraoBoletinsSelecionado !== qKey) {
+      selecionarQuarteiraoBoletins(qKey);
+    }
     const blocos = document.querySelectorAll("#tabelaBoletins .bloco-quarteirao");
     const escondidos = [];
     let alvo = null;
@@ -11570,9 +11745,8 @@
         if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
         if (!_v2Meta.secoesTs[t]) _v2Meta.secoesTs[t] = {};
         _v2Meta.secoesTs[t][k] = agoraM;
-        salvarV2Meta();
-        salvarFormularios();
         if (CONFIG_SECOES_QUARTEROES_MANUAIS[t]) renderizarSecaoManualQuarteiroes(t);
+        marcarAbasSujas(["resumogeral"]);
         salvarComAtraso({ scope: "meta", resumo: t === "resumo" });
         if (t === "resumo") salvarResumoReconhecimentoPMCDComAtraso();
       });
@@ -11713,11 +11887,10 @@
         statusQuarteiroes[quart] = "concluido";
         if (!_v2Meta.statusTs) _v2Meta.statusTs = {};
         _v2Meta.statusTs[quart] = agoraSyncMs();
+        invalidarCacheDiario();
         salvarV2Meta();
-        salvarStatus(); salvar(false, { scope: "meta" }); atualizarAndamento(); atualizarConcluidos();
-        renderizarLivres(); renderizarParciais(); renderizarResumoGeral();
-        if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
-        if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
+        salvarStatus(); salvar(false, { scope: "meta" });
+        marcarAbasSujas(["andamento", "concluidos", "livres", "parciais", "resumogeral", "boletins"], true);
       }
     } else {
       if (statusQuarteiroes[quart] === "concluido") {
@@ -11725,11 +11898,10 @@
           statusQuarteiroes[quart] = "";
           if (!_v2Meta.statusTs) _v2Meta.statusTs = {};
           _v2Meta.statusTs[quart] = agoraSyncMs();
+          invalidarCacheDiario();
           salvarV2Meta();
-          salvarStatus(); salvar(true, { scope: "meta" }); atualizarAndamento(); atualizarConcluidos();
-          renderizarLivres(); renderizarParciais(); renderizarResumoGeral();
-          if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
-          if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
+          salvarStatus(); salvar(true, { scope: "meta" });
+          marcarAbasSujas(["andamento", "concluidos", "livres", "parciais", "resumogeral", "boletins"], true);
         }
       } else { mostrarAviso(`"${quart}" permanece em andamento`); }
     }
@@ -11807,6 +11979,8 @@
     if (Array.isArray(opcoes.qKeys)) opcoes.qKeys.forEach(q => _salvarScopePendente.buckets.add(String(q)));
   }
 
+  let _ultimoBackupCompletoMs = 0;
+
   function salvar(permitirVazio = false, opcoes = null) {
     if (_v2ApplyingRemote) return;
     try {
@@ -11828,21 +12002,26 @@
       ultimoTimestampLocal = agora;
       try { localStorage.setItem(STORAGE_ULTIMO_TS, String(agora)); } catch (e) {}
 
-      try {
-        const backupCompleto = {
-          timestamp: agora,
-          semanas: semanas,
-          statusQuarteiroes: statusQuarteiroes,
-          paginas: paginas,
-          cabecalhos: cabecalhos,
-          rodapes: rodapes,
-          dadosFormularios: dadosFormularios,
-          liraaSelecionados: Array.from(quarteiroesLiraaSelecionados)
-        };
-        if (permitirVazio || temDadosReais(backupCompleto)) {
-          localStorage.setItem(STORAGE_BACKUP_COMPLETO, JSON.stringify(backupCompleto));
-        }
-      } catch (e) {}
+      const agoraMs = Date.now();
+      const forcarBackup = Boolean(escopo.forcarBackupCompleto || (opcoes && opcoes.forcarBackupCompleto));
+      if (forcarBackup || (agoraMs - _ultimoBackupCompletoMs) >= 4000) {
+        try {
+          const backupCompleto = {
+            timestamp: agora,
+            semanas: semanas,
+            statusQuarteiroes: statusQuarteiroes,
+            paginas: paginas,
+            cabecalhos: cabecalhos,
+            rodapes: rodapes,
+            dadosFormularios: dadosFormularios,
+            liraaSelecionados: Array.from(quarteiroesLiraaSelecionados)
+          };
+          if (permitirVazio || temDadosReais(backupCompleto)) {
+            localStorage.setItem(STORAGE_BACKUP_COMPLETO, JSON.stringify(backupCompleto));
+            _ultimoBackupCompletoMs = agoraMs;
+          }
+        } catch (e) {}
+      }
 
       const temAlteracaoExplicita = escopo.meta || escopo.allBuckets || escopo.buckets.length > 0 || escopo.resumo;
       if (!permitirVazio && !temDadosReaisLocais() && !temAlteracaoExplicita) {
@@ -11895,21 +12074,25 @@
       }
       if (typeof sincronizarQuarteiroesInformados === "function") sincronizarQuarteiroesInformados();
       salvar(true);
-      if (!document.getElementById("painel-semanal").classList.contains("oculto")) atualizarResumoSemanal();
-      if (!document.getElementById("painel-total").classList.contains("oculto")) atualizarTotalImoveis();
-      if (!document.getElementById("painel-informados").classList.contains("oculto")) atualizarInformados();
-      if (!document.getElementById("painel-andamento").classList.contains("oculto")) atualizarAndamento();
-      if (!document.getElementById("painel-concluidos").classList.contains("oculto")) atualizarConcluidos();
-      if (!document.getElementById("painel-resumo").classList.contains("oculto")) renderizarResumoIntegrado();
-      if (!document.getElementById("painel-bases").classList.contains("oculto")) renderizarBasesIntegrado();
-      if (!document.getElementById("painel-basesliraa").classList.contains("oculto")) renderizarBasesLiraaIntegrado();
-      if (!document.getElementById("painel-livres").classList.contains("oculto")) renderizarLivres();
-      if (!document.getElementById("painel-parciais").classList.contains("oculto")) renderizarParciais();
-      if (!document.getElementById("painel-coflagrados").classList.contains("oculto")) renderizarCoflagrados();
-      if (!document.getElementById("painel-resumogeral").classList.contains("oculto")) renderizarResumoGeral();
-      if (!document.getElementById("painel-boletins").classList.contains("oculto") || document.getElementById("selectQuarteiraoBoletins")) {
-        if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
+      marcarAbasSujas(["semanal", "total", "informados", "andamento", "concluidos", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"]);
+      if (abaEstaVisivel("semanal")) { _abasSujas.delete("semanal"); atualizarResumoSemanal(); }
+      if (abaEstaVisivel("total")) { _abasSujas.delete("total"); atualizarTotalImoveis(); }
+      if (abaEstaVisivel("informados")) { _abasSujas.delete("informados"); atualizarInformados(); }
+      if (abaEstaVisivel("andamento")) { _abasSujas.delete("andamento"); atualizarAndamento(); }
+      if (abaEstaVisivel("concluidos")) { _abasSujas.delete("concluidos"); atualizarConcluidos(); }
+      if (abaEstaVisivel("resumo")) { _abasSujas.delete("resumo"); renderizarResumoIntegrado(); }
+      if (abaEstaVisivel("bases")) { _abasSujas.delete("bases"); renderizarBasesIntegrado(); }
+      if (abaEstaVisivel("basesliraa")) { _abasSujas.delete("basesliraa"); renderizarBasesLiraaIntegrado(); }
+      if (abaEstaVisivel("livres")) { _abasSujas.delete("livres"); renderizarLivres(); }
+      if (abaEstaVisivel("parciais")) { _abasSujas.delete("parciais"); renderizarParciais(); }
+      if (abaEstaVisivel("coflagrados")) { _abasSujas.delete("coflagrados"); renderizarCoflagrados(); }
+      if (abaEstaVisivel("resumogeral")) { _abasSujas.delete("resumogeral"); renderizarResumoGeral(); }
+      if (abaEstaVisivel("boletins")) {
+        _abasSujas.delete("boletins");
+        if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins(quarteiraoBoletinsSelecionado);
         if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
+      } else {
+        _abasSujas.add("boletins");
       }
     }, 400);
   }
@@ -12244,6 +12427,40 @@
       return;
     }
 
+    const orientacao = (tipo === "total" || tipo === "informados") ? "landscape" : "portrait";
+    const tiposPadraoLiraa = new Set(["andamento", "concluidos", "resumo", "bases", "basesliraa", "basesliraaselecionados", "livres", "parciais", "coflagrados", "resumogeral"]);
+    const nomeArquivo = `${tipo}_${new Date().toISOString().slice(0, 10)}.pdf`;
+
+    if (tipo === "boletins") {
+      garantirEstruturaBoletins();
+      sincronizarQuarteiroesInformados();
+      const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+      const chaves = Object.keys(pQ).filter(k => pQ[k] && !pQ[k]._deleted).sort((a, b) => {
+        if (a === "_legacy") return 1;
+        if (b === "_legacy") return -1;
+        return a.localeCompare(b, "pt-BR", { numeric: true });
+      });
+      if (chaves.length === 0) {
+        alert("Não há dados para gerar PDF.");
+        return;
+      }
+      const tempContainer = document.createElement("div");
+      chaves.forEach(q => {
+        const form = pQ[q];
+        const bloco = criarBlocoQuarteiraoBoletim(q, form, { somenteImpressao: true });
+        for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(q, p, bloco);
+        atualizarTotaisQuarteirao(q, bloco, true);
+        tempContainer.appendChild(bloco);
+      });
+      await exportarParaPDF(tempContainer, nomeArquivo, orientacao, false);
+      return;
+    }
+
+    const abaCorresp = tipo === "basesliraaselecionados" ? "basesliraa" : tipo;
+    if (_abasSujas.has(abaCorresp)) {
+      renderizarAbaPorNome(abaCorresp);
+    }
+
     const id = idMapa[tipo];
     const el = document.getElementById(id);
     if (!el || !el.children.length) {
@@ -12251,9 +12468,6 @@
       return;
     }
 
-    const orientacao = (tipo === "total" || tipo === "informados") ? "landscape" : "portrait";
-    const tiposPadraoLiraa = new Set(["andamento", "concluidos", "resumo", "bases", "basesliraa", "basesliraaselecionados", "livres", "parciais", "coflagrados", "resumogeral"]);
-    const nomeArquivo = `${tipo}_${new Date().toISOString().slice(0, 10)}.pdf`;
     await exportarParaPDF(el, nomeArquivo, orientacao, tiposPadraoLiraa.has(tipo));
   }
 
@@ -12390,18 +12604,13 @@
     }
     aplicarFormatacaoInicialNosInputsNumericos(document);
 
-    recalcular(); atualizarResumoSemanal(); atualizarTotalImoveis(); atualizarInformados();
-    atualizarAndamento(); atualizarConcluidos(); renderizarFormularioBoletins();
-    renderizarResumoIntegrado();
-    renderizarBasesIntegrado();
-    renderizarBasesLiraaIntegrado();
-    renderizarLivres();
-    renderizarParciais();
-    renderizarCoflagrados();
-    renderizarResumoGeral();
+    invalidarCacheDiario();
+    invalidarMemoBoletim();
+    recalcular();
+    marcarTodasAbasSujas(true);
 
     if (enfileirarNuvem) {
-      salvar(true, { scope: "all" });
+      salvar(true, { scope: "all", forcarBackupCompleto: true });
     }
     try {
       if (window.parent && window.parent !== window && typeof window.parent.atualizarEstatisticasEscolhaAtividade === "function") {
@@ -12929,6 +13138,10 @@
       }
     });
 
+    if (typeof atualizarListenerTouchModoSelecao === "function") {
+      atualizarListenerTouchModoSelecao(modoSelecaoAtivo);
+    }
+
     if (modoSelecaoAtivo) {
       mostrarAviso("🔲 Modo Seleção Ativado: Toque ou arraste para selecionar várias células!");
     } else {
@@ -12939,6 +13152,9 @@
 
   function desativarModoSelecao() {
     modoSelecaoAtivo = false;
+    if (typeof atualizarListenerTouchModoSelecao === "function") {
+      atualizarListenerTouchModoSelecao(false);
+    }
     document.querySelectorAll(".painel").forEach(p => p.classList.remove("modo-selecao-ativo"));
     document.querySelectorAll(".btn-toggle-selecao").forEach(btn => {
       btn.classList.remove("ativo");
@@ -13425,6 +13641,7 @@
       </button>
     `;
 
+    _menuContextoAberto = true;
     menu.style.display = "block";
     const menuWidth = 235;
     const menuHeight = ehBoletim ? 330 : 250;
@@ -13440,7 +13657,10 @@
     menu.style.top = `${top}px`;
   }
 
+  let _menuContextoAberto = false;
   function fecharMenuContextoPlanilha() {
+    if (!_menuContextoAberto) return;
+    _menuContextoAberto = false;
     const menu = document.getElementById("menuContextoPlanilha");
     if (menu) menu.style.display = "none";
   }
@@ -13534,9 +13754,9 @@
   });
 
   document.addEventListener("mousemove", (e) => {
-    if (!celulaAncora) return;
+    if (!celulaAncora || !(e.buttons & 1)) return;
 
-    if (!isDraggingSelecao && dragInicioCoord && (e.buttons & 1)) {
+    if (!isDraggingSelecao && dragInicioCoord) {
       const dist = Math.hypot(e.clientX - dragInicioCoord.x, e.clientY - dragInicioCoord.y);
       if (dist > 4) {
         isDraggingSelecao = true;
@@ -13544,7 +13764,7 @@
       }
     }
 
-    if (isDraggingSelecao && (e.buttons & 1)) {
+    if (isDraggingSelecao) {
       try { window.getSelection()?.removeAllRanges(); } catch (err) {}
       const infoAtual = obterInfoCelula(e.target);
       if (infoAtual && celulaAncora && infoAtual.tbody === celulaAncora.tbody) {
@@ -13585,7 +13805,7 @@
 
   // Fechar menu de contexto ao clicar fora ou rolar, e encaminhar clique em TD para o input filho
   document.addEventListener("click", (e) => {
-    if (!e.target.closest("#menuContextoPlanilha")) {
+    if (_menuContextoAberto && !e.target.closest("#menuContextoPlanilha")) {
       fecharMenuContextoPlanilha();
     }
     if (!modoSelecaoAtivo && !isDraggingSelecao && e.target && e.target.tagName === "TD") {
@@ -13595,8 +13815,8 @@
       }
     }
   });
-  window.addEventListener("scroll", fecharMenuContextoPlanilha, true);
-  window.addEventListener("resize", fecharMenuContextoPlanilha);
+  window.addEventListener("scroll", fecharMenuContextoPlanilha, { capture: true, passive: true });
+  window.addEventListener("resize", fecharMenuContextoPlanilha, { passive: true });
 
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch") {
@@ -13605,7 +13825,33 @@
     }
   }, { passive: true });
 
-  // Interações de Toque (Mobile / Tablet)
+  // Interações de Toque (Mobile / Tablet) — listener global sempre passivo para não travar a rolagem
+  function _onTouchStartModoSelecao(e) {
+    if (!modoSelecaoAtivo || e.touches.length !== 1) return;
+    if (e.target.closest("#barraFlutuanteSelecao") || e.target.closest("#menuContextoPlanilha") ||
+        e.target.closest(".btn-toggle-selecao") || e.target.closest(".btn-inserir-linha-inline")) return;
+    const info = obterInfoCelula(e.target);
+    if (!info) return;
+    e.preventDefault();
+    if (celulaAncora && celulaAncora.tbody === info.tbody && celulasSelecionadas.size === 1) {
+      selecionarFaixaRetangular(celulaAncora, info, false);
+    } else {
+      alternarSelecaoCelula(info);
+      celulaAncora = info;
+    }
+  }
+
+  let _touchModoSelecaoVinculado = false;
+  function atualizarListenerTouchModoSelecao(ativo) {
+    if (ativo && !_touchModoSelecaoVinculado) {
+      document.addEventListener("touchstart", _onTouchStartModoSelecao, { passive: false });
+      _touchModoSelecaoVinculado = true;
+    } else if (!ativo && _touchModoSelecaoVinculado) {
+      document.removeEventListener("touchstart", _onTouchStartModoSelecao, { passive: false });
+      _touchModoSelecaoVinculado = false;
+    }
+  }
+
   document.addEventListener("touchstart", (e) => {
     if (e.touches.length !== 1) return;
     _ultimoToqueTs = Date.now();
@@ -13616,20 +13862,10 @@
     if (e.target.closest(".btn-inserir-linha-inline")) return;
 
     fecharMenuContextoPlanilha();
+    if (modoSelecaoAtivo) return;
 
     const info = obterInfoCelula(e.target);
     if (!info) return;
-
-    if (modoSelecaoAtivo) {
-      e.preventDefault();
-      if (celulaAncora && celulaAncora.tbody === info.tbody && celulasSelecionadas.size === 1) {
-        selecionarFaixaRetangular(celulaAncora, info, false);
-      } else {
-        alternarSelecaoCelula(info);
-        celulaAncora = info;
-      }
-      return;
-    }
 
     clearTimeout(touchHoldTimer);
     const touch = e.touches[0];
@@ -13651,10 +13887,10 @@
       }
       abrirMenuContextoPlanilha(tx, ty);
     }, 320);
-  }, { passive: false });
+  }, { passive: true });
 
-  document.addEventListener("touchend", () => { clearTimeout(touchHoldTimer); });
-  document.addEventListener("touchmove", () => { clearTimeout(touchHoldTimer); });
+  document.addEventListener("touchend", () => { clearTimeout(touchHoldTimer); }, { passive: true });
+  document.addEventListener("touchmove", () => { clearTimeout(touchHoldTimer); }, { passive: true });
 
   // Ações de Teclado (Ctrl+C, Ctrl+X, Ctrl+V, Delete, Backspace, Navegação)
   document.addEventListener("keydown", (e) => {
@@ -13844,9 +14080,11 @@
       const mDia = (e.target.id || "").match(/^(?:r|c|tb|pe|o)-(\d+)-\d+-\d+$/);
       if (mDia) {
         marcarCarimboDiario(mDia[1], "valor", e.target.id, agoraSyncMs());
+        invalidarCacheDiario();
+        marcarAbasSujas(["semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"]);
         salvarComAtraso({ scope: "meta" });
       }
-      recalcular();
+      recalcular(e.target);
     } else if (e.target.id && e.target.id.startsWith("q-")) {
       const raw = e.target.value.trim();
       if (/^\d+$/.test(raw)) {
@@ -13855,7 +14093,9 @@
           e.target.value = formatado;
           const mDiaQ = e.target.id.match(/^q-(\d+)-\d+-\d+$/);
           if (mDiaQ) marcarCarimboDiario(mDiaQ[1], "valor", e.target.id, agoraSyncMs());
-          recalcular();
+          invalidarCacheDiario();
+          recalcular(e.target);
+          marcarAbasSujas(["semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"]);
           salvarComAtraso({ scope: "meta" });
         }
       }
@@ -13877,9 +14117,8 @@
             if (!_v2Meta.secoesTs) _v2Meta.secoesTs = { resumo: {}, bases: {}, livres: {}, parciais: {}, coflagrados: {} };
             if (!_v2Meta.secoesTs[t]) _v2Meta.secoesTs[t] = {};
             _v2Meta.secoesTs[t][k] = agoraFQ;
-            salvarV2Meta();
-            salvarFormularios();
             if (CONFIG_SECOES_QUARTEROES_MANUAIS[t]) renderizarSecaoManualQuarteiroes(t);
+            marcarAbasSujas(["resumogeral"]);
             salvarComAtraso({ scope: "meta", resumo: t === "resumo" });
           }
         }
@@ -13899,14 +14138,20 @@
       }
       if (e.target.value !== "") e.target.dataset.usuarioDigitou = "1";
       const mDia = (e.target.id || "").match(/^(?:r|c|tb|pe|o)-(\d+)-\d+-\d+$/);
-      if (mDia) marcarCarimboDiario(mDia[1], "valor", e.target.id, agoraSyncMs());
-      recalcular();
+      if (mDia) {
+        marcarCarimboDiario(mDia[1], "valor", e.target.id, agoraSyncMs());
+        invalidarCacheDiario();
+        marcarAbasSujas(["semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"]);
+      }
+      recalcular(e.target);
       salvarComAtraso({ scope: "meta" });
     } else if (e.target.type === "date" || e.target.id?.startsWith("ag-") || e.target.id?.startsWith("q-")) {
       const mId = (e.target.id || "").match(/^(?:data-(\d+)-(\d+)|(?:ag|q)-(\d+)-\d+-\d+)$/);
       if (mId) {
         if (mId[1] !== undefined) marcarCarimboDiario(mId[1], "data", mId[2], agoraSyncMs());
         else if (mId[3] !== undefined) marcarCarimboDiario(mId[3], "valor", e.target.id, agoraSyncMs());
+        invalidarCacheDiario();
+        marcarAbasSujas(["semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"]);
       }
       salvarComAtraso({ scope: "meta" });
     }
@@ -13980,21 +14225,18 @@
     semanaCount = 0;
     criarSemana();
     clearTimeout(timeoutSalvar);
-    salvar(true, { scope: "all" });
-    atualizarResumoSemanal(); atualizarTotalImoveis(); atualizarInformados();
-    atualizarAndamento(); atualizarConcluidos(); renderizarFormularioBoletins();
-    renderizarResumoIntegrado();
-    renderizarBasesIntegrado();
-    renderizarBasesLiraaIntegrado();
-    renderizarLivres();
-    renderizarParciais();
-    renderizarCoflagrados();
-    renderizarResumoGeral();
+    invalidarCacheDiario();
+    invalidarMemoBoletim();
+    salvar(true, { scope: "all", forcarBackupCompleto: true });
+    marcarTodasAbasSujas(true);
   }
 
   function exportarCSV() {
     flushOrdenacoesPendentesDia();
     flushOrdenacoesPendentesBoletins();
+    if (_abasSujas.has("semanal")) renderizarAbaPorNome("semanal");
+    if (_abasSujas.has("total")) renderizarAbaPorNome("total");
+    if (_abasSujas.has("informados")) renderizarAbaPorNome("informados");
     let csv = "=== DIÁRIO ===\n\n";
     document.querySelectorAll("#semanas .semana").forEach(semana => {
       const selSem = semana.querySelector(".select-semana");
@@ -14260,19 +14502,7 @@
   aplicarFormatacaoInicialNosInputsNumericos(document);
 
   recalcular();
-  atualizarResumoSemanal();
-  atualizarTotalImoveis();
-  atualizarInformados();
-  atualizarAndamento();
-  atualizarConcluidos();
-  renderizarFormularioBoletins();
-  renderizarResumoIntegrado();
-  renderizarBasesIntegrado();
-  renderizarBasesLiraaIntegrado();
-  renderizarLivres();
-  renderizarParciais();
-  renderizarCoflagrados();
-  renderizarResumoGeral();
+  marcarTodasAbasSujas(false);
 
   document.addEventListener('paste', function(event) {
     let target = event.target;
@@ -14317,7 +14547,7 @@
       if (timeoutSalvar) {
         clearTimeout(timeoutSalvar);
         timeoutSalvar = null;
-        salvar(true);
+        salvar(true, { forcarBackupCompleto: true });
       } else {
         const eng = seEngine();
         if (eng && eng.listPendingSyncOps && eng.listPendingSyncOps(V2_SYNC_SCOPE).length > 0) {
