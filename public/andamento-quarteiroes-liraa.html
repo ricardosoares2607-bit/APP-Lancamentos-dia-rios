@@ -194,10 +194,16 @@
   .tabela-dupla td input { width: 100%; height: 100%; display: block; border: none; outline: none; text-align: center; font-size: 10px; background: transparent; padding: 0; margin: 0; box-sizing: border-box; font-family: inherit; touch-action: manipulation; }
   .tabela-dupla td.col-q input { text-align: center; padding-left: 0; }
   .tabela-dupla thead th { background: #e0e0e0; font-size: 9px; font-weight: bold; }
-  .tabela-dupla .col-num-linha { width: 8%; background: #f0f0f0; font-weight: bold; }
-  .tabela-dupla .col-q { width: 32%; text-align: center; padding-left: 0; }
-  .tabela-dupla .col-n { width: 9%; }
-  .tabela-dupla .col-t { width: 15%; font-weight: bold; }
+  .tabela-dupla thead th.col-q { font-size: 8.5px; }
+  .tabela-dupla .col-num-linha { width: 7%; background: #f0f0f0; font-weight: bold; }
+  .tabela-dupla .col-q { width: 16%; text-align: center; padding-left: 0; }
+  .tabela-dupla .col-n { width: 12%; }
+  .tabela-dupla .col-r { width: 17%; }
+  .tabela-dupla .col-o { width: 14%; }
+  .tabela-dupla .col-c { width: 12%; }
+  .tabela-dupla .col-tb { width: 11%; }
+  .tabela-dupla .col-pe { width: 10%; }
+  .tabela-dupla .col-t { width: 13%; font-weight: bold; }
   .tabela-dupla tr.linha-total td { background: #e0e0e0; font-weight: bold; }
   .tabela-dupla td.calculado { font-weight: bold; }
   .tabela-dupla td.vazio { color: #ccc; }
@@ -388,22 +394,28 @@
     color: #cbd5e1;
   }
 
-  .tabela-dupla.com-liraa .col-num-linha { width: 10%; font-size: 8.5px; font-weight: bold; }
+  .tabela-dupla.com-liraa .col-num-linha { width: 8.5%; font-size: 8.5px; font-weight: bold; }
   .tabela-dupla.com-liraa thead th.col-num-linha {
     background: #1e293b !important;
     color: #ffffff !important;
-    font-size: 8.5px !important;
+    font-size: 7.5px !important;
     font-weight: 700 !important;
     padding: 3px 1px !important;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0px;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .tabela-dupla.com-liraa .col-q { width: 22%; }
-  .tabela-dupla.com-liraa .col-n { width: 8%; }
-  .tabela-dupla.com-liraa .col-t { width: 13%; }
-  .tabela-dupla.com-liraa .col-liraa { width: 15%; font-weight: 800; }
+  .tabela-dupla.com-liraa thead th.col-q { font-size: 8px; letter-spacing: -0.2px; }
+  .tabela-dupla.com-liraa .col-q { width: 13.5%; }
+  .tabela-dupla.com-liraa .col-n { width: 10%; }
+  .tabela-dupla.com-liraa .col-r { width: 14%; }
+  .tabela-dupla.com-liraa .col-o { width: 12%; }
+  .tabela-dupla.com-liraa .col-c { width: 10.5%; }
+  .tabela-dupla.com-liraa .col-tb { width: 9.5%; }
+  .tabela-dupla.com-liraa .col-pe { width: 9%; }
+  .tabela-dupla.com-liraa .col-t { width: 11%; }
+  .tabela-dupla.com-liraa .col-liraa { width: 12%; font-weight: 800; }
   .tabela-dupla.com-liraa td.col-liraa { background: #fef3c7; color: #9a3412; }
   .tabela-dupla.com-liraa thead th.col-liraa { background: #c2410c; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .tabela-dupla.com-liraa tr.linha-total td.col-liraa { background: #c2410c !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -578,13 +590,18 @@
   .tabela-liraa-exclusiva tbody tr:nth-child(even):not(.linha-total) td {
     background: #f8fafc;
   }
-  .tabela-liraa-exclusiva .col-pos { width: 9%; font-weight: 800; }
+  .tabela-liraa-exclusiva .col-pos { width: 8%; font-weight: 800; }
   .tabela-liraa-exclusiva td.col-pos { background: #f1f5f9; color: #0f172a; }
-  .tabela-liraa-exclusiva .col-q { width: 21%; font-weight: 800; }
-  .tabela-liraa-exclusiva .col-n { width: 9%; }
-  .tabela-liraa-exclusiva .col-t { width: 12%; font-weight: 800; }
+  .tabela-liraa-exclusiva .col-q { width: 13%; font-weight: 800; }
+  .tabela-liraa-exclusiva .col-n { width: 11%; }
+  .tabela-liraa-exclusiva .col-r { width: 14.5%; }
+  .tabela-liraa-exclusiva .col-o { width: 12.5%; }
+  .tabela-liraa-exclusiva .col-c { width: 11%; }
+  .tabela-liraa-exclusiva .col-tb { width: 10%; }
+  .tabela-liraa-exclusiva .col-pe { width: 9.5%; }
+  .tabela-liraa-exclusiva .col-t { width: 11%; font-weight: 800; }
   .tabela-liraa-exclusiva td.col-t { background: #e2e8f0; color: #000; }
-  .tabela-liraa-exclusiva .col-liraa { width: 13%; font-weight: 800; }
+  .tabela-liraa-exclusiva .col-liraa { width: 10.5%; font-weight: 800; }
   .tabela-liraa-exclusiva td.col-liraa { background: #fef3c7; color: #9a3412; }
   .tabela-liraa-exclusiva tr.linha-total td {
     background: #0f172a !important;
@@ -1783,12 +1800,12 @@
     #painel-bases .tabela-dupla table,
     #painel-coflagrados .tabela-dupla table,
     #painel-resumogeral .tabela-dupla table {
-      min-width: 480px;
+      min-width: 460px;
       width: 100%;
     }
     #painel-basesliraa .tabela-dupla.com-liraa table,
     #painel-basesliraa .tabela-liraa-exclusiva {
-      min-width: 530px;
+      min-width: 500px;
       width: 100%;
     }
     #painel-boletins .tabela-boletins-imoveis {
@@ -1885,8 +1902,8 @@
     #painel-bases .tabela-dupla .col-num-linha,
     #painel-coflagrados .tabela-dupla .col-num-linha,
     #painel-resumogeral .tabela-dupla .col-num-linha {
-      width: 46px !important;
-      min-width: 46px !important;
+      width: 36px !important;
+      min-width: 36px !important;
     }
     #painel-andamento .tabela-dupla .col-q,
     #painel-concluidos .tabela-dupla .col-q,
@@ -1894,16 +1911,17 @@
     #painel-bases .tabela-dupla .col-q,
     #painel-coflagrados .tabela-dupla .col-q,
     #painel-resumogeral .tabela-dupla .col-q {
-      min-width: 105px !important;
-      font-size: 11.5px !important;
+      width: 78px !important;
+      min-width: 78px !important;
+      font-size: 11px !important;
     }
     #painel-andamento .btn-sim,
     #painel-andamento .btn-nao,
     #painel-concluidos .btn-voltar {
-      padding: 4px 8px !important;
-      font-size: 11px !important;
+      padding: 3px 6px !important;
+      font-size: 10.5px !important;
       border-radius: 4px !important;
-      margin: 1px 3px !important;
+      margin: 1px 2px !important;
       display: inline-block !important;
       vertical-align: middle !important;
       cursor: pointer !important;
@@ -1914,9 +1932,52 @@
     #painel-bases .tabela-dupla .col-n,
     #painel-coflagrados .tabela-dupla .col-n,
     #painel-resumogeral .tabela-dupla .col-n {
-      min-width: 38px !important;
-      width: 38px !important;
       font-size: 11px !important;
+    }
+    #painel-andamento .tabela-dupla .col-r,
+    #painel-concluidos .tabela-dupla .col-r,
+    #painel-resumo .tabela-dupla .col-r,
+    #painel-bases .tabela-dupla .col-r,
+    #painel-coflagrados .tabela-dupla .col-r,
+    #painel-resumogeral .tabela-dupla .col-r {
+      min-width: 72px !important;
+      width: 72px !important;
+    }
+    #painel-andamento .tabela-dupla .col-o,
+    #painel-concluidos .tabela-dupla .col-o,
+    #painel-resumo .tabela-dupla .col-o,
+    #painel-bases .tabela-dupla .col-o,
+    #painel-coflagrados .tabela-dupla .col-o,
+    #painel-resumogeral .tabela-dupla .col-o {
+      min-width: 62px !important;
+      width: 62px !important;
+    }
+    #painel-andamento .tabela-dupla .col-c,
+    #painel-concluidos .tabela-dupla .col-c,
+    #painel-resumo .tabela-dupla .col-c,
+    #painel-bases .tabela-dupla .col-c,
+    #painel-coflagrados .tabela-dupla .col-c,
+    #painel-resumogeral .tabela-dupla .col-c {
+      min-width: 54px !important;
+      width: 54px !important;
+    }
+    #painel-andamento .tabela-dupla .col-tb,
+    #painel-concluidos .tabela-dupla .col-tb,
+    #painel-resumo .tabela-dupla .col-tb,
+    #painel-bases .tabela-dupla .col-tb,
+    #painel-coflagrados .tabela-dupla .col-tb,
+    #painel-resumogeral .tabela-dupla .col-tb {
+      min-width: 48px !important;
+      width: 48px !important;
+    }
+    #painel-andamento .tabela-dupla .col-pe,
+    #painel-concluidos .tabela-dupla .col-pe,
+    #painel-resumo .tabela-dupla .col-pe,
+    #painel-bases .tabela-dupla .col-pe,
+    #painel-coflagrados .tabela-dupla .col-pe,
+    #painel-resumogeral .tabela-dupla .col-pe {
+      min-width: 44px !important;
+      width: 44px !important;
     }
     #painel-andamento .tabela-dupla .col-t,
     #painel-concluidos .tabela-dupla .col-t,
@@ -1924,16 +1985,16 @@
     #painel-bases .tabela-dupla .col-t,
     #painel-coflagrados .tabela-dupla .col-t,
     #painel-resumogeral .tabela-dupla .col-t {
-      min-width: 50px !important;
-      width: 50px !important;
+      min-width: 60px !important;
+      width: 60px !important;
       font-weight: bold !important;
     }
 
     /* Bases+LIRAa no mobile */
     #painel-basesliraa .tabela-dupla.com-liraa .col-num-linha,
     #painel-basesliraa .tabela-liraa-exclusiva .col-pos {
-      width: 52px !important;
-      min-width: 52px !important;
+      width: 48px !important;
+      min-width: 48px !important;
     }
     #painel-basesliraa .col-posicao-btn {
       min-height: 26px !important;
@@ -1941,23 +2002,44 @@
     }
     #painel-basesliraa .tabela-dupla.com-liraa .col-q,
     #painel-basesliraa .tabela-liraa-exclusiva .col-q {
-      min-width: 88px !important;
-      font-size: 11.5px !important;
+      width: 70px !important;
+      min-width: 70px !important;
+      font-size: 11px !important;
     }
-    #painel-basesliraa .tabela-dupla.com-liraa .col-n,
-    #painel-basesliraa .tabela-liraa-exclusiva .col-n {
-      min-width: 36px !important;
-      width: 36px !important;
+    #painel-basesliraa .tabela-dupla.com-liraa .col-r,
+    #painel-basesliraa .tabela-liraa-exclusiva .col-r {
+      min-width: 70px !important;
+      width: 70px !important;
+    }
+    #painel-basesliraa .tabela-dupla.com-liraa .col-o,
+    #painel-basesliraa .tabela-liraa-exclusiva .col-o {
+      min-width: 60px !important;
+      width: 60px !important;
+    }
+    #painel-basesliraa .tabela-dupla.com-liraa .col-c,
+    #painel-basesliraa .tabela-liraa-exclusiva .col-c {
+      min-width: 52px !important;
+      width: 52px !important;
+    }
+    #painel-basesliraa .tabela-dupla.com-liraa .col-tb,
+    #painel-basesliraa .tabela-liraa-exclusiva .col-tb {
+      min-width: 46px !important;
+      width: 46px !important;
+    }
+    #painel-basesliraa .tabela-dupla.com-liraa .col-pe,
+    #painel-basesliraa .tabela-liraa-exclusiva .col-pe {
+      min-width: 42px !important;
+      width: 42px !important;
     }
     #painel-basesliraa .tabela-dupla.com-liraa .col-t,
     #painel-basesliraa .tabela-liraa-exclusiva .col-t {
-      min-width: 48px !important;
-      width: 48px !important;
+      min-width: 54px !important;
+      width: 54px !important;
     }
     #painel-basesliraa .tabela-dupla.com-liraa .col-liraa,
     #painel-basesliraa .tabela-liraa-exclusiva .col-liraa {
-      min-width: 54px !important;
-      width: 54px !important;
+      min-width: 56px !important;
+      width: 56px !important;
     }
 
     /* Boletim de Reconhecimento no mobile */
@@ -2324,16 +2406,29 @@
   .pdf-export-wrapper .tabela-dupla th, .pdf-export-wrapper .tabela-dupla td { padding: 2px 1px !important; height: 18px !important; font-size: 9.5px !important; }
   .pdf-export-wrapper .tabela-dupla td input,
   .pdf-export-wrapper .tabela-dupla td .pdf-text-mirror { font-size: 9.5px !important; line-height: 1.15 !important; white-space: normal !important; word-break: break-word !important; }
-  .pdf-export-wrapper .tabela-dupla .col-num-linha { width: 8% !important; }
-  .pdf-export-wrapper .tabela-dupla .col-q { width: 32% !important; }
-  .pdf-export-wrapper .tabela-dupla .col-n { width: 9% !important; }
-  .pdf-export-wrapper .tabela-dupla .col-t { width: 15% !important; }
-  .pdf-export-wrapper .tabela-dupla.com-liraa .col-num-linha { width: 10% !important; }
-  .pdf-export-wrapper .tabela-dupla.com-liraa .col-q { width: 22% !important; }
-  .pdf-export-wrapper .tabela-dupla.com-liraa .col-n { width: 8% !important; }
-  .pdf-export-wrapper .tabela-dupla.com-liraa .col-t { width: 13% !important; }
+  .pdf-export-wrapper .tabela-dupla .col-num-linha { width: 7% !important; }
+  .pdf-export-wrapper .tabela-dupla thead th.col-q { font-size: 8px !important; letter-spacing: -0.2px !important; }
+  .pdf-export-wrapper .tabela-dupla .col-q { width: 16% !important; }
+  .pdf-export-wrapper .tabela-dupla .col-n { width: 12% !important; }
+  .pdf-export-wrapper .tabela-dupla .col-r { width: 17% !important; }
+  .pdf-export-wrapper .tabela-dupla .col-o { width: 14% !important; }
+  .pdf-export-wrapper .tabela-dupla .col-c { width: 12% !important; }
+  .pdf-export-wrapper .tabela-dupla .col-tb { width: 11% !important; }
+  .pdf-export-wrapper .tabela-dupla .col-pe { width: 10% !important; }
+  .pdf-export-wrapper .tabela-dupla .col-t { width: 13% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-num-linha { width: 8.5% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa thead th.col-num-linha { font-size: 7px !important; letter-spacing: 0 !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa thead th.col-q { font-size: 7.5px !important; letter-spacing: -0.3px !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-q { width: 13.5% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-n { width: 10% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-r { width: 14% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-o { width: 12% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-c { width: 10.5% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-tb { width: 9.5% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-pe { width: 9% !important; }
+  .pdf-export-wrapper .tabela-dupla.com-liraa .col-t { width: 11% !important; }
   .pdf-export-wrapper .tabela-dupla.com-liraa .col-liraa {
-    width: 15% !important;
+    width: 12% !important;
     background: #fef3c7 !important;
     color: #9a3412 !important;
     font-weight: bold !important;
@@ -2347,6 +2442,15 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-pos { width: 8% !important; }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-q { width: 13% !important; }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-r { width: 14.5% !important; }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-o { width: 12.5% !important; }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-c { width: 11% !important; }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-tb { width: 10% !important; }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-pe { width: 9.5% !important; }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-t { width: 11% !important; }
+  .pdf-export-wrapper .tabela-liraa-exclusiva .col-liraa { width: 10.5% !important; }
   .pdf-export-wrapper .tabela-liraa-exclusiva-wrapper { width: 100% !important; overflow: visible !important; }
   .pdf-export-wrapper .tabela-semanal,
   .pdf-export-wrapper .tabela-total,
@@ -2538,17 +2642,39 @@
     .tabela-resumo-integrada td.auto { background: #fff; }
     .tabela-resumo-integrada td.legacy { background: #fff; }
 
-    .tabela-dupla .col-num-linha { width: 8% !important; }
-    .tabela-dupla .col-q { width: 32% !important; }
-    .tabela-dupla .col-n { width: 9% !important; }
-    .tabela-dupla .col-t { width: 15% !important; }
-    .tabela-dupla.com-liraa .col-num-linha { width: 10% !important; }
-    .tabela-dupla.com-liraa .col-q { width: 22% !important; }
-    .tabela-dupla.com-liraa .col-n { width: 8% !important; }
-    .tabela-dupla.com-liraa .col-t { width: 13% !important; }
-    .tabela-dupla.com-liraa .col-liraa { width: 15% !important; font-weight: bold !important; background: #fef3c7 !important; color: #9a3412 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tabela-dupla .col-num-linha { width: 7% !important; }
+    .tabela-dupla thead th.col-q { font-size: 7.5px !important; letter-spacing: -0.2px !important; }
+    .tabela-dupla .col-q { width: 16% !important; }
+    .tabela-dupla .col-n { width: 12% !important; }
+    .tabela-dupla .col-r { width: 17% !important; }
+    .tabela-dupla .col-o { width: 14% !important; }
+    .tabela-dupla .col-c { width: 12% !important; }
+    .tabela-dupla .col-tb { width: 11% !important; }
+    .tabela-dupla .col-pe { width: 10% !important; }
+    .tabela-dupla .col-t { width: 13% !important; }
+    .tabela-dupla.com-liraa .col-num-linha { width: 8.5% !important; }
+    .tabela-dupla.com-liraa thead th.col-num-linha { font-size: 7px !important; letter-spacing: 0 !important; }
+    .tabela-dupla.com-liraa thead th.col-q { font-size: 7px !important; letter-spacing: -0.3px !important; }
+    .tabela-dupla.com-liraa .col-q { width: 13.5% !important; }
+    .tabela-dupla.com-liraa .col-n { width: 10% !important; }
+    .tabela-dupla.com-liraa .col-r { width: 14% !important; }
+    .tabela-dupla.com-liraa .col-o { width: 12% !important; }
+    .tabela-dupla.com-liraa .col-c { width: 10.5% !important; }
+    .tabela-dupla.com-liraa .col-tb { width: 9.5% !important; }
+    .tabela-dupla.com-liraa .col-pe { width: 9% !important; }
+    .tabela-dupla.com-liraa .col-t { width: 11% !important; }
+    .tabela-dupla.com-liraa .col-liraa { width: 12% !important; font-weight: bold !important; background: #fef3c7 !important; color: #9a3412 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .tabela-dupla.com-liraa thead th.col-liraa,
     .tabela-dupla.com-liraa tr.linha-total td.col-liraa { background: #c2410c !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tabela-liraa-exclusiva .col-pos { width: 8% !important; }
+    .tabela-liraa-exclusiva .col-q { width: 13% !important; }
+    .tabela-liraa-exclusiva .col-r { width: 14.5% !important; }
+    .tabela-liraa-exclusiva .col-o { width: 12.5% !important; }
+    .tabela-liraa-exclusiva .col-c { width: 11% !important; }
+    .tabela-liraa-exclusiva .col-tb { width: 10% !important; }
+    .tabela-liraa-exclusiva .col-pe { width: 9.5% !important; }
+    .tabela-liraa-exclusiva .col-t { width: 11% !important; }
+    .tabela-liraa-exclusiva .col-liraa { width: 10.5% !important; }
     .barra-flutuante-selecao, .btn-toggle-selecao, .menu-contexto-planilha { display: none !important; }
     td.celula-selecionada { background-color: transparent !important; outline: none !important; }
   }
@@ -5848,7 +5974,7 @@
       if (col === "Nº") th.className = "col-num-linha";
       else if (col === "Quarteirão") th.className = "col-q";
       else if (col === "Total") th.className = "col-t";
-      else th.className = "col-n";
+      else th.className = `col-n col-${col.toLowerCase()}`;
       trHead.appendChild(th);
     });
     thead.appendChild(trHead); table.appendChild(thead);
@@ -5876,22 +6002,22 @@
         tr.innerHTML = `
           <td class="col-num-linha">${numeroLinha}</td>
           <td class="col-q">${quartExibido}${acoes}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(item.R)}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(item.C)}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(item.TB)}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(item.PE)}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(item.O)}</td>
+          <td class="col-n col-r calculado">${formatarInteiro2Digitos(item.R)}</td>
+          <td class="col-n col-c calculado">${formatarInteiro2Digitos(item.C)}</td>
+          <td class="col-n col-tb calculado">${formatarInteiro2Digitos(item.TB)}</td>
+          <td class="col-n col-pe calculado">${formatarInteiro2Digitos(item.PE)}</td>
+          <td class="col-n col-o calculado">${formatarInteiro2Digitos(item.O)}</td>
           <td class="col-t calculado">${formatarInteiro2Digitos(total)}</td>
         `;
       } else {
         tr.innerHTML = `
           <td class="col-num-linha">${numeroLinha}</td>
           <td class="col-q vazio"></td>
-          <td class="col-n vazio"></td>
-          <td class="col-n vazio"></td>
-          <td class="col-n vazio"></td>
-          <td class="col-n vazio"></td>
-          <td class="col-n vazio"></td>
+          <td class="col-n col-r vazio"></td>
+          <td class="col-n col-c vazio"></td>
+          <td class="col-n col-tb vazio"></td>
+          <td class="col-n col-pe vazio"></td>
+          <td class="col-n col-o vazio"></td>
           <td class="col-t vazio"></td>
         `;
       }
@@ -5903,11 +6029,11 @@
     trTotal.innerHTML = `
       <td class="col-num-linha"></td>
       <td class="col-q">TOTAL</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.R)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.C)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.TB)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.PE)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.O)}</td>
+      <td class="col-n col-r">${formatarInteiro2Digitos(geral.R)}</td>
+      <td class="col-n col-c">${formatarInteiro2Digitos(geral.C)}</td>
+      <td class="col-n col-tb">${formatarInteiro2Digitos(geral.TB)}</td>
+      <td class="col-n col-pe">${formatarInteiro2Digitos(geral.PE)}</td>
+      <td class="col-n col-o">${formatarInteiro2Digitos(geral.O)}</td>
       <td class="col-t">${formatarInteiro2Digitos(totalGeral)}</td>
     `;
     tbody.appendChild(trTotal);
@@ -6188,7 +6314,7 @@
       else if (col === "Quarteirão") th.className = "col-q";
       else if (col === "Total") th.className = "col-t";
       else if (col === "LIRAa") th.className = "col-liraa";
-      else th.className = "col-n";
+      else th.className = `col-n col-${col.toLowerCase()}`;
       trHead.appendChild(th);
     });
     thead.appendChild(trHead);
@@ -6229,11 +6355,11 @@
         tr.innerHTML = `
           ${tdPosicao}
           <td class="col-q ${clsOrigem}">${escapeHtmlAttr(quartExibido)}${linha.tipo === "auto" ? `<span class="badge-auto">${escapeHtmlAttr(badge)}</span>` : ''}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(R)}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(C)}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(TB)}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(PE)}</td>
-          <td class="col-n calculado">${formatarInteiro2Digitos(O)}</td>
+          <td class="col-n col-r calculado">${formatarInteiro2Digitos(R)}</td>
+          <td class="col-n col-c calculado">${formatarInteiro2Digitos(C)}</td>
+          <td class="col-n col-tb calculado">${formatarInteiro2Digitos(TB)}</td>
+          <td class="col-n col-pe calculado">${formatarInteiro2Digitos(PE)}</td>
+          <td class="col-n col-o calculado">${formatarInteiro2Digitos(O)}</td>
           <td class="col-t calculado">${formatarInteiro2Digitos(total)}</td>
           ${tdLiraa}
         `;
@@ -6242,11 +6368,11 @@
         tr.innerHTML = `
           <td class="col-num-linha">${numeroLinha}</td>
           <td class="col-q vazio"></td>
-          <td class="col-n vazio"></td>
-          <td class="col-n vazio"></td>
-          <td class="col-n vazio"></td>
-          <td class="col-n vazio"></td>
-          <td class="col-n vazio"></td>
+          <td class="col-n col-r vazio"></td>
+          <td class="col-n col-c vazio"></td>
+          <td class="col-n col-tb vazio"></td>
+          <td class="col-n col-pe vazio"></td>
+          <td class="col-n col-o vazio"></td>
           <td class="col-t vazio"></td>
           ${tdLiraaVazio}
         `;
@@ -6261,11 +6387,11 @@
     trTotal.innerHTML = `
       <td class="col-num-linha"></td>
       <td class="col-q">TOTAL</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.R)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.C)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.TB)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.PE)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.O)}</td>
+      <td class="col-n col-r">${formatarInteiro2Digitos(geral.R)}</td>
+      <td class="col-n col-c">${formatarInteiro2Digitos(geral.C)}</td>
+      <td class="col-n col-tb">${formatarInteiro2Digitos(geral.TB)}</td>
+      <td class="col-n col-pe">${formatarInteiro2Digitos(geral.PE)}</td>
+      <td class="col-n col-o">${formatarInteiro2Digitos(geral.O)}</td>
       <td class="col-t">${formatarInteiro2Digitos(totalGeral)}</td>
       ${tdLiraaTotal}
     `;
@@ -10579,7 +10705,7 @@
       if (col === "Nº") th.className = "col-num-linha";
       else if (col === "Quarteirão") th.className = "col-q";
       else if (col === "Total") th.className = "col-t";
-      else th.className = "col-n";
+      else th.className = `col-n col-${col.toLowerCase()}`;
       trHead.appendChild(th);
     });
     thead.appendChild(trHead); table.appendChild(thead);
@@ -10608,11 +10734,11 @@
       tr.innerHTML = `
         <td class="col-num-linha">${numeroLinha}</td>
         <td class="col-q"><input type="text" data-tipo="${tipo}" data-key="${rowKey}" data-campo="q" value="${escapeAttr(qVal)}" placeholder=""></td>
-        <td class="col-n"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="r" value="${rVal}" placeholder=""></td>
-        <td class="col-n"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="c" value="${cVal}" placeholder=""></td>
-        <td class="col-n"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="tb" value="${tbVal}" placeholder=""></td>
-        <td class="col-n"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="pe" value="${peVal}" placeholder=""></td>
-        <td class="col-n"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="o" value="${oVal}" placeholder=""></td>
+        <td class="col-n col-r"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="r" value="${rVal}" placeholder=""></td>
+        <td class="col-n col-c"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="c" value="${cVal}" placeholder=""></td>
+        <td class="col-n col-tb"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="tb" value="${tbVal}" placeholder=""></td>
+        <td class="col-n col-pe"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="pe" value="${peVal}" placeholder=""></td>
+        <td class="col-n col-o"><input type="text" class="num" data-tipo="${tipo}" data-key="${rowKey}" data-campo="o" value="${oVal}" placeholder=""></td>
         <td class="col-t calculado">${formatarInteiro2Digitos(totalLinha)}</td>
       `;
       tbody.appendChild(tr);
@@ -10623,11 +10749,11 @@
     trTotal.innerHTML = `
       <td class="col-num-linha"></td>
       <td class="col-q">TOTAL</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.R)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.C)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.TB)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.PE)}</td>
-      <td class="col-n">${formatarInteiro2Digitos(geral.O)}</td>
+      <td class="col-n col-r">${formatarInteiro2Digitos(geral.R)}</td>
+      <td class="col-n col-c">${formatarInteiro2Digitos(geral.C)}</td>
+      <td class="col-n col-tb">${formatarInteiro2Digitos(geral.TB)}</td>
+      <td class="col-n col-pe">${formatarInteiro2Digitos(geral.PE)}</td>
+      <td class="col-n col-o">${formatarInteiro2Digitos(geral.O)}</td>
       <td class="col-t">${formatarInteiro2Digitos(totalGeral)}</td>
     `;
     tbody.appendChild(trTotal);
