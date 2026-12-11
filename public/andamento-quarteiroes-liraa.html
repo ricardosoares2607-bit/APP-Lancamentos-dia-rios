@@ -6795,7 +6795,13 @@
         return r && ((parseInt(r.total, 10) || 0) > 0 || (parseInt(r.residencia, 10) || 0) > 0 || (parseInt(r.comercio, 10) || 0) > 0 || (parseInt(r.terreno, 10) || 0) > 0 || (parseInt(r.ponto, 10) || 0) > 0 || (parseInt(r.outros, 10) || 0) > 0);
       })) return true;
     }
-    if (cabQ && Object.keys(cabQ).some(ck => ck !== "quarteirao" && cabQ[ck] && String(cabQ[ck]).trim() !== "")) return true;
+    if (cabQ && Object.keys(cabQ).some(ck => {
+      if (ck === "quarteirao") return false;
+      const str = (cabQ[ck] !== undefined && cabQ[ck] !== null) ? String(cabQ[ck]).trim() : "";
+      if (!str) return false;
+      const padrao = String((typeof CABECALHO_PADRAO === "object" && CABECALHO_PADRAO[ck]) || "").trim();
+      return str !== padrao;
+    })) return true;
     if (rodQ && Object.values(rodQ).some(v => v && String(v).trim() !== "")) return true;
     return false;
   }
@@ -7188,6 +7194,7 @@
       const paginasNecessarias = Math.max(1, Math.ceil(totalImoveis / 50));
 
       if (!porQuart[q]) {
+        if (totalImoveis <= 0 && statusQuarteiroes[q] !== "concluido") return;
         const agoraInf = agoraSyncMs();
         porQuart[q] = { paginas: paginasNecessarias, paginasExtra: paginasNecessarias, _paginasTs: agoraInf, _ts: agoraInf, imoveis: {}, _imoveisTs: {}, resumo: {} };
         garantirCabecalhoBoletimQuarteirao(q);
@@ -13525,6 +13532,9 @@
   sanitizarBoletinsLiraaSemComplemento();
   sincronizarBoletinsDoCicloLocal({ salvarNuvem: false });
   preencherCabecalhosPadrao({ salvarLocal: true });
+  if (Object.keys(coletarQuarteiroesAgrupados()).length > 0) {
+    sincronizarQuarteiroesInformados();
+  }
   ordenarTodosBoletinsPorNumero({ salvar: false, syncTimestamps: false, atualizarDom: false, preservarFoco: false });
   aplicarFormatacaoInicialNosInputsNumericos(document);
 

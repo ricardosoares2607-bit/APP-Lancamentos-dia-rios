@@ -8128,7 +8128,10 @@
     const temCab = Object.keys(cab).some(ck => {
       if (ck === "quarteirao") return false;
       const v = cab[ck];
-      return v !== undefined && v !== null && String(v).trim() !== "";
+      const str = (v !== undefined && v !== null) ? String(v).trim() : "";
+      if (!str) return false;
+      const padrao = String((typeof CABECALHO_PADRAO === "object" && CABECALHO_PADRAO[ck]) || "").trim();
+      return str !== padrao;
     });
     if (temCab) return true;
 
@@ -8165,6 +8168,7 @@
       const paginasNecessarias = Math.max(1, Math.ceil(totalImoveis / 50));
 
       if (!porQuart[q]) {
+        if (totalImoveis <= 0 && statusQuarteiroes[q] !== "concluido") return;
         const agoraInf = agoraSyncMs();
         porQuart[q] = { paginas: paginasNecessarias, paginasExtra: paginasNecessarias, _paginasTs: agoraInf, _ts: agoraInf, imoveis: {}, _imoveisTs: {}, resumo: {} };
         garantirCabecalhoBoletimQuarteirao(q);
@@ -8223,6 +8227,13 @@
         salvarV2Meta();
         salvarCabecalhos();
         salvarRodapes();
+        invalidarMemoBoletim();
+        marcarAbasSujas(["boletins", "resumo", "bases", "basesliraa", "resumogeral"]);
+        try {
+          if (window.parent && window.parent !== window && typeof window.parent._notificarAtualizacaoResumoAndamento === "function") {
+            window.parent._notificarAtualizacaoResumoAndamento();
+          }
+        } catch (e) {}
         if (orfaosRemovidosKeys.length > 0) {
           if (_v2ApplyingRemote) {
             setTimeout(() => {
@@ -14867,6 +14878,9 @@
 
   garantirEstruturaBoletins();
   preencherCabecalhosPadrao({ salvarLocal: true });
+  if (Object.keys(coletarQuarteiroesAgrupados()).length > 0) {
+    sincronizarQuarteiroesInformados();
+  }
   ordenarTodosBoletinsPorNumero({ salvar: false, syncTimestamps: false, atualizarDom: false, preservarFoco: false });
   aplicarFormatacaoInicialNosInputsNumericos(document);
 
