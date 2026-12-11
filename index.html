@@ -901,6 +901,27 @@
       .dash-painel-badge.azul { background: #dbeafe; color: #0369a1; border: 1px solid #93c5fd; }
       .dash-painel-badge.ambar { background: #fef3c7; color: #92400e; border: 1px solid #fde047; }
       .dash-painel-badge.vermelho { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+      .dash-prazo-acoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .dash-prazo-seg { display: inline-flex; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 7px; padding: 2px; gap: 2px; }
+      .dash-prazo-btn { border: none; background: transparent; color: #475569; font-size: 0.76rem; font-weight: 700; padding: 5px 11px; border-radius: 5px; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
+      .dash-prazo-btn:hover { color: #0f172a; }
+      .dash-prazo-btn.ativo { background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+      .dash-prazo-veredito { font-size: 0.82rem; font-weight: 800; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+      .dash-prazo-veredito.ok { color: #15803d; }
+      .dash-prazo-veredito.alerta { color: #b45309; }
+      .dash-prazo-veredito.critico { color: #b91c1c; }
+      .dash-prazo-veredito.neutro { color: #475569; }
+      .dash-prazo-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 8px 4px 2px; font-size: 0.76rem; font-weight: 600; color: #334155; font-variant-numeric: tabular-nums; }
+      .dash-prazo-legenda-item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+      .dash-prazo-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px 18px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+      .dash-prazo-metrica { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .dash-prazo-metrica-rotulo { font-size: 0.71rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.35px; }
+      .dash-prazo-metrica-valor { font-size: 1.05rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+      .dash-prazo-metrica-valor.ok { color: #15803d; }
+      .dash-prazo-metrica-valor.alerta { color: #b45309; }
+      .dash-prazo-metrica-valor.critico { color: #b91c1c; }
+      .dash-prazo-metrica-detalhe { font-size: 0.75rem; color: #475569; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
+      @media (max-width: 720px) { .dash-prazo-svg-wrap svg { min-width: 640px; } }
       .dash-pizza-container { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 220px; }
       .dash-legenda-pizza-2d { display: flex; justify-content: center; align-items: stretch; gap: 12px; flex-wrap: wrap; width: 100%; margin-top: 8px; }
       .legenda-item-2d { display: flex; flex-direction: column; gap: 6px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; min-width: 170px; flex: 1; max-width: 290px; }
@@ -4053,6 +4074,21 @@
             </div>
           </div>
 
+          <!-- Gráfico de Linha (Ciclo de Visita): Imóveis Informados por Semana & Prazo do Ciclo -->
+          <div class="dash-painel" id="dashPanelInformadosPrazoWrap">
+            <div class="dash-painel-header">
+              <h3 id="dashPanelInformadosTitulo">📈 Imóveis Informados por Semana &amp; Prazo do Ciclo</h3>
+              <div class="dash-prazo-acoes">
+                <span id="dashPrazoVeredito" class="dash-prazo-veredito neutro">Calculando prazo...</span>
+                <div class="dash-prazo-seg" role="group" aria-label="Modo de visualização do gráfico de prazo">
+                  <button type="button" class="dash-prazo-btn ativo" id="btnDashPrazoSemanal" data-modo="semanal">Por Semana</button>
+                  <button type="button" class="dash-prazo-btn" id="btnDashPrazoAcumulado" data-modo="acumulado">Acumulado × Meta</button>
+                </div>
+              </div>
+            </div>
+            <div id="dashGraficoInformadosPrazo"></div>
+          </div>
+
           <!-- Gráficos de Pizza: Situação dos Imóveis & Quarteirões -->
           <div class="dash-duas-colunas">
             <div class="dash-painel">
@@ -6798,6 +6834,7 @@
         setBadge("dashPanel3Badge", "azul", ehLiraa ? "Amostra vs Inspecionados" : "Informados vs Restantes");
         setBadge("dashPanel4Badge", "ambar", ehLiraa ? "Sorteados vs Trabalhados" : "Designados vs Restantes");
         setBadge("dashPanel5Badge", ehLiraa ? "azul" : "verde", ehLiraa ? "IIP, IB, Focos & Quarteirões" : "Quarteirões Concluídos & Indicadores");
+        toggleDisp("dashPanelInformadosPrazoWrap", alvo === "ciclo");
 
         setTxt("iconeAbaAndamento", ehLiraa ? "📐" : "🏘️");
         setTxt("rotuloAbaAndamento", ehLiraa ? "Andamento dos Quarteirões LIRAa" : "Andamento dos Quarteirões");
@@ -11603,7 +11640,7 @@
         if (_cacheDashAgg.key === cacheKey && _cacheDashAgg.val) return _cacheDashAgg.val;
         const col = repoAtivo(at);
         const semanas = dashSemanasDoCiclo(ano, ciclo);
-        const agg = { semanas: semanas.length, diasProd: 0, PROGRAMADOS: 0, TRABALHADO: 0, R: 0, C: 0, TB: 0, PE: 0, O: 0, TOTAL: 0, INFORMADOS: 0, PENDENCIAS: 0, RECUPERADOS: 0, FOCADOS_GERAL: 0, TRATADOS_GERAL: 0, SUPERVISAO: 0, DEP: {}, DEP_FOCADOS_TIPO: {}, DEP_TOTAL: 0, DEP_TRATADOS: 0, DEP_GRAMAS: 0, DEP_FOCADOS: 0, DEP_AMOSTRAS: 0, porSemana: [], porDia: [], porAgente: {} };
+        const agg = { semanas: semanas.length, diasProd: 0, datasComProd: new Set(), PROGRAMADOS: 0, TRABALHADO: 0, R: 0, C: 0, TB: 0, PE: 0, O: 0, TOTAL: 0, INFORMADOS: 0, PENDENCIAS: 0, RECUPERADOS: 0, FOCADOS_GERAL: 0, TRATADOS_GERAL: 0, SUPERVISAO: 0, DEP: {}, DEP_FOCADOS_TIPO: {}, DEP_TOTAL: 0, DEP_TRATADOS: 0, DEP_GRAMAS: 0, DEP_FOCADOS: 0, DEP_AMOSTRAS: 0, porSemana: [], porDia: [], porAgente: {} };
         TIPOS_DEPOSITOS.forEach(t => { agg.DEP[t] = 0; agg.DEP_FOCADOS_TIPO[t] = 0; });
         semanas.forEach(sk => {
           const mapaPorDia = new Map();
@@ -11620,11 +11657,17 @@
             agg.DEP_FOCADOS += tS.DEP_FOCADOS || 0; agg.DEP_AMOSTRAS += tS.DEP_AMOSTRAS || 0;
             const iipSem = tS.TOTAL > 0 ? (100 * (tS.DEP_FOCADOS || 0) / tS.TOTAL) : 0;
             const ibSem = tS.TOTAL > 0 ? (100 * (tS.DEP_FOCADOS || 0) / tS.TOTAL) : 0;
-            agg.porSemana.push({ semana: sk, total: tS.TOTAL, r: tS.R || 0, c: tS.C || 0, tb: tS.TB || 0, pe: tS.PE || 0, o: tS.O || 0, programados: tS.PROGRAMADOS, trabalhado: tS.TRABALHADO, recuperados: (tS.RECUPERADOS || 0), rendimento: tS.RENDIMENTO, ip: tS.IP, pend: tS.PENDENCIAS, depTotal: tS.DEP_TOTAL || 0, depFocados: tS.DEP_FOCADOS || 0, depAmostras: tS.DEP_AMOSTRAS || 0, gramas: tS.DEP_GRAMAS || 0, iip: iipSem, ib: ibSem });
+            agg.porSemana.push({ semana: sk, total: tS.TOTAL, informados: tS.INFORMADOS, diasComProducao: tS.diasComProducao, r: tS.R || 0, c: tS.C || 0, tb: tS.TB || 0, pe: tS.PE || 0, o: tS.O || 0, programados: tS.PROGRAMADOS, trabalhado: tS.TRABALHADO, recuperados: (tS.RECUPERADOS || 0), rendimento: tS.RENDIMENTO, ip: tS.IP, pend: tS.PENDENCIAS, depTotal: tS.DEP_TOTAL || 0, depFocados: tS.DEP_FOCADOS || 0, depAmostras: tS.DEP_AMOSTRAS || 0, gramas: tS.DEP_GRAMAS || 0, iip: iipSem, ib: ibSem });
           }
           const s = col?.[sk];
           if (tS && s) {
             const pSemDia = obterPeriodoDaSemana(sk, obterAnoSemana(s), normalizarNumeroCiclo(s?.cabecalho?.ciclo || ciclo), at);
+            obterTodosDiasSemanaOrdenados(s).forEach(({ key: dk, dia: diaObj }) => {
+              const sd = mapaPorDia.has(dk) ? mapaPorDia.get(dk) : calcularSomasDia(dk, sk, col);
+              if (sd && ((sd.TOTAL || 0) > 0 || (sd.INFORMADOS || 0) > 0) && diaObj?.data) {
+                agg.datasComProd.add(diaObj.data);
+              }
+            });
             DIAS_SEMANA.forEach((dk, idx) => {
               const diaObj = s.dias?.[dk] || null;
               const sd = mapaPorDia.has(dk) ? mapaPorDia.get(dk) : calcularSomasDia(dk, sk, col);
@@ -12106,6 +12149,533 @@
         return svg;
       }
 
+      let _dashModoGraficoInformados = "semanal";
+      let _dashUltimoModeloPrazo = null;
+
+      function diaUtilCicloValido(iso, ano, ciclo, colCiclo) {
+        if (!iso) return false;
+        const p = String(iso).split("-").map(Number);
+        if (p.length !== 3 || p.some(isNaN)) return false;
+        const dt = new Date(p[0], p[1] - 1, p[2]);
+        const dow = dt.getDay();
+        if (dow === 0 || dow === 6) return false;
+        const sk = identificarSemanaDaData(iso, ano, ciclo, "ciclo");
+        if (sk && semanaEstaInativa(sk, ano, "ciclo")) return false;
+        if (sk && colCiclo && colCiclo[sk] && colCiclo[sk].dias) {
+          for (const dk of DIAS_SEMANA) {
+            const dObj = colCiclo[sk].dias[dk];
+            if (dObj && dObj.data === iso) {
+              const oc = String(dObj.ocorrenciaDiaGeral || "").trim().toLowerCase();
+              if (oc === "feriado" || oc === "ponto facultativo") return false;
+            }
+          }
+        }
+        return true;
+      }
+
+      function dashCalcularModeloInformadosPrazo(ano, ciclo, agg, estCiclo) {
+        const at = "ciclo";
+        const col = repoAtivo(at) || {};
+        const cfg = obterDatasCicloEfetivas(ano, ciclo, at);
+        const dIniISO = cfg.inicio || "";
+        const dFimISO = cfg.termino || "";
+        const temPrazoDefinido = Boolean(dIniISO && dFimISO && dFimISO >= dIniISO);
+
+        const imoveisEstimados = num(estCiclo?.imoveisEstimados);
+        const imoveisProgramados = num(estCiclo?.imoveisEstimadosLivres) + num(estCiclo?.imoveisEstimadosParciais);
+        const metaImoveis = imoveisProgramados > 0 ? imoveisProgramados : imoveisEstimados;
+
+        const porSemMap = new Map();
+        (agg?.porSemana || []).forEach(x => porSemMap.set(String(x.semana), x));
+
+        let semanasLista = dashSemanasDoCiclo(ano, ciclo);
+        if (!semanasLista.length && agg?.porSemana?.length) {
+          semanasLista = agg.porSemana.map(x => String(x.semana));
+        }
+
+        const hoje = hojeISO();
+        const datasComProd = agg?.datasComProd instanceof Set ? agg.datasComProd : new Set();
+        const hojeJaLancado = datasComProd.has(hoje);
+        const dataPartida = temPrazoDefinido
+          ? (hoje < dIniISO ? dIniISO : (hojeJaLancado ? adicionarDiasISO(hoje, 1) : hoje))
+          : "";
+        const prazoEncerrado = temPrazoDefinido && hoje > dFimISO;
+
+        const listaDiasUteisRestantes = [];
+        const diasRestantesPorSemana = new Map();
+        if (temPrazoDefinido && !prazoEncerrado && dataPartida <= dFimISO) {
+          let curISO = dataPartida;
+          let guarda = 0;
+          while (curISO && curISO <= dFimISO && guarda < 400) {
+            guarda++;
+            if (diaUtilCicloValido(curISO, ano, ciclo, col)) {
+              const skDia = String(identificarSemanaDaData(curISO, ano, ciclo, at) || "");
+              listaDiasUteisRestantes.push({ iso: curISO, sk: skDia });
+              if (skDia) diasRestantesPorSemana.set(skDia, (diasRestantesPorSemana.get(skDia) || 0) + 1);
+            }
+            curISO = adicionarDiasISO(curISO, 1);
+          }
+        }
+
+        const diasUteisRestantes = listaDiasUteisRestantes.length;
+        const semanasUteisRestantes = diasUteisRestantes / 5;
+        const diasTrabalhadosTotais = Math.max(agg?.diasProd || 0, datasComProd.size);
+        const acumuladoReal = Number(agg?.INFORMADOS) || 0;
+        const mediaDiaria = diasTrabalhadosTotais > 0 ? (acumuladoReal / diasTrabalhadosTotais) : 0;
+        const ritmoSemanalAtual = mediaDiaria > 0 ? Math.round(mediaDiaria * 5) : 0;
+
+        let ultimaIdxComDados = -1;
+        const prelim = semanasLista.map((sk, idx) => {
+          const info = porSemMap.get(String(sk));
+          const per = obterPeriodoDaSemana(sk, ano, ciclo, at);
+          const informados = info ? (Number(info.informados) || 0) : 0;
+          const total = info ? (Number(info.total) || 0) : 0;
+          const diasProdSem = info ? (Number(info.diasComProducao) || 0) : 0;
+          const temDados = Boolean(info && (informados !== 0 || total > 0 || diasProdSem > 0));
+          if (temDados) ultimaIdxComDados = idx;
+          return {
+            sk: String(sk),
+            rotulo: "SE " + pad2(sk),
+            periodoTexto: per?.texto || "",
+            inicioISO: per?.inicioISO || "",
+            terminoISO: per?.terminoISO || "",
+            informados,
+            total,
+            diasProdSem,
+            temDados,
+            diasRestantesNaSem: diasRestantesPorSemana.get(String(sk)) || 0
+          };
+        });
+
+        let acumReal = 0;
+        let acumProj = 0;
+        let ancoraProjIdx = -1;
+        const timeline = prelim.map((pt, idx) => {
+          const jaPassouSemFuturo = Boolean(temPrazoDefinido && dataPartida && pt.terminoISO && pt.terminoISO < dataPartida && pt.diasRestantesNaSem === 0);
+          const ehRealizado = idx <= ultimaIdxComDados || jaPassouSemFuturo || !temPrazoDefinido;
+          if (ehRealizado) {
+            acumReal += pt.informados;
+            acumProj = acumReal;
+            ancoraProjIdx = idx;
+          }
+          let projSemanal = null;
+          let acumProjetadoPonto = null;
+          if (pt.diasRestantesNaSem > 0) {
+            const addProj = Math.round(mediaDiaria * pt.diasRestantesNaSem);
+            projSemanal = pt.informados + addProj;
+            if (!ehRealizado) {
+              acumProj += pt.informados + addProj;
+              acumProjetadoPonto = acumProj;
+            } else {
+              // Semana em andamento com dias restantes na mesma semana
+              acumProj += addProj;
+              acumProjetadoPonto = acumProj;
+            }
+          }
+          return {
+            ...pt,
+            ehRealizado,
+            acumReal: ehRealizado ? acumReal : null,
+            projSemanal,
+            acumProj: acumProjetadoPonto
+          };
+        });
+
+        const restamImoveis = metaImoveis > 0 ? Math.max(0, metaImoveis - acumuladoReal) : null;
+        const projecaoAdicional = Math.round(mediaDiaria * diasUteisRestantes);
+        const totalProjetado = acumuladoReal + projecaoAdicional;
+        const necessarioPorDia = (restamImoveis !== null && restamImoveis > 0 && diasUteisRestantes > 0) ? (restamImoveis / diasUteisRestantes) : null;
+        const necessarioPorSemana = necessarioPorDia !== null ? (necessarioPorDia * 5) : null;
+        const diasUteisNecessarios = (restamImoveis !== null && restamImoveis > 0 && mediaDiaria > 0)
+          ? Math.ceil(restamImoveis / mediaDiaria)
+          : (restamImoveis === 0 ? 0 : null);
+
+        let dataConclusaoPrevistaISO = "";
+        if (diasUteisNecessarios !== null && diasUteisNecessarios > 0 && temPrazoDefinido) {
+          if (diasUteisNecessarios <= diasUteisRestantes) {
+            dataConclusaoPrevistaISO = listaDiasUteisRestantes[diasUteisNecessarios - 1]?.iso || "";
+          } else {
+            let extra = diasUteisNecessarios - diasUteisRestantes;
+            let cursor = dFimISO;
+            let guarda = 0;
+            while (extra > 0 && guarda < 500) {
+              guarda++;
+              cursor = adicionarDiasISO(cursor, 1);
+              if (diaUtilCicloValido(cursor, ano, ciclo, col)) {
+                extra--;
+                if (extra === 0) dataConclusaoPrevistaISO = cursor;
+              }
+            }
+          }
+        }
+
+        let statusClasse = "neutro";
+        let statusTexto = "Aguardando lançamentos no ciclo";
+        let concluiraNoPrazo = null;
+
+        if (metaImoveis <= 0) {
+          statusClasse = "neutro";
+          statusTexto = "Defina os imóveis programados no Estrato para avaliar o prazo";
+        } else if (restamImoveis <= 0) {
+          statusClasse = "ok";
+          statusTexto = `Meta atingida (${formatarNumeroMilhar(acumuladoReal)} / ${formatarNumeroMilhar(metaImoveis)})`;
+          concluiraNoPrazo = true;
+        } else if (!temPrazoDefinido) {
+          statusClasse = "neutro";
+          statusTexto = "Configure o período do ciclo na aba SUGARBO para projetar o prazo";
+        } else if (prazoEncerrado || diasUteisRestantes === 0) {
+          statusClasse = "critico";
+          statusTexto = `Prazo encerrado — faltaram ${formatarNumeroMilhar(restamImoveis)} imóveis`;
+          concluiraNoPrazo = false;
+        } else if (mediaDiaria <= 0) {
+          statusClasse = "alerta";
+          statusTexto = `Sem produção registrada — necessário ${formatarNumeroMilhar(Math.ceil(necessarioPorDia))}/dia útil`;
+          concluiraNoPrazo = null;
+        } else if (totalProjetado >= metaImoveis) {
+          concluiraNoPrazo = true;
+          const folgaDias = Math.max(0, diasUteisRestantes - (diasUteisNecessarios || 0));
+          if (folgaDias >= 2 || (totalProjetado - metaImoveis) / metaImoveis >= 0.05) {
+            statusClasse = "ok";
+            statusTexto = `Sim, dará tempo · previsão em ${formatarDataBR(dataConclusaoPrevistaISO)} (folga de ${folgaDias} ${folgaDias === 1 ? "dia útil" : "dias úteis"})`;
+          } else {
+            statusClasse = "alerta";
+            statusTexto = `Dará tempo no limite · previsão em ${formatarDataBR(dataConclusaoPrevistaISO)}`;
+          }
+        } else {
+          concluiraNoPrazo = false;
+          const deficitIm = Math.max(1, metaImoveis - totalProjetado);
+          const atrasoDias = Math.max(1, (diasUteisNecessarios || 0) - diasUteisRestantes);
+          statusClasse = "critico";
+          statusTexto = `Não dará tempo no ritmo atual · déficit de ~${formatarNumeroMilhar(deficitIm)} imóveis (+${atrasoDias} ${atrasoDias === 1 ? "dia útil" : "dias úteis"})`;
+        }
+
+        return {
+          ano,
+          ciclo,
+          dIniISO,
+          dFimISO,
+          temPrazoDefinido,
+          prazoEncerrado,
+          metaImoveis,
+          imoveisProgramados,
+          imoveisEstimados,
+          acumuladoReal,
+          restamImoveis,
+          diasTrabalhadosTotais,
+          mediaDiaria,
+          ritmoSemanalAtual,
+          diasUteisRestantes,
+          semanasUteisRestantes,
+          projecaoAdicional,
+          totalProjetado,
+          necessarioPorDia,
+          necessarioPorSemana,
+          diasUteisNecessarios,
+          dataConclusaoPrevistaISO,
+          ancoraProjIdx,
+          ultimaIdxComDados,
+          timeline,
+          statusClasse,
+          statusTexto,
+          concluiraNoPrazo
+        };
+      }
+
+      function dashRenderizarInformadosPrazo(modelo, modo = null) {
+        const container = document.getElementById("dashGraficoInformadosPrazo");
+        const vereditoEl = document.getElementById("dashPrazoVeredito");
+        if (!container || !modelo) return;
+
+        const modoAtivo = modo === "acumulado" || modo === "semanal" ? modo : _dashModoGraficoInformados;
+        _dashModoGraficoInformados = modoAtivo;
+
+        const btnSem = document.getElementById("btnDashPrazoSemanal");
+        const btnAcu = document.getElementById("btnDashPrazoAcumulado");
+        if (btnSem) btnSem.classList.toggle("ativo", modoAtivo === "semanal");
+        if (btnAcu) btnAcu.classList.toggle("ativo", modoAtivo === "acumulado");
+
+        if (vereditoEl) {
+          vereditoEl.className = `dash-prazo-veredito ${modelo.statusClasse}`;
+          const iconeStatus = modelo.statusClasse === "ok" ? "✅" : (modelo.statusClasse === "alerta" ? "⚠️" : (modelo.statusClasse === "critico" ? "🔴" : "ℹ️"));
+          vereditoEl.textContent = `${iconeStatus} ${modelo.statusTexto}`;
+        }
+
+        const pts = modelo.timeline || [];
+        const n = pts.length;
+        if (!n) {
+          container.innerHTML = `<div style="padding:44px 16px;text-align:center;color:#64748b;font-weight:600;font-size:0.88rem;">📈 Sem semanas configuradas ou lançadas para este ciclo.</div>`;
+          return;
+        }
+
+        const largura = Math.max(720, n * 66 + 96);
+        const altura = 248;
+        const padL = 58, padR = 34, padT = 34, padB = 42;
+        const innerW = largura - padL - padR;
+        const innerH = altura - padT - padB;
+        const yBase = padT + innerH;
+        const xAt = (i) => padL + (n <= 1 ? innerW / 2 : (i * innerW) / (n - 1));
+        const uid = "gp_" + Math.random().toString(36).slice(2, 8);
+
+        const corReal = "#0284c7";
+        const corRealTopo = "#38bdf8";
+        const corRealBase = "#e0f2fe";
+        const corProj = modelo.concluiraNoPrazo === false ? "#dc2626" : (modelo.statusClasse === "alerta" ? "#d97706" : "#16a34a");
+        const corMeta = "#0f172a";
+
+        const temProjecao = pts.some(p => p.projSemanal !== null && p.diasRestantesNaSem > 0) && modelo.mediaDiaria > 0 && (modelo.restamImoveis === null || modelo.restamImoveis > 0);
+        const reqSem = (modelo.necessarioPorSemana !== null && modelo.necessarioPorSemana > 0) ? Math.round(modelo.necessarioPorSemana) : null;
+
+        let maxRealY = 1;
+        let maxEscala = 1;
+        let refLinhaVal = null;
+        let refLinhaRotulo = "";
+        let refAcimaEscala = false;
+
+        if (modoAtivo === "semanal") {
+          const valsReal = pts.filter(p => p.ehRealizado).map(p => p.informados);
+          const valsProj = pts.filter(p => p.projSemanal !== null).map(p => p.projSemanal);
+          maxRealY = Math.max(10, ...valsReal, ...valsProj);
+          if (reqSem !== null) {
+            if (reqSem > maxRealY * 2.4) {
+              maxEscala = Math.ceil(maxRealY * 1.25);
+              refAcimaEscala = true;
+            } else {
+              maxEscala = Math.ceil(Math.max(maxRealY, reqSem) * 1.15);
+            }
+            refLinhaVal = reqSem;
+            refLinhaRotulo = `Ritmo necessário: ${formatarNumeroMilhar(reqSem)}/sem`;
+          } else {
+            maxEscala = Math.ceil(maxRealY * 1.15);
+          }
+        } else {
+          const valsAcu = pts.filter(p => p.ehRealizado && p.acumReal !== null).map(p => p.acumReal);
+          const valsProjAcu = pts.filter(p => p.acumProj !== null).map(p => p.acumProj);
+          const topoDados = Math.max(10, ...valsAcu, ...valsProjAcu, modelo.metaImoveis || 0);
+          maxEscala = Math.ceil(topoDados * 1.12);
+          if (modelo.metaImoveis > 0) {
+            refLinhaVal = modelo.metaImoveis;
+            refLinhaRotulo = `Meta do ciclo: ${formatarNumeroMilhar(modelo.metaImoveis)} im.`;
+          }
+        }
+
+        const yAt = (v) => padT + innerH * (1 - Math.max(0, Math.min(maxEscala, v)) / Math.max(1, maxEscala));
+
+        let svg = `<svg viewBox="0 0 ${largura} ${altura}" width="100%" height="${altura}" role="img" preserveAspectRatio="xMidYMid meet" class="grafico-svg-2d" style="overflow:visible;">`;
+        svg += `<defs>
+          <linearGradient id="${uid}_area" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="${corRealTopo}" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="${corRealBase}" stop-opacity="0.03"/>
+          </linearGradient>
+          <filter id="${uid}_drop" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/>
+          </filter>
+        </defs>`;
+
+        for (let i = 0; i <= 4; i++) {
+          const frac = i / 4;
+          const y = padT + innerH * frac;
+          const v = Math.round(maxEscala * (1 - frac));
+          svg += `<line x1="${padL}" y1="${y}" x2="${largura - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>`;
+          svg += `<text x="${padL - 10}" y="${y + 4}" font-size="11" fill="#64748b" text-anchor="end" font-weight="700" style="font-variant-numeric:tabular-nums;">${formatarNumeroMilhar(v)}</text>`;
+        }
+        svg += `<line x1="${padL}" y1="${yBase}" x2="${largura - padR}" y2="${yBase}" stroke="#cbd5e1" stroke-width="1.2"/>`;
+
+        // Faixa sutil marcando a zona das semanas restantes (futuro)
+        const primeiroFutIdx = pts.findIndex(p => !p.ehRealizado);
+        if (primeiroFutIdx >= 0) {
+          const xFutIni = primeiroFutIdx > 0 ? (xAt(primeiroFutIdx - 1) + xAt(primeiroFutIdx)) / 2 : padL;
+          svg += `<rect x="${xFutIni}" y="${padT}" width="${Math.max(0, (largura - padR) - xFutIni)}" height="${innerH}" fill="#f8fafc" opacity="0.85"/>`;
+          svg += `<line x1="${xFutIni}" y1="${padT}" x2="${xFutIni}" y2="${yBase}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>`;
+        }
+
+        // Série Realizada
+        const realIndices = [];
+        pts.forEach((p, idx) => {
+          if (p.ehRealizado) realIndices.push(idx);
+        });
+
+        if (realIndices.length > 0) {
+          const valRealDe = (idx) => modoAtivo === "semanal" ? pts[idx].informados : (pts[idx].acumReal || 0);
+          let dArea = `M ${xAt(realIndices[0])} ${yBase}`;
+          realIndices.forEach(idx => { dArea += ` L ${xAt(idx)} ${yAt(valRealDe(idx))}`; });
+          dArea += ` L ${xAt(realIndices[realIndices.length - 1])} ${yBase} Z`;
+          svg += `<path d="${dArea}" fill="url(#${uid}_area)" stroke="none"/>`;
+
+          realIndices.forEach(idx => {
+            const x = xAt(idx), y = yAt(valRealDe(idx));
+            svg += `<line x1="${x}" y1="${y}" x2="${x}" y2="${yBase}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,2"/>`;
+          });
+
+          let dLinha = "";
+          realIndices.forEach((idx, k) => {
+            dLinha += (k === 0 ? "M " : " L ") + `${xAt(idx)} ${yAt(valRealDe(idx))}`;
+          });
+          svg += `<path d="${dLinha}" fill="none" stroke="${corReal}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+        }
+
+        // Série Projetada (tracejada para o prazo restante)
+        const projPontos = [];
+        if (temProjecao) {
+          const ancIdx = modelo.ancoraProjIdx;
+          if (ancIdx >= 0) {
+            const valAnc = modoAtivo === "semanal" ? pts[ancIdx].informados : (pts[ancIdx].acumReal || 0);
+            projPontos.push({ idx: ancIdx, val: valAnc, ehAncora: true });
+          }
+          pts.forEach((p, idx) => {
+            if (p.diasRestantesNaSem > 0) {
+              const valP = modoAtivo === "semanal" ? p.projSemanal : p.acumProj;
+              if (valP !== null && !(idx === ancIdx && p.ehRealizado && p.diasRestantesNaSem === 0)) {
+                if (idx === ancIdx) {
+                  // Semana atual parcialmente lançada: substitui âncora se diferente ou avança no mesmo X
+                  projPontos.push({ idx, val: valP, ehAncora: false });
+                } else {
+                  projPontos.push({ idx, val: valP, ehAncora: false });
+                }
+              }
+            }
+          });
+          if (projPontos.length >= 2) {
+            let dProj = "";
+            projPontos.forEach((pp, k) => {
+              dProj += (k === 0 ? "M " : " L ") + `${xAt(pp.idx)} ${yAt(pp.val)}`;
+            });
+            svg += `<path d="${dProj}" fill="none" stroke="${corProj}" stroke-width="2.6" stroke-dasharray="6,5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          }
+        }
+
+        // Linha de referência (Ritmo semanal necessário OU Meta do ciclo)
+        if (refLinhaVal !== null) {
+          const yRef = refAcimaEscala ? (padT + 4) : yAt(refLinhaVal);
+          const corRef = modoAtivo === "semanal" ? (modelo.concluiraNoPrazo === false ? "#dc2626" : "#15803d") : corMeta;
+          svg += `<line x1="${padL}" y1="${yRef}" x2="${largura - padR}" y2="${yRef}" stroke="${corRef}" stroke-width="1.8" stroke-dasharray="6,4"/>`;
+          const rotuloBadge = refAcimaEscala ? `${refLinhaRotulo} (acima da escala)` : refLinhaRotulo;
+          const bwRef = Math.min(innerW - 12, Math.max(130, rotuloBadge.length * 6.5 + 16));
+          const byRef = yRef - 18 < 6 ? yRef + 12 : yRef - 12;
+          svg += `<g transform="translate(${largura - padR - bwRef / 2 - 4}, ${byRef})">
+            <rect x="${-bwRef / 2}" y="-9" width="${bwRef}" height="18" rx="4" fill="#ffffff" stroke="${corRef}" stroke-width="1.2" opacity="0.96"/>
+            <text x="0" y="0" font-size="10.5" font-weight="800" fill="${corRef}" text-anchor="middle" dominant-baseline="central" style="font-variant-numeric:tabular-nums;">${rotuloBadge}</text>
+          </g>`;
+        }
+
+        // Pontos e rótulos do eixo X
+        pts.forEach((p, idx) => {
+          const cx = xAt(idx);
+          const temReal = p.ehRealizado;
+          if (temReal) {
+            const valR = modoAtivo === "semanal" ? p.informados : (p.acumReal || 0);
+            const cy = yAt(valR);
+            const txtVal = formatarNumeroMilhar(valR);
+            svg += `<circle cx="${cx}" cy="${cy}" r="5.2" fill="${corReal}" stroke="#ffffff" stroke-width="2" filter="url(#${uid}_drop)"><title>${p.rotulo}${p.periodoTexto ? ` (${p.periodoTexto})` : ""}: ${txtVal} informados</title></circle>`;
+            const badgeY = cy - 19 < padT ? cy + 17 : cy - 15;
+            const badgeW = Math.max(30, txtVal.length * 7.6 + 12);
+            svg += `<g transform="translate(${cx}, ${badgeY})" filter="url(#${uid}_drop)">
+              <rect x="${-badgeW / 2}" y="-9" width="${badgeW}" height="17" rx="4" fill="#ffffff" stroke="${corReal}" stroke-width="1.3"/>
+              <text x="0" y="0" font-size="10.5" font-weight="800" fill="#075985" text-anchor="middle" dominant-baseline="central" style="font-variant-numeric:tabular-nums;">${txtVal}</text>
+            </g>`;
+          }
+
+          const projPonto = projPontos.find(pp => pp.idx === idx && !pp.ehAncora);
+          if (projPonto) {
+            const cyP = yAt(projPonto.val);
+            const txtP = "~" + formatarNumeroMilhar(projPonto.val);
+            svg += `<circle cx="${cx}" cy="${cyP}" r="4.8" fill="#ffffff" stroke="${corProj}" stroke-width="2.2"><title>${p.rotulo} (projeção no ritmo atual): ${formatarNumeroMilhar(projPonto.val)}</title></circle>`;
+            const showLabelProj = (idx === pts.length - 1) || (idx === projPontos[projPontos.length - 1]?.idx) || (modoAtivo === "semanal" && !temReal);
+            if (showLabelProj) {
+              const badgeYP = cyP - 18 < padT ? cyP + 17 : cyP - 14;
+              const badgeWP = Math.max(34, txtP.length * 7.4 + 10);
+              svg += `<g transform="translate(${cx}, ${badgeYP})">
+                <rect x="${-badgeWP / 2}" y="-9" width="${badgeWP}" height="17" rx="4" fill="#ffffff" stroke="${corProj}" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <text x="0" y="0" font-size="10" font-weight="800" fill="${corProj}" text-anchor="middle" dominant-baseline="central" style="font-variant-numeric:tabular-nums;">${txtP}</text>
+              </g>`;
+            }
+          }
+
+          const corRotX = temReal ? "#1e293b" : "#64748b";
+          svg += `<text x="${cx}" y="${yBase + 18}" font-size="11" fill="${corRotX}" text-anchor="middle" font-weight="${temReal ? "700" : "600"}">${p.rotulo}</text>`;
+        });
+
+        svg += `</svg>`;
+
+        const labelRealLeg = modoAtivo === "semanal" ? "Informados por semana (realizado)" : "Informados acumulados (realizado)";
+        const labelProjLeg = modoAtivo === "semanal"
+          ? `Projeção no ritmo atual (~${formatarNumeroMilhar(modelo.ritmoSemanalAtual)}/sem)`
+          : `Projeção acumulada até o fim (~${formatarNumeroMilhar(modelo.totalProjetado)} im.)`;
+        const legendaHtml = `<div class="dash-prazo-legenda">
+          <span class="dash-prazo-legenda-item"><span style="width:18px;height:3px;background:${corReal};display:inline-block;border-radius:2px;"></span>${labelRealLeg}</span>
+          ${temProjecao ? `<span class="dash-prazo-legenda-item"><span style="width:18px;height:0;border-top:2.5px dashed ${corProj};display:inline-block;"></span>${labelProjLeg}</span>` : ""}
+          ${refLinhaVal !== null ? `<span class="dash-prazo-legenda-item"><span style="width:18px;height:0;border-top:2px dashed ${modoAtivo === "semanal" ? (modelo.concluiraNoPrazo === false ? "#dc2626" : "#15803d") : corMeta};display:inline-block;"></span>${refLinhaRotulo}</span>` : ""}
+        </div>`;
+
+        const pctMeta = modelo.metaImoveis > 0 ? Math.min(100, (100 * modelo.acumuladoReal) / modelo.metaImoveis) : null;
+        const txtRestam = modelo.restamImoveis === null
+          ? "—"
+          : (modelo.restamImoveis === 0 ? "0 restantes" : `${formatarNumeroMilhar(modelo.restamImoveis)} restantes`);
+        const detMeta = modelo.metaImoveis > 0
+          ? `${formatarNumeroMilhar(modelo.acumuladoReal)} de ${formatarNumeroMilhar(modelo.metaImoveis)} (${pctMeta.toFixed(1).replace(".", ",")}%)`
+          : `${formatarNumeroMilhar(modelo.acumuladoReal)} informados · configure o Estrato`;
+
+        const txtPrazo = !modelo.temPrazoDefinido
+          ? "Não definido"
+          : (modelo.prazoEncerrado ? "Prazo encerrado" : `${formatarNumeroMilhar(modelo.diasUteisRestantes)} ${modelo.diasUteisRestantes === 1 ? "dia útil" : "dias úteis"}`);
+        const detPrazo = !modelo.temPrazoDefinido
+          ? "Cadastre o ciclo na aba SUGARBO"
+          : `Fim do ciclo: ${formatarDataBR(modelo.dFimISO)} (${modelo.semanasUteisRestantes.toFixed(1).replace(".", ",")} sem.)`;
+
+        const txtRitmo = modelo.mediaDiaria > 0
+          ? `${formatarNumeroMilhar(Math.round(modelo.mediaDiaria))}/dia · ${formatarNumeroMilhar(modelo.ritmoSemanalAtual)}/sem`
+          : "Sem ritmo ainda";
+        const detRitmo = modelo.necessarioPorDia !== null
+          ? `Necessário p/ prazo: ${formatarNumeroMilhar(Math.ceil(modelo.necessarioPorDia))}/dia (${formatarNumeroMilhar(Math.round(modelo.necessarioPorSemana))}/sem)`
+          : (modelo.diasTrabalhadosTotais > 0 ? `Base: ${modelo.diasTrabalhadosTotais} dia(s) trabalhado(s)` : "Aguardando lançamentos diários");
+
+        let clsPrev = "";
+        let txtPrev = "—";
+        let detPrev = "";
+        if (modelo.restamImoveis === 0 && modelo.metaImoveis > 0) {
+          clsPrev = "ok";
+          txtPrev = "Meta concluída";
+          detPrev = "100% dos imóveis programados informados";
+        } else if (modelo.concluiraNoPrazo === true) {
+          clsPrev = modelo.statusClasse === "alerta" ? "alerta" : "ok";
+          txtPrev = modelo.dataConclusaoPrevistaISO ? `Sim (${formatarDataBR(modelo.dataConclusaoPrevistaISO)})` : "Sim, no prazo";
+          detPrev = `Projeção até o fim: ${formatarNumeroMilhar(modelo.totalProjetado)} de ${formatarNumeroMilhar(modelo.metaImoveis)}`;
+        } else if (modelo.concluiraNoPrazo === false) {
+          clsPrev = "critico";
+          txtPrev = modelo.dataConclusaoPrevistaISO ? `Não (só em ${formatarDataBR(modelo.dataConclusaoPrevistaISO)})` : "Não concluirá no prazo";
+          detPrev = modelo.temPrazoDefinido && !modelo.prazoEncerrado
+            ? `Projeção até ${formatarDataBR(modelo.dFimISO)}: ${formatarNumeroMilhar(modelo.totalProjetado)} de ${formatarNumeroMilhar(modelo.metaImoveis)}`
+            : `Faltam ${formatarNumeroMilhar(modelo.restamImoveis || 0)} imóveis após o encerramento`;
+        } else {
+          txtPrev = "Indefinido";
+          detPrev = "Preencha estrato, SUGARBO e lançamentos";
+        }
+
+        const resumoHtml = `<div class="dash-prazo-resumo">
+          <div class="dash-prazo-metrica">
+            <span class="dash-prazo-metrica-rotulo">Saldo de Imóveis Informados</span>
+            <span class="dash-prazo-metrica-valor">${txtRestam}</span>
+            <span class="dash-prazo-metrica-detalhe">${detMeta}</span>
+          </div>
+          <div class="dash-prazo-metrica">
+            <span class="dash-prazo-metrica-rotulo">Prazo Restante do Ciclo</span>
+            <span class="dash-prazo-metrica-valor">${txtPrazo}</span>
+            <span class="dash-prazo-metrica-detalhe">${detPrazo}</span>
+          </div>
+          <div class="dash-prazo-metrica">
+            <span class="dash-prazo-metrica-rotulo">Ritmo Atual vs Necessário</span>
+            <span class="dash-prazo-metrica-valor">${txtRitmo}</span>
+            <span class="dash-prazo-metrica-detalhe">${detRitmo}</span>
+          </div>
+          <div class="dash-prazo-metrica">
+            <span class="dash-prazo-metrica-rotulo">Dará para Concluir a Tempo?</span>
+            <span class="dash-prazo-metrica-valor ${clsPrev}">${txtPrev}</span>
+            <span class="dash-prazo-metrica-detalhe">${detPrev}</span>
+          </div>
+        </div>`;
+
+        container.innerHTML = `<div class="dash-svg-wrap dash-prazo-svg-wrap">${svg}</div>${legendaHtml}${resumoHtml}`;
+      }
+
       function renderizarDashboard() {
         const at = (estado && estado.atividadeAtiva) || "ciclo";
         const ehLiraa = at === "liraa";
@@ -12274,6 +12844,9 @@
               ].join("");
             }
 
+            const wrapInfPrazo = document.getElementById("dashPanelInformadosPrazoWrap");
+            if (wrapInfPrazo) wrapInfPrazo.style.display = ehLiraa ? "none" : "";
+
             if (gS) {
               if (!agg.porSemana.length) gS.innerHTML = `<div style="padding:48px 16px;text-align:center;color:#64748b;font-weight:600;">📊 Sem lançamentos ${sufixoPer}.</div>`;
               else gS.innerHTML = dashGraficoLinhas2D(agg.porSemana.map(x => ({ rotulo: "SE " + pad2(x.semana), valor: x.total })), { corTema: "verde" });
@@ -12282,6 +12855,15 @@
             if (gPend) {
               if (!agg.porSemana.length) gPend.innerHTML = `<div style="padding:48px 16px;text-align:center;color:#64748b;font-weight:600;">📉 Sem pendências registradas.</div>`;
               else gPend.innerHTML = dashGraficoLinhas2D(agg.porSemana.map(x => ({ rotulo: "SE " + pad2(x.semana), valor: x.pend })), { corTema: "vermelho" });
+            }
+
+            if (at === "ciclo") {
+              _dashUltimoModeloPrazo = dashCalcularModeloInformadosPrazo(ano, ciclo, agg, estCiclo);
+              dashRenderizarInformadosPrazo(_dashUltimoModeloPrazo, _dashModoGraficoInformados);
+              if (wrapInfPrazo) wrapInfPrazo.style.display = "";
+            } else {
+              _dashUltimoModeloPrazo = null;
+              if (wrapInfPrazo) wrapInfPrazo.style.display = "none";
             }
 
             if (gPizzaImov) {
@@ -12352,6 +12934,18 @@
       function configurarDashboard() {
         const b = document.getElementById("btnDashAtualizar"); if (b) b.addEventListener("click", renderizarDashboard);
         ["dashAno", "dashCiclo", "dashSemanaRef"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("change", renderizarDashboard); });
+        const bSem = document.getElementById("btnDashPrazoSemanal");
+        const bAcu = document.getElementById("btnDashPrazoAcumulado");
+        if (bSem) bSem.addEventListener("click", () => {
+          _dashModoGraficoInformados = "semanal";
+          if (_dashUltimoModeloPrazo) dashRenderizarInformadosPrazo(_dashUltimoModeloPrazo, "semanal");
+          else renderizarDashboard();
+        });
+        if (bAcu) bAcu.addEventListener("click", () => {
+          _dashModoGraficoInformados = "acumulado";
+          if (_dashUltimoModeloPrazo) dashRenderizarInformadosPrazo(_dashUltimoModeloPrazo, "acumulado");
+          else renderizarDashboard();
+        });
       }
       const COLUNAS_DEPOSITOS_EDITAVEIS = [COL_ENCONTRADO, COL_NAO_INSP, COL_FOCADOS, COL_TRATADOS, COL_LITROS, COL_GRAMAS, COL_TOTAL_DEP];
       const _DEP_FORM_KEYS = Array.from({ length: 8 }, (_, f) =>
