@@ -695,6 +695,58 @@
       .grid-prog-ciclo { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 6px; }
       .form-prog-linha label { display: block; font-size: 0.72rem; font-weight: 700; color: #334155; margin-bottom: 1px; }
       .form-prog-linha input, .form-prog-linha select { width: 100%; padding: 5px 6px; border-radius: 5px; border: 1px solid #cbd5e1; font-size: 0.8rem; }
+      .sugarbo-cal-painel { margin-top: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; }
+      .sugarbo-cal-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+      .sugarbo-cal-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .sugarbo-cal-toolbar select, .sugarbo-cal-toolbar input { padding: 3px 7px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.78rem; background: #fff; color: #0f172a; font-weight: 600; min-height: 30px; }
+      .sugarbo-cal-resumo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 10px; overflow: hidden; }
+      .sugarbo-cal-metrica { padding: 6px 10px; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 1px; }
+      .sugarbo-cal-metrica:last-child { border-right: none; }
+      .sugarbo-cal-metrica-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; color: #64748b; }
+      .sugarbo-cal-metrica-val { font-size: 0.9rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+      .sugarbo-cal-metrica-sub { font-size: 0.68rem; color: #64748b; font-variant-numeric: tabular-nums; }
+      .sugarbo-cal-layout { display: grid; grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+      @media (max-width: 860px) { .sugarbo-cal-layout { grid-template-columns: 1fr; } }
+      .sugarbo-cal-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+      .sugarbo-cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 0.66rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+      .sugarbo-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+      .sugarbo-cal-dia { min-height: 36px; border-radius: 5px; border: 1px solid #e2e8f0; background: #fff; padding: 3px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; font-variant-numeric: tabular-nums; position: relative; text-align: center; }
+      .sugarbo-cal-dia:hover:not(.vazio) { border-color: #94a3b8; background: #f8fafc; }
+      .sugarbo-cal-dia.vazio { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+      .sugarbo-cal-dia.dia-util { background: #ffffff; border-color: #e2e8f0; color: #1e293b; }
+      .sugarbo-cal-dia.dia-feriado { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+      .sugarbo-cal-dia.dia-feriado:hover { background: #fee2e2; }
+      .sugarbo-cal-dia.dia-pf { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+      .sugarbo-cal-dia.dia-pf:hover { background: #fef3c7; }
+      .sugarbo-cal-dia.dia-fimsemana { background: #f8fafc; border-color: #f1f5f9; color: #94a3b8; }
+      .sugarbo-cal-dia.dia-selecionado { outline: 2px solid #0284c7; outline-offset: 0px; z-index: 1; }
+      .sugarbo-cal-dia-num { font-size: 0.78rem; font-weight: 700; line-height: 1.1; }
+      .sugarbo-cal-dia-tag { font-size: 0.56rem; font-weight: 800; letter-spacing: 0.2px; text-transform: uppercase; line-height: 1; min-height: 8px; }
+      .sugarbo-cal-dia-prod { width: 5px; height: 5px; border-radius: 50%; background: #0284c7; position: absolute; top: 3px; right: 3px; }
+      .sugarbo-cal-legenda { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 0.68rem; color: #64748b; padding-top: 5px; border-top: 1px solid #f1f5f9; }
+      .sugarbo-cal-leg-item { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+      .sugarbo-cal-leg-swatch { width: 10px; height: 10px; border-radius: 2px; border: 1px solid #cbd5e1; display: inline-block; }
+      .sugarbo-cal-btns-tipo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      @media (max-width: 600px) { .sugarbo-cal-btns-tipo { grid-template-columns: 1fr; } }
+      .sugarbo-btn-tipo-dia { min-height: 36px; padding: 5px 8px; border-radius: 5px; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; font-size: 0.74rem; font-weight: 700; text-align: center; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; }
+      .sugarbo-btn-tipo-dia:hover { background: #f8fafc; }
+      .sugarbo-btn-tipo-dia.ativo-normal { background: #f0fdf4; border-color: #16a34a; color: #14532d; }
+      .sugarbo-btn-tipo-dia.ativo-feriado { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
+      .sugarbo-btn-tipo-dia.ativo-pf { background: #fffbeb; border-color: #d97706; color: #92400e; }
+      .sugarbo-excecoes-lista { display: flex; flex-direction: column; gap: 4px; max-height: 145px; overflow-y: auto; padding-right: 2px; }
+      .sugarbo-excecao-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 5px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 0.72rem; }
+      .sugarbo-excecao-item.feriado { background: #fef2f2; border-color: #fecaca; }
+      .sugarbo-excecao-item.pf { background: #fffbeb; border-color: #fde68a; }
+      .chip-dia-previa { border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 6px; font-size: 0.7rem; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 4px; }
+      .chip-dia-previa.util { background: #f8fafc; color: #1e293b; border-color: #cbd5e1; }
+      .chip-dia-previa.feriado { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+      .chip-dia-previa.pf { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+      .chip-dia-previa.fimsemana { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; }
+      .sugarbo-sem-dist-wrap { margin-top: 10px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; overflow-x: auto; }
+      .sugarbo-sem-dist-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+      .sugarbo-sem-dist-table th, .sugarbo-sem-dist-table td { border-bottom: 1px solid #e2e8f0; padding: 5px 7px; text-align: center; }
+      .sugarbo-sem-dist-table th { background: #f1f5f9; font-weight: 800; color: #334155; font-size: 0.68rem; text-transform: uppercase; }
+      .aba-dia.tem-ocorrencia-cal { border-bottom: 3px solid #d97706 !important; }
       #aba-resumo .area-impressao { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 24px 22px 28px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }
       #aba-resumo .cabecalho-resumo { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1.5px solid #cbd5e1; }
       #aba-resumo .titulo-doc { text-align: center; font-size: 1.15rem; font-weight: 800; color: #14532d; letter-spacing: 0.6px; margin-bottom: 4px; }
@@ -4155,8 +4207,11 @@
                 <div><label>Data de término:</label><input type="date" id="progCicloDataTermino" required /></div>
               </div>
               <div id="previewPeriodoCiclo" style="margin-top:12px; background:#f0fdf4; border:1.5px dashed #86efac; border-radius:8px; padding:10px 12px; display:none;">
-                <div style="font-weight:700; color:#14532d; font-size:0.9rem; margin-bottom:6px;">📅 Período Programado:</div>
-                <div id="textoPeriodoCiclo" style="font-size:0.85rem; color:#334155; line-height:1.5;"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                  <div style="font-weight:700; color:#14532d; font-size:0.9rem;">📅 Período Programado:</div>
+                  <span style="font-size:0.72rem; color:#475569;">Clique em qualquer dia útil abaixo para classificar como Feriado, Ponto Facultativo ou Normal</span>
+                </div>
+                <div id="textoPeriodoCiclo" style="font-size:0.85rem; color:#334155; line-height:1.5; font-variant-numeric:tabular-nums;"></div>
                 <div id="listaDiasCiclo" style="margin-top:8px; display:flex; flex-wrap:wrap; gap:5px;"></div>
               </div>
               <div style="margin-top:12px; display:flex; gap:8px;">
@@ -4167,13 +4222,63 @@
           </form>
           <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <span style="font-size:0.8rem; font-weight:700; color:#334155;" id="tituloTabelaProgramacoes">📋 Programações Cadastradas (clique em uma semana SE para <strong>Inativar</strong> ou <strong>Reativar</strong>):</span>
-            <span style="font-size:0.74rem; color:#64748b;">✅ Verde = Ativa na Atividade &nbsp;|&nbsp; 🚫 Vermelha = Inativa</span>
+            <span style="font-size:0.74rem; color:#64748b;">✅ Ativa na Atividade &nbsp;|&nbsp; 🚫 Inativa</span>
           </div>
           <div style="max-height: 420px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #cbd5e1; border-radius: 8px; margin-top:8px;">
             <table class="tabela-programacao">
               <thead><tr><th>Ano</th><th>Atividade</th><th id="thProgCiclo">Ciclo</th><th>Período e Semanas Programadas</th><th>Ações</th></tr></thead>
               <tbody id="corpoTabelaProg"></tbody>
             </table>
+          </div>
+          <div class="sugarbo-cal-painel" id="painelCalendarioSugarbo">
+            <div class="sugarbo-cal-header">
+              <div>
+                <strong style="color:#1e293b; font-size:0.84rem;">📆 Feriados e Pontos Facultativos</strong>
+                <div style="font-size:0.71rem; color:#64748b; margin-top:1px;">Válido para Ciclo, LIRAa e Bloqueio · lançamentos existentes são preservados.</div>
+              </div>
+              <div class="sugarbo-cal-toolbar">
+                <button type="button" class="btn btn-cinza" id="btnSugarboMesAnt" title="Mês anterior" style="min-height:30px; padding:4px 8px; font-size:0.74rem;">◀</button>
+                <select id="sugarboCalMes" aria-label="Mês do calendário">
+                  <option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
+                  <option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
+                  <option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option>
+                  <option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
+                </select>
+                <input type="number" id="sugarboCalAno" min="2020" max="2035" style="width:68px;" aria-label="Ano do calendário" />
+                <button type="button" class="btn btn-cinza" id="btnSugarboMesProx" title="Próximo mês" style="min-height:30px; padding:4px 8px; font-size:0.74rem;">▶</button>
+                <button type="button" class="btn btn-cinza" id="btnAbrirImportarFeriados" style="min-height:30px; padding:4px 10px; font-size:0.74rem;">📥 Importar Feriados</button>
+              </div>
+            </div>
+            <div class="sugarbo-cal-resumo-strip" id="sugarboCalResumoStrip"></div>
+            <div class="sugarbo-cal-layout">
+              <div class="sugarbo-cal-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+                  <strong id="sugarboCalTituloMes" style="font-size:0.8rem; color:#0f172a;">—</strong>
+                  <span style="font-size:0.68rem; color:#64748b;">Clique no dia</span>
+                </div>
+                <div class="sugarbo-cal-weekdays">
+                  <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                </div>
+                <div class="sugarbo-cal-grid" id="sugarboCalGrid"></div>
+                <div class="sugarbo-cal-legenda">
+                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#ffffff; border-color:#cbd5e1;"></span>Útil</span>
+                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fef2f2; border-color:#fca5a5;"></span>FER (Feriado)</span>
+                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fffbeb; border-color:#fcd34d;"></span>PF (Ponto Fac.)</span>
+                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f8fafc; border-color:#e2e8f0;"></span>Dom/Sáb</span>
+                  <span class="sugarbo-cal-leg-item"><span style="width:6px; height:6px; border-radius:50%; background:#0284c7; display:inline-block;"></span>Com produção</span>
+                </div>
+              </div>
+              <div class="sugarbo-cal-card">
+                <div id="sugarboCalEditor"></div>
+                <div style="border-top:1px solid #f1f5f9; padding-top:8px; margin-top:2px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <strong style="font-size:0.74rem; color:#475569;">Exceções no ano (<span id="sugarboCalContExcecoes">0</span>)</strong>
+                  </div>
+                  <div class="sugarbo-excecoes-lista" id="sugarboCalListaExcecoes"></div>
+                </div>
+              </div>
+            </div>
+            <div class="sugarbo-sem-dist-wrap" id="sugarboDistribuicaoSemanasWrap"></div>
           </div>
           <div class="painel-semanas-inativas" id="painelSemanasSugarbo">
             <div class="painel-semanas-inativas-header">
@@ -5970,6 +6075,47 @@
         </div>
       </div>
     </div>
+    <div class="modal-overlay" id="modalImportarFeriados">
+      <div class="modal-conteudo" style="max-width: 720px;">
+        <div class="modal-header">
+          <h3>📥 Importar Feriados Oficiais para a Programação Anual</h3>
+          <button type="button" class="btn-fechar-modal" id="btnFecharModalImportarFeriados">&times;</button>
+        </div>
+        <div style="font-size: 0.82rem; color: #475569; line-height: 1.45;">
+          Selecione os feriados nacionais, estaduais (BA) e municipais (Salvador) que deseja aplicar no calendário. Datas marcadas serão desconsideradas da contagem de dias úteis em todas as atividades, preservando lançamentos já existentes.
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="importFeriadosAno" style="font-size:0.78rem; font-weight:700; color:#334155;">Ano:</label>
+            <input type="number" id="importFeriadosAno" min="2020" max="2035" style="width:76px; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.82rem;" />
+            <button type="button" class="btn btn-cinza" id="btnImportFeriadosMarcarUteis" style="padding:5px 10px; font-size:0.76rem;">✓ Marcar dias úteis livres</button>
+            <button type="button" class="btn btn-cinza" id="btnImportFeriadosDesmarcarTodos" style="padding:5px 10px; font-size:0.76rem;">Desmarcar todos</button>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.76rem; color:#334155; font-weight:600;">
+            <input type="checkbox" id="chkSobrescreverExcecoesImport" /> Sobrescrever datas já classificadas manualmente
+          </label>
+        </div>
+        <div style="max-height: 360px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 6px;">
+          <table class="sugarbo-sem-dist-table" style="text-align:left;">
+            <thead>
+              <tr>
+                <th style="width:36px;">Sel.</th>
+                <th>Data</th>
+                <th>Dia</th>
+                <th style="text-align:left;">Descrição / Esfera</th>
+                <th>Classificação</th>
+                <th>Situação Atual</th>
+              </tr>
+            </thead>
+            <tbody id="corpoModalImportarFeriados"></tbody>
+          </table>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+          <button type="button" class="btn btn-cinza" id="btnCancelarModalImportarFeriados">Cancelar</button>
+          <button type="button" class="btn btn-verde" id="btnConfirmarImportarFeriados">✓ Aplicar Selecionados</button>
+        </div>
+      </div>
+    </div>
     <div class="modal-overlay" id="modalSincronizarAndamento">
       <div class="modal-conteudo" style="max-width: 650px;">
         <div class="modal-header">
@@ -7514,6 +7660,7 @@
         cicloFiltroConsolidado: "1", liraaFiltroConsolidado: "1",
         semanas: {}, semanasLiraa: {}, semanasBloqueio: {},
         programacao: [], ciclosConfig: {}, licencasMedicas: [],
+        semanasInativas: {}, calendarioExcecoes: {},
         ciclo: { cabecalho: {}, rodape: {} }, cicloLiraa: { cabecalho: {}, rodape: {} },
         configEquipe: null, configEstrato: null, configEstratoLiraa: null,
         relatoriosCampo: [], _migracaoObsCiclo: false,
@@ -8246,7 +8393,17 @@
         const p = obterPeriodoDaSemana(sN, ano, cN, at); const seg = dataSeg || p.inicioISO; ano = anoDeISO(seg);
         const dias = {}; const o = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 };
         const base = (estado.configEquipe?.agentes?.length > 0) ? estado.configEquipe.agentes : NOMES_AGENTES_PADRAO.map(n => criarAgente(n));
-        DIAS_SEMANA.forEach(d => { const dataDiaISO = adicionarDiasISO(seg, o[d]); dias[d] = { data: dataDiaISO, programados: "", ocorrenciaDiaGeral: "", agentes: [] }; base.filter(a => a && !a._deleted).forEach(a => { const ativoData = typeof agenteEstaAtivoNaData === "function" ? agenteEstaAtivoNaData(a, dataDiaISO) : (a.ativo !== false); dias[d].agentes.push({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", ativo: ativoData, valores: {} }); }); });
+        DIAS_SEMANA.forEach(d => {
+          const dataDiaISO = adicionarDiasISO(seg, o[d]);
+          const excDia = typeof obterExcecaoCalendarioData === "function" ? obterExcecaoCalendarioData(dataDiaISO) : { tipo: "", atualizadoEm: 0 };
+          const ocDia = excDia && excDia.tipo ? excDia.tipo : "";
+          dias[d] = { data: dataDiaISO, programados: "", ocorrenciaDiaGeral: ocDia, agentes: [] };
+          if (ocDia && excDia.atualizadoEm) {
+            dias[d]._fieldTs = { ocorrenciaDiaGeral: excDia.atualizadoEm };
+            dias[d]._ts = excDia.atualizadoEm;
+          }
+          base.filter(a => a && !a._deleted).forEach(a => { const ativoData = typeof agenteEstaAtivoNaData === "function" ? agenteEstaAtivoNaData(a, dataDiaISO) : (a.ativo !== false); dias[d].agentes.push({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", ativo: ativoData, valores: {} }); });
+        });
         const dc = obterDatasCicloEfetivas(ano, cN, at);
         const cab = criarCabecalhoVazio(); cab.semana = sN; cab.ciclo = cN;
         const mesDaSem = obterMesDaSemana({ ano, atividade: at, dias, cabecalho: { semana: sN, ciclo: cN } }, p);
@@ -8610,6 +8767,795 @@
       function preencherDadosCicloNoModalProg(ano, c) { const at = (document.getElementById("progAtividade")?.value) || estado.atividadeAtiva || "ciclo"; const cfg = obterCicloConfig(ano, c, at); if (cfg && (cfg.inicio || cfg.termino)) { const a = document.getElementById("progCicloDataInicio"); if (a) a.value = cfg.inicio || ""; const b = document.getElementById("progCicloDataTermino"); if (b) b.value = cfg.termino || ""; const si = document.getElementById("progCicloSemanaInicio"); if (si) si.value = cfg.semanaInicio || ""; const sf = document.getElementById("progCicloSemanaTermino"); if (sf) sf.value = cfg.semanaTermino || ""; atualizarPreviewPeriodoCiclo(); } }
       function obterSemanaEpidemiologicaDeISO(iso) { if (!iso) return ""; const p = String(iso).split("-").map(Number); if (p.length !== 3 || p.some(isNaN)) return ""; const d = new Date(p[0], p[1]-1, p[2]); if (isNaN(d.getTime())) return ""; d.setHours(0,0,0,0); const t = new Date(d); t.setDate(t.getDate() + 3 - ((t.getDay()+6) % 7)); const w = new Date(t.getFullYear(), 0, 4); return String(1 + Math.round(((t - w) / 86400000 - 3 + ((w.getDay()+6) % 7)) / 7)); }
       function listarDatasEntre(iI, fI) { const l = []; if (!iI || !fI) return l; const p1 = String(iI).split("-").map(Number); const p2 = String(fI).split("-").map(Number); if (p1.length !== 3 || p2.length !== 3 || p1.some(isNaN) || p2.some(isNaN)) return l; let d = new Date(p1[0], p1[1]-1, p1[2]); const f = new Date(p2[0], p2[1]-1, p2[2]); if (isNaN(d.getTime()) || isNaN(f.getTime()) || d > f) return l; while (d <= f) { const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; l.push({ iso, br: formatarDataBR(iso), diaSemana: DIAS_SEMANA_PT[d.getDay()] }); d.setDate(d.getDate()+1); } return l; }
+      let _sugarboCalAnoUI = null;
+      let _sugarboCalMesUI = null;
+      let _sugarboCalDataSelUI = null;
+
+      function ehDataISOValida(iso) {
+        return /^\d{4}-\d{2}-\d{2}$/.test(String(iso || "").trim());
+      }
+      function diaEhFimDeSemanaISO(iso) {
+        if (!ehDataISOValida(iso)) return false;
+        const p = String(iso).split("-").map(Number);
+        const dt = new Date(p[0], p[1] - 1, p[2]);
+        if (isNaN(dt.getTime())) return false;
+        const dow = dt.getDay();
+        return dow === 0 || dow === 6;
+      }
+      function normalizarExcecaoCalendarioReg(reg) {
+        if (!reg) return { tipo: "", descricao: "", origem: "manual", atualizadoEm: 0 };
+        if (typeof reg === "string") {
+          return { tipo: normalizarOcorrenciaCalendarioDia(reg), descricao: "", origem: "manual", atualizadoEm: 0 };
+        }
+        const tipo = normalizarOcorrenciaCalendarioDia(reg.tipo);
+        return {
+          tipo,
+          descricao: tipo ? String(reg.descricao || "").trim() : "",
+          origem: reg.origem === "oficial" ? "oficial" : "manual",
+          atualizadoEm: Number(reg.atualizadoEm) || 0
+        };
+      }
+      function obterExcecaoCalendarioData(iso, estObj = null) {
+        const alvo = estObj || estado;
+        if (!ehDataISOValida(iso) || !alvo || !alvo.calendarioExcecoes) {
+          return { tipo: "", descricao: "", origem: "manual", atualizadoEm: 0 };
+        }
+        const raw = alvo.calendarioExcecoes[String(iso).trim()];
+        return normalizarExcecaoCalendarioReg(raw);
+      }
+      function obterMapaProducaoPorData() {
+        const mapa = {};
+        if (!estado) return mapa;
+        const defs = [
+          { col: estado.semanas, at: "ciclo" },
+          { col: estado.semanasLiraa, at: "liraa" },
+          { col: estado.semanasBloqueio, at: "bloqueio" }
+        ];
+        defs.forEach(({ col, at }) => {
+          if (!col || typeof col !== "object") return;
+          Object.keys(col).forEach(sk => {
+            const sem = col[sk];
+            if (!sem || sem._deleted) return;
+            obterTodosDiasSemanaOrdenados(sem).forEach(({ dia }) => {
+              if (!dia || !ehDataISOValida(dia.data)) return;
+              const temProd = (typeof temDadosProducaoReais === "function" && temDadosProducaoReais(dia)) || (typeof progDiaPreenchido === "function" && progDiaPreenchido(dia));
+              if (!temProd) return;
+              if (!mapa[dia.data]) mapa[dia.data] = { atividades: new Set(), temProducao: true };
+              mapa[dia.data].atividades.add(at);
+            });
+          });
+        });
+        return mapa;
+      }
+      function obterClassificacaoEfetivaData(iso, ano = null, ciclo = null, atParam = null, colParam = null) {
+        if (!ehDataISOValida(iso)) return "";
+        const regCentral = obterExcecaoCalendarioData(iso);
+        const tsCentral = Number(regCentral.atualizadoEm) || 0;
+        let tipoSemana = "";
+        let tsSemana = -1;
+        const atividadesCheck = atParam ? [normalizarAtividade(atParam)] : ["ciclo", "liraa", "bloqueio"];
+        for (const atCheck of atividadesCheck) {
+          const col = (atCheck === atParam && colParam) ? colParam : (repoAtivo(atCheck) || {});
+          for (const sk of Object.keys(col)) {
+            const s = col[sk];
+            if (!s || s._deleted) continue;
+            const diasLista = [];
+            DIAS_SEMANA.forEach(dk => { if (s.dias?.[dk]) diasLista.push(s.dias[dk]); });
+            if (s.diasExtras && typeof s.diasExtras === "object") {
+              Object.values(s.diasExtras).forEach(de => { if (de && !de._deleted) diasLista.push(de); });
+            }
+            for (const dObj of diasLista) {
+              if (dObj && dObj.data === iso && dObj.ocorrenciaDiaGeral !== undefined) {
+                const tD = Number(dObj._fieldTs?.ocorrenciaDiaGeral || dObj._ts) || 0;
+                const ocD = normalizarOcorrenciaCalendarioDia(dObj.ocorrenciaDiaGeral);
+                if (tD > tsSemana || (tD === tsSemana && ocD && !tipoSemana)) {
+                  tsSemana = tD;
+                  tipoSemana = ocD;
+                }
+              }
+            }
+          }
+        }
+        if (tsCentral > 0 && tsCentral >= tsSemana) return regCentral.tipo;
+        if (tsSemana > tsCentral) return tipoSemana;
+        return regCentral.tipo || tipoSemana || "";
+      }
+      function diaUtilAtividadeValido(iso, ano, ciclo, atParam = "ciclo", colParam = null) {
+        if (!ehDataISOValida(iso)) return false;
+        if (diaEhFimDeSemanaISO(iso)) return false;
+        const at = normalizarAtividade(atParam);
+        const sk = typeof identificarSemanaDaData === "function" ? identificarSemanaDaData(iso, ano, ciclo, at) : "";
+        if (sk && semanaEstaInativa(sk, ano, at)) return false;
+        const classif = obterClassificacaoEfetivaData(iso, ano, ciclo, at, colParam);
+        if (classif === "Feriado" || classif === "Ponto Facultativo") return false;
+        return true;
+      }
+      function resumirPeriodoCalendario(iniISO, fimISO, opcoes = {}) {
+        const at = normalizarAtividade(opcoes.atividade || estado?.atividadeAtiva || "ciclo");
+        const anoBase = Number(opcoes.ano || anoDeISO(iniISO)) || new Date().getFullYear();
+        const cicloBase = normalizarNumeroCiclo(opcoes.ciclo || "1");
+        const col = opcoes.col || repoAtivo(at) || {};
+        const ds = listarDatasEntre(iniISO, fimISO);
+        const porSemanaMap = new Map();
+        const diasDetalhes = [];
+        let diasSegundaASexta = 0;
+        let finsDeSemana = 0;
+        let diasSemanasInativas = 0;
+        let diasFeriado = 0;
+        let diasPontoFacultativo = 0;
+        let diasUteisEfetivos = 0;
+
+        ds.forEach(item => {
+          const ehFds = diaEhFimDeSemanaISO(item.iso);
+          const se = (typeof identificarSemanaDaData === "function" ? identificarSemanaDaData(item.iso, anoBase, cicloBase, at) : "") || obterSemanaEpidemiologicaDeISO(item.iso);
+          const inativa = Boolean(se && semanaEstaInativa(se, anoBase, at));
+          const exc = obterExcecaoCalendarioData(item.iso);
+          const classif = obterClassificacaoEfetivaData(item.iso, anoBase, cicloBase, at, col);
+          let status = "util";
+          if (ehFds) {
+            status = "fimsemana";
+            finsDeSemana++;
+          } else {
+            diasSegundaASexta++;
+            if (inativa) {
+              status = "inativa";
+              diasSemanasInativas++;
+            } else if (classif === "Feriado") {
+              status = "feriado";
+              diasFeriado++;
+            } else if (classif === "Ponto Facultativo") {
+              status = "pf";
+              diasPontoFacultativo++;
+            } else {
+              status = "util";
+              diasUteisEfetivos++;
+            }
+          }
+          if (se) {
+            if (!porSemanaMap.has(String(se))) {
+              porSemanaMap.set(String(se), {
+                se: Number(se),
+                inativa,
+                diasSegundaASexta: 0,
+                diasUteis: 0,
+                feriados: [],
+                pontosFacultativos: []
+              });
+            }
+            const semStats = porSemanaMap.get(String(se));
+            if (!ehFds) {
+              semStats.diasSegundaASexta++;
+              if (!inativa) {
+                if (status === "feriado") semStats.feriados.push({ iso: item.iso, br: item.br, descricao: exc.descricao || "" });
+                else if (status === "pf") semStats.pontosFacultativos.push({ iso: item.iso, br: item.br, descricao: exc.descricao || "" });
+                else semStats.diasUteis++;
+              }
+            }
+          }
+          diasDetalhes.push({
+            ...item,
+            se,
+            inativa,
+            ehFds,
+            classif,
+            descricao: exc.descricao || "",
+            status
+          });
+        });
+
+        return {
+          diasCorridos: ds.length,
+          diasSegundaASexta,
+          finsDeSemana,
+          diasSemanasInativas,
+          diasFeriado,
+          diasPontoFacultativo,
+          diasExcluidos: diasFeriado + diasPontoFacultativo,
+          diasUteisEfetivos,
+          porSemana: Array.from(porSemanaMap.values()).sort((a, b) => a.se - b.se),
+          diasDetalhes
+        };
+      }
+      function sincronizarCalendarioNaSemanaObj(semObj, opcoes = {}) {
+        if (!semObj || semObj._deleted) return false;
+        let alterado = false;
+        const atualizarDia = (dObj) => {
+          if (!dObj || dObj._deleted || !ehDataISOValida(dObj.data)) return;
+          const exc = obterExcecaoCalendarioData(dObj.data);
+          const hasExplicitCentral = Boolean(estado?.calendarioExcecoes && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, dObj.data));
+          if (!hasExplicitCentral) return;
+          const tsCentral = Number(exc.atualizadoEm) || 0;
+          const tsDia = Number(dObj._fieldTs?.ocorrenciaDiaGeral || dObj._ts) || 0;
+          const ocDia = normalizarOcorrenciaCalendarioDia(dObj.ocorrenciaDiaGeral);
+          if ((opcoes.forcar || tsCentral >= tsDia) && ocDia !== exc.tipo) {
+            dObj.ocorrenciaDiaGeral = exc.tipo;
+            if (!dObj._fieldTs) dObj._fieldTs = {};
+            dObj._fieldTs.ocorrenciaDiaGeral = Math.max(tsCentral, agoraSyncMs(tsDia));
+            dObj._ts = Math.max(Number(dObj._ts) || 0, dObj._fieldTs.ocorrenciaDiaGeral);
+            alterado = true;
+          }
+        };
+        DIAS_SEMANA.forEach(dk => atualizarDia(semObj.dias?.[dk]));
+        if (semObj.diasExtras && typeof semObj.diasExtras === "object") {
+          Object.values(semObj.diasExtras).forEach(de => atualizarDia(de));
+        }
+        return alterado;
+      }
+      function reconciliarCalendarioExcecoesComSemanas(estObj = null, opcoes = {}) {
+        const alvo = estObj || estado;
+        if (!alvo || typeof alvo !== "object") return [];
+        if (!alvo.calendarioExcecoes || typeof alvo.calendarioExcecoes !== "object") alvo.calendarioExcecoes = {};
+        const defs = [
+          { col: alvo.semanas, at: "ciclo" },
+          { col: alvo.semanasLiraa, at: "liraa" },
+          { col: alvo.semanasBloqueio, at: "bloqueio" }
+        ];
+        // 1. Migrar ocorrências antigas das semanas para calendarioExcecoes apenas se a data ainda não existir no mapa central
+        defs.forEach(({ col }) => {
+          if (!col || typeof col !== "object") return;
+          Object.keys(col).forEach(sk => {
+            const sem = col[sk];
+            if (!sem || sem._deleted) return;
+            const diasLista = [];
+            DIAS_SEMANA.forEach(dk => { if (sem.dias?.[dk]) diasLista.push(sem.dias[dk]); });
+            if (sem.diasExtras && typeof sem.diasExtras === "object") {
+              Object.values(sem.diasExtras).forEach(de => { if (de && !de._deleted) diasLista.push(de); });
+            }
+            diasLista.forEach(dObj => {
+              if (!dObj || !ehDataISOValida(dObj.data)) return;
+              const oc = normalizarOcorrenciaCalendarioDia(dObj.ocorrenciaDiaGeral);
+              const jaExisteCentral = Object.prototype.hasOwnProperty.call(alvo.calendarioExcecoes, dObj.data);
+              if (!jaExisteCentral && oc) {
+                const ts = Number(dObj._fieldTs?.ocorrenciaDiaGeral || dObj._ts) || Number(sem._ts) || 1;
+                alvo.calendarioExcecoes[dObj.data] = { tipo: oc, descricao: "", origem: "manual", atualizadoEm: ts };
+              }
+            });
+          });
+        });
+        // 2. Garantir que semanas existentes reflitam entradas mais novas de calendarioExcecoes
+        const tocadas = [];
+        defs.forEach(({ col, at }) => {
+          if (!col || typeof col !== "object") return;
+          Object.keys(col).forEach(sk => {
+            const sem = col[sk];
+            if (!sem || sem._deleted) return;
+            if (sincronizarCalendarioNaSemanaObj(sem, { forcar: Boolean(opcoes.forcar) })) {
+              if (typeof atualizarObservacaoSupervisaoSemana === "function") {
+                try { atualizarObservacaoSupervisaoSemana(sk, at); } catch(e) {}
+              }
+              tocadas.push({ at, sk });
+            }
+          });
+        });
+        return tocadas;
+      }
+      function definirExcecoesCalendarioEmLote(itens, opcoes = {}) {
+        if (estaModoLeitura()) return 0;
+        if (!Array.isArray(itens) || itens.length === 0) return 0;
+        if (!estado.calendarioExcecoes || typeof estado.calendarioExcecoes !== "object") estado.calendarioExcecoes = {};
+        const agoraBase = agoraSyncMs(Number(estado._cfgTs) || 0);
+        const datasAlteradas = new Set();
+        let contador = 0;
+
+        itens.forEach((item, idx) => {
+          const iso = String(item?.iso || "").trim();
+          if (!ehDataISOValida(iso)) return;
+          const normTipo = normalizarOcorrenciaCalendarioDia(item?.tipo);
+          const desc = normTipo ? String(item?.descricao || "").trim() : "";
+          const orig = item?.origem === "oficial" ? "oficial" : "manual";
+          const atual = obterExcecaoCalendarioData(iso);
+          if (!opcoes.forcarMesmoValor && atual.tipo === normTipo && atual.descricao === desc && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, iso)) {
+            return;
+          }
+          const tsItem = Math.max(agoraBase + idx, (Number(atual.atualizadoEm) || 0) + 1);
+          estado.calendarioExcecoes[iso] = {
+            tipo: normTipo,
+            descricao: desc,
+            origem: orig,
+            atualizadoEm: tsItem
+          };
+          datasAlteradas.add(iso);
+          contador++;
+        });
+
+        if (datasAlteradas.size === 0) return 0;
+
+        const semanasTocadas = [];
+        const defs = [
+          { col: estado.semanas, at: "ciclo" },
+          { col: estado.semanasLiraa, at: "liraa" },
+          { col: estado.semanasBloqueio, at: "bloqueio" }
+        ];
+        defs.forEach(({ col, at }) => {
+          if (!col || typeof col !== "object") return;
+          Object.keys(col).forEach(sk => {
+            const sem = col[sk];
+            if (!sem || sem._deleted) return;
+            let semAlterada = false;
+            const aplicarNoDia = (dObj) => {
+              if (!dObj || dObj._deleted || !datasAlteradas.has(dObj.data)) return;
+              const reg = obterExcecaoCalendarioData(dObj.data);
+              dObj.ocorrenciaDiaGeral = reg.tipo;
+              if (!dObj._fieldTs) dObj._fieldTs = {};
+              dObj._fieldTs.ocorrenciaDiaGeral = reg.atualizadoEm;
+              dObj._ts = Math.max(Number(dObj._ts) || 0, reg.atualizadoEm);
+              semAlterada = true;
+            };
+            DIAS_SEMANA.forEach(dk => aplicarNoDia(sem.dias?.[dk]));
+            if (sem.diasExtras && typeof sem.diasExtras === "object") {
+              Object.values(sem.diasExtras).forEach(de => aplicarNoDia(de));
+            }
+            if (semAlterada) {
+              sem._ts = Math.max(Number(sem._ts) || 0, agoraBase);
+              if (typeof atualizarObservacaoSupervisaoSemana === "function") {
+                try { atualizarObservacaoSupervisaoSemana(sk, at); } catch(e) {}
+              }
+              semanasTocadas.push({ at, sk });
+            }
+          });
+        });
+
+        if (!opcoes.naoSalvar) {
+          semanasTocadas.forEach(({ at, sk }) => {
+            salvar("semana", { atividade: at, semanaKey: sk, adiar: false });
+          });
+          salvar("config_geral", { dirtyKeys: ["calendarioExcecoes"] });
+        }
+        if (!opcoes.naoRenderizar) {
+          atualizarInterfaceAposMudancaCalendario();
+        }
+        return contador;
+      }
+      function definirExcecaoCalendarioData(iso, tipo, opcoes = {}) {
+        return definirExcecoesCalendarioEmLote([{ iso, tipo, descricao: opcoes.descricao || "", origem: opcoes.origem || "manual" }], opcoes);
+      }
+      function atualizarInterfaceAposMudancaCalendario() {
+        _estadoMutacaoSeq++;
+        _lancamentosDomDirty = true;
+        delete _tabRenderSig.sugarbo;
+        delete _tabRenderSig.dashboard;
+        delete _tabRenderSig["quarteiroes-designados"];
+        delete _tabRenderSig.ciclo;
+        delete _tabRenderSig.resumo;
+        try { atualizarPreviewPeriodoCiclo(); } catch(e) {}
+        try { if (abaEstaAtiva("sugarbo")) renderizarTabelaProgramacao(); else renderizarCalendarioSugarbo(); } catch(e) {}
+        try { renderizar(); atualizarTotais(); } catch(e) {}
+        try { if (abaEstaAtiva("quarteiroes-designados")) renderizarQuarteiroesDesignados(); } catch(e) {}
+        try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
+        try { if (abaEstaAtiva("ciclo")) renderizarCiclo(); } catch(e) {}
+        try { if (abaEstaAtiva("resumo")) { renderizarCabecalhoResumo(); renderizarRodape(); renderizarResumo(); } } catch(e) {}
+      }
+      function calcularPascoaISO(ano) {
+        const y = Number(ano) || new Date().getFullYear();
+        const a = y % 19;
+        const b = Math.floor(y / 100);
+        const c = y % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const mes = Math.floor((h + l - 7 * m + 114) / 31);
+        const dia = ((h + l - 7 * m + 114) % 31) + 1;
+        return `${y}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+      }
+      function gerarFeriadosOficiaisAno(ano) {
+        const y = Number(ano) || new Date().getFullYear();
+        const pascoa = calcularPascoaISO(y);
+        const lista = [
+          { iso: `${y}-01-01`, descricao: "Confraternização Universal", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: adicionarDiasISO(pascoa, -48), descricao: "Carnaval (Segunda-feira)", esfera: "Nacional (Mov.)", tipoSugerido: "Ponto Facultativo" },
+          { iso: adicionarDiasISO(pascoa, -47), descricao: "Carnaval (Terça-feira)", esfera: "Nacional (Mov.)", tipoSugerido: "Ponto Facultativo" },
+          { iso: adicionarDiasISO(pascoa, -46), descricao: "Quarta-feira de Cinzas", esfera: "Nacional (Mov.)", tipoSugerido: "Ponto Facultativo" },
+          { iso: adicionarDiasISO(pascoa, -2), descricao: "Paixão de Cristo (Sexta-Feira Santa)", esfera: "Nacional (Mov.)", tipoSugerido: "Feriado" },
+          { iso: `${y}-04-21`, descricao: "Tiradentes", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: `${y}-05-01`, descricao: "Dia Mundial do Trabalho", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: adicionarDiasISO(pascoa, 60), descricao: "Corpus Christi", esfera: "Nacional (Mov.)", tipoSugerido: "Ponto Facultativo" },
+          { iso: `${y}-06-24`, descricao: "São João", esfera: "Municipal · Salvador", tipoSugerido: "Feriado" },
+          { iso: `${y}-07-02`, descricao: "Independência da Bahia", esfera: "Estadual · BA", tipoSugerido: "Feriado" },
+          { iso: `${y}-09-07`, descricao: "Independência do Brasil", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: `${y}-10-12`, descricao: "Nossa Senhora Aparecida", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: `${y}-11-02`, descricao: "Finados", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: `${y}-11-15`, descricao: "Proclamação da República", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: `${y}-11-20`, descricao: "Dia Nacional de Zumbi e da Consciência Negra", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: `${y}-12-08`, descricao: "Nossa Senhora da Conceição da Praia", esfera: "Municipal · Salvador", tipoSugerido: "Feriado" },
+          { iso: `${y}-12-25`, descricao: "Natal", esfera: "Nacional", tipoSugerido: "Feriado" }
+        ];
+        return lista
+          .filter(x => ehDataISOValida(x.iso))
+          .sort((a, b) => a.iso.localeCompare(b.iso))
+          .map(x => ({
+            ...x,
+            br: formatarDataBR(x.iso),
+            diaSemana: diaSemanaDeISO(x.iso) || "",
+            ehFimDeSemana: diaEhFimDeSemanaISO(x.iso)
+          }));
+      }
+      function obterProgramacaoReferenciaSugarbo(anoPref = null) {
+        const at = normalizarAtividade();
+        const lista = (estado.programacao || []).filter(p => p && !p._deleted && progCorrespondeAtividade(p, at) && (!anoPref || Number(p.ano) === Number(anoPref)));
+        if (lista.length === 0) return null;
+        const cAtivo = normalizarNumeroCiclo(obterFiltroConsolidadoAtivo() || identificarCicloAtivo() || "1");
+        return lista.find(p => normalizarNumeroCiclo(p.ciclo) === cAtivo) || lista[0];
+      }
+      function renderizarCalendarioSugarbo() {
+        const grid = document.getElementById("sugarboCalGrid");
+        const editor = document.getElementById("sugarboCalEditor");
+        const strip = document.getElementById("sugarboCalResumoStrip");
+        const listaExcEl = document.getElementById("sugarboCalListaExcecoes");
+        const distWrap = document.getElementById("sugarboDistribuicaoSemanasWrap");
+        if (!grid || !editor) return;
+
+        const at = normalizarAtividade();
+        const hoje = hojeISO();
+        const sAtual = semana();
+        const anoPadrao = obterAnoSemana(sAtual) || anoDeISO(hoje) || new Date().getFullYear();
+        const inAno = document.getElementById("sugarboCalAno");
+        const inMes = document.getElementById("sugarboCalMes");
+
+        if (_sugarboCalAnoUI === null) _sugarboCalAnoUI = Number(inAno?.value) || anoPadrao;
+        if (_sugarboCalMesUI === null) _sugarboCalMesUI = (inMes && inMes.value !== "") ? Number(inMes.value) : (new Date().getMonth());
+        if (inAno && Number(inAno.value) !== _sugarboCalAnoUI) inAno.value = _sugarboCalAnoUI;
+        if (inMes && Number(inMes.value) !== _sugarboCalMesUI) inMes.value = String(_sugarboCalMesUI);
+
+        const ano = Number(_sugarboCalAnoUI) || anoPadrao;
+        const mes = Math.max(0, Math.min(11, Number(_sugarboCalMesUI) || 0));
+        if (!_sugarboCalDataSelUI || anoDeISO(_sugarboCalDataSelUI) !== ano || (Number(_sugarboCalDataSelUI.split("-")[1]) - 1) !== mes) {
+          const mesStr = String(mes + 1).padStart(2, "0");
+          const hojeMes = anoDeISO(hoje) === ano && (Number(hoje.split("-")[1]) - 1) === mes;
+          _sugarboCalDataSelUI = hojeMes ? hoje : `${ano}-${mesStr}-01`;
+        }
+
+        const titMes = document.getElementById("sugarboCalTituloMes");
+        if (titMes) titMes.textContent = `${NOMES_MESES[mes] || ""} de ${ano}`;
+
+        const mapaProd = obterMapaProducaoPorData();
+        const iniMes = `${ano}-${String(mes + 1).padStart(2, "0")}-01`;
+        const ultDia = new Date(ano, mes + 1, 0).getDate();
+        const fimMes = `${ano}-${String(mes + 1).padStart(2, "0")}-${String(ultDia).padStart(2, "0")}`;
+        const resumoMes = resumirPeriodoCalendario(iniMes, fimMes, { ano, atividade: at });
+
+        const progRef = obterProgramacaoReferenciaSugarbo(ano) || obterProgramacaoReferenciaSugarbo(null);
+        const resumoProg = (progRef && (progRef.cicloDataInicio || progRef.dataInicio) && (progRef.cicloDataTermino || progRef.dataTermino))
+          ? resumirPeriodoCalendario(progRef.cicloDataInicio || progRef.dataInicio, progRef.cicloDataTermino || progRef.dataTermino, {
+              ano: Number(progRef.ano) || ano,
+              ciclo: progRef.ciclo || "1",
+              atividade: at
+            })
+          : null;
+
+        let metaImovAtiv = 0;
+        let infAtiv = 0;
+        if (at === "ciclo") {
+          const estC = estratoAtivo("ciclo");
+          const progC = num(estC?.imoveisEstimadosLivres) + num(estC?.imoveisEstimadosParciais);
+          metaImovAtiv = progC > 0 ? progC : num(estC?.imoveisEstimados);
+          if (progRef) {
+            try { infAtiv = dashAgregarCiclo(Number(progRef.ano) || ano, normalizarNumeroCiclo(progRef.ciclo || "1"))?.INFORMADOS || 0; } catch(e) {}
+          }
+        } else if (at === "liraa") {
+          const estL = estratoAtivo("liraa");
+          const amostraL = typeof obterResumoAmostraLiraa === "function" ? obterResumoAmostraLiraa() : { imoveisAmostraLiraa: 0 };
+          metaImovAtiv = num(estL?.imoveisEstimadosLivres) || num(estL?.imoveisEstimados) || num(amostraL?.imoveisAmostraLiraa);
+          if (progRef) {
+            try { infAtiv = dashAgregarCiclo(Number(progRef.ano) || ano, normalizarNumeroCiclo(progRef.ciclo || "1"))?.TOTAL || 0; } catch(e) {}
+          }
+        }
+
+        if (strip) {
+          const metaDiariaPlan = (resumoProg && resumoProg.diasUteisEfetivos > 0 && metaImovAtiv > 0)
+            ? Math.ceil(metaImovAtiv / resumoProg.diasUteisEfetivos)
+            : null;
+          const restamImovAtiv = metaImovAtiv > 0 ? Math.max(0, metaImovAtiv - infAtiv) : null;
+          strip.innerHTML = `
+            <div class="sugarbo-cal-metrica">
+              <span class="sugarbo-cal-metrica-lbl">Dias Úteis (${NOMES_MESES[mes].slice(0, 3)}/${ano})</span>
+              <span class="sugarbo-cal-metrica-val" style="color:#15803d;">${resumoMes.diasUteisEfetivos} de ${resumoMes.diasSegundaASexta} seg–sex</span>
+              <span class="sugarbo-cal-metrica-sub">${resumoMes.diasExcluidos} desconsiderado(s) no mês</span>
+            </div>
+            <div class="sugarbo-cal-metrica">
+              <span class="sugarbo-cal-metrica-lbl">Feriados / Ponto Fac. (${NOMES_MESES[mes].slice(0, 3)})</span>
+              <span class="sugarbo-cal-metrica-val" style="color:${resumoMes.diasExcluidos > 0 ? "#b45309" : "#334155"};">${resumoMes.diasFeriado} FER · ${resumoMes.diasPontoFacultativo} PF</span>
+              <span class="sugarbo-cal-metrica-sub">Aplicado a todas as atividades</span>
+            </div>
+            <div class="sugarbo-cal-metrica">
+              <span class="sugarbo-cal-metrica-lbl">${progRef ? `${formatarCicloTexto(progRef.ciclo, at)} (${progRef.ano})` : "Ciclo Programado"}</span>
+              <span class="sugarbo-cal-metrica-val" style="color:#0f172a;">${resumoProg ? `${resumoProg.diasUteisEfetivos}/${resumoProg.diasSegundaASexta} dias úteis` : "Não cadastrado"}</span>
+              <span class="sugarbo-cal-metrica-sub">${resumoProg ? `${resumoProg.diasExcluidos} dia(s) FER/PF · ${resumoProg.diasSemanasInativas} em SE inat.` : "Cadastre uma programação acima"}</span>
+            </div>
+            <div class="sugarbo-cal-metrica">
+              <span class="sugarbo-cal-metrica-lbl">Meta Diária Planejada</span>
+              <span class="sugarbo-cal-metrica-val" style="color:#0284c7;">${metaDiariaPlan ? `${formatarNumeroMilhar(metaDiariaPlan)} im./dia` : "—"}</span>
+              <span class="sugarbo-cal-metrica-sub">${metaImovAtiv > 0 ? `Meta: ${formatarNumeroMilhar(metaImovAtiv)} im.${restamImovAtiv !== null ? ` · Restam: ${formatarNumeroMilhar(restamImovAtiv)}` : ""}` : `Configure o Estrato (${obterAtividadeLabel(at)})`}</span>
+            </div>
+          `;
+        }
+
+        // Renderizar grade mensal (Dom -> Sáb)
+        grid.innerHTML = "";
+        const primeiroDiaSemana = new Date(ano, mes, 1).getDay(); // 0=Dom..6=Sab
+        for (let i = 0; i < primeiroDiaSemana; i++) {
+          const vazio = document.createElement("div");
+          vazio.className = "sugarbo-cal-dia vazio";
+          grid.appendChild(vazio);
+        }
+        for (let d = 1; d <= ultDia; d++) {
+          const iso = `${ano}-${String(mes + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const ehFds = diaEhFimDeSemanaISO(iso);
+          const exc = obterExcecaoCalendarioData(iso);
+          const classif = obterClassificacaoEfetivaData(iso);
+          const temProd = Boolean(mapaProd[iso]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          let cls = "sugarbo-cal-dia ";
+          let tag = "";
+          if (classif === "Feriado") { cls += "dia-feriado"; tag = "FER"; }
+          else if (classif === "Ponto Facultativo") { cls += "dia-pf"; tag = "PF"; }
+          else if (ehFds) { cls += "dia-fimsemana"; tag = ""; }
+          else { cls += "dia-util"; tag = ""; }
+          if (iso === _sugarboCalDataSelUI) cls += " dia-selecionado";
+          btn.className = cls;
+          btn.title = `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)})${classif ? ` · ${classif}` : (ehFds ? " · Fim de semana" : " · Dia útil")}${exc.descricao ? ` — ${exc.descricao}` : ""}${temProd ? " · Possui produção lançada" : ""}`;
+          btn.innerHTML = `${temProd ? `<span class="sugarbo-cal-dia-prod" title="Possui lançamento de produção preservado"></span>` : ""}<span class="sugarbo-cal-dia-num">${String(d).padStart(2, "0")}</span>${tag ? `<span class="sugarbo-cal-dia-tag">${tag}</span>` : ""}`;
+          btn.addEventListener("click", () => {
+            _sugarboCalDataSelUI = iso;
+            renderizarCalendarioSugarbo();
+          });
+          grid.appendChild(btn);
+        }
+
+        // Editor do dia selecionado
+        const isoSel = _sugarboCalDataSelUI;
+        const excSel = obterExcecaoCalendarioData(isoSel);
+        const classifSel = obterClassificacaoEfetivaData(isoSel);
+        const fdsSel = diaEhFimDeSemanaISO(isoSel);
+        const prodSel = mapaProd[isoSel];
+        const seSel = obterSemanaEpidemiologicaDeISO(isoSel);
+        const brSel = formatarDataBR(isoSel);
+        const diaSemSel = diaSemanaDeISO(isoSel) || "";
+
+        editor.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:0.68rem; font-weight:700; color:#64748b;">SE ${pad2(seSel)} · ${classifSel || (fdsSel ? "Fim de semana" : "Dia normal de trabalho")}</div>
+              <div style="font-size:0.9rem; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums;">${brSel} — ${diaSemSel}</div>
+            </div>
+          </div>
+          ${prodSel ? `<div style="margin-top:6px; padding:5px 8px; border-radius:5px; background:#eff6ff; border:1px solid #bfdbfe; font-size:0.71rem; color:#1e3a8a; font-weight:600;">Possui lançamentos (${Array.from(prodSel.atividades).map(a => obterAtividadeLabel(a)).join(", ")}) — preservados ao classificar.</div>` : ""}
+          ${fdsSel ? `<div style="margin-top:6px; padding:5px 8px; border-radius:5px; background:#f8fafc; border:1px solid #e2e8f0; font-size:0.71rem; color:#64748b;">Fim de semana já não conta como dia útil.</div>` : ""}
+          <div style="margin-top:8px;">
+            <div class="sugarbo-cal-btns-tipo">
+              <button type="button" class="sugarbo-btn-tipo-dia ${!classifSel ? "ativo-normal" : ""}" data-cal-tipo="">
+                <span>✓ Dia normal</span><span style="font-size:0.65rem; font-weight:500; opacity:0.85;">Dia útil</span>
+              </button>
+              <button type="button" class="sugarbo-btn-tipo-dia ${classifSel === "Feriado" ? "ativo-feriado" : ""}" data-cal-tipo="Feriado">
+                <span>⛔ Feriado</span><span style="font-size:0.65rem; font-weight:500; opacity:0.85;">Não útil</span>
+              </button>
+              <button type="button" class="sugarbo-btn-tipo-dia ${classifSel === "Ponto Facultativo" ? "ativo-pf" : ""}" data-cal-tipo="Ponto Facultativo">
+                <span>⏸️ Ponto Fac.</span><span style="font-size:0.65rem; font-weight:500; opacity:0.85;">Não útil</span>
+              </button>
+            </div>
+          </div>
+          <div style="margin-top:7px; display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="sugarboCalDescInput" value="${escaparHtmlSegura(excSel.descricao || "")}" placeholder="Descrição/motivo (opcional)..." style="flex:1; min-width:140px; padding:5px 7px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.75rem;" />
+            <button type="button" class="btn btn-cinza" id="btnSugarboSalvarDesc" style="padding:5px 9px; font-size:0.72rem;" ${!classifSel ? "disabled" : ""}>Salvar nota</button>
+            ${classifSel ? `<button type="button" class="btn btn-cinza" id="btnSugarboReverterDiaSel" style="padding:5px 9px; font-size:0.72rem; font-weight:700;">↩️ Reverter</button>` : ""}
+          </div>
+        `;
+
+        editor.querySelectorAll("[data-cal-tipo]").forEach(b => {
+          b.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            const novoTipo = b.getAttribute("data-cal-tipo") || "";
+            const descInp = document.getElementById("sugarboCalDescInput");
+            const desc = novoTipo ? (descInp ? descInp.value.trim() : excSel.descricao) : "";
+            definirExcecaoCalendarioData(isoSel, novoTipo, { descricao: desc, origem: "manual" });
+          });
+        });
+        const btnDesc = document.getElementById("btnSugarboSalvarDesc");
+        if (btnDesc) {
+          btnDesc.addEventListener("click", () => {
+            if (estaModoLeitura() || !classifSel) return;
+            const desc = document.getElementById("sugarboCalDescInput")?.value?.trim() || "";
+            definirExcecaoCalendarioData(isoSel, classifSel, { descricao: desc, origem: excSel.origem || "manual", forcarMesmoValor: true });
+          });
+        }
+        const btnRev = document.getElementById("btnSugarboReverterDiaSel");
+        if (btnRev) {
+          btnRev.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            definirExcecaoCalendarioData(isoSel, "", { descricao: "", origem: "manual" });
+          });
+        }
+
+        // Lista de exceções do ano
+        if (listaExcEl) {
+          const mapaExcs = estado?.calendarioExcecoes || {};
+          const listaAno = Object.keys(mapaExcs)
+            .filter(iso => ehDataISOValida(iso) && anoDeISO(iso) === ano)
+            .map(iso => ({ iso, ...normalizarExcecaoCalendarioReg(mapaExcs[iso]) }))
+            .filter(x => x.tipo === "Feriado" || x.tipo === "Ponto Facultativo")
+            .sort((a, b) => a.iso.localeCompare(b.iso));
+          const contEl = document.getElementById("sugarboCalContExcecoes");
+          if (contEl) contEl.textContent = String(listaAno.length);
+          listaExcEl.innerHTML = "";
+          if (listaAno.length === 0) {
+            listaExcEl.innerHTML = `<div style="font-size:0.76rem; color:#64748b; padding:8px; text-align:center; background:#f8fafc; border-radius:6px; border:1px dashed #cbd5e1;">Nenhum feriado ou ponto facultativo cadastrado para ${ano}.</div>`;
+          } else {
+            listaAno.forEach(item => {
+              const row = document.createElement("div");
+              row.className = `sugarbo-excecao-item ${item.tipo === "Feriado" ? "feriado" : "pf"}`;
+              const semSE = obterSemanaEpidemiologicaDeISO(item.iso);
+              const temProdItem = Boolean(mapaProd[item.iso]);
+              row.innerHTML = `
+                <div style="display:flex; flex-direction:column; gap:1px; cursor:pointer;" class="sugarbo-exc-info">
+                  <div style="font-weight:800; color:${item.tipo === "Feriado" ? "#991b1b" : "#92400e"}; font-variant-numeric:tabular-nums;">
+                    ${formatarDataBR(item.iso)} (${(diaSemanaDeISO(item.iso) || "").slice(0, 3)}) · SE ${pad2(semSE)} — ${item.tipo === "Feriado" ? "FER (Feriado)" : "PF (Ponto Fac.)"}
+                  </div>
+                  <div style="font-size:0.72rem; color:#475569;">
+                    ${item.descricao ? escaparHtmlSegura(item.descricao) : "Sem descrição"}${temProdItem ? " · <strong>Com produção preservada</strong>" : ""}
+                  </div>
+                </div>
+                <button type="button" class="btn btn-cinza" style="padding:3px 8px; font-size:0.72rem; font-weight:700; white-space:nowrap;">↩️ Reverter</button>
+              `;
+              row.querySelector(".sugarbo-exc-info").addEventListener("click", () => {
+                _sugarboCalAnoUI = anoDeISO(item.iso);
+                _sugarboCalMesUI = Number(item.iso.split("-")[1]) - 1;
+                _sugarboCalDataSelUI = item.iso;
+                renderizarCalendarioSugarbo();
+              });
+              row.querySelector("button").addEventListener("click", () => {
+                if (estaModoLeitura()) return;
+                definirExcecaoCalendarioData(item.iso, "", { descricao: "", origem: "manual" });
+              });
+              listaExcEl.appendChild(row);
+            });
+          }
+        }
+
+        // Tabela de Distribuição Semanal e Metas do Ciclo / Atividade
+        if (distWrap) {
+          if (!progRef || !resumoProg || resumoProg.porSemana.length === 0) {
+            distWrap.innerHTML = `<div style="padding:10px 12px; font-size:0.78rem; color:#64748b;">Cadastre um período em <strong>Configuração do Ciclo / Programação</strong> acima para visualizar a distribuição semanal dos dias úteis e metas ajustadas.</div>`;
+          } else {
+            const metaDiariaRef = (metaImovAtiv > 0 && resumoProg.diasUteisEfetivos > 0) ? (metaImovAtiv / resumoProg.diasUteisEfetivos) : null;
+            const hojeCmp = hojeISO();
+            const restamImovRef = metaImovAtiv > 0 ? Math.max(0, metaImovAtiv - infAtiv) : null;
+            const dIniProg = progRef.cicloDataInicio || progRef.dataInicio;
+            const dFimProg = progRef.cicloDataTermino || progRef.dataTermino;
+            const partRest = hojeCmp < dIniProg ? dIniProg : hojeCmp;
+            const resumoRest = (partRest <= dFimProg)
+              ? resumirPeriodoCalendario(partRest, dFimProg, { ano: Number(progRef.ano) || ano, ciclo: progRef.ciclo || "1", atividade: at })
+              : { diasUteisEfetivos: 0 };
+            const metaDiariaNec = (restamImovRef !== null && restamImovRef > 0 && resumoRest.diasUteisEfetivos > 0)
+              ? (restamImovRef / resumoRest.diasUteisEfetivos)
+              : null;
+
+            const cabMetaTxt = metaDiariaRef !== null
+              ? ` · Meta diária planejada: <strong>${formatarNumeroMilhar(Math.ceil(metaDiariaRef))} im./dia útil</strong>` +
+                (metaDiariaNec !== null ? ` · Necessário restante: <strong style="color:#0284c7;">${formatarNumeroMilhar(Math.ceil(metaDiariaNec))} im./dia útil</strong> (${resumoRest.diasUteisEfetivos}d úteis restantes)` : "")
+              : "";
+
+            distWrap.innerHTML = `
+              <div style="padding:8px 12px; background:#f8fafc; border-bottom:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <strong style="font-size:0.78rem; color:#14532d;">📊 Distribuição das Semanas de Trabalho — ${obterAtividadeLabel(at)} · ${formatarCicloTexto(progRef.ciclo, at)} (${progRef.ano})</strong>
+                <span style="font-size:0.75rem; color:#334155; font-variant-numeric:tabular-nums;">Total efetivo: <strong>${resumoProg.diasUteisEfetivos}/${resumoProg.diasSegundaASexta} dias úteis</strong>${cabMetaTxt}</span>
+              </div>
+              <table class="sugarbo-sem-dist-table">
+                <thead>
+                  <tr>
+                    <th>SE</th>
+                    <th>Período</th>
+                    <th>Seg–Sex</th>
+                    <th>Feriados / Ponto Fac.</th>
+                    <th>Dias Úteis</th>
+                    <th>Situação</th>
+                    <th>Meta Semanal Planejada</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${resumoProg.porSemana.map(sw => {
+                    const pSem = obterPeriodoDaSemana(sw.se, Number(progRef.ano) || ano, progRef.ciclo || "1", at);
+                    const exclSem = [
+                      ...sw.feriados.map(f => `${f.br.slice(0,5)} FER${f.descricao ? ` (${f.descricao})` : ""}`),
+                      ...sw.pontosFacultativos.map(f => `${f.br.slice(0,5)} PF${f.descricao ? ` (${f.descricao})` : ""}`)
+                    ];
+                    const metaSemPlan = (!sw.inativa && metaDiariaRef !== null) ? Math.round(metaDiariaRef * sw.diasUteis) : null;
+                    return `<tr style="${sw.inativa ? "background:#fef2f2; color:#991b1b;" : (exclSem.length > 0 ? "background:#fffbeb;" : "")}">
+                      <td><strong>SE ${pad2(sw.se)}</strong></td>
+                      <td>${pSem.texto}</td>
+                      <td>${sw.diasSegundaASexta}</td>
+                      <td style="text-align:left; font-size:0.72rem; color:${exclSem.length > 0 ? "#92400e" : "#64748b"};">${exclSem.length > 0 ? exclSem.map(x => escaparHtmlSegura(x)).join(" · ") : "Nenhum"}</td>
+                      <td><strong>${sw.inativa ? "0" : sw.diasUteis}/${sw.diasSegundaASexta}</strong></td>
+                      <td>${sw.inativa ? "Inativa" : (sw.diasUteis < sw.diasSegundaASexta ? "Expediente reduzido" : "Normal")}</td>
+                      <td>${metaSemPlan !== null ? `${formatarNumeroMilhar(metaSemPlan)} im.` : "—"}</td>
+                    </tr>`;
+                  }).join("")}
+                </tbody>
+              </table>
+            `;
+          }
+        }
+      }
+      function abrirModalImportarFeriados() {
+        const m = document.getElementById("modalImportarFeriados");
+        if (!m) return;
+        const inAno = document.getElementById("importFeriadosAno");
+        const anoBase = Number(_sugarboCalAnoUI) || Number(document.getElementById("sugarboCalAno")?.value) || obterAnoSemana(semana()) || new Date().getFullYear();
+        if (inAno) inAno.value = anoBase;
+        renderizarListaImportarFeriados();
+        m.classList.add("ativo");
+      }
+      function fecharModalImportarFeriados() {
+        document.getElementById("modalImportarFeriados")?.classList.remove("ativo");
+      }
+      function renderizarListaImportarFeriados() {
+        const tbody = document.getElementById("corpoModalImportarFeriados");
+        const inAno = document.getElementById("importFeriadosAno");
+        if (!tbody) return;
+        const ano = Number(inAno?.value) || new Date().getFullYear();
+        const lista = gerarFeriadosOficiaisAno(ano);
+        tbody.innerHTML = "";
+        lista.forEach(item => {
+          const excAtual = obterExcecaoCalendarioData(item.iso);
+          const jaClassificado = excAtual.tipo === "Feriado" || excAtual.tipo === "Ponto Facultativo";
+          const marcar = !item.ehFimDeSemana && !jaClassificado;
+          const tr = document.createElement("tr");
+          if (item.ehFimDeSemana) tr.style.opacity = "0.72";
+          tr.innerHTML = `
+            <td><input type="checkbox" class="chk-import-feriado" data-iso="${item.iso}" ${marcar ? "checked" : ""} /></td>
+            <td style="font-weight:700;">${item.br}</td>
+            <td>${escaparHtmlSegura((item.diaSemana || "").slice(0, 3))}${item.ehFimDeSemana ? " <small>(FDS)</small>" : ""}</td>
+            <td style="text-align:left;"><strong>${escaparHtmlSegura(item.descricao)}</strong><br><small style="color:#64748b;">${escaparHtmlSegura(item.esfera)}</small></td>
+            <td>
+              <select class="sel-import-feriado-tipo" data-iso="${item.iso}" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:4px; font-size:0.75rem;">
+                <option value="Feriado" ${item.tipoSugerido === "Feriado" ? "selected" : ""}>Feriado</option>
+                <option value="Ponto Facultativo" ${item.tipoSugerido === "Ponto Facultativo" ? "selected" : ""}>Ponto Facultativo</option>
+              </select>
+            </td>
+            <td style="font-size:0.72rem; color:${jaClassificado ? "#b45309" : "#15803d"}; font-weight:700;">
+              ${jaClassificado ? `Já marcado: ${escaparHtmlSegura(excAtual.tipo)}` : (item.ehFimDeSemana ? "Fim de semana" : "Dia útil livre")}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+      function confirmarImportarFeriadosOficiais() {
+        if (estaModoLeitura()) return;
+        const tbody = document.getElementById("corpoModalImportarFeriados");
+        const sobrescrever = Boolean(document.getElementById("chkSobrescreverExcecoesImport")?.checked);
+        const ano = Number(document.getElementById("importFeriadosAno")?.value) || new Date().getFullYear();
+        if (!tbody) return;
+        const oficiaisMap = new Map(gerarFeriadosOficiaisAno(ano).map(x => [x.iso, x]));
+        const itensParaAplicar = [];
+        tbody.querySelectorAll(".chk-import-feriado:checked").forEach(chk => {
+          const iso = chk.dataset.iso;
+          if (!iso) return;
+          const atual = obterExcecaoCalendarioData(iso);
+          if (!sobrescrever && (atual.tipo === "Feriado" || atual.tipo === "Ponto Facultativo")) return;
+          const sel = tbody.querySelector(`.sel-import-feriado-tipo[data-iso="${iso}"]`);
+          const tipo = sel?.value || "Feriado";
+          const ref = oficiaisMap.get(iso);
+          itensParaAplicar.push({
+            iso,
+            tipo,
+            descricao: ref?.descricao || "",
+            origem: "oficial"
+          });
+        });
+        if (itensParaAplicar.length === 0) {
+          alert("ℹ️ Nenhuma nova data selecionada para importar.");
+          return;
+        }
+        const qtd = definirExcecoesCalendarioEmLote(itensParaAplicar, { forcarMesmoValor: true });
+        _sugarboCalAnoUI = ano;
+        fecharModalImportarFeriados();
+        alert(`✅ ${qtd} data(s) aplicada(s) no calendário da Programação Anual.`);
+      }
       function atualizarPreviewPeriodoCiclo() {
         const eI = document.getElementById("progCicloDataInicio"), eF = document.getElementById("progCicloDataTermino"), eSI = document.getElementById("progCicloSemanaInicio"), eSF = document.getElementById("progCicloSemanaTermino"), box = document.getElementById("previewPeriodoCiclo"), txt = document.getElementById("textoPeriodoCiclo"), lst = document.getElementById("listaDiasCiclo");
         if (!eI || !eF || !box || !txt || !lst) return;
@@ -8621,11 +9567,43 @@
         if (sF && eSF && (!eSF.value || eSF.dataset.auto === "true")) { eSF.value = sF; eSF.dataset.auto = "true"; }
         const semIni = (eSI && eSI.value) ? eSI.value : sI;
         const semFim = (eSF && eSF.value) ? eSF.value : sF;
-        const ds = listarDatasEntre(ini, fim); if (ds.length === 0) { box.style.display = "none"; return; }
-        const du = ds.filter(d => { const dt = new Date(d.iso.split("-")[0], Number(d.iso.split("-")[1])-1, Number(d.iso.split("-")[2])); const dd = dt.getDay(); return dd >= 1 && dd <= 5; });
+        const anoPrev = Number(document.getElementById("progAno")?.value) || anoDeISO(ini);
+        const atPrev = document.getElementById("progAtividade")?.value || normalizarAtividade();
+        const cicPrev = document.getElementById("progCiclo")?.value || "1";
+        const resumoPer = resumirPeriodoCalendario(ini, fim, { ano: anoPrev, ciclo: cicPrev, atividade: atPrev });
+        if (resumoPer.diasCorridos === 0) { box.style.display = "none"; return; }
         box.style.display = "block";
-        txt.innerHTML = `<strong>${formatarDataBR(ini)}</strong> até <strong>${formatarDataBR(fim)}</strong><br>${ds.length} dia(s) corridos | ${du.length} dia(s) úteis<br>SE: <strong>${semIni ? pad2(semIni) : "—"}</strong> a <strong>${semFim ? pad2(semFim) : "—"}</strong>`;
-        lst.innerHTML = ds.map(d => { const u = ["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira"].includes(d.diaSemana); return `<span style="background:${u ? "#dcfce7" : "#fee2e2"}; color:${u ? "#14532d" : "#991b1b"}; border:1px solid #cbd5e1; border-radius:4px; padding:2px 6px; font-size:0.72rem; font-weight:600;">${d.br} ${d.diaSemana.substring(0,3)}</span>`; }).join("");
+        const partesExcl = [];
+        if (resumoPer.diasFeriado > 0) partesExcl.push(`${resumoPer.diasFeriado} feriado(s)`);
+        if (resumoPer.diasPontoFacultativo > 0) partesExcl.push(`${resumoPer.diasPontoFacultativo} ponto(s) facultativo(s)`);
+        if (resumoPer.diasSemanasInativas > 0) partesExcl.push(`${resumoPer.diasSemanasInativas} em SE inativa`);
+        const notaExcl = partesExcl.length > 0 ? ` · <span style="color:#b45309; font-weight:700;">Excluídos: ${partesExcl.join(", ")}</span>` : "";
+        txt.innerHTML = `<strong>${formatarDataBR(ini)}</strong> até <strong>${formatarDataBR(fim)}</strong><br><strong>${resumoPer.diasUteisEfetivos} dia(s) úteis efetivos</strong> (de ${resumoPer.diasSegundaASexta} seg–sex · ${resumoPer.diasCorridos} dias corridos)${notaExcl}<br>SE: <strong>${semIni ? pad2(semIni) : "—"}</strong> a <strong>${semFim ? pad2(semFim) : "—"}</strong>`;
+        lst.innerHTML = "";
+        resumoPer.diasDetalhes.forEach(d => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          let cls = "chip-dia-previa ";
+          let sufixo = "";
+          if (d.status === "feriado") { cls += "feriado"; sufixo = " · FER"; }
+          else if (d.status === "pf") { cls += "pf"; sufixo = " · PF"; }
+          else if (d.status === "fimsemana" || d.status === "inativa") { cls += "fimsemana"; sufixo = d.status === "inativa" ? " · Inat." : ""; }
+          else { cls += "util"; }
+          btn.className = cls;
+          btn.textContent = `${d.br.slice(0, 5)} ${d.diaSemana.substring(0, 3)}${sufixo}`;
+          btn.title = d.ehFds
+            ? `${d.br} (${d.diaSemana})`
+            : `${d.br} (${d.diaSemana}) — Clique para selecionar no calendário ou alternar (Normal → Feriado → Ponto Facultativo)`;
+          btn.addEventListener("click", () => {
+            if (estaModoLeitura() || d.ehFds) return;
+            const prox = d.classif === "" ? "Feriado" : (d.classif === "Feriado" ? "Ponto Facultativo" : "");
+            _sugarboCalAnoUI = anoDeISO(d.iso);
+            _sugarboCalMesUI = Number(d.iso.split("-")[1]) - 1;
+            _sugarboCalDataSelUI = d.iso;
+            definirExcecaoCalendarioData(d.iso, prox, { descricao: prox ? (d.descricao || "") : "", origem: "manual" });
+          });
+          lst.appendChild(btn);
+        });
       }
       function resetarFormularioProg() {
         const e = document.getElementById("progEditId"); if (e) e.value = "";
@@ -8771,7 +9749,12 @@
         const c = document.getElementById("corpoTabelaProg"); if (!c) return;
         c.innerHTML = "";
         const listaAt = (estado.programacao || []).filter(p => p && progCorrespondeAtividade(p, at));
-        if (listaAt.length === 0) { c.innerHTML = `<tr><td colspan="5" style="padding: 12px; color: #64748b;">Nenhuma programação de ${obterAtividadeLabel(at)} cadastrada.</td></tr>`; renderizarPainelSemanasInativas(); return; }
+        if (listaAt.length === 0) {
+          c.innerHTML = `<tr><td colspan="5" style="padding: 12px; color: #64748b;">Nenhuma programação de ${obterAtividadeLabel(at)} cadastrada.</td></tr>`;
+          renderizarCalendarioSugarbo();
+          renderizarPainelSemanasInativas();
+          return;
+        }
         const ord = [...listaAt].sort((a,b) => a.ano !== b.ano ? a.ano - b.ano : (a.cicloSemanaInicio||0) - (b.cicloSemanaInicio||0));
         ord.forEach(p => {
           const tr = document.createElement("tr");
@@ -8783,22 +9766,35 @@
           const sI = Number(p.cicloSemanaInicio || p.semana);
           const sF = Number(p.cicloSemanaTermino || p.semana || sI);
           const anoP = Number(p.ano) || new Date().getFullYear();
+          const dIniP = p.cicloDataInicio || p.dataInicio || "";
+          const dFimP = p.cicloDataTermino || p.dataTermino || "";
+          const resProg = (dIniP && dFimP) ? resumirPeriodoCalendario(dIniP, dFimP, { ano: anoP, ciclo: p.ciclo, atividade: at }) : null;
+          const mapSemStats = new Map((resProg?.porSemana || []).map(sw => [Number(sw.se), sw]));
           const sFaixa = (p.cicloSemanaInicio || p.semana) ? `<br><small style="color:${ehLiraa ? "#1d4ed8" : (ehBloqueio ? "#c2410c" : "#166534")}; font-weight:700;">SE: ${pad2(sI)} a ${pad2(sF)}</small>` : "";
+          const resumoDiasTxt = resProg
+            ? `<div style="font-size:0.72rem; color:#334155; margin-top:2px; font-variant-numeric:tabular-nums;"><strong>${resProg.diasUteisEfetivos}/${resProg.diasSegundaASexta} dias úteis</strong>${resProg.diasExcluidos > 0 ? ` · <span style="color:#b45309; font-weight:700;">${resProg.diasExcluidos} feriado(s)/PF</span>` : ""}</div>`
+            : "";
           let chipsHtml = "";
           if (!isNaN(sI) && !isNaN(sF) && sI > 0 && sF >= sI) {
             const chips = [];
             for (let w = sI; w <= sF; w++) {
               const inat = semanaEstaInativa(w, anoP, at);
-              chips.push(`<button type="button" class="chip-semana-ciclo ${inat ? "inativa" : ""}" data-se="${w}" data-ano="${anoP}" title="${inat ? `SE ${pad2(w)} inativa — clique para reativar` : `SE ${pad2(w)} ativa — clique para inativar`}">${inat ? "🚫" : "✅"} SE ${pad2(w)}</button>`);
+              const sw = mapSemStats.get(w);
+              const diasSemTxt = (!inat && sw) ? ` · ${sw.diasUteis}/${sw.diasSegundaASexta}d` : "";
+              const excSemInfo = sw && (sw.feriados.length + sw.pontosFacultativos.length > 0)
+                ? ` (${[...sw.feriados.map(f => f.br.slice(0,5) + " FER"), ...sw.pontosFacultativos.map(f => f.br.slice(0,5) + " PF")].join(", ")})`
+                : "";
+              chips.push(`<button type="button" class="chip-semana-ciclo ${inat ? "inativa" : ""}" data-se="${w}" data-ano="${anoP}" title="${inat ? `SE ${pad2(w)} inativa — clique para reativar` : `SE ${pad2(w)} ativa${excSemInfo} — clique para inativar`}">${inat ? "🚫" : "✅"} SE ${pad2(w)}${diasSemTxt}</button>`);
             }
             chipsHtml = `<div class="lista-chips-semanas">${chips.join("")}</div>`;
           }
-          tr.innerHTML = `<td><strong>${p.ano}</strong></td><td>${t}</td><td>${formatarCicloTexto(p.ciclo, at)}</td><td>${formatarDataBR(p.cicloDataInicio || p.dataInicio)} a ${formatarDataBR(p.cicloDataTermino || p.dataTermino)}${sFaixa}${chipsHtml}</td><td style="display:flex; justify-content:center; gap:4px;"><button class="btn btn-cinza btn-editar-prog" data-id="${p.id}" style="padding: 4px 8px; color: #0284c7;">✏️</button><button class="btn btn-cinza btn-remover-prog" data-id="${p.id}" style="padding: 4px 8px; color: #dc2626; background:#fee2e2;">🗑️</button></td>`;
+          tr.innerHTML = `<td><strong>${p.ano}</strong></td><td>${t}</td><td>${formatarCicloTexto(p.ciclo, at)}</td><td>${formatarDataBR(dIniP)} a ${formatarDataBR(dFimP)}${sFaixa}${resumoDiasTxt}${chipsHtml}</td><td style="display:flex; justify-content:center; gap:4px;"><button class="btn btn-cinza btn-editar-prog" data-id="${p.id}" style="padding: 4px 8px; color: #0284c7;">✏️</button><button class="btn btn-cinza btn-remover-prog" data-id="${p.id}" style="padding: 4px 8px; color: #dc2626; background:#fee2e2;">🗑️</button></td>`;
           c.appendChild(tr);
         });
         c.querySelectorAll(".chip-semana-ciclo").forEach(b => b.addEventListener("click", () => alternarSemanaInativa(Number(b.dataset.se), Number(b.dataset.ano), at)));
         c.querySelectorAll(".btn-editar-prog").forEach(b => b.addEventListener("click", () => editarProgramacao(b.dataset.id)));
         c.querySelectorAll(".btn-remover-prog").forEach(b => b.addEventListener("click", () => solicitarExclusaoProgramacao(b.dataset.id)));
+        renderizarCalendarioSugarbo();
         renderizarPainelSemanasInativas();
       }
       function salvarNovaProgramacao(e) {
@@ -9043,6 +10039,7 @@
           licencasMedicas: Array.isArray(est.licencasMedicas) ? JSON.parse(JSON.stringify(est.licencasMedicas)) : [],
           usuariosPermitidos: Array.isArray(est.usuariosPermitidos) ? JSON.parse(JSON.stringify(est.usuariosPermitidos)) : [],
           semanasInativas: est.semanasInativas ? JSON.parse(JSON.stringify(est.semanasInativas)) : {},
+          calendarioExcecoes: est.calendarioExcecoes ? JSON.parse(JSON.stringify(est.calendarioExcecoes)) : {},
           semanasIndex,
           indicesLiraaForm: est.indicesLiraaForm ? JSON.parse(JSON.stringify(est.indicesLiraaForm)) : null,
           indicesCicloForm: est.indicesCicloForm ? JSON.parse(JSON.stringify(est.indicesCicloForm)) : null,
@@ -9064,7 +10061,7 @@
         const antes = JSON.stringify({
           configEquipe: est.configEquipe, configEstrato: est.configEstrato, configEstratoLiraa: est.configEstratoLiraa,
           ciclosConfig: est.ciclosConfig, programacao: est.programacao, licencasMedicas: est.licencasMedicas, usuariosPermitidos: est.usuariosPermitidos,
-          semanasInativas: est.semanasInativas, indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
+          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
           quarteiroesLiraaTabela: est.quarteiroesLiraaTabela, ciclo: est.ciclo, cicloLiraa: est.cicloLiraa
         });
         if (merged.configEquipe) est.configEquipe = merged.configEquipe;
@@ -9078,6 +10075,7 @@
           sincronizarCacheUsuariosPermitidos();
         }
         if (merged.semanasInativas) est.semanasInativas = merged.semanasInativas;
+        if (merged.calendarioExcecoes && typeof merged.calendarioExcecoes === "object") est.calendarioExcecoes = merged.calendarioExcecoes;
         if (merged.indicesLiraaForm) est.indicesLiraaForm = merged.indicesLiraaForm;
         if (merged.indicesCicloForm) est.indicesCicloForm = merged.indicesCicloForm;
         if (merged.quarteiroesLiraaTabela) est.quarteiroesLiraaTabela = merged.quarteiroesLiraaTabela;
@@ -9108,10 +10106,13 @@
           est._cfgTs = tsFix;
           try { seEngine()?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["programacao"], updatedAtMs: tsFix }); } catch (e) {}
         }
+        if (typeof reconciliarCalendarioExcecoesComSemanas === "function") {
+          reconciliarCalendarioExcecoesComSemanas(est);
+        }
         const depois = JSON.stringify({
           configEquipe: est.configEquipe, configEstrato: est.configEstrato, configEstratoLiraa: est.configEstratoLiraa,
           ciclosConfig: est.ciclosConfig, programacao: est.programacao, licencasMedicas: est.licencasMedicas, usuariosPermitidos: est.usuariosPermitidos,
-          semanasInativas: est.semanasInativas, indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
+          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
           quarteiroesLiraaTabela: est.quarteiroesLiraaTabela, ciclo: est.ciclo, cicloLiraa: est.cicloLiraa
         });
         return antes !== depois;
@@ -9220,6 +10221,7 @@
         if (!Array.isArray(estado.licencasMedicas)) estado.licencasMedicas = [];
         if (!Array.isArray(estado.usuariosPermitidos)) estado.usuariosPermitidos = [];
         if (!estado.semanasInativas || typeof estado.semanasInativas !== "object") estado.semanasInativas = {};
+        if (!estado.calendarioExcecoes || typeof estado.calendarioExcecoes !== "object") estado.calendarioExcecoes = {};
         if (!estado.ciclosConfig) estado.ciclosConfig = {};
         if (!Array.isArray(estado.relatoriosCampo)) estado.relatoriosCampo = [];
         if (!estado.quarteiroesConcluidos || typeof estado.quarteiroesConcluidos !== "object") estado.quarteiroesConcluidos = {};
@@ -9227,6 +10229,9 @@
         else estado.resumoReconhecimento = normalizarDadosReconhecimento(estado.resumoReconhecimento);
         if (typeof reconciliarDepositosTodosDiasEstado === "function") {
           reconciliarDepositosTodosDiasEstado(estado, { carimbarTs: false });
+        }
+        if (typeof reconciliarCalendarioExcecoesComSemanas === "function") {
+          reconciliarCalendarioExcecoesComSemanas(estado);
         }
         if (typeof sincronizarEspelhoResumoComAndamentoLocal === "function") {
           sincronizarEspelhoResumoComAndamentoLocal({ forcar: false, renderizar: false });
@@ -9369,7 +10374,7 @@
           try {
             estado = {
               semanas: {}, semanasLiraa: {}, semanasBloqueio: {}, _semanasTombstones: {}, programacao: [], licencasMedicas: [], usuariosPermitidos: [],
-              semanasInativas: {}, ciclosConfig: {}, relatoriosCampo: [], quarteiroesConcluidos: {},
+              semanasInativas: {}, calendarioExcecoes: {}, ciclosConfig: {}, relatoriosCampo: [], quarteiroesConcluidos: {},
               resumoReconhecimento: obterResumoReconhecimentoPadrao(),
               configEquipe: obterConfigEquipePadrao(), configEstrato: obterConfigEstratoPadrao("ciclo"), configEstratoLiraa: obterConfigEstratoPadrao("liraa"),
               atividadeAtiva: estado?.atividadeAtiva || "ciclo", diaAtivo: "segunda",
@@ -9615,7 +10620,7 @@
           Object.assign(res, {
             configEquipe: cfgMerged.configEquipe, configEstrato: cfgMerged.configEstrato, configEstratoLiraa: cfgMerged.configEstratoLiraa,
             ciclosConfig: cfgMerged.ciclosConfig, programacao: cfgMerged.programacao, licencasMedicas: cfgMerged.licencasMedicas || [], usuariosPermitidos: cfgMerged.usuariosPermitidos,
-            semanasInativas: cfgMerged.semanasInativas, indicesLiraaForm: cfgMerged.indicesLiraaForm, indicesCicloForm: cfgMerged.indicesCicloForm,
+            semanasInativas: cfgMerged.semanasInativas, calendarioExcecoes: cfgMerged.calendarioExcecoes || {}, indicesLiraaForm: cfgMerged.indicesLiraaForm, indicesCicloForm: cfgMerged.indicesCicloForm,
             quarteiroesLiraaTabela: cfgMerged.quarteiroesLiraaTabela, ciclo: cfgMerged.ciclo, cicloLiraa: cfgMerged.cicloLiraa
           });
           const relMerged = eng.mergeRelatoriosEResumoPayload(extrairPayloadRelatoriosEResumo(local), extrairPayloadRelatoriosEResumo(nuvem));
@@ -10277,6 +11282,7 @@
         if (!Array.isArray(estado.usuariosPermitidos)) estado.usuariosPermitidos = [];
         sincronizarCacheUsuariosPermitidos();
         if (!estado.semanasInativas || typeof estado.semanasInativas !== "object") estado.semanasInativas = {};
+        if (!estado.calendarioExcecoes || typeof estado.calendarioExcecoes !== "object") estado.calendarioExcecoes = {};
         if (!estado.ciclosConfig) estado.ciclosConfig = {};
         if (!estado.cicloFiltroConsolidado) estado.cicloFiltroConsolidado = "1";
         if (!estado.liraaFiltroConsolidado) estado.liraaFiltroConsolidado = "1";
@@ -10433,6 +11439,16 @@
         }
         if (!Array.isArray(d.licencasMedicas)) d.licencasMedicas = [];
         else d.licencasMedicas.forEach(l => { if (l && !l.atualizadoEm) l.atualizadoEm = agora; });
+        if (!d.calendarioExcecoes || typeof d.calendarioExcecoes !== "object") d.calendarioExcecoes = {};
+        else {
+          Object.keys(d.calendarioExcecoes).forEach(iso => {
+            const reg = d.calendarioExcecoes[iso];
+            if (reg && typeof reg === "object") {
+              reg.tipo = normalizarOcorrenciaCalendarioDia(reg.tipo);
+              if (!reg.atualizadoEm) reg.atualizadoEm = agora;
+            } else delete d.calendarioExcecoes[iso];
+          });
+        }
         if (Array.isArray(d.relatoriosCampo)) {
           d.relatoriosCampo.forEach(r => { if (r && !r.atualizadoEm) r.atualizadoEm = agora; });
         }
@@ -11140,6 +12156,13 @@
       }
       function obterOcorrenciaCalendarioDia(dia) {
         if (!dia || typeof dia !== "object") return "";
+        const excCentral = ehDataISOValida(dia.data) ? obterExcecaoCalendarioData(dia.data) : { tipo: "", atualizadoEm: 0 };
+        const hasCentral = ehDataISOValida(dia.data) && Boolean(estado?.calendarioExcecoes && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, dia.data));
+        const tsCentral = Number(excCentral.atualizadoEm) || 0;
+        const tsDia = Number(dia._fieldTs?.ocorrenciaDiaGeral || dia._ts) || 0;
+        if (hasCentral && (dia.ocorrenciaDiaGeral === undefined || tsCentral >= tsDia)) {
+          return excCentral.tipo;
+        }
         if (dia.ocorrenciaDiaGeral !== undefined) {
           return normalizarOcorrenciaCalendarioDia(dia.ocorrenciaDiaGeral);
         }
@@ -11166,10 +12189,12 @@
         if (banner) {
           if (val && d) {
             const dBR = formatarDataBR(d.data || "");
+            const exc = ehDataISOValida(d.data) ? obterExcecaoCalendarioData(d.data) : { descricao: "" };
+            const descTxt = exc.descricao ? ` (${escaparHtmlSegura(exc.descricao)})` : "";
             const notaProd = temDadosProducaoReais(d)
               ? ' <span style="color:#475569; font-weight:600;">(Os lançamentos existentes nesta data foram preservados.)</span>'
               : "";
-            banner.innerHTML = `<div><strong>📆 ${escaparHtmlSegura(val)}</strong> registrado para <strong>${escaparHtmlSegura(dBR || "esta data")}</strong> e aplicado automaticamente a toda a equipe.${notaProd}</div>`;
+            banner.innerHTML = `<div><strong>📆 ${escaparHtmlSegura(val)}${descTxt}</strong> registrado para <strong>${escaparHtmlSegura(dBR || "esta data")}</strong> e sincronizado com a Programação Anual (SUGARBO).${notaProd}</div>`;
             banner.classList.add("ativo");
           } else {
             banner.innerHTML = "";
@@ -11187,10 +12212,19 @@
         if (!d._fieldTs) d._fieldTs = {};
         d._fieldTs.ocorrenciaDiaGeral = agora;
         d._ts = agora;
-        atualizarObservacaoSupervisaoSemana();
-        salvar("semana");
-        renderizar();
-        atualizarTotais();
+        if (ehDataISOValida(d.data) && typeof definirExcecaoCalendarioData === "function") {
+          const excAtual = obterExcecaoCalendarioData(d.data);
+          definirExcecaoCalendarioData(d.data, norm, {
+            descricao: norm ? excAtual.descricao : "",
+            origem: "manual",
+            forcarMesmoValor: true,
+            naoRenderizar: true
+          });
+        } else {
+          atualizarObservacaoSupervisaoSemana();
+          salvar("semana");
+        }
+        atualizarInterfaceAposMudancaCalendario();
       }
       function diaTemOcorrenciaSemExpediente(dia) {
         return Boolean(obterOcorrenciaCalendarioDia(dia));
@@ -12167,24 +13201,7 @@
       let _dashUltimoModeloPrazo = null;
 
       function diaUtilCicloValido(iso, ano, ciclo, colCiclo) {
-        if (!iso) return false;
-        const p = String(iso).split("-").map(Number);
-        if (p.length !== 3 || p.some(isNaN)) return false;
-        const dt = new Date(p[0], p[1] - 1, p[2]);
-        const dow = dt.getDay();
-        if (dow === 0 || dow === 6) return false;
-        const sk = identificarSemanaDaData(iso, ano, ciclo, "ciclo");
-        if (sk && semanaEstaInativa(sk, ano, "ciclo")) return false;
-        if (sk && colCiclo && colCiclo[sk] && colCiclo[sk].dias) {
-          for (const dk of DIAS_SEMANA) {
-            const dObj = colCiclo[sk].dias[dk];
-            if (dObj && dObj.data === iso) {
-              const oc = String(dObj.ocorrenciaDiaGeral || "").trim().toLowerCase();
-              if (oc === "feriado" || oc === "ponto facultativo") return false;
-            }
-          }
-        }
-        return true;
+        return diaUtilAtividadeValido(iso, ano, ciclo, "ciclo", colCiclo);
       }
 
       function dashCalcularModeloInformadosPrazo(ano, ciclo, agg, estCiclo) {
@@ -12217,6 +13234,8 @@
 
         const listaDiasUteisRestantes = [];
         const diasRestantesPorSemana = new Map();
+        let feriadosRestantes = 0;
+        let pontosFacultativosRestantes = 0;
         if (temPrazoDefinido && !prazoEncerrado && dataPartida <= dFimISO) {
           let curISO = dataPartida;
           let guarda = 0;
@@ -12226,10 +13245,18 @@
               const skDia = String(identificarSemanaDaData(curISO, ano, ciclo, at) || "");
               listaDiasUteisRestantes.push({ iso: curISO, sk: skDia });
               if (skDia) diasRestantesPorSemana.set(skDia, (diasRestantesPorSemana.get(skDia) || 0) + 1);
+            } else if (!diaEhFimDeSemanaISO(curISO)) {
+              const skDia = String(identificarSemanaDaData(curISO, ano, ciclo, at) || "");
+              if (!skDia || !semanaEstaInativa(skDia, ano, at)) {
+                const classif = obterClassificacaoEfetivaData(curISO, ano, ciclo, at, col);
+                if (classif === "Feriado") feriadosRestantes++;
+                else if (classif === "Ponto Facultativo") pontosFacultativosRestantes++;
+              }
             }
             curISO = adicionarDiasISO(curISO, 1);
           }
         }
+        const diasExcluidosRestantes = feriadosRestantes + pontosFacultativosRestantes;
 
         const diasUteisRestantes = listaDiasUteisRestantes.length;
         const semanasUteisRestantes = diasUteisRestantes / 5;
@@ -12380,6 +13407,9 @@
           ritmoSemanalAtual,
           diasUteisRestantes,
           semanasUteisRestantes,
+          feriadosRestantes,
+          pontosFacultativosRestantes,
+          diasExcluidosRestantes,
           projecaoAdicional,
           totalProjetado,
           necessarioPorDia,
@@ -12410,9 +13440,12 @@
         const txtPrazo = !modelo.temPrazoDefinido
           ? "Não definido"
           : (modelo.prazoEncerrado ? "Prazo encerrado" : `${formatarNumeroMilhar(modelo.diasUteisRestantes)} ${modelo.diasUteisRestantes === 1 ? "dia útil" : "dias úteis"}`);
+        const notaExclRest = (modelo.diasExcluidosRestantes || 0) > 0
+          ? ` · ${modelo.diasExcluidosRestantes} feriado(s)/PF descons.`
+          : "";
         const detPrazo = !modelo.temPrazoDefinido
           ? "Cadastre o ciclo na aba SUGARBO"
-          : `Fim do ciclo: ${formatarDataBR(modelo.dFimISO)} (${modelo.semanasUteisRestantes.toFixed(1).replace(".", ",")} sem.)`;
+          : `Fim do ciclo: ${formatarDataBR(modelo.dFimISO)} (${modelo.semanasUteisRestantes.toFixed(1).replace(".", ",")} sem.${notaExclRest})`;
 
         const txtRitmo = modelo.mediaDiaria > 0
           ? `${formatarNumeroMilhar(Math.round(modelo.mediaDiaria))}/dia · ${formatarNumeroMilhar(modelo.ritmoSemanalAtual)}/sem`
@@ -13338,9 +14371,13 @@
         DIAS_SEMANA.forEach(dk => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "aba-dia" + (estado.diaAtivo === dk ? " ativa" : "");
+          const dObj = s?.dias?.[dk] || null;
+          const ocDia = dObj ? obterOcorrenciaCalendarioDia(dObj) : "";
+          btn.className = "aba-dia" + (estado.diaAtivo === dk ? " ativa" : "") + (ocDia ? " tem-ocorrencia-cal" : "");
           btn.dataset.dia = dk;
-          btn.textContent = rotulosCurto[dk] || dk;
+          const sigOc = ocDia === "Feriado" ? " (FER)" : (ocDia === "Ponto Facultativo" ? " (PF)" : "");
+          btn.textContent = (rotulosCurto[dk] || dk) + sigOc;
+          if (ocDia) btn.title = `${rotulosCurto[dk] || dk}: ${ocDia} (Programação Anual SUGARBO)`;
           btn.addEventListener("click", () => {
             estado.diaAtivo = dk;
             salvarPreferenciaLocal();
@@ -16464,9 +17501,10 @@
         }
         return `Dia ${dataBR}, ${nomeDiaMinusculo}, ${prefixoQtd}${complemento}.`;
       }
-      function atualizarObservacaoSupervisaoSemana(sk = null) {
-        const repo = repoAtivo();
-        const s = sk ? repo[sk] : semana();
+      function atualizarObservacaoSupervisaoSemana(sk = null, atParam = null) {
+        const atUso = atParam ? normalizarAtividade(atParam) : normalizarAtividade();
+        const repo = repoAtivo(atUso);
+        const s = sk ? repo?.[sk] : semana();
         if (!s) return;
         if (!s.rodape) s.rodape = criarRodapeVazio();
 
@@ -16479,7 +17517,7 @@
         const textoManual = linhasManuais.join("\n").replace(/\s+$/, "");
 
         const novasFrases = [];
-        const ehCicloSem = (s.atividade || estado?.atividadeAtiva || "ciclo") === "ciclo";
+        const ehCicloSem = (s.atividade || atUso || "ciclo") === "ciclo";
         if (ehCicloSem) {
           const extrasObs = obterDiasExtrasOrdenados(s);
           const fraseExtras = formatarFraseDiasExtrasSemana(extrasObs);
@@ -16528,9 +17566,11 @@
           s._rodTs.observacao = agoraSyncMs();
         }
 
-        const txtEl = document.getElementById("rodapeObservacao");
-        if (txtEl && document.activeElement !== txtEl && txtEl.value !== novoTextoObs) {
-          txtEl.value = novoTextoObs;
+        if (s === semana()) {
+          const txtEl = document.getElementById("rodapeObservacao");
+          if (txtEl && document.activeElement !== txtEl && txtEl.value !== novoTextoObs) {
+            txtEl.value = novoTextoObs;
+          }
         }
       }
       function obterPendenciasSupervisaoSemana(s) {
@@ -16646,10 +17686,20 @@
         else { ksTodos = Object.keys(col).map(Number).filter(n => !isNaN(n) && col[String(n)] && !col[String(n)]._deleted && normalizarNumeroCiclo(col[String(n)]?.cabecalho?.ciclo) === cI && (!an || Number(obterAnoSemana(col[String(n)])) === Number(an))).sort((a, b) => a - b); }
         const ks = ksTodos.filter(s => !semanaEstaInativa(s, an, at));
         const qtdInativasCiclo = ksTodos.length - ks.length;
-        if (bdg && si && st && qtdInativasCiclo > 0) {
-          bdg.textContent = `📋 SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} ativas, ${qtdInativasCiclo} inativa${qtdInativasCiclo > 1 ? "s" : ""})`;
+        const resumoCalCiclo = (dC.inicio && dC.termino)
+          ? resumirPeriodoCalendario(dC.inicio, dC.termino, { ano: an, ciclo: cI, atividade: at, col })
+          : null;
+        const notaUteisCiclo = resumoCalCiclo
+          ? ` · ${resumoCalCiclo.diasUteisEfetivos} dias úteis${resumoCalCiclo.diasExcluidos > 0 ? ` (${resumoCalCiclo.diasExcluidos} feriado(s)/PF)` : ""}`
+          : "";
+        if (bdg && si && st) {
+          if (qtdInativasCiclo > 0) {
+            bdg.textContent = `📋 SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} ativas, ${qtdInativasCiclo} inativa${qtdInativasCiclo > 1 ? "s" : ""}${notaUteisCiclo})`;
+          } else {
+            bdg.textContent = `📋 SE ${pad2(si)} a SE ${pad2(st)} (${formatarDataBR(dC.inicio)} a ${formatarDataBR(dC.termino)}${notaUteisCiclo})`;
+          }
         }
-        const inS = document.getElementById("cicloTotalSemanas"); if (inS) { if (si && st) inS.value = qtdInativasCiclo > 0 ? `SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} ativas, ${qtdInativasCiclo} inativa${qtdInativasCiclo > 1 ? "s" : ""})` : `SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} semanas)`; else inS.value = `${ks.length} semana(s)`; }
+        const inS = document.getElementById("cicloTotalSemanas"); if (inS) { if (si && st) inS.value = qtdInativasCiclo > 0 ? `SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} ativas, ${qtdInativasCiclo} inativa${qtdInativasCiclo > 1 ? "s" : ""}${notaUteisCiclo})` : `SE ${pad2(si)} a SE ${pad2(st)} (${ks.length} semanas${notaUteisCiclo})`; else inS.value = `${ks.length} semana(s)`; }
         const obterAgentesTrabalharamCiclo = () => {
           const semanasAlvo = ks.map(sN => col[String(sN)]).filter(s => s && !s._deleted);
           if (semanasAlvo.length === 0 && sA && !sA._deleted) semanasAlvo.push(sA);
@@ -20396,7 +21446,7 @@
         if (isNaN(nS) || nS <= 0) { alert("Número de semana inválido."); return; }
         irParaSemana(nS);
       }
-      function autoPreencherDatasSemana() { if (ehChaveDiaExtra(estado.diaAtivo)) return; const d = diaAtual(); if (!d?.data) return; const o = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 }[estado.diaAtivo] || 0; const seg = adicionarDiasISO(d.data, -o); const s = semana(); if (s?.dias) { const agora = agoraSyncMs(); DIAS_SEMANA.forEach((dia, i) => { if (s.dias[dia]) { s.dias[dia].data = adicionarDiasISO(seg, i); if (!s.dias[dia]._fieldTs) s.dias[dia]._fieldTs = {}; s.dias[dia]._fieldTs.data = agora; s.dias[dia]._ts = agora; } }); if (!s.cabecalho) s.cabecalho = criarCabecalhoVazio(); if (!s._cabTs) s._cabTs = {}; s.cabecalho.semanaInicio = formatarDataBR(seg); s._cabTs.semanaInicio = agora; s.cabecalho.semanaTermino = formatarDataBR(adicionarDiasISO(seg, 4)); s._cabTs.semanaTermino = agora; } salvar("semana"); renderizar(); atualizarTotais(); }
+      function autoPreencherDatasSemana() { if (ehChaveDiaExtra(estado.diaAtivo)) return; const d = diaAtual(); if (!d?.data) return; const o = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 }[estado.diaAtivo] || 0; const seg = adicionarDiasISO(d.data, -o); const s = semana(); if (s?.dias) { const agora = agoraSyncMs(); DIAS_SEMANA.forEach((dia, i) => { if (s.dias[dia]) { s.dias[dia].data = adicionarDiasISO(seg, i); if (!s.dias[dia]._fieldTs) s.dias[dia]._fieldTs = {}; s.dias[dia]._fieldTs.data = agora; s.dias[dia]._ts = agora; } }); if (!s.cabecalho) s.cabecalho = criarCabecalhoVazio(); if (!s._cabTs) s._cabTs = {}; s.cabecalho.semanaInicio = formatarDataBR(seg); s._cabTs.semanaInicio = agora; s.cabecalho.semanaTermino = formatarDataBR(adicionarDiasISO(seg, 4)); s._cabTs.semanaTermino = agora; sincronizarCalendarioNaSemanaObj(s); atualizarObservacaoSupervisaoSemana(); } salvar("semana"); renderizar(); atualizarTotais(); }
       function haInformadosExcedidosSemana(sR) { const s = sR || semana(); if (!s?.dias) return false; const atSem = s?.atividade || estado?.atividadeAtiva || "ciclo"; for (const { dia: d } of obterTodosDiasSemanaOrdenados(s)) { if (!d) continue; const a = (d.agentes || []).filter(x => x && !x._deleted && x.ativo); for (const ag of a) { const v = ag.valores || {}; for (let c = 1; c <= 7; c++) { if (calcularInformadoColuna(v, c, atSem) > 19) return true; } } } return false; }
       function haInformadosExcedidosGlobal() { const col = repoAtivo(); if (!col) return false; for (const k of Object.keys(col)) { if (haInformadosExcedidosSemana(col[k])) return true; } return false; }
       function instalarNavegacaoSetas() {
@@ -22068,6 +23118,46 @@
           if (inPA) inPA.addEventListener("change", e => { atualizarLimitesSemanas(e.target.value); const c = document.getElementById("progCiclo"); preencherDadosCicloNoModalProg(e.target.value, c ? c.value : "1"); });
           const iPc = document.getElementById("progCiclo"); if (iPc) iPc.addEventListener("change", e => preencherDadosCicloNoModalProg(inPA ? inPA.value : new Date().getFullYear(), e.target.value));
           const iPa = document.getElementById("progAtividade"); if (iPa) iPa.addEventListener("change", () => preencherDadosCicloNoModalProg(inPA ? inPA.value : new Date().getFullYear(), iPc ? iPc.value : "1"));
+          const bSugMesAnt = document.getElementById("btnSugarboMesAnt");
+          if (bSugMesAnt) bSugMesAnt.addEventListener("click", () => {
+            const anoAtual = Number(_sugarboCalAnoUI) || new Date().getFullYear();
+            const mesAtual = Number(_sugarboCalMesUI) || 0;
+            if (mesAtual === 0) { _sugarboCalAnoUI = Math.max(2020, anoAtual - 1); _sugarboCalMesUI = 11; }
+            else { _sugarboCalMesUI = mesAtual - 1; }
+            renderizarCalendarioSugarbo();
+          });
+          const bSugMesProx = document.getElementById("btnSugarboMesProx");
+          if (bSugMesProx) bSugMesProx.addEventListener("click", () => {
+            const anoAtual = Number(_sugarboCalAnoUI) || new Date().getFullYear();
+            const mesAtual = Number(_sugarboCalMesUI) || 0;
+            if (mesAtual === 11) { _sugarboCalAnoUI = Math.min(2035, anoAtual + 1); _sugarboCalMesUI = 0; }
+            else { _sugarboCalMesUI = mesAtual + 1; }
+            renderizarCalendarioSugarbo();
+          });
+          const selSugMes = document.getElementById("sugarboCalMes");
+          if (selSugMes) selSugMes.addEventListener("change", e => { _sugarboCalMesUI = Number(e.target.value) || 0; renderizarCalendarioSugarbo(); });
+          const inSugAno = document.getElementById("sugarboCalAno");
+          if (inSugAno) inSugAno.addEventListener("change", e => { const y = Number(e.target.value); if (y >= 2020 && y <= 2035) { _sugarboCalAnoUI = y; renderizarCalendarioSugarbo(); } });
+          const bAbrirImpFer = document.getElementById("btnAbrirImportarFeriados"); if (bAbrirImpFer) bAbrirImpFer.addEventListener("click", abrirModalImportarFeriados);
+          const bFecImp1 = document.getElementById("btnFecharModalImportarFeriados"); if (bFecImp1) bFecImp1.addEventListener("click", fecharModalImportarFeriados);
+          const bFecImp2 = document.getElementById("btnCancelarModalImportarFeriados"); if (bFecImp2) bFecImp2.addEventListener("click", fecharModalImportarFeriados);
+          const mImpFer = document.getElementById("modalImportarFeriados"); if (mImpFer) mImpFer.addEventListener("click", (e) => { if (e.target === mImpFer) fecharModalImportarFeriados(); });
+          const inImpAno = document.getElementById("importFeriadosAno"); if (inImpAno) inImpAno.addEventListener("change", renderizarListaImportarFeriados);
+          const bImpUteis = document.getElementById("btnImportFeriadosMarcarUteis");
+          if (bImpUteis) bImpUteis.addEventListener("click", () => {
+            const ano = Number(document.getElementById("importFeriadosAno")?.value) || new Date().getFullYear();
+            const lista = new Map(gerarFeriadosOficiaisAno(ano).map(x => [x.iso, x]));
+            document.querySelectorAll("#corpoModalImportarFeriados .chk-import-feriado").forEach(chk => {
+              const ref = lista.get(chk.dataset.iso);
+              const exc = obterExcecaoCalendarioData(chk.dataset.iso);
+              chk.checked = Boolean(ref && !ref.ehFimDeSemana && !exc.tipo);
+            });
+          });
+          const bImpDesm = document.getElementById("btnImportFeriadosDesmarcarTodos");
+          if (bImpDesm) bImpDesm.addEventListener("click", () => {
+            document.querySelectorAll("#corpoModalImportarFeriados .chk-import-feriado").forEach(chk => { chk.checked = false; });
+          });
+          const bImpConf = document.getElementById("btnConfirmarImportarFeriados"); if (bImpConf) bImpConf.addEventListener("click", confirmarImportarFeriadosOficiais);
           const bSA = document.getElementById("btnSemanaAnterior"); if (bSA) bSA.addEventListener("click", () => navegarSemana(-1));
           const bSPx = document.getElementById("btnSemanaProxima"); if (bSPx) bSPx.addEventListener("click", () => navegarSemana(1));
           const bSAR = document.getElementById("btnSemanaAnteriorResumo"); if (bSAR) bSAR.addEventListener("click", () => navegarSemana(-1));
@@ -22093,7 +23183,7 @@
           const eSL = document.getElementById("semanaLancamento"); if (eSL) eSL.addEventListener("change", e => { const v = Number(e.target.value); const mx = obterTotalSemanasEpidemiologicas(obterAnoSemana(semana())); if (v >= 1 && v <= mx) { if (!irParaSemana(v)) e.target.value = estado.semanaAtiva; } else e.target.value = estado.semanaAtiva; });
           const eSI2 = document.getElementById("semanaDataInicio"); if (eSI2) eSI2.addEventListener("change", e => { const s = semana(); if (s?.cabecalho) { const agora = agoraSyncMs(); s.cabecalho.semanaInicio = formatarDataBR(e.target.value); if (!s._cabTs) s._cabTs = {}; s._cabTs.semanaInicio = agora; s._ts = agora; } salvar("semana"); renderizarCabecalhoResumo(); });
           const eSF2 = document.getElementById("semanaDataTermino"); if (eSF2) eSF2.addEventListener("change", e => { const s = semana(); if (s?.cabecalho) { const agora = agoraSyncMs(); s.cabecalho.semanaTermino = formatarDataBR(e.target.value); if (!s._cabTs) s._cabTs = {}; s._cabTs.semanaTermino = agora; s._ts = agora; } salvar("semana"); renderizarCabecalhoResumo(); });
-          const eDD = document.getElementById("dataDia"); if (eDD) eDD.addEventListener("change", e => { const d = diaAtual(); if (!d) return; const s = semana(); const novaData = String(e.target.value || "").trim(); if (ehChaveDiaExtra(estado.diaAtivo)) { const v = validarDataDiaExtraNaSemana(s, novaData, estado.diaAtivo); if (!v.ok) { alert("⚠️ " + v.msg); e.target.value = d.data || ""; return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; atualizarObservacaoSupervisaoSemana(); salvar("semana"); renderizar(); atualizarTotais(); return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; if (!autoDetectarProgramacaoPorData(novaData, true)) { salvar("semana"); renderizar(); atualizarTotais(); } });
+          const eDD = document.getElementById("dataDia"); if (eDD) eDD.addEventListener("change", e => { const d = diaAtual(); if (!d) return; const s = semana(); const novaData = String(e.target.value || "").trim(); if (ehChaveDiaExtra(estado.diaAtivo)) { const v = validarDataDiaExtraNaSemana(s, novaData, estado.diaAtivo); if (!v.ok) { alert("⚠️ " + v.msg); e.target.value = d.data || ""; return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; sincronizarCalendarioNaSemanaObj(s); atualizarObservacaoSupervisaoSemana(); salvar("semana"); renderizar(); atualizarTotais(); return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; sincronizarCalendarioNaSemanaObj(s); atualizarObservacaoSupervisaoSemana(); if (!autoDetectarProgramacaoPorData(novaData, true)) { salvar("semana"); renderizar(); atualizarTotais(); } });
           const sOC = document.getElementById("ocorrenciaCalendarioDia"); if (sOC) sOC.addEventListener("change", e => { if (estaModoLeitura()) { e.target.value = obterOcorrenciaCalendarioDia(diaAtual()); return; } definirOcorrenciaCalendarioDia(e.target.value); });
           const ePD = document.getElementById("programadosDia");
           if (ePD) {

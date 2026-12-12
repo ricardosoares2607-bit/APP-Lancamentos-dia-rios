@@ -822,6 +822,20 @@
       if (!vR || tL > tR) res.semanasInativas[sk] = cloneDeep(vL);
     });
 
+    // 5b. calendarioExcecoes (feriados, pontos facultativos e reversões por data ISO)
+    res.calendarioExcecoes = { ...(res.calendarioExcecoes || {}) };
+    const ceL = localCfg.calendarioExcecoes || {};
+    Object.keys(ceL).forEach((iso) => {
+      const vL = ceL[iso];
+      const vR = res.calendarioExcecoes[iso];
+      if (!vL || typeof vL !== 'object') return;
+      const tL = toMs(vL.atualizadoEm, tsL);
+      const tR = vR && typeof vR === 'object' ? toMs(vR.atualizadoEm, tsR) : 0;
+      if (!vR || tL > tR || (tL === tR && String(vL.tipo || '') !== '' && String(vR.tipo || '') === '')) {
+        res.calendarioExcecoes[iso] = cloneDeep(vL);
+      }
+    });
+
     // 6. semanasIndex (mapa de documentos em /semanas/{semanaDocId})
     res.semanasIndex = { ...(res.semanasIndex || {}) };
     const idxL = localCfg.semanasIndex || {};
