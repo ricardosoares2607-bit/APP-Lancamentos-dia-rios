@@ -3082,31 +3082,55 @@
   const linhas = 20;
   const LINHAS_DUPLA = 32;
 
-  const STORAGE_KEY = "diario_liraa_producao_v1";
-  const STORAGE_STATUS = "diario_liraa_status_quarteiroes_v1";
-  const STORAGE_PAGINAS = "diario_liraa_paginas_v1";
-  const STORAGE_CABECALHOS = "diario_liraa_cabecalhos_v1";
-  const STORAGE_RODAPES = "diario_liraa_rodapes_v1";
-  const STORAGE_FORMULARIOS = "diario_liraa_formularios_novos_v1";
-  const STORAGE_SELECAO_BOLETINS = "diario_liraa_boletins_selecao";
-  const STORAGE_LIRAA_SELECIONADOS = "diario_liraa_liraa_selecionados_v1";
-  const STORAGE_PENDENTE_NUVEM = "diario_liraa_pendente_nuvem_v1";
-  const STORAGE_ULTIMO_TS = "diario_liraa_ultimo_timestamp_v1";
-  const STORAGE_BACKUP_COMPLETO = "diario_liraa_backup_completo_offline_v1";
-  const STORAGE_CICLO_BOLETINS_SYNC = "diario_liraa_ciclo_boletins_sync_v2";
-  const STORAGE_CICLO_BOLETINS_SYNC_V1 = "diario_liraa_ciclo_boletins_sync_v1";
-  const STORAGE_V2_META = "diario_liraa_v2_meta_ts_v1";
-  const V2_SYNC_SCOPE = "andamento_liraa";
+  const ARQ_ANO_ATIVO = (function() {
+    try {
+      const p = new URLSearchParams(window.location.search).get("arqAno");
+      const ov = (typeof window.__PMCD_ARQ_ANO_OVERRIDE === "string" ? window.__PMCD_ARQ_ANO_OVERRIDE : "");
+      const raw = String(p || ov || "").replace(/[^0-9]/g, "").slice(0, 4);
+      return /^20[2-9][0-9]$/.test(raw) ? raw : "";
+    } catch (e) { return ""; }
+  })();
+  const ARQ_KEY_PREFIX = ARQ_ANO_ATIVO ? `pmcd_arq_${ARQ_ANO_ATIVO}_` : "";
+  const keyCtx = (k) => ARQ_KEY_PREFIX + k;
+
+  const STORAGE_KEY = keyCtx("diario_liraa_producao_v1");
+  const STORAGE_STATUS = keyCtx("diario_liraa_status_quarteiroes_v1");
+  const STORAGE_PAGINAS = keyCtx("diario_liraa_paginas_v1");
+  const STORAGE_CABECALHOS = keyCtx("diario_liraa_cabecalhos_v1");
+  const STORAGE_RODAPES = keyCtx("diario_liraa_rodapes_v1");
+  const STORAGE_FORMULARIOS = keyCtx("diario_liraa_formularios_novos_v1");
+  const STORAGE_SELECAO_BOLETINS = keyCtx("diario_liraa_boletins_selecao");
+  const STORAGE_LIRAA_SELECIONADOS = keyCtx("diario_liraa_liraa_selecionados_v1");
+  const STORAGE_PENDENTE_NUVEM = keyCtx("diario_liraa_pendente_nuvem_v1");
+  const STORAGE_ULTIMO_TS = keyCtx("diario_liraa_ultimo_timestamp_v1");
+  const STORAGE_BACKUP_COMPLETO = keyCtx("diario_liraa_backup_completo_offline_v1");
+  const STORAGE_BACKUP_EMERGENCIA = keyCtx("diario_liraa_backup_emergencia_v1");
+  const STORAGE_CICLO_BOLETINS_SYNC = keyCtx("diario_liraa_ciclo_boletins_sync_v2");
+  const STORAGE_CICLO_BOLETINS_SYNC_V1 = keyCtx("diario_liraa_ciclo_boletins_sync_v1");
+  const STORAGE_V2_META = keyCtx("diario_liraa_v2_meta_ts_v1");
   const V2_ANDAMENTO_TIPO = "liraa";
+  const V2_SYNC_SCOPE = ARQ_ANO_ATIVO ? `arq_${ARQ_ANO_ATIVO}_andamento_${V2_ANDAMENTO_TIPO}` : `andamento_${V2_ANDAMENTO_TIPO}`;
+  const docMetaRef = () => ARQ_ANO_ATIVO
+    ? { subcol: "arquivos", docId: `${ARQ_ANO_ATIVO}_and_${V2_ANDAMENTO_TIPO}_meta` }
+    : { subcol: "andamentos", docId: `${V2_ANDAMENTO_TIPO}_meta` };
+  const docBucketRef = (bIdx) => ARQ_ANO_ATIVO
+    ? { subcol: "arquivos", docId: `${ARQ_ANO_ATIVO}_and_${V2_ANDAMENTO_TIPO}_b${bIdx}` }
+    : { subcol: "andamentos", docId: `${V2_ANDAMENTO_TIPO}_b${bIdx}` };
+  const docRelRef = () => ARQ_ANO_ATIVO
+    ? { subcol: "arquivos", docId: `${ARQ_ANO_ATIVO}_relatorios` }
+    : { subcol: "dominios", docId: "relatorios_e_resumo" };
+  const docCicloBucketRef = (bIdx) => ARQ_ANO_ATIVO
+    ? { subcol: "arquivos", docId: `${ARQ_ANO_ATIVO}_and_ciclo_b${bIdx}` }
+    : { subcol: "andamentos", docId: `ciclo_b${bIdx}` };
 
   // Chaves de leitura do módulo Ciclo para manter Boletins de Reconhecimento vinculados
-  const CICLO_STORAGE_FORMULARIOS = "diario_formularios_novos_v1";
-  const CICLO_STORAGE_CABECALHOS = "diario_cabecalhos_v1";
-  const CICLO_STORAGE_RODAPES = "diario_rodapes_v1";
-  const CICLO_STORAGE_PAGINAS = "diario_paginas_v1";
-  const CICLO_STORAGE_ULTIMO_TS = "diario_ultimo_timestamp_v1";
-  const CICLO_STORAGE_BACKUP_COMPLETO = "diario_backup_completo_offline_v1";
-  const CICLO_STORAGE_BACKUP_EMERGENCIA = "diario_backup_emergencia_v1";
+  const CICLO_STORAGE_FORMULARIOS = keyCtx("diario_formularios_novos_v1");
+  const CICLO_STORAGE_CABECALHOS = keyCtx("diario_cabecalhos_v1");
+  const CICLO_STORAGE_RODAPES = keyCtx("diario_rodapes_v1");
+  const CICLO_STORAGE_PAGINAS = keyCtx("diario_paginas_v1");
+  const CICLO_STORAGE_ULTIMO_TS = keyCtx("diario_ultimo_timestamp_v1");
+  const CICLO_STORAGE_BACKUP_COMPLETO = keyCtx("diario_backup_completo_offline_v1");
+  const CICLO_STORAGE_BACKUP_EMERGENCIA = keyCtx("diario_backup_emergencia_v1");
 
   function normalizarArraySemanas(val) {
     if (!val) return [];
@@ -3476,8 +3500,9 @@
   function marcarMetaAndamentoSujo() {
     if (_v2ApplyingRemote) return;
     const eng = seEngine();
+    const mRef = docMetaRef();
     if (eng && typeof eng.enqueueSyncOp === "function") {
-      eng.enqueueSyncOp(V2_SYNC_SCOPE, "andamentos", `${V2_ANDAMENTO_TIPO}_meta`, {
+      eng.enqueueSyncOp(V2_SYNC_SCOPE, mRef.subcol, mRef.docId, {
         dirtyKeys: ["meta"],
         updatedAtMs: agoraSyncMs()
       });
@@ -3488,8 +3513,9 @@
     if (_v2ApplyingRemote || !qKey) return;
     const eng = seEngine();
     const bIdx = eng && typeof eng.bucketIndexForQuarteirao === "function" ? eng.bucketIndexForQuarteirao(qKey) : 0;
+    const bRef = docBucketRef(bIdx);
     if (eng && typeof eng.enqueueSyncOp === "function") {
-      eng.enqueueSyncOp(V2_SYNC_SCOPE, "andamentos", `${V2_ANDAMENTO_TIPO}_b${bIdx}`, {
+      eng.enqueueSyncOp(V2_SYNC_SCOPE, bRef.subcol, bRef.docId, {
         dirtyKeys: [String(qKey)],
         updatedAtMs: agoraSyncMs()
       });
@@ -3509,7 +3535,8 @@
     }
     const now = agoraSyncMs();
     buckets.forEach(bIdx => {
-      eng.enqueueSyncOp(V2_SYNC_SCOPE, "andamentos", `${V2_ANDAMENTO_TIPO}_b${bIdx}`, {
+      const bRef = docBucketRef(bIdx);
+      eng.enqueueSyncOp(V2_SYNC_SCOPE, bRef.subcol, bRef.docId, {
         dirtyKeys: [`bucket_${bIdx}`],
         updatedAtMs: now
       });
@@ -3519,8 +3546,9 @@
   function marcarResumoPMCDSujo() {
     if (_v2ApplyingRemote) return;
     const eng = seEngine();
+    const rRef = docRelRef();
     if (eng && typeof eng.enqueueSyncOp === "function") {
-      eng.enqueueSyncOp(V2_SYNC_SCOPE, "dominios", "relatorios_e_resumo", {
+      eng.enqueueSyncOp(V2_SYNC_SCOPE, rRef.subcol, rRef.docId, {
         dirtyKeys: ["resumoReconhecimentoLiraa"],
         updatedAtMs: agoraSyncMs()
       });
@@ -3816,7 +3844,8 @@
     }
     try { if (typeof _unsubPMCDResumo === "function") _unsubPMCDResumo(); } catch (e) {}
 
-    _unsubPMCDResumo = _andamentoBridgeApi.observeDocV2("dominios", "relatorios_e_resumo", (docData) => {
+    const rRef = docRelRef();
+    _unsubPMCDResumo = _andamentoBridgeApi.observeDocV2(rRef.subcol, rRef.docId, (docData) => {
       atualizarBadgePMCD(true);
       const dados = docData && docData.payload && docData.payload.resumoReconhecimentoLiraa ? docData.payload.resumoReconhecimentoLiraa : null;
       if (!dados) return;
@@ -3838,7 +3867,8 @@
     marcarResumoPMCDSujo();
     await flushAndamentoSyncQueueV2(true);
     try {
-      const docData = await _andamentoBridgeApi.getDocV2("dominios", "relatorios_e_resumo", true, true);
+      const rRef = docRelRef();
+      const docData = await _andamentoBridgeApi.getDocV2(rRef.subcol, rRef.docId, true, true);
       const dados = docData && docData.payload && docData.payload.resumoReconhecimentoLiraa ? docData.payload.resumoReconhecimentoLiraa : null;
       if (dados) {
         aplicarDadosRemotosPMCD(dados);
@@ -4010,7 +4040,7 @@
         liraaSelecionados: Array.from(quarteiroesLiraaSelecionados)
       };
       if (temDadosReais(snapshot)) {
-        localStorage.setItem("diario_liraa_backup_emergencia_v1", JSON.stringify(snapshot));
+        localStorage.setItem(STORAGE_BACKUP_EMERGENCIA, JSON.stringify(snapshot));
       }
     } catch (e) {}
   }
@@ -4454,7 +4484,7 @@
   }
 
   async function flushAndamentoSyncQueueV2(forcarToast = false) {
-    if (_v2FlushingQueue || _v2CompatBlocked || !_v2EpochChecked) return false;
+    if (_v2FlushingQueue || _v2CompatBlocked || (!_v2EpochChecked && !ARQ_ANO_ATIVO)) return false;
     if (!navigator.onLine || !_andamentoBridgeApi || !firebaseSocketConectado || erroPermissaoNuvem) return false;
     const eng = seEngine();
     if (!eng || typeof eng.listPendingSyncOps !== "function") return false;
@@ -4467,27 +4497,31 @@
     _v2FlushingQueue = true;
     sincronizandoNuvem = true;
     try {
+      const metaRef = docMetaRef();
+      const relRef = docRelRef();
+      const bucketSubcol = ARQ_ANO_ATIVO ? "arquivos" : "andamentos";
+      const bucketPrefix = ARQ_ANO_ATIVO ? `${ARQ_ANO_ATIVO}_and_${V2_ANDAMENTO_TIPO}_b` : `${V2_ANDAMENTO_TIPO}_b`;
+
       for (const op of ops) {
         const subcol = String(op.subcol || "");
         const docId = String(op.docId || "");
         const opTs = Number(op.updatedAtMs) || 0;
-        const metaDocId = `${V2_ANDAMENTO_TIPO}_meta`;
-        const bucketPrefix = `${V2_ANDAMENTO_TIPO}_b`;
 
-        if (subcol === "andamentos" && docId === metaDocId) {
+        if (subcol === metaRef.subcol && docId === metaRef.docId) {
           const localMetaSnap = sanitizarParaFirebase(extrairPayloadMetaLocal(true));
-          const res = await _andamentoBridgeApi.commitDocV2("andamentos", metaDocId, (remDoc) => {
+          const res = await _andamentoBridgeApi.commitDocV2(metaRef.subcol, metaRef.docId, (remDoc) => {
             const remP = remDoc && remDoc.payload ? remDoc.payload : null;
             const merged = remP ? eng.mergeAndamentoMetaPayload(localMetaSnap, remP) : localMetaSnap;
             return { payload: sanitizarParaFirebase(merged), atualizadoEmMs: merged._ts || agoraSyncMs() };
           }, { baselineEpoch: _v2SyncEpochAtual, manual: forcarToast });
           if (res?.versao) _v2Meta.versoesDoc.meta = Number(res.versao);
           eng.dequeueSyncOpIfUnchanged(op.scope, op.subcol, op.docId, opTs);
-        } else if (subcol === "andamentos" && docId.startsWith(bucketPrefix)) {
+        } else if (subcol === bucketSubcol && docId.startsWith(bucketPrefix)) {
           const bIdx = parseInt(docId.slice(bucketPrefix.length), 10);
           if (!isNaN(bIdx) && bIdx >= 0 && bIdx < 4) {
             const localBucketSnap = sanitizarParaFirebase(extrairPayloadBucketLocal(bIdx));
-            const res = await _andamentoBridgeApi.commitDocV2("andamentos", `${bucketPrefix}${bIdx}`, (remDoc) => {
+            const bRef = docBucketRef(bIdx);
+            const res = await _andamentoBridgeApi.commitDocV2(bRef.subcol, bRef.docId, (remDoc) => {
               const remP = remDoc && remDoc.payload ? remDoc.payload : null;
               const merged = remP ? eng.mergeAndamentoBucketPayload(localBucketSnap, remP) : localBucketSnap;
               return { payload: sanitizarParaFirebase(merged), atualizadoEmMs: merged._ts || agoraSyncMs() };
@@ -4497,9 +4531,9 @@
           } else {
             eng.dequeueSyncOpIfUnchanged(op.scope, op.subcol, op.docId, opTs);
           }
-        } else if (subcol === "dominios" && docId === "relatorios_e_resumo") {
+        } else if (subcol === relRef.subcol && docId === relRef.docId) {
           const resumoLocal = sanitizarParaFirebase(obterDadosResumoReconhecimento());
-          await _andamentoBridgeApi.commitDocV2("dominios", "relatorios_e_resumo", (remDoc) => {
+          await _andamentoBridgeApi.commitDocV2(relRef.subcol, relRef.docId, (remDoc) => {
             const remP = (remDoc && remDoc.payload) ? remDoc.payload : {};
             const locPatch = { resumoReconhecimentoLiraa: resumoLocal, _ts: resumoLocal._ts || agoraSyncMs() };
             const merged = eng.mergeRelatoriosEResumoPayload(locPatch, remP);
@@ -4546,6 +4580,11 @@
   window.flushAndamentoSyncQueueV2 = flushAndamentoSyncQueueV2;
 
   async function aplicarEpochNuvemIfNeededAndamento(syncCfg) {
+    if (ARQ_ANO_ATIVO) {
+      _v2CompatBlocked = false;
+      _v2EpochChecked = true;
+      return { compatible: true, epochResetRequired: false };
+    }
     const eng = seEngine();
     if (!eng || typeof eng.checkEpochCompatibility !== "function") return { compatible: true, epochResetRequired: false };
     const res = eng.checkEpochCompatibility(syncCfg);
@@ -4573,7 +4612,7 @@
           semanasTombstones: {}, boletinsTombstones: {}, versoesDoc: {}, diarioSemanaMeta: {}
         };
         ultimoTimestampLocal = 0;
-        [STORAGE_KEY, STORAGE_STATUS, STORAGE_PAGINAS, STORAGE_CABECALHOS, STORAGE_RODAPES, STORAGE_FORMULARIOS, STORAGE_SELECAO_BOLETINS, STORAGE_LIRAA_SELECIONADOS, STORAGE_V2_META, STORAGE_PENDENTE_NUVEM, STORAGE_BACKUP_COMPLETO, STORAGE_ULTIMO_TS, "diario_liraa_backup_emergencia_v1", STORAGE_CICLO_BOLETINS_SYNC].forEach(k => {
+        [STORAGE_KEY, STORAGE_STATUS, STORAGE_PAGINAS, STORAGE_CABECALHOS, STORAGE_RODAPES, STORAGE_FORMULARIOS, STORAGE_SELECAO_BOLETINS, STORAGE_LIRAA_SELECIONADOS, STORAGE_V2_META, STORAGE_PENDENTE_NUVEM, STORAGE_BACKUP_COMPLETO, STORAGE_ULTIMO_TS, STORAGE_BACKUP_EMERGENCIA, STORAGE_CICLO_BOLETINS_SYNC].forEach(k => {
           try { localStorage.removeItem(k); } catch (e) {}
         });
         const semContainer = document.getElementById("semanas");
@@ -4594,13 +4633,16 @@
 
   async function puxarV2CompletoDoServidor(api, forcarServidor = false) {
     if (!api) return false;
+    const mRef = docMetaRef();
+    const rRef = docRelRef();
+    const [b0Ref, b1Ref, b2Ref, b3Ref] = [0, 1, 2, 3].map(docBucketRef);
     const [metaDoc, b0, b1, b2, b3, relDoc] = await Promise.all([
-      api.getDocV2("andamentos", `${V2_ANDAMENTO_TIPO}_meta`, forcarServidor, forcarServidor).catch(() => null),
-      api.getDocV2("andamentos", `${V2_ANDAMENTO_TIPO}_b0`, forcarServidor, forcarServidor).catch(() => null),
-      api.getDocV2("andamentos", `${V2_ANDAMENTO_TIPO}_b1`, forcarServidor, forcarServidor).catch(() => null),
-      api.getDocV2("andamentos", `${V2_ANDAMENTO_TIPO}_b2`, forcarServidor, forcarServidor).catch(() => null),
-      api.getDocV2("andamentos", `${V2_ANDAMENTO_TIPO}_b3`, forcarServidor, forcarServidor).catch(() => null),
-      api.getDocV2("dominios", "relatorios_e_resumo", forcarServidor, forcarServidor).catch(() => null)
+      api.getDocV2(mRef.subcol, mRef.docId, forcarServidor, forcarServidor).catch(() => null),
+      api.getDocV2(b0Ref.subcol, b0Ref.docId, forcarServidor, forcarServidor).catch(() => null),
+      api.getDocV2(b1Ref.subcol, b1Ref.docId, forcarServidor, forcarServidor).catch(() => null),
+      api.getDocV2(b2Ref.subcol, b2Ref.docId, forcarServidor, forcarServidor).catch(() => null),
+      api.getDocV2(b3Ref.subcol, b3Ref.docId, forcarServidor, forcarServidor).catch(() => null),
+      api.getDocV2(rRef.subcol, rRef.docId, forcarServidor, forcarServidor).catch(() => null)
     ]);
 
     _v2RemoteMetaSnapshot = metaDoc && metaDoc.payload ? metaDoc.payload : null;
@@ -4624,7 +4666,7 @@
       ));
       const consolidado = reconstruirLegacyParaUi(mergedMeta, mergedBuckets);
       aplicarEstadoConsolidadoNaUi(consolidado);
-    } else if (temDadosReaisLocais()) {
+    } else if (temDadosReaisLocais() && !ARQ_ANO_ATIVO) {
       marcarMetaAndamentoSujo();
       marcarTodosBucketsSujos();
       await flushAndamentoSyncQueueV2(forcarServidor);
@@ -4640,6 +4682,12 @@
     if (_v2MigrationChecked || !api) return;
     _v2MigrationChecked = true;
     try {
+      if (ARQ_ANO_ATIVO) {
+        _v2EpochChecked = true;
+        _v2CompatBlocked = false;
+        await puxarV2CompletoDoServidor(api, false);
+        return;
+      }
       const syncCfg = await api.getSyncConfig(false, false).catch(() => null);
       const epRes = await aplicarEpochNuvemIfNeededAndamento(syncCfg);
       if (!epRes.compatible) return;
@@ -4726,12 +4774,19 @@
     _puxandoServidorAndamento = true;
     _ultimoPullServidorAndamentoMs = agora;
     try {
-      const syncCfg = await _andamentoBridgeApi.getSyncConfig(true, mostrarToast).catch(() => null);
-      const epRes = await aplicarEpochNuvemIfNeededAndamento(syncCfg);
-      if (!epRes.compatible) return;
-      if (!epRes.epochResetRequired) {
+      if (ARQ_ANO_ATIVO) {
+        _v2EpochChecked = true;
+        _v2CompatBlocked = false;
         await flushAndamentoSyncQueueV2(mostrarToast);
         await puxarV2CompletoDoServidor(_andamentoBridgeApi, mostrarToast);
+      } else {
+        const syncCfg = await _andamentoBridgeApi.getSyncConfig(true, mostrarToast).catch(() => null);
+        const epRes = await aplicarEpochNuvemIfNeededAndamento(syncCfg);
+        if (!epRes.compatible) return;
+        if (!epRes.epochResetRequired) {
+          await flushAndamentoSyncQueueV2(mostrarToast);
+          await puxarV2CompletoDoServidor(_andamentoBridgeApi, mostrarToast);
+        }
       }
       _cotaAndamentoPausadaAte = 0;
       atualizarBadgeNuvem(true);
@@ -4781,19 +4836,23 @@
     firebaseSocketConectado = true;
     emHandshakeNuvem = false;
     atualizarBadgeNuvem(true);
+    if (ARQ_ANO_ATIVO) _v2EpochChecked = true;
 
     runMigrationAndamentoV2IfNeeded(_andamentoBridgeApi).then(() => {
       flushAndamentoSyncQueueV2(false);
     });
 
-    _unsubSyncConfig = _andamentoBridgeApi.observeSyncConfig(async (syncCfg) => {
-      if (!syncCfg) return;
-      await aplicarEpochNuvemIfNeededAndamento(syncCfg);
-    }, () => {});
+    if (!ARQ_ANO_ATIVO) {
+      _unsubSyncConfig = _andamentoBridgeApi.observeSyncConfig(async (syncCfg) => {
+        if (!syncCfg) return;
+        await aplicarEpochNuvemIfNeededAndamento(syncCfg);
+      }, () => {});
+    }
 
-    _unsubAndamentoMeta = _andamentoBridgeApi.observeDocV2("andamentos", `${V2_ANDAMENTO_TIPO}_meta`, (docData) => {
+    const metaRef = docMetaRef();
+    _unsubAndamentoMeta = _andamentoBridgeApi.observeDocV2(metaRef.subcol, metaRef.docId, (docData) => {
       if (!docData || !docData.payload) {
-        if (temDadosReaisLocais()) {
+        if (temDadosReaisLocais() && !ARQ_ANO_ATIVO) {
           marcarMetaAndamentoSujo();
           flushAndamentoSyncQueueV2(false);
         }
@@ -4817,7 +4876,8 @@
     });
 
     for (let bIdx = 0; bIdx < 4; bIdx++) {
-      _unsubAndamentoBuckets[bIdx] = _andamentoBridgeApi.observeDocV2("andamentos", `${V2_ANDAMENTO_TIPO}_b${bIdx}`, (docData) => {
+      const bRef = docBucketRef(bIdx);
+      _unsubAndamentoBuckets[bIdx] = _andamentoBridgeApi.observeDocV2(bRef.subcol, bRef.docId, (docData) => {
         if (!docData || !docData.payload) return;
         aplicarBucketDocV2(bIdx, docData);
       }, () => {});
@@ -7156,7 +7216,8 @@
     if (!_andamentoBridgeApi || !firebaseSocketConectado) return;
     const unsubs = [];
     for (let i = 0; i < 4; i++) {
-      const u = _andamentoBridgeApi.observeDocV2("andamentos", `ciclo_b${i}`, (docData) => {
+      const cRef = docCicloBucketRef(i);
+      const u = _andamentoBridgeApi.observeDocV2(cRef.subcol, cRef.docId, (docData) => {
         if (!docData || !docData.payload) return;
         _v2CicloBucketsRemote[i] = docData.payload;
         processarSnapshotBoletinsCicloRemoto(montarSnapshotCicloDeBucketsV2());
@@ -7292,9 +7353,10 @@
     if (abaEstaVisivel("resumo")) renderizarAbaPorNome("resumo");
     if (navigator.onLine && _andamentoBridgeApi && firebaseSocketConectado) {
       try {
-        const docsB = await Promise.all([0, 1, 2, 3].map(i =>
-          _andamentoBridgeApi.getDocV2("andamentos", `ciclo_b${i}`, true, true).catch(() => null)
-        ));
+        const docsB = await Promise.all([0, 1, 2, 3].map(i => {
+          const cRef = docCicloBucketRef(i);
+          return _andamentoBridgeApi.getDocV2(cRef.subcol, cRef.docId, true, true).catch(() => null);
+        }));
         let temBucketsV2 = false;
         docsB.forEach((d, idx) => {
           if (d && d.payload) {
@@ -7304,7 +7366,7 @@
         });
         if (temBucketsV2) {
           processarSnapshotBoletinsCicloRemoto(montarSnapshotCicloDeBucketsV2());
-        } else {
+        } else if (!ARQ_ANO_ATIVO) {
           const legacyDoc = await _andamentoBridgeApi.getModuloOnce("andamento_ciclo").catch(() => null);
           if (legacyDoc && legacyDoc.payload) {
             processarSnapshotBoletinsCicloRemoto(legacyDoc.payload);
@@ -11366,7 +11428,7 @@
       }
 
       if (semanas.length === 0) {
-        const backup = localStorage.getItem(STORAGE_BACKUP_COMPLETO) || localStorage.getItem("diario_liraa_backup_emergencia_v1");
+        const backup = localStorage.getItem(STORAGE_BACKUP_COMPLETO) || localStorage.getItem(STORAGE_BACKUP_EMERGENCIA);
         if (backup) {
           try {
             const bParsed = JSON.parse(backup);
@@ -13347,7 +13409,7 @@
     localStorage.removeItem(STORAGE_SELECAO_BOLETINS);
     localStorage.removeItem(STORAGE_LIRAA_SELECIONADOS);
     localStorage.removeItem(STORAGE_BACKUP_COMPLETO);
-    localStorage.removeItem("diario_liraa_backup_emergencia_v1");
+    localStorage.removeItem(STORAGE_BACKUP_EMERGENCIA);
     localStorage.removeItem(STORAGE_CICLO_BOLETINS_SYNC);
     statusQuarteiroes = {};
     Object.keys(_v2Meta.statusTs).forEach(qk => { statusQuarteiroes[qk] = ""; });

@@ -474,6 +474,7 @@ function getDocIdFieldForSubcol(subcol) {
   if (subcol === 'dominios') return 'dominioId';
   if (subcol === 'semanas') return 'semanaId';
   if (subcol === 'andamentos') return 'andamentoId';
+  if (subcol === 'arquivos') return 'arquivoId';
   if (subcol === 'meta') return 'metaId';
   return 'moduloId';
 }
@@ -854,6 +855,21 @@ function buildApi() {
     observeDocV2: observeDocGeneric,
     getDocV2: getDocGeneric,
     commitDocV2,
+    deleteDocV2: async (subcol, docId) => {
+      const cacheKey = `${subcol}/${docId}`;
+      const path = `equipes/${EQUIPE_PADRAO_ID}/${cacheKey}`;
+      if (!_currentUser || _accessInfo.role !== 'admin') {
+        throw new Error('Somente o administrador pode remover documentos arquivados.');
+      }
+      try {
+        await deleteDoc(doc(_db, 'equipes', EQUIPE_PADRAO_ID, subcol, docId));
+        _docV2Versoes.delete(cacheKey);
+        return true;
+      } catch (error) {
+        registerQuotaErrorIfAny(error);
+        handleFirestoreError(error, OperationType.DELETE, path);
+      }
+    },
     getSyncConfig: (preferServer = false, manual = false) =>
       getDocGeneric('meta', 'sync_config', preferServer, manual),
     observeSyncConfig: (onData, onError) =>

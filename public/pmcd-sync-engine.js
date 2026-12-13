@@ -99,6 +99,11 @@
     return `${at}_${an}_${sk}`.slice(0, 64);
   }
 
+  function arquivoSemanaDocId(anoArquivo, atividade, anoSem, semanaKey) {
+    const anArq = String(anoArquivo || '').replace(/[^0-9]/g, '').slice(0, 4) || '0000';
+    return `${anArq}_sem_${semanaDocId(atividade, anoSem, semanaKey)}`.slice(0, 80);
+  }
+
   function bucketIndexForQuarteirao(qKey) {
     const str = String(qKey || '');
     let hash = 2166136261;
@@ -1366,6 +1371,38 @@
     return out;
   }
 
+  function mergeArquivoIndicePayload(localIdx, remoteIdx) {
+    const loc = localIdx && typeof localIdx === 'object' ? localIdx : {};
+    const rem = remoteIdx && typeof remoteIdx === 'object' ? remoteIdx : {};
+    const locAnos = loc.anos && typeof loc.anos === 'object' ? loc.anos : {};
+    const remAnos = rem.anos && typeof rem.anos === 'object' ? rem.anos : {};
+    const anosOut = {};
+    const todasChaves = new Set([...Object.keys(remAnos), ...Object.keys(locAnos)]);
+    todasChaves.forEach((anoKey) => {
+      const eL = locAnos[anoKey];
+      const eR = remAnos[anoKey];
+      if (!eL && !eR) return;
+      if (!eL) { anosOut[anoKey] = cloneDeep(eR); return; }
+      if (!eR) { anosOut[anoKey] = cloneDeep(eL); return; }
+      const tL = Math.max(toMs(eL._ts, 0), toMs(eL.arquivadoEmMs, 0), toMs(eL._deletedAtMs, 0));
+      const tR = Math.max(toMs(eR._ts, 0), toMs(eR.arquivadoEmMs, 0), toMs(eR._deletedAtMs, 0));
+      if (tL > tR) {
+        anosOut[anoKey] = cloneDeep(eL);
+      } else if (tR > tL) {
+        anosOut[anoKey] = cloneDeep(eR);
+      } else {
+        const chosen = cloneDeep(eR);
+        const docSet = new Set([...(Array.isArray(eR.semDocIds) ? eR.semDocIds : []), ...(Array.isArray(eL.semDocIds) ? eL.semDocIds : [])]);
+        if (docSet.size > 0) chosen.semDocIds = Array.from(docSet).sort();
+        anosOut[anoKey] = chosen;
+      }
+    });
+    return {
+      anos: anosOut,
+      _ts: Math.max(toMs(loc._ts, 0), toMs(rem._ts, 0))
+    };
+  }
+
   global.PmcdSyncEngine = {
     SYNC_PROTOCOL_VERSION,
     BUCKET_COUNT,
@@ -1383,6 +1420,7 @@
     hasNonEmptyValue,
     boletimImovelTemDados,
     semanaDocId,
+    arquivoSemanaDocId,
     bucketIndexForQuarteirao,
     andamentoBucketId,
     fnv1aHash,
@@ -1404,6 +1442,7 @@
     mergeRelatoriosEResumoPayload,
     mergeAndamentoMetaPayload,
     mergeQuarteiraoBoletim,
-    mergeAndamentoBucketPayload
+    mergeAndamentoBucketPayload,
+    mergeArquivoIndicePayload
   };
 })(typeof window !== 'undefined' ? window : globalThis);

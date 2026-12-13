@@ -209,6 +209,31 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidArquivoId(arquivoId) {
+      return isValidId(arquivoId) &&
+        arquivoId.size() <= 80 &&
+        (
+          arquivoId == 'indice' ||
+          arquivoId.matches('^20[2-9][0-9]_(config|relatorios|sem_(ciclo|liraa|bloqueio)_[0-9]{4}_[a-zA-Z0-9_\\-]+|and_(ciclo|liraa)_(meta|b[0-3]))$')
+        );
+    }
+
+    function isValidArquivoAnual(data, equipeId, arquivoId) {
+      return data.keys().hasAll(['equipeId', 'arquivoId', 'payload', 'versao', 'syncProtocolVersion', 'baselineEpoch', 'atualizadoEmMs', 'atualizadoPorUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['equipeId', 'arquivoId', 'payload', 'versao', 'syncProtocolVersion', 'baselineEpoch', 'atualizadoEmMs', 'atualizadoPorUid', 'atualizadoPorEmail', 'createdAt', 'updatedAt']) &&
+        data.equipeId is string && data.equipeId == equipeId && data.equipeId.size() <= 64 &&
+        data.arquivoId is string && data.arquivoId == arquivoId && isValidArquivoId(data.arquivoId) &&
+        data.payload is map && data.payload.size() <= 200 &&
+        data.versao is int && data.versao >= 1 &&
+        data.syncProtocolVersion is int && data.syncProtocolVersion >= 2 &&
+        data.baselineEpoch is int && data.baselineEpoch >= 0 &&
+        data.atualizadoEmMs is number && data.atualizadoEmMs >= 0 &&
+        data.atualizadoPorUid is string && data.atualizadoPorUid == request.auth.uid && isValidId(data.atualizadoPorUid) &&
+        (!('atualizadoPorEmail' in data) || (data.atualizadoPorEmail is string && data.atualizadoPorEmail.size() <= 200)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
     // ============ CONNECTION HEALTH CHECK ============
     match /test/connection {
       allow get: if isAdmin();
@@ -470,6 +495,33 @@ service cloud.firestore {
           ]);
 
         allow delete: if isValidId(equipeId) && isValidId(andamentoId) && isAdmin();
+      }
+
+      // ---- Subcollection: Arquivos Históricos Anuais (/arquivos/{arquivoId}) ----
+      match /arquivos/{arquivoId} {
+        allow get: if isValidId(equipeId) && isValidArquivoId(arquivoId) && (isAdmin() || isActiveMember(equipeId));
+
+        allow create: if isVerifiedUser() && isValidId(equipeId) && isValidArquivoId(arquivoId) &&
+          isValidArquivoAnual(incoming(), equipeId, arquivoId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          incoming().versao == 1 &&
+          isActiveMember(equipeId);
+
+        allow update: if isVerifiedUser() && isValidId(equipeId) && isValidArquivoId(arquivoId) &&
+          isValidArquivoAnual(incoming(), equipeId, arquivoId) &&
+          isActiveMember(equipeId) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().equipeId == existing().equipeId &&
+          incoming().arquivoId == existing().arquivoId &&
+          incoming().updatedAt == request.time &&
+          incoming().versao == existing().versao + 1 &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'payload', 'versao', 'syncProtocolVersion', 'baselineEpoch',
+            'atualizadoEmMs', 'atualizadoPorUid', 'atualizadoPorEmail', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(equipeId) && isValidArquivoId(arquivoId) && isAdmin();
       }
 
       // ---- Subcollection Legada: Módulos PMCD (/modulos/{moduloId}) ----

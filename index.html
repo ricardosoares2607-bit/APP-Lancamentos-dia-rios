@@ -831,7 +831,7 @@
       .estrato-barra-seg.conflagrados { background: #dc2626; }
       @media print {
         body { background: #fff; }
-        header, nav.barra-navegacao-abas, nav.barra-navegacao-dropdown, .faixa-programacao, .barra-semanas, .abas-dias, .barra-lancamento-dia, .modal-overlay, .banner-confirmacao, #telaAberturaAnimada, #telaLoginSistema, #telaEscolhaAtividade, #popoverTipoImovel, .popover-tipo-imovel, .badge-tipo-imovel.pendente, #aba-relatorio-campo .config-card, #aba-relatorio-campo > h2 { display: none !important; }
+        header, nav.barra-navegacao-abas, nav.barra-navegacao-dropdown, .faixa-programacao, .barra-semanas, .abas-dias, .barra-lancamento-dia, .modal-overlay, .banner-confirmacao, #bannerModoArquivoAnual, .sugarbo-arq-painel, #telaAberturaAnimada, #telaLoginSistema, #telaEscolhaAtividade, #popoverTipoImovel, .popover-tipo-imovel, .badge-tipo-imovel.pendente, #aba-relatorio-campo .config-card, #aba-relatorio-campo > h2 { display: none !important; }
         body.autenticacao-pendente *, body.atividade-pendente * { display: none !important; }
         main { padding: 0 !important; }
         .conteudo-aba { display: none !important; }
@@ -1222,7 +1222,9 @@
       body.modo-leitura-ativo .btn-remover-prog,
       body.modo-leitura-ativo #btnGerenciarSemanasCiclo,
       body.modo-leitura-ativo .btn-toggle-semana-ciclo,
-      body.modo-leitura-ativo #boxInativarSemanaManualSugarbo {
+      body.modo-leitura-ativo #boxInativarSemanaManualSugarbo,
+      body.modo-leitura-ativo #btnAbrirArquivarAno,
+      body.modo-leitura-ativo #btnAbrirLimparBaseAtiva {
         display: none !important;
       }
       body.modo-leitura-ativo .chip-semana-ciclo {
@@ -1234,11 +1236,13 @@
       body.autenticacao-pendente nav.barra-abas-horizontal,
       body.autenticacao-pendente main,
       body.autenticacao-pendente #bannerModoLeitura,
+      body.autenticacao-pendente #bannerModoArquivoAnual,
       body.autenticacao-pendente #telaEscolhaAtividade,
       body.atividade-pendente header,
       body.atividade-pendente nav.barra-abas-horizontal,
       body.atividade-pendente main,
-      body.atividade-pendente #bannerModoLeitura {
+      body.atividade-pendente #bannerModoLeitura,
+      body.atividade-pendente #bannerModoArquivoAnual {
         display: none !important;
       }
       body.autenticacao-pendente,
@@ -3833,6 +3837,214 @@
           height: 18px;
         }
       }
+      /* Seletor de Contexto Anual, Banner de Arquivo & Modais de Arquivamento / Limpeza */
+      .seletor-contexto-anual {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        outline: none;
+        max-width: 175px;
+      }
+      .seletor-contexto-anual option {
+        background: #ffffff;
+        color: #0f172a;
+        font-weight: 600;
+      }
+      .seletor-contexto-anual.em-arquivo {
+        background: #fef3c7;
+        color: #92400e;
+        border-color: #f59e0b;
+        box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+      }
+      .banner-modo-arquivo-anual {
+        background: #fffbeb;
+        color: #92400e;
+        border-bottom: 1px solid #fde68a;
+        padding: 6px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 997;
+        font-size: 0.76rem;
+        transform: translateZ(0);
+      }
+      .banner-modo-arquivo-anual .banner-conteudo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        line-height: 1.35;
+      }
+      .banner-modo-arquivo-anual .banner-icone {
+        font-size: 1.05rem;
+        flex-shrink: 0;
+      }
+      .banner-modo-arquivo-anual .banner-acoes {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .btn-voltar-base-ativa {
+        background: #92400e;
+        color: #fffbeb;
+        font-weight: 800;
+        font-size: 0.73rem;
+        border: none;
+        border-radius: 5px;
+        padding: 4px 10px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s ease;
+      }
+      .btn-voltar-base-ativa:hover {
+        background: #78350f;
+      }
+      .sugarbo-arq-painel {
+        margin-top: 14px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .sugarbo-arq-painel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .sugarbo-arq-acoes {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .arq-resumo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 7px;
+      }
+      .arq-resumo-tile {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 7px 9px;
+        font-variant-numeric: tabular-nums;
+      }
+      .arq-resumo-tile-lbl {
+        font-size: 0.67rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #64748b;
+        letter-spacing: 0.25px;
+      }
+      .arq-resumo-tile-val {
+        font-size: 0.94rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-top: 2px;
+      }
+      .arq-progresso-wrap {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 9px 11px;
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .arq-progresso-wrap.visivel {
+        display: flex;
+      }
+      .arq-progresso-trilha {
+        width: 100%;
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .arq-progresso-barra {
+        height: 100%;
+        width: 0%;
+        background: #16a34a;
+        transition: width 0.2s ease;
+      }
+      .arq-lista-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        padding: 9px 11px;
+        font-variant-numeric: tabular-nums;
+      }
+      .arq-lista-item.ativo {
+        background: #fffbeb;
+        border-color: #f59e0b;
+      }
+      .limpar-cat-lista {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .limpar-cat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+      }
+      .limpar-cat-item:hover {
+        background: #f8fafc;
+        border-color: #94a3b8;
+      }
+      .limpar-cat-esq {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .limpar-cat-cnt {
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: #334155;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 2px 7px;
+        white-space: nowrap;
+      }
+      @media (max-width: 768px) {
+        .seletor-contexto-anual {
+          min-height: 38px;
+          max-width: 100%;
+        }
+        .banner-modo-arquivo-anual {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 8px 12px;
+          z-index: 94;
+        }
+        .btn-voltar-base-ativa {
+          min-height: 36px;
+          padding: 6px 10px;
+        }
+      }
     </style>
   </head>
   <body class="fonte-merriweather autenticacao-pendente atividade-pendente">
@@ -4053,6 +4265,9 @@
         </div>
         <div class="acoes-backup">
           <span id="badgeUsuarioLogado" style="font-size:0.78rem; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); color:#fff; font-weight:700; padding:4px 10px; border-radius:6px; display:none;">👤 Usuário</span>
+          <select id="seletorContextoAnual" class="seletor-contexto-anual" title="Alternar entre Base Ativa e Anos Arquivados" aria-label="Selecionar base ativa ou ano arquivado">
+            <option value="">📅 Base Ativa</option>
+          </select>
           <button class="btn-backup" id="btnTrocarAtividade" style="background:#0369a1; border-color:#7dd3fc;" title="Voltar à página de seleção de atividades">🔀 Trocar Atividade</button>
           <button class="btn-backup" id="btnGerenciarUsuarios" style="display:none; background:#0f766e; border-color:#5eead4;" title="Permitir, bloquear ou remover usuários com acesso ao aplicativo">👥 Acessos</button>
           <button class="btn-backup btn-baixar-html" id="btnBaixarCodigo">💻 Baixar index.html</button>
@@ -4095,6 +4310,18 @@
       <div class="banner-acoes">
         <button type="button" class="btn-banner-login" id="btnDesbloquearEditorBanner">🔑 Entrar como Editor</button>
         <button type="button" class="btn-banner-info" id="btnCompartilharBanner">👥 Ver Links</button>
+      </div>
+    </div>
+    <div id="bannerModoArquivoAnual" class="banner-modo-arquivo-anual" style="display: none;">
+      <div class="banner-conteudo">
+        <span class="banner-icone">📁</span>
+        <div>
+          <strong>Consultando Arquivo <span id="bannerArquivoAnoTexto">2026</span>:</strong>
+          <span>Edições de correção permitidas sem afetar a Base Ativa atual.</span>
+        </div>
+      </div>
+      <div class="banner-acoes">
+        <button type="button" class="btn-voltar-base-ativa" id="btnVoltarBaseAtivaBanner">↩ Voltar à Base Ativa</button>
       </div>
     </div>
     <div id="pmcdPullRefreshIndicator" class="pmcd-pull-refresh-ind" aria-live="polite"></div>
@@ -4297,6 +4524,20 @@
               <button type="button" class="btn btn-verde" id="btnReativarManualSE" style="padding:5px 10px; font-size:0.76rem;">✅ Reativar SE</button>
             </div>
             <div id="listaSemanasInativasSugarbo" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+          <div class="sugarbo-arq-painel" id="painelArquivamentoSugarbo">
+            <div class="sugarbo-arq-painel-header">
+              <div>
+                <strong style="color:#0f172a; font-size:0.88rem;">📦 Arquivamento Anual e Base Ativa</strong>
+                <div style="font-size:0.75rem; color:#475569; margin-top:2px;">Salve o histórico completo do ano na nuvem para consulta futura e gerencie quando quiser os dados da Base Ativa.</div>
+                <div id="avisoSugarboModoArquivo" style="display:none; font-size:0.74rem; color:#92400e; font-weight:700; margin-top:4px;">📁 Você está consultando um ano arquivado. Volte à Base Ativa no seletor do topo para arquivar ou remover dados ativos.</div>
+              </div>
+              <div class="sugarbo-arq-acoes">
+                <span id="badgeResumoArquivosSugarbo" style="font-size:0.74rem; font-weight:700; color:#475569; font-variant-numeric:tabular-nums;"></span>
+                <button type="button" class="btn btn-verde" id="btnAbrirArquivarAno" style="padding:6px 12px; font-size:0.78rem; font-weight:700;">📦 Arquivar Ano</button>
+                <button type="button" class="btn btn-cinza" id="btnAbrirLimparBaseAtiva" style="padding:6px 12px; font-size:0.78rem; font-weight:700;">🧹 Gerenciar Base Ativa</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -6340,6 +6581,98 @@
       </div>
     </div>
 
+    <!-- Modal Arquivar Ano na Nuvem -->
+    <div id="modalArquivarAno" class="modal-overlay">
+      <div class="modal-conteudo" style="max-width: 680px;">
+        <div class="modal-header">
+          <h3>📦 Arquivar Programação e Lançamentos do Ano</h3>
+          <button type="button" class="btn-fechar-modal" id="btnFecharModalArquivarAno">&times;</button>
+        </div>
+        <div style="font-size: 0.82rem; color: #475569; line-height: 1.45;">
+          Gera uma cópia completa e compartilhada na nuvem para toda a equipe consultar e corrigir separadamente, sem alterar os dados ativos de trabalho.
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="arqAnoAlvo" style="font-size:0.82rem; font-weight:800; color:#0f172a;">Ano para arquivar:</label>
+            <input type="number" id="arqAnoAlvo" min="2020" max="2035" style="width:88px; padding:5px 8px; border:1px solid #94a3b8; border-radius:5px; font-size:0.86rem; font-weight:700; font-variant-numeric:tabular-nums;" />
+          </div>
+          <span id="arqStatusAnoExistente" style="font-size:0.75rem; font-weight:700; color:#15803d;"></span>
+        </div>
+        <div>
+          <div style="font-weight:800; font-size:0.8rem; color:#1e293b; margin-bottom:6px;">📊 Resumo dos dados encontrados para o arquivo:</div>
+          <div id="arqPreviewContagens" class="arq-resumo-grid"></div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:8px;">
+          <div style="font-weight:800; font-size:0.8rem; color:#1e293b;">🗂️ O que fazer com os dados na Base Ativa após arquivar?</div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; color:#0f172a; font-weight:700; cursor:pointer;">
+            <input type="radio" name="arqModoBasePos" id="arqModoManterTudo" value="manter" checked />
+            <span>Manter tudo ativo na Base Ativa após arquivar (Recomendado)</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; color:#334155; font-weight:600; cursor:pointer;">
+            <input type="radio" name="arqModoBasePos" id="arqModoLimparSel" value="limpar" />
+            <span>Remover categorias selecionadas da Base Ativa logo após concluir o arquivo</span>
+          </label>
+          <div id="arqWrapCategoriasLimpar" style="display:none; padding:8px 10px; background:#fff; border:1px solid #e2e8f0; border-radius:6px; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:6px;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; color:#334155; cursor:pointer;"><input type="checkbox" class="chk-arq-limpar-cat" value="semanasCiclo" /> Semanas Ciclo de Visita</label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; color:#334155; cursor:pointer;"><input type="checkbox" class="chk-arq-limpar-cat" value="semanasLiraa" /> Semanas LIRAa</label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; color:#334155; cursor:pointer;"><input type="checkbox" class="chk-arq-limpar-cat" value="semanasBloqueio" /> Semanas Bloqueio</label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; color:#334155; cursor:pointer;"><input type="checkbox" class="chk-arq-limpar-cat" value="programacao" /> Programação SUGARBO e Feriados</label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; color:#334155; cursor:pointer;"><input type="checkbox" class="chk-arq-limpar-cat" value="andamentoCiclo" /> Andamento Quarteirões (Ciclo)</label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; color:#334155; cursor:pointer;"><input type="checkbox" class="chk-arq-limpar-cat" value="andamentoLiraa" /> Andamento Quarteirões (LIRAa)</label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; color:#334155; cursor:pointer;"><input type="checkbox" class="chk-arq-limpar-cat" value="relatoriosCampo" /> Relatórios de Campo</label>
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; color:#334155; cursor:pointer;"><input type="checkbox" class="chk-arq-limpar-cat" value="resumoReconhecimento" /> Resumo de Reconhecimento</label>
+          </div>
+        </div>
+        <div id="arqProgressoWrap" class="arq-progresso-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; font-weight:700; color:#0f172a;">
+            <span id="arqProgressoTexto">Preparando...</span>
+            <span id="arqProgressoPct" style="font-variant-numeric:tabular-nums;">0%</span>
+          </div>
+          <div class="arq-progresso-trilha"><div id="arqProgressoBar" class="arq-progresso-barra"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.8rem; color:#1e293b;">📁 Anos já arquivados na nuvem</strong>
+            <button type="button" class="btn btn-cinza" id="btnAtualizarListaArquivos" style="padding:3px 8px; font-size:0.72rem;">🔄 Atualizar</button>
+          </div>
+          <div id="listaArquivosNuvemModal" style="display:flex; flex-direction:column; gap:6px; max-height:190px; overflow-y:auto;"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-cinza" id="btnCancelarModalArquivarAno">Fechar</button>
+          <button type="button" class="btn btn-verde" id="btnExecutarArquivarAno" style="font-weight:700;">☁️ Gerar / Atualizar Arquivo na Nuvem</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Gerenciar / Limpar Base Ativa -->
+    <div id="modalLimparBaseAtiva" class="modal-overlay">
+      <div class="modal-conteudo" style="max-width: 650px;">
+        <div class="modal-header">
+          <h3>🧹 Gerenciar e Limpar Base Ativa</h3>
+          <button type="button" class="btn-fechar-modal" id="btnFecharModalLimparBase">&times;</button>
+        </div>
+        <div style="font-size: 0.82rem; color: #475569; line-height: 1.45;">
+          Remova seletivamente categorias antigas da <strong>Base Ativa</strong> quando desejar iniciar uma nova programação. Os anos arquivados na nuvem (<strong>📁 Arquivo YYYY</strong>) nunca são apagados por esta janela.
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="limparBaseAnoCorte" style="font-size:0.82rem; font-weight:800; color:#0f172a;">Remover dados até o ano:</label>
+            <input type="number" id="limparBaseAnoCorte" min="2020" max="2035" style="width:88px; padding:5px 8px; border:1px solid #94a3b8; border-radius:5px; font-size:0.86rem; font-weight:700; font-variant-numeric:tabular-nums;" />
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-cinza" id="btnLimparBaseMarcarPreenchidos" style="padding:4px 9px; font-size:0.74rem;">☑️ Marcar com dados</button>
+            <button type="button" class="btn btn-cinza" id="btnLimparBaseDesmarcarTodos" style="padding:4px 9px; font-size:0.74rem;">⬜ Desmarcar</button>
+          </div>
+        </div>
+        <div id="limparBaseAvisoArquivo" style="border-radius:7px; padding:9px 11px; font-size:0.78rem; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"></div>
+        <div id="limparBaseListaCategorias" class="limpar-cat-lista"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-cinza" id="btnCancelarModalLimparBase">Fechar</button>
+          <button type="button" class="btn btn-cinza" id="btnExecutarLimparBaseAtiva" style="background:#dc2626; color:#ffffff; border-color:#b91c1c; font-weight:700;">🗑️ Remover Selecionados da Base Ativa</button>
+        </div>
+      </div>
+    </div>
+
     <script>
       let db = null, dbAtivo = false, salvandoLocalmente = false, sincronizadoInicial = false, firebaseConectado = false, erroPermissaoNuvem = false;
       let _pmcdBridgeApi = null;
@@ -6362,6 +6695,41 @@
       let _ultimoHashResumoEnviado = "";
       let _ultimoPullServidorMs = 0;
       let _cotaDiariaPausadaAte = 0;
+      let _anoArquivoAtivo = null;
+      let _arquivosIndiceLocal = { anos: {}, _ts: 0 };
+      const STORAGE_KEY_ARQ_INDICE = "pmcd_arquivos_indice_v1";
+      try {
+        const rawIdx = localStorage.getItem(STORAGE_KEY_ARQ_INDICE);
+        if (rawIdx) {
+          const parsedIdx = JSON.parse(rawIdx);
+          if (parsedIdx && typeof parsedIdx === "object" && parsedIdx.anos) _arquivosIndiceLocal = parsedIdx;
+        }
+      } catch (e) {}
+      function normalizarAnoArquivo(v) {
+        const s = String(v || "").replace(/[^0-9]/g, "").slice(0, 4);
+        return /^20[2-9][0-9]$/.test(s) ? s : null;
+      }
+      function estaEmArquivoAnual() {
+        return Boolean(_anoArquivoAtivo);
+      }
+      function getStorageKeyContexto(baseKey) {
+        return _anoArquivoAtivo ? `pmcd_arq_${_anoArquivoAtivo}_${baseKey}` : baseKey;
+      }
+      function getStorageKeyPrincipal() {
+        return _anoArquivoAtivo ? `pmcd_arq_${_anoArquivoAtivo}_estado_v1` : "lancamentos_campo_v27";
+      }
+      function getSyncScopePrincipal() {
+        return _anoArquivoAtivo ? `arq_${_anoArquivoAtivo}_principal` : "principal";
+      }
+      function obterSubcolDocConfigGeral() {
+        return _anoArquivoAtivo ? { subcol: "arquivos", docId: `${_anoArquivoAtivo}_config` } : { subcol: "dominios", docId: "config_geral" };
+      }
+      function obterSubcolDocRelatorios() {
+        return _anoArquivoAtivo ? { subcol: "arquivos", docId: `${_anoArquivoAtivo}_relatorios` } : { subcol: "dominios", docId: "relatorios_e_resumo" };
+      }
+      function salvarIndiceArquivosLocal() {
+        try { localStorage.setItem(STORAGE_KEY_ARQ_INDICE, JSON.stringify(_arquivosIndiceLocal || { anos: {}, _ts: 0 })); } catch (e) {}
+      }
       const SEED_CICLO_BACKUP_URL = "./assets/aistudio/backup_lancamentos_campo_2026-11-19__2__ad7d204c.json";
       const SEED_CICLO_BACKUP_FLAG = "pmcd_seed_ciclo_20261119_v2";
       const SEED_LIRAA_BACKUP_URL = "./assets/aistudio/backup_lancamentos_campo_LIRAA_2026-11-20_88b92b6c.json";
@@ -7133,7 +7501,13 @@
           const binStr = atob(b64);
           const bytes = new Uint8Array(binStr.length);
           for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-          const htmlDecodificado = new TextDecoder("utf-8").decode(bytes);
+          let htmlDecodificado = new TextDecoder("utf-8").decode(bytes);
+          if (_anoArquivoAtivo) {
+            const scriptInj = `<script>window.__PMCD_ARQ_ANO_OVERRIDE=${JSON.stringify(_anoArquivoAtivo)};</` + `script>`;
+            htmlDecodificado = htmlDecodificado.includes("<head>")
+              ? htmlDecodificado.replace("<head>", `<head>${scriptInj}`)
+              : `${scriptInj}${htmlDecodificado}`;
+          }
           iframe.removeAttribute("src");
           iframe.srcdoc = htmlDecodificado;
           return true;
@@ -7142,10 +7516,24 @@
           return false;
         }
       }
+      function recarregarIframeAndamentoContexto() {
+        const iframeAnd = document.getElementById("iframeAndamentoQuarteiroes");
+        if (!iframeAnd) return;
+        delete iframeAnd.dataset.carregado;
+        delete iframeAnd.dataset.modoCarregado;
+        delete iframeAnd.dataset.arqAnoCarregado;
+        iframeAnd.removeAttribute("srcdoc");
+        iframeAnd.src = "about:blank";
+        if (abaEstaAtiva("andamento-quarteiroes")) {
+          carregarIframeAndamentoSeNecessario();
+        }
+      }
       function carregarIframeAndamentoSeNecessario(tipo = null) {
         const atAtiva = (estado && estado.atividadeAtiva) === "liraa" ? "liraa" : "ciclo";
         const modo = tipo ? (tipo === "liraa" ? "liraa" : "ciclo") : atAtiva;
         const ehLiraa = modo === "liraa";
+        const arqAno = _anoArquivoAtivo || "";
+        const suffixQ = arqAno ? `?arqAno=${encodeURIComponent(arqAno)}` : "";
         const urlAlvo = ehLiraa ? "./andamento-quarteiroes-liraa.html" : "./andamento-quarteiroes.html";
         const urlFallbackPublic = ehLiraa ? "./public/andamento-quarteiroes-liraa.html" : "./public/andamento-quarteiroes.html";
         const tituloMarcador = ehLiraa ? "Andamento dos quarteirões do LIRAa" : "Andamento dos quarteirões do ciclo";
@@ -7154,10 +7542,10 @@
         const tituloTop = document.getElementById("andamentoTopbarTitulo");
         const bdgSub = document.getElementById("badgeAndamentoSubtitulo");
         if (iconeTop) iconeTop.textContent = ehLiraa ? "📐" : "🏘️";
-        if (tituloTop) tituloTop.textContent = ehLiraa ? "Andamento dos Quarteirões do LIRAa" : "Andamento dos Quarteirões do Ciclo";
+        if (tituloTop) tituloTop.textContent = (ehLiraa ? "Andamento dos Quarteirões do LIRAa" : "Andamento dos Quarteirões do Ciclo") + (arqAno ? ` · Arquivo ${arqAno}` : "");
         if (bdgSub) {
           bdgSub.className = `badge-aviso-atividade ${ehLiraa ? "liraa" : "ciclo"}`;
-          bdgSub.textContent = ehLiraa ? "Módulo complementar · LIRAa" : "Módulo complementar · Ciclo de Visita";
+          bdgSub.textContent = (ehLiraa ? "Módulo complementar · LIRAa" : "Módulo complementar · Ciclo de Visita") + (arqAno ? ` · Arquivo ${arqAno}` : "");
         }
 
         const iframe = document.getElementById("iframeAndamentoQuarteiroes");
@@ -7165,12 +7553,14 @@
           iframe.title = tituloMarcador;
           const precisaCarregar = !iframe.dataset.carregado ||
             iframe.dataset.modoCarregado !== modo ||
+            (iframe.dataset.arqAnoCarregado || "") !== arqAno ||
             (iframe.getAttribute("src") === "about:blank" && !iframe.getAttribute("srcdoc"));
           if (precisaCarregar) {
             iframe.dataset.carregado = "1";
             iframe.dataset.modoCarregado = modo;
+            iframe.dataset.arqAnoCarregado = arqAno;
             if (window.location.protocol === "file:") {
-              if (!carregarAndamentoFallbackEmbutido(iframe, modo)) iframe.src = urlAlvo;
+              if (!carregarAndamentoFallbackEmbutido(iframe, modo)) iframe.src = urlAlvo + suffixQ;
             } else {
               (async () => {
                 const candidatos = [urlAlvo, urlFallbackPublic];
@@ -7182,16 +7572,16 @@
                     if (!txt.includes("painel-boletins") || !txt.includes(tituloMarcador) || txt.includes("There isn't a GitHub Pages site here")) {
                       continue;
                     }
-                    if (iframe.dataset.modoCarregado !== modo) return;
+                    if (iframe.dataset.modoCarregado !== modo || (iframe.dataset.arqAnoCarregado || "") !== arqAno) return;
                     iframe.removeAttribute("srcdoc");
-                    iframe.src = u;
+                    iframe.src = u + suffixQ;
                     return;
                   } catch (e) {}
                 }
-                if (iframe.dataset.modoCarregado !== modo) return;
+                if (iframe.dataset.modoCarregado !== modo || (iframe.dataset.arqAnoCarregado || "") !== arqAno) return;
                 if (!carregarAndamentoFallbackEmbutido(iframe, modo)) {
                   iframe.removeAttribute("srcdoc");
-                  iframe.src = urlAlvo;
+                  iframe.src = urlAlvo + suffixQ;
                 }
               })();
             }
@@ -7230,9 +7620,10 @@
           abaAlvo = "lancamentos";
         }
         const iframeAnd = document.getElementById("iframeAndamentoQuarteiroes");
-        if (iframeAnd && iframeAnd.dataset.modoCarregado && iframeAnd.dataset.modoCarregado !== alvo) {
+        if (iframeAnd && ((iframeAnd.dataset.modoCarregado && iframeAnd.dataset.modoCarregado !== alvo) || (iframeAnd.dataset.arqAnoCarregado || "") !== (_anoArquivoAtivo || ""))) {
           delete iframeAnd.dataset.carregado;
           delete iframeAnd.dataset.modoCarregado;
+          delete iframeAnd.dataset.arqAnoCarregado;
           iframeAnd.removeAttribute("srcdoc");
           iframeAnd.src = "about:blank";
         }
@@ -7243,6 +7634,9 @@
         if (typeof _cacheDashAgg === "object" && _cacheDashAgg) { _cacheDashAgg.key = ""; _cacheDashAgg.val = null; }
         if (typeof _lancamentosDomDirty === "boolean") _lancamentosDomDirty = true;
         if (typeof _tabRenderSig === "object" && _tabRenderSig) Object.keys(_tabRenderSig).forEach(k => delete _tabRenderSig[k]);
+        _sugarboCalAnoUI = null;
+        _sugarboCalMesUI = null;
+        _sugarboCalDataSelUI = null;
         const r = repoAtivo(alvo);
         if (Object.keys(r).length === 0) {
           const s = String(semanaAtualDoAno());
@@ -7317,6 +7711,7 @@
         if (iframeAnd) {
           delete iframeAnd.dataset.carregado;
           delete iframeAnd.dataset.modoCarregado;
+          delete iframeAnd.dataset.arqAnoCarregado;
           iframeAnd.removeAttribute("srcdoc");
           iframeAnd.src = "about:blank";
         }
@@ -8552,37 +8947,63 @@
           return a.se - b.se;
         });
       }
-      function garantirSemanaCriadaNaProgramacao(itemProg, at = null) {
+      function garantirSemanaCriadaNaProgramacao(itemProg, at = null, opcoes = {}) {
         if (!itemProg) return null;
         const atividade = at || (estado && estado.atividadeAtiva) || "ciclo";
         const r = repoAtivo(atividade);
         const k = String(itemProg.se);
-        const p = obterPeriodoDaSemana(k, itemProg.ano, itemProg.ciclo, atividade);
+        const anoAlvo = Number(itemProg.ano) || new Date().getFullYear();
+        const p = obterPeriodoDaSemana(k, anoAlvo, itemProg.ciclo, atividade);
+        const mesSemNovo = (atividade === "ciclo") ? (obterMesDaSemana(null, p) || itemProg.mes) : itemProg.mes;
         if (!r[k]) {
-          const mesSem = (atividade === "ciclo") ? (obterMesDaSemana(null, p) || itemProg.mes) : itemProg.mes;
-          r[k] = criarSemana(p.inicioISO, k, atividade, itemProg.ciclo, mesSem);
-          r[k].ano = itemProg.ano;
-        } else {
-          r[k].ano = itemProg.ano;
-          r[k].atividade = atividade;
-          if (!r[k].cabecalho) r[k].cabecalho = criarCabecalhoVazio();
-          r[k].cabecalho.semana = k;
-          const keyRepo = atividade === "liraa" ? "semanasLiraa" : (atividade === "bloqueio" ? "semanasBloqueio" : "semanas");
-          const vazia = contarTotalLancamentos({ [keyRepo]: { [k]: r[k] } }) === 0;
-          if (vazia) {
-            r[k].cabecalho.ciclo = itemProg.ciclo;
-            if (atividade === "ciclo") {
-              const mesSem = obterMesDaSemana(r[k], p) || itemProg.mes;
-              if (mesSem && !r[k]._cabMesManual) r[k].cabecalho.mes = mesSem;
-            } else if (itemProg.mes) {
-              r[k].cabecalho.mes = itemProg.mes;
+          r[k] = criarSemana(p.inicioISO, k, atividade, itemProg.ciclo, mesSemNovo);
+          r[k].ano = anoAlvo;
+          return r[k];
+        }
+        const anoExistente = Number(r[k].ano || obterAnoSemana(r[k])) || anoAlvo;
+        const keyRepo = atividade === "liraa" ? "semanasLiraa" : (atividade === "bloqueio" ? "semanasBloqueio" : "semanas");
+        const qtdExistente = contarTotalLancamentos({ [keyRepo]: { [k]: r[k] } });
+        if (anoExistente !== anoAlvo) {
+          if (qtdExistente > 0) {
+            if (!opcoes?.permitirPromptSubstituicao) {
+              return null;
             }
-            const dc = obterDatasCicloEfetivas(itemProg.ano, itemProg.ciclo, atividade);
-            r[k].cabecalho.cicloInicio = formatarDataBR(dc.inicio);
-            r[k].cabecalho.cicloTermino = formatarDataBR(dc.termino);
-            r[k].cabecalho.semanaInicio = p.inicioBR;
-            r[k].cabecalho.semanaTermino = p.terminoBR;
+            const okSub = confirm(
+              `⚠️ A SE ${pad2(k)} na Base Ativa ainda contém ${qtdExistente} lançamento(s) de ${anoExistente}.\n\n` +
+              `Se você já arquivou ${anoExistente} (ou deseja iniciar ${anoAlvo} nesta SE), a cópia arquivada na nuvem permanecerá intacta.\n\n` +
+              `Deseja substituir a SE ${pad2(k)} · ${anoExistente} na Base Ativa por uma semana em branco de ${anoAlvo}?`
+            );
+            if (!okSub) return null;
           }
+          const agoraSub = agoraSyncMs();
+          const oldDocId = obterDocIdSemana(atividade, anoExistente, k);
+          if (!estado._semanasTombstones) estado._semanasTombstones = {};
+          estado._semanasTombstones[oldDocId] = { _deleted: true, _deletedAtMs: agoraSub, _ts: agoraSub };
+          r[k] = criarSemana(p.inicioISO, k, atividade, itemProg.ciclo, mesSemNovo);
+          r[k].ano = anoAlvo;
+          r[k]._ts = agoraSub;
+          try {
+            marcarEscopoSujo("semana", { atividade, ano: anoExistente, semanaKey: k, docId: oldDocId, comIndex: true });
+          } catch (e) {}
+          return r[k];
+        }
+        r[k].ano = anoAlvo;
+        r[k].atividade = atividade;
+        if (!r[k].cabecalho) r[k].cabecalho = criarCabecalhoVazio();
+        r[k].cabecalho.semana = k;
+        if (qtdExistente === 0) {
+          r[k].cabecalho.ciclo = itemProg.ciclo;
+          if (atividade === "ciclo") {
+            const mesSem = obterMesDaSemana(r[k], p) || itemProg.mes;
+            if (mesSem && !r[k]._cabMesManual) r[k].cabecalho.mes = mesSem;
+          } else if (itemProg.mes) {
+            r[k].cabecalho.mes = itemProg.mes;
+          }
+          const dc = obterDatasCicloEfetivas(anoAlvo, itemProg.ciclo, atividade);
+          r[k].cabecalho.cicloInicio = formatarDataBR(dc.inicio);
+          r[k].cabecalho.cicloTermino = formatarDataBR(dc.termino);
+          r[k].cabecalho.semanaInicio = p.inicioBR;
+          r[k].cabecalho.semanaTermino = p.terminoBR;
         }
         return r[k];
       }
@@ -9182,6 +9603,71 @@
         const cAtivo = normalizarNumeroCiclo(obterFiltroConsolidadoAtivo() || identificarCicloAtivo() || "1");
         return lista.find(p => normalizarNumeroCiclo(p.ciclo) === cAtivo) || lista[0];
       }
+      function obterMesAnoCicloCorrenteSugarbo() {
+        const at = normalizarAtividade();
+        const hoje = hojeISO();
+        const anoHoje = anoDeISO(hoje) || new Date().getFullYear();
+        const mesHoje = Math.max(0, Math.min(11, (Number(String(hoje).split("-")[1]) || (new Date().getMonth() + 1)) - 1));
+        const sAtual = semana();
+        const anoArq = (typeof _anoArquivoAtivo === "string" && /^\d{4}$/.test(_anoArquivoAtivo)) ? Number(_anoArquivoAtivo) : 0;
+        const anoSem = sAtual ? (obterAnoSemana(sAtual) || 0) : 0;
+        const anoPreferido = anoArq || anoSem || anoHoje;
+
+        let dataSemAtual = "";
+        if (sAtual && sAtual.dias && typeof sAtual.dias === "object") {
+          for (const dKey of ["segunda", "terca", "quarta", "quinta", "sexta", "sabado"]) {
+            const iso = sAtual.dias[dKey]?.data;
+            if (ehDataISOValida(iso)) {
+              dataSemAtual = iso;
+              break;
+            }
+          }
+        }
+
+        const progsHoje = (!anoArq || anoArq === anoHoje) ? consultarProgramacaoPorData(hoje, at) : [];
+        const progHoje = progsHoje.length > 0 ? progsHoje[0] : null;
+        const progRef = progHoje || obterProgramacaoReferenciaSugarbo(anoPreferido) || obterProgramacaoReferenciaSugarbo(null);
+
+        if (progRef) {
+          const dIni = progRef.cicloDataInicio || progRef.dataInicio || "";
+          const dFim = progRef.cicloDataTermino || progRef.dataTermino || "";
+          let isoRef = "";
+          if (dIni && dFim) {
+            if (hoje >= dIni && hoje <= dFim && (!anoArq || anoDeISO(hoje) === anoArq)) {
+              isoRef = hoje;
+            } else if (dataSemAtual && dataSemAtual >= dIni && dataSemAtual <= dFim) {
+              isoRef = dataSemAtual;
+            } else if (hoje < dIni) {
+              isoRef = dIni;
+            } else if (hoje > dFim) {
+              isoRef = dFim;
+            } else {
+              isoRef = dIni;
+            }
+          } else if (dIni) {
+            isoRef = dIni;
+          } else if (dFim) {
+            isoRef = dFim;
+          }
+          if (ehDataISOValida(isoRef)) {
+            return {
+              ano: anoDeISO(isoRef) || anoPreferido,
+              mes: Math.max(0, Math.min(11, Number(isoRef.split("-")[1]) - 1)),
+              isoRef
+            };
+          }
+        }
+
+        if (ehDataISOValida(dataSemAtual) && (!anoArq || anoDeISO(dataSemAtual) === anoArq)) {
+          return {
+            ano: anoDeISO(dataSemAtual) || anoPreferido,
+            mes: Math.max(0, Math.min(11, Number(dataSemAtual.split("-")[1]) - 1)),
+            isoRef: dataSemAtual
+          };
+        }
+
+        return { ano: anoPreferido, mes: mesHoje, isoRef: hoje };
+      }
       function renderizarCalendarioSugarbo() {
         const grid = document.getElementById("sugarboCalGrid");
         const editor = document.getElementById("sugarboCalEditor");
@@ -9197,8 +9683,11 @@
         const inAno = document.getElementById("sugarboCalAno");
         const inMes = document.getElementById("sugarboCalMes");
 
-        if (_sugarboCalAnoUI === null) _sugarboCalAnoUI = Number(inAno?.value) || anoPadrao;
-        if (_sugarboCalMesUI === null) _sugarboCalMesUI = (inMes && inMes.value !== "") ? Number(inMes.value) : (new Date().getMonth());
+        if (_sugarboCalAnoUI === null || _sugarboCalMesUI === null) {
+          const refCiclo = obterMesAnoCicloCorrenteSugarbo();
+          if (_sugarboCalAnoUI === null) _sugarboCalAnoUI = refCiclo.ano;
+          if (_sugarboCalMesUI === null) _sugarboCalMesUI = refCiclo.mes;
+        }
         if (inAno && Number(inAno.value) !== _sugarboCalAnoUI) inAno.value = _sugarboCalAnoUI;
         if (inMes && Number(inMes.value) !== _sugarboCalMesUI) inMes.value = String(_sugarboCalMesUI);
 
@@ -9956,8 +10445,29 @@
         return count;
       }
       let timeoutSalvarReconhecimentoNuvem = null;
+      function parseSemanaDocIdInfo(docId) {
+        let raw = String(docId || "");
+        let arqAno = null;
+        const mArq = raw.match(/^(\d{4})_sem_(.+)$/);
+        if (mArq) {
+          arqAno = mArq[1];
+          raw = mArq[2];
+        }
+        const parts = raw.split("_");
+        const at = parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo");
+        const ano = Number(parts[1]) || 0;
+        const sk = parts.slice(2).join("_");
+        return { arqAno, at, ano, sk, baseDocId: raw };
+      }
       function obterDocIdSemana(atividade, ano, semanaKey) {
         const eng = seEngine();
+        if (_anoArquivoAtivo) {
+          if (eng && typeof eng.arquivoSemanaDocId === "function") return eng.arquivoSemanaDocId(_anoArquivoAtivo, atividade, ano, semanaKey);
+          const at = normalizarAtividade(atividade);
+          const an = String(ano || new Date().getFullYear()).replace(/[^0-9]/g, "").slice(0, 4) || "0000";
+          const sk = String(semanaKey || "x").replace(/[^a-zA-Z0-9_\-]/g, "_").slice(0, 32) || "x";
+          return `${_anoArquivoAtivo}_sem_${at}_${an}_${sk}`.slice(0, 80);
+        }
         if (eng && typeof eng.semanaDocId === "function") return eng.semanaDocId(atividade, ano, semanaKey);
         const at = normalizarAtividade(atividade);
         const an = String(ano || new Date().getFullYear()).replace(/[^0-9]/g, "").slice(0, 4) || "0000";
@@ -9966,10 +10476,10 @@
       }
       function acharSemanaPorDocId(docId) {
         if (!docId || !estado) return null;
-        const parts = String(docId).split("_");
-        const at = parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo");
-        const anoDoc = Number(parts[1]) || 0;
-        const skDoc = parts.slice(2).join("_");
+        const info = parseSemanaDocIdInfo(docId);
+        const at = info.at;
+        const anoDoc = info.ano;
+        const skDoc = info.sk;
         const col = at === "liraa" ? (estado.semanasLiraa || {}) : (at === "bloqueio" ? (estado.semanasBloqueio || {}) : (estado.semanas || {}));
         if (skDoc && col[skDoc]) {
           const anoSem = Number(col[skDoc].ano) || obterAnoSemana(col[skDoc]);
@@ -10005,11 +10515,11 @@
           Object.keys(est._semanasTombstones).forEach(docId => {
             const t = est._semanasTombstones[docId];
             if (t && t._deleted && (!idx[docId] || !idx[docId]._deleted || (Number(t._deletedAtMs) || 0) >= (Number(idx[docId]._ts) || 0))) {
-              const parts = String(docId).split("_");
+              const info = parseSemanaDocIdInfo(docId);
               idx[docId] = {
-                atividade: parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo"),
-                ano: Number(parts[1]) || new Date().getFullYear(),
-                semana: parts.slice(2).join("_"),
+                atividade: info.at,
+                ano: info.ano || new Date().getFullYear(),
+                semana: info.sk,
                 _deleted: true,
                 _deletedAtMs: Number(t._deletedAtMs) || agoraSyncMs(),
                 _ts: Number(t._ts || t._deletedAtMs) || agoraSyncMs()
@@ -10104,7 +10614,10 @@
         if (fixouExclusoes) {
           const tsFix = Math.max(Number(est._cfgTs) || 0, 1795100000000);
           est._cfgTs = tsFix;
-          try { seEngine()?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["programacao"], updatedAtMs: tsFix }); } catch (e) {}
+          try {
+            const cfgRefFix = obterSubcolDocConfigGeral();
+            seEngine()?.enqueueSyncOp?.(getSyncScopePrincipal(), cfgRefFix.subcol, cfgRefFix.docId, { dirtyKeys: ["programacao"], updatedAtMs: tsFix });
+          } catch (e) {}
         }
         if (typeof reconciliarCalendarioExcecoesComSemanas === "function") {
           reconciliarCalendarioExcecoesComSemanas(est);
@@ -10156,9 +10669,10 @@
         const docId = docIdForcado || obterDocIdSemana(atNorm, semObj?.ano || new Date().getFullYear(), sk);
         const tomb = estado?._semanasTombstones?.[docId];
         if (!semObj || (tomb && tomb._deleted && (Number(tomb._deletedAtMs) || 0) >= (Number(semObj._ts) || 0))) {
+          const infoDoc = parseSemanaDocIdInfo(docId);
           return {
             atividade: atNorm,
-            ano: Number(String(docId).split("_")[1]) || new Date().getFullYear(),
+            ano: infoDoc.ano || new Date().getFullYear(),
             semanaKey: String(sk),
             _deleted: true,
             _deletedAtMs: Number(tomb?._deletedAtMs) || agoraSyncMs(),
@@ -10174,11 +10688,11 @@
       }
       function aplicarPayloadSemana(docId, remoteSem) {
         if (!remoteSem || typeof remoteSem !== "object" || !estado) return false;
-        const parts = String(docId || "").split("_");
-        const at = (remoteSem.atividade === "liraa" || parts[0] === "liraa")
+        const infoDoc = parseSemanaDocIdInfo(docId);
+        const at = (remoteSem.atividade === "liraa" || infoDoc.at === "liraa")
           ? "liraa"
-          : ((remoteSem.atividade === "bloqueio" || parts[0] === "bloqueio") ? "bloqueio" : "ciclo");
-        const sk = String(remoteSem.semanaKey || remoteSem.cabecalho?.semana || parts.slice(2).join("_") || "");
+          : ((remoteSem.atividade === "bloqueio" || infoDoc.at === "bloqueio") ? "bloqueio" : "ciclo");
+        const sk = String(remoteSem.semanaKey || remoteSem.cabecalho?.semana || infoDoc.sk || "");
         if (!sk) return false;
         if (!estado._semanasTombstones) estado._semanasTombstones = {};
         if (!estado.semanas) estado.semanas = {};
@@ -10273,44 +10787,74 @@
         if (estaModoLeitura() || _v2ApplyingRemote) return;
         const eng = seEngine();
         const now = agoraSyncMs();
+        const scopeAtual = getSyncScopePrincipal();
+        const cfgRef = obterSubcolDocConfigGeral();
+        const relRef = obterSubcolDocRelatorios();
+        const semSubcol = _anoArquivoAtivo ? "arquivos" : "semanas";
+        const registrarDocSemanaIndiceArq = (docIdSem, removed = false) => {
+          if (!_anoArquivoAtivo || !docIdSem) return;
+          if (!_arquivosIndiceLocal || typeof _arquivosIndiceLocal !== "object") _arquivosIndiceLocal = { anos: {}, _ts: 0 };
+          if (!_arquivosIndiceLocal.anos) _arquivosIndiceLocal.anos = {};
+          const ent = _arquivosIndiceLocal.anos[_anoArquivoAtivo];
+          if (!ent) return;
+          if (!Array.isArray(ent.semDocIds)) ent.semDocIds = [];
+          let mudouIdx = false;
+          if (removed) {
+            const antesLen = ent.semDocIds.length;
+            ent.semDocIds = ent.semDocIds.filter(x => x !== docIdSem);
+            if (ent.semDocIds.length !== antesLen) mudouIdx = true;
+          } else if (!ent.semDocIds.includes(docIdSem)) {
+            ent.semDocIds.push(docIdSem);
+            mudouIdx = true;
+          }
+          if (mudouIdx) {
+            ent.atualizadoEmMs = now;
+            _arquivosIndiceLocal._ts = now;
+            salvarIndiceArquivosLocal();
+            eng?.enqueueSyncOp?.(scopeAtual, "arquivos", "indice", { dirtyKeys: [_anoArquivoAtivo], updatedAtMs: now });
+          }
+        };
         if (escopo === "config_geral") {
           estado._cfgTs = Math.max(Number(estado._cfgTs) || 0, now);
-          eng?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: meta.dirtyKeys || ["config_geral"], updatedAtMs: now });
+          eng?.enqueueSyncOp?.(scopeAtual, cfgRef.subcol, cfgRef.docId, { dirtyKeys: meta.dirtyKeys || ["config_geral"], updatedAtMs: now });
         } else if (escopo === "relatorios_e_resumo") {
           estado._relTs = Math.max(Number(estado._relTs) || 0, now);
-          eng?.enqueueSyncOp?.("principal", "dominios", "relatorios_e_resumo", { dirtyKeys: meta.dirtyKeys || ["relatorios_e_resumo"], updatedAtMs: now });
+          eng?.enqueueSyncOp?.(scopeAtual, relRef.subcol, relRef.docId, { dirtyKeys: meta.dirtyKeys || ["relatorios_e_resumo"], updatedAtMs: now });
         } else if (escopo === "semana") {
           const at = meta.atividade ? normalizarAtividade(meta.atividade) : normalizarAtividade();
           const sk = String(meta.semanaKey || estado.semanaAtiva || "");
           const col = repoAtivo(at);
           const sem = col?.[sk];
-          const ano = Number(meta.ano || sem?.ano || (sem ? obterAnoSemana(sem) : 0) || new Date().getFullYear());
+          const ano = Number(meta.ano || sem?.ano || (sem ? obterAnoSemana(sem) : 0) || (_anoArquivoAtivo ? Number(_anoArquivoAtivo) : new Date().getFullYear()));
           if (sem) sem._ts = Math.max(Number(sem._ts) || 0, now);
           const docId = meta.docId || obterDocIdSemana(at, ano, sk);
-          eng?.enqueueSyncOp?.("principal", "semanas", docId, { dirtyKeys: [docId], updatedAtMs: now });
+          eng?.enqueueSyncOp?.(scopeAtual, semSubcol, docId, { dirtyKeys: [docId], updatedAtMs: now });
+          registrarDocSemanaIndiceArq(docId, !sem || Boolean(estado._semanasTombstones?.[docId]?._deleted));
           if (meta.comIndex) {
             estado._cfgTs = Math.max(Number(estado._cfgTs) || 0, now);
-            eng?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["semanasIndex"], updatedAtMs: now });
+            eng?.enqueueSyncOp?.(scopeAtual, cfgRef.subcol, cfgRef.docId, { dirtyKeys: ["semanasIndex"], updatedAtMs: now });
           }
         } else if (escopo === "tudo") {
           estado._cfgTs = now;
           estado._relTs = now;
-          eng?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["tudo"], updatedAtMs: now });
-          eng?.enqueueSyncOp?.("principal", "dominios", "relatorios_e_resumo", { dirtyKeys: ["tudo"], updatedAtMs: now });
+          eng?.enqueueSyncOp?.(scopeAtual, cfgRef.subcol, cfgRef.docId, { dirtyKeys: ["tudo"], updatedAtMs: now });
+          eng?.enqueueSyncOp?.(scopeAtual, relRef.subcol, relRef.docId, { dirtyKeys: ["tudo"], updatedAtMs: now });
           [{ col: estado.semanas, at: "ciclo" }, { col: estado.semanasLiraa, at: "liraa" }, { col: estado.semanasBloqueio, at: "bloqueio" }].forEach(({ col, at }) => {
             Object.keys(col || {}).forEach(sk => {
               const s = col[sk];
               if (!s) return;
               s._ts = Math.max(Number(s._ts) || 0, now);
-              const anoSem = Number(s.ano) || obterAnoSemana(s) || new Date().getFullYear();
+              const anoSem = Number(s.ano) || obterAnoSemana(s) || (_anoArquivoAtivo ? Number(_anoArquivoAtivo) : new Date().getFullYear());
               const docId = obterDocIdSemana(at, anoSem, sk);
-              eng?.enqueueSyncOp?.("principal", "semanas", docId, { dirtyKeys: [docId], updatedAtMs: now });
+              eng?.enqueueSyncOp?.(scopeAtual, semSubcol, docId, { dirtyKeys: [docId], updatedAtMs: now });
+              registrarDocSemanaIndiceArq(docId, false);
             });
           });
           Object.keys(estado._semanasTombstones || {}).forEach(docId => {
             const t = estado._semanasTombstones[docId];
             if (t && t._deleted) {
-              eng?.enqueueSyncOp?.("principal", "semanas", docId, { dirtyKeys: [docId], updatedAtMs: now });
+              eng?.enqueueSyncOp?.(scopeAtual, semSubcol, docId, { dirtyKeys: [docId], updatedAtMs: now });
+              registrarDocSemanaIndiceArq(docId, true);
             }
           });
         }
@@ -10325,29 +10869,62 @@
         return false;
       }
       function coletarV2DocsDaNuvemECarregar(api) {
+        const cfgRef = obterSubcolDocConfigGeral();
+        const relRef = obterSubcolDocRelatorios();
+        const semSubcol = _anoArquivoAtivo ? "arquivos" : "semanas";
         const puxar = [];
         puxar.push(
-          api.getDocV2("dominios", "config_geral", true, true).then(doc => {
+          api.getDocV2(cfgRef.subcol, cfgRef.docId, true, true).then(doc => {
             if (doc && doc.payload) aplicarPayloadConfigGeral(estado, doc.payload);
           }).catch(() => null)
         );
         puxar.push(
-          api.getDocV2("dominios", "relatorios_e_resumo", true, true).then(doc => {
+          api.getDocV2(relRef.subcol, relRef.docId, true, true).then(doc => {
             if (doc && doc.payload) aplicarPayloadRelatoriosEResumo(estado, doc.payload);
           }).catch(() => null)
         );
-        return Promise.all(puxar).then(() => {
+        return Promise.all(puxar).then(async () => {
           const idx = coletarSemanaIndexLocal(estado);
           Object.keys(_v2RemoteSemanasIndex || {}).forEach(k => { if (!idx[k]) idx[k] = _v2RemoteSemanasIndex[k]; });
-          const idsAtivos = Object.keys(idx).filter(k => idx[k] && !idx[k]._deleted);
-          return Promise.all(idsAtivos.map(docId =>
-            api.getDocV2("semanas", docId, true, true).then(doc => {
+          if (_anoArquivoAtivo) {
+            const semIdsArq = _arquivosIndiceLocal?.anos?.[_anoArquivoAtivo]?.semDocIds;
+            if (Array.isArray(semIdsArq)) {
+              semIdsArq.forEach(docId => {
+                if (docId && !idx[docId]) idx[docId] = { _deleted: false };
+              });
+            }
+          }
+          const idsAtivos = Object.keys(idx).filter(k => {
+            if (!idx[k] || idx[k]._deleted) return false;
+            if (_anoArquivoAtivo && !String(k).startsWith(_anoArquivoAtivo + "_sem_")) return false;
+            return true;
+          });
+          await Promise.all(idsAtivos.map(docId =>
+            api.getDocV2(semSubcol, docId, true, true).then(doc => {
               if (doc && doc.payload) aplicarPayloadSemana(docId, doc.payload);
             }).catch(() => null)
           ));
+          if (_anoArquivoAtivo) {
+            [estado?.semanas, estado?.semanasLiraa, estado?.semanasBloqueio].forEach(col => {
+              if (!col || typeof col !== "object") return;
+              const keys = Object.keys(col);
+              if (keys.length <= 1) return;
+              keys.forEach(sk => {
+                if (col[sk] && col[sk]._placeholderArquivo) delete col[sk];
+              });
+            });
+            if (typeof baixarAndamentosArquivoParaCacheLocal === "function") {
+              await baixarAndamentosArquivoParaCacheLocal(api, _anoArquivoAtivo).catch(() => null);
+            }
+          }
         });
       }
       async function aplicarEpochNuvemIfNeeded(syncCfg) {
+        if (estaEmArquivoAnual()) {
+          _v2EpochChecked = true;
+          _v2BaselineCompatBlocked = false;
+          return { compatible: true, epochResetRequired: false };
+        }
         const eng = seEngine();
         if (!eng || typeof eng.checkEpochCompatibility !== "function") return { compatible: true, epochResetRequired: false };
         const res = eng.checkEpochCompatibility(syncCfg);
@@ -10389,7 +10966,7 @@
               estado.semanaAtiva = s;
             }
             estado._pendenteSync = false;
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+            try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
             eng.setDeviceEpoch(res.remoteEpoch);
             aplicarEstadoNaInterface();
             reconciliarListenersSemanasV2();
@@ -10402,6 +10979,12 @@
         return res;
       }
       async function runMigrationV2IfNeeded(api) {
+        if (estaEmArquivoAnual()) {
+          _v2MigrationChecked = true;
+          _v2EpochChecked = true;
+          sincronizadoInicial = true;
+          return;
+        }
         if (_v2MigrationChecked || !api) return;
         _v2MigrationChecked = true;
         try {
@@ -10458,7 +11041,7 @@
         }
       }
       async function flushSyncQueueV2(forcado = false) {
-        if (estaModoLeitura() || _v2FlushingQueue || _v2BaselineCompatBlocked) return;
+        if (estaModoLeitura() || _v2FlushingQueue || (_v2BaselineCompatBlocked && !estaEmArquivoAnual())) return;
         const eng = seEngine();
         const api = _pmcdBridgeApi || window.PmcdFirebase;
         const stAuth = api?.getState?.();
@@ -10467,7 +11050,7 @@
           atualizarStatusNuvem("💾 Salvo no aparelho (offline)", "offline");
           return;
         }
-        if (!forcado && !_v2EpochChecked) {
+        if (!forcado && !_v2EpochChecked && !estaEmArquivoAnual()) {
           atualizarStatusNuvem("🔄 Verificando Base Oficial...", "salvando");
           return;
         }
@@ -10475,46 +11058,61 @@
           atualizarStatusNuvem("⏳ Cota diária atingida (salvo local)", "offline");
           return;
         }
-        const ops = eng.listPendingSyncOps("principal");
+        const scopeAtual = getSyncScopePrincipal();
+        const ops = eng.listPendingSyncOps(scopeAtual);
         if (ops.length === 0) return;
+
+        const cfgRef = obterSubcolDocConfigGeral();
+        const relRef = obterSubcolDocRelatorios();
+        const arqAnoSnapshot = _anoArquivoAtivo;
 
         _v2FlushingQueue = true;
         atualizarStatusNuvem("⏳ Salvando...", "salvando");
         try {
           for (const op of ops) {
             const committedTs = Number(op.updatedAtMs) || agoraSyncMs();
-            if (op.subcol === "dominios" && op.docId === "config_geral") {
-              await api.commitDocV2("dominios", "config_geral", (remoteDoc) => {
+            if (op.subcol === cfgRef.subcol && op.docId === cfgRef.docId) {
+              await api.commitDocV2(cfgRef.subcol, cfgRef.docId, (remoteDoc) => {
                 const loc = extrairPayloadConfigGeral(estado);
                 const rem = remoteDoc?.payload || null;
                 const payload = rem ? eng.mergeConfigGeralPayload(loc, rem) : loc;
                 return { payload, atualizadoEmMs: committedTs };
               }, { baselineEpoch: _v2SyncEpochAtual, manual: forcado });
-            } else if (op.subcol === "dominios" && op.docId === "relatorios_e_resumo") {
-              await api.commitDocV2("dominios", "relatorios_e_resumo", (remoteDoc) => {
+            } else if (op.subcol === relRef.subcol && op.docId === relRef.docId) {
+              await api.commitDocV2(relRef.subcol, relRef.docId, (remoteDoc) => {
                 const loc = extrairPayloadRelatoriosEResumo(estado);
                 const rem = remoteDoc?.payload || null;
                 const payload = rem ? eng.mergeRelatoriosEResumoPayload(loc, rem) : loc;
                 return { payload, atualizadoEmMs: committedTs };
               }, { baselineEpoch: _v2SyncEpochAtual, manual: forcado });
-            } else if (op.subcol === "semanas") {
+            } else if (op.subcol === "semanas" || (op.subcol === "arquivos" && parseSemanaDocIdInfo(op.docId).arqAno)) {
+              const info = parseSemanaDocIdInfo(op.docId);
               const enc = acharSemanaPorDocId(op.docId);
-              const parts = String(op.docId).split("_");
-              const at = enc?.at || (parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo"));
-              const sk = enc?.sk || parts.slice(2).join("_");
-              await api.commitDocV2("semanas", op.docId, (remoteDoc) => {
+              const at = enc?.at || info.at;
+              const sk = enc?.sk || info.sk;
+              await api.commitDocV2(op.subcol, op.docId, (remoteDoc) => {
                 const loc = extrairPayloadSemana(at, sk, enc?.sem || null, op.docId);
                 const rem = remoteDoc?.payload || null;
                 const payload = rem ? eng.mergeSemanaPayload(loc, rem) : loc;
                 return { payload, atualizadoEmMs: committedTs };
               }, { baselineEpoch: _v2SyncEpochAtual, manual: forcado });
+            } else if (op.subcol === "arquivos" && op.docId === "indice") {
+              await api.commitDocV2("arquivos", "indice", (remoteDoc) => {
+                const mergedIdx = eng.mergeArquivoIndicePayload
+                  ? eng.mergeArquivoIndicePayload(_arquivosIndiceLocal, remoteDoc?.payload || null)
+                  : _arquivosIndiceLocal;
+                _arquivosIndiceLocal = mergedIdx;
+                salvarIndiceArquivosLocal();
+                return { payload: mergedIdx, atualizadoEmMs: committedTs };
+              }, { baselineEpoch: _v2SyncEpochAtual, manual: forcado });
             }
             eng.dequeueSyncOpIfUnchanged(op.scope, op.subcol, op.docId, op.updatedAtMs);
           }
-          const restantes = eng.listPendingSyncOps("principal").length;
+          if (arqAnoSnapshot !== _anoArquivoAtivo) return;
+          const restantes = eng.listPendingSyncOps(scopeAtual).length;
           estado._pendenteSync = restantes > 0;
           estado._ultimoSyncNuvem = agoraSyncMs();
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+          try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
           atualizarStatusNuvem(restantes > 0 ? `⏳ Pendente (${restantes})` : "☁️ Nuvem OK", restantes > 0 ? "pendente" : "online");
         } catch (err) {
           console.warn("[PMCD Sync v2] Erro ao enviar fila:", err);
@@ -10534,7 +11132,7 @@
         salvarNuvem(false, meta);
       }
       function salvarNuvem(forcado = false, opcoes = {}) {
-        if (estaModoLeitura() || _v2ApplyingRemote || _v2BaselineCompatBlocked) return;
+        if (estaModoLeitura() || _v2ApplyingRemote || (_v2BaselineCompatBlocked && !estaEmArquivoAnual())) return;
         const stAuth = _pmcdBridgeApi?.getState?.();
         if (!_pmcdBridgeApi || !stAuth?.user || !stAuth?.access?.autorizado) {
           if (navigator.onLine !== false) {
@@ -10574,7 +11172,7 @@
           _v2ApplyingRemote = true;
           try {
             estado.resumoReconhecimento = normalizarDadosReconhecimento(mesclado);
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+            try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
             marcarEstadoMutado({ sujarLancamentos: false });
             delete _tabRenderSig["resumo-reconhecimento"];
             if (abaEstaAtiva("resumo-reconhecimento")) renderizarResumoReconhecimento();
@@ -10651,18 +11249,24 @@
         if (!st || typeof st !== "object") return;
         try {
           if (st.indicesLiraaForm && typeof st.indicesLiraaForm === "object") {
-            const keyInd = (typeof STORAGE_LIRAA_INDICES_FORM !== "undefined") ? STORAGE_LIRAA_INDICES_FORM : "pmcd_liraa_indices_formulario_v1";
+            const keyInd = getStorageKeyContexto((typeof STORAGE_LIRAA_INDICES_FORM !== "undefined") ? STORAGE_LIRAA_INDICES_FORM : "pmcd_liraa_indices_formulario_v1");
             localStorage.setItem(keyInd, JSON.stringify(st.indicesLiraaForm));
             if (typeof carregarFormularioIndicesLiraa === "function") carregarFormularioIndicesLiraa();
+          } else if (estaEmArquivoAnual() && typeof carregarFormularioIndicesLiraa === "function") {
+            carregarFormularioIndicesLiraa();
           }
           if (st.indicesCicloForm && typeof st.indicesCicloForm === "object") {
-            const keyIndCiclo = (typeof STORAGE_CICLO_INDICES_FORM !== "undefined") ? STORAGE_CICLO_INDICES_FORM : "pmcd_ciclo_indices_formulario_v1";
+            const keyIndCiclo = getStorageKeyContexto((typeof STORAGE_CICLO_INDICES_FORM !== "undefined") ? STORAGE_CICLO_INDICES_FORM : "pmcd_ciclo_indices_formulario_v1");
             localStorage.setItem(keyIndCiclo, JSON.stringify(st.indicesCicloForm));
             if (typeof carregarFormularioIndicesCiclo === "function") carregarFormularioIndicesCiclo();
+          } else if (estaEmArquivoAnual() && typeof carregarFormularioIndicesCiclo === "function") {
+            carregarFormularioIndicesCiclo();
           }
           if (st.quarteiroesLiraaTabela && typeof st.quarteiroesLiraaTabela === "object") {
-            localStorage.setItem("LIRAA_FORM_DATA_STORAGE", JSON.stringify(st.quarteiroesLiraaTabela));
+            localStorage.setItem(getStorageKeyContexto("LIRAA_FORM_DATA_STORAGE"), JSON.stringify(st.quarteiroesLiraaTabela));
             if (typeof window._aplicarQuarteiroesLiraaRemoto === "function") window._aplicarQuarteiroesLiraaRemoto(st.quarteiroesLiraaTabela);
+          } else if (estaEmArquivoAnual() && typeof window._recarregarQuarteiroesLiraaLocal === "function") {
+            window._recarregarQuarteiroesLiraaLocal();
           }
         } catch (e) {}
       }
@@ -10695,16 +11299,29 @@
       function reconciliarListenersSemanasV2() {
         const api = _pmcdBridgeApi || window.PmcdFirebase;
         const stAuth = api?.getState?.();
-        if (!api || !firebaseConectado || !stAuth?.user || !stAuth?.access?.autorizado || _v2BaselineCompatBlocked) return;
+        if (!api || !firebaseConectado || !stAuth?.user || !stAuth?.access?.autorizado || (_v2BaselineCompatBlocked && !estaEmArquivoAnual())) return;
         const idx = coletarSemanaIndexLocal(estado);
         Object.keys(_v2RemoteSemanasIndex || {}).forEach(k => {
           if (!idx[k] || (Number(_v2RemoteSemanasIndex[k]?._ts) || 0) > (Number(idx[k]?._ts) || 0)) {
             idx[k] = _v2RemoteSemanasIndex[k];
           }
         });
+        if (_anoArquivoAtivo) {
+          const semIdsArq = _arquivosIndiceLocal?.anos?.[_anoArquivoAtivo]?.semDocIds;
+          if (Array.isArray(semIdsArq)) {
+            semIdsArq.forEach(docId => {
+              if (docId && !idx[docId]) idx[docId] = { _deleted: false };
+            });
+          }
+        }
+        const semSubcol = _anoArquivoAtivo ? "arquivos" : "semanas";
         const ativos = new Set();
         Object.keys(idx).forEach(docId => {
-          if (idx[docId] && !idx[docId]._deleted) ativos.add(docId);
+          if (idx[docId] && !idx[docId]._deleted) {
+            if (_anoArquivoAtivo && !String(docId).startsWith(_anoArquivoAtivo + "_sem_")) return;
+            if (!_anoArquivoAtivo && /^\d{4}_sem_/.test(String(docId))) return;
+            ativos.add(docId);
+          }
         });
         Array.from(_unsubV2Semanas.keys()).forEach(docId => {
           if (!ativos.has(docId)) {
@@ -10714,7 +11331,7 @@
         });
         ativos.forEach(docId => {
           if (_unsubV2Semanas.has(docId)) return;
-          const unsub = api.observeDocV2("semanas", docId, (docData) => {
+          const unsub = api.observeDocV2(semSubcol, docId, (docData) => {
             sincronizadoInicial = true;
             if (!docData || !docData.payload) {
               const enc = acharSemanaPorDocId(docId);
@@ -10727,7 +11344,7 @@
             _v2ApplyingRemote = true;
             try {
               if (aplicarPayloadSemana(docId, docData.payload)) {
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+                try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
                 aplicarEstadoNaInterface();
               }
             } finally {
@@ -10738,6 +11355,10 @@
         });
       }
       window.publicarBaseOficialNuvem = async function () {
+        if (estaEmArquivoAnual()) {
+          alert("⚠️ Você está consultando um ano arquivado (" + _anoArquivoAtivo + ").\n\nVolte para a Base Ativa antes de publicar uma Base Oficial.");
+          return false;
+        }
         const api = _pmcdBridgeApi || window.PmcdFirebase;
         const eng = seEngine();
         const stAuth = api?.getState?.();
@@ -10817,9 +11438,9 @@
             });
           });
           Object.keys(estado._semanasTombstones || {}).forEach(docId => {
-            const parts = String(docId).split("_");
-            const at = parts[0] === "liraa" ? "liraa" : (parts[0] === "bloqueio" ? "bloqueio" : "ciclo");
-            const sk = parts.slice(2).join("_");
+            const infoTomb = parseSemanaDocIdInfo(docId);
+            const at = infoTomb.at;
+            const sk = infoTomb.sk;
             semTaskFns.push(() => api.commitDocV2("semanas", docId, () => ({
               payload: extrairPayloadSemana(at, sk, null, docId),
               atualizadoEmMs: now
@@ -10847,7 +11468,7 @@
           eng?.clearPendingSyncOps?.("principal");
           estado._pendenteSync = false;
           estado._ultimoSyncNuvem = now;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+          try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
           atualizarStatusNuvem(`☁️ Base Oficial v${novaEpoca} OK`, "online");
           const msgAnd = andCicloPayloads
             ? `\n• Andamento Ciclo publicado: ${andCicloPayloads.stats.semanas} semana(s), ${andCicloPayloads.stats.boletins} quarteirões nos boletins, ${andCicloPayloads.stats.concluidos} concluídos.`
@@ -10877,6 +11498,30 @@
         _ultimoPullServidorMs = agora;
         try {
           if (forcado) atualizarStatusNuvem("🔄 Sincronizando...", "salvando");
+          if (estaEmArquivoAnual()) {
+            if (typeof carregarIndiceArquivosNuvem === "function") await carregarIndiceArquivosNuvem(true).catch(() => null);
+            await flushSyncQueueV2(forcado);
+            _v2ApplyingRemote = true;
+            try {
+              await coletarV2DocsDaNuvemECarregar(api);
+              try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
+              aplicarEstadoNaInterface();
+              reconciliarListenersSemanasV2();
+            } finally {
+              _v2ApplyingRemote = false;
+            }
+            if (forcado) {
+              try {
+                const iframeAnd = document.getElementById("iframeAndamentoQuarteiroes");
+                if (iframeAnd && iframeAnd.contentWindow && typeof iframeAnd.contentWindow.sincronizarTudoComNuvem === "function") {
+                  iframeAnd.contentWindow.sincronizarTudoComNuvem(false);
+                }
+              } catch (e) {}
+            }
+            const pendArq = seEngine()?.listPendingSyncOps?.(getSyncScopePrincipal())?.length || 0;
+            atualizarStatusNuvem(pendArq > 0 ? `⏳ Pendente (${pendArq})` : "☁️ Nuvem OK", pendArq > 0 ? "pendente" : "online");
+            return true;
+          }
           const syncCfg = await api.getSyncConfig(true, forcado).catch(() => null);
           const epRes = await aplicarEpochNuvemIfNeeded(syncCfg);
           if (!epRes.compatible) return false;
@@ -10885,7 +11530,7 @@
             _v2ApplyingRemote = true;
             try {
               await coletarV2DocsDaNuvemECarregar(api);
-              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+              try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
               aplicarEstadoNaInterface();
               reconciliarListenersSemanasV2();
             } finally {
@@ -10907,7 +11552,7 @@
               }
             } catch (e) {}
           }
-          const pend = seEngine()?.listPendingSyncOps?.("principal")?.length || 0;
+          const pend = seEngine()?.listPendingSyncOps?.(getSyncScopePrincipal())?.length || 0;
           atualizarStatusNuvem(pend > 0 ? `⏳ Pendente (${pend})` : "☁️ Nuvem OK", pend > 0 ? "pendente" : "online");
           return true;
         } catch (err) {
@@ -10930,28 +11575,55 @@
         erroPermissaoNuvem = false;
         atualizarStatusNuvem("🔄 Sincronizando...", "salvando");
 
-        runMigrationV2IfNeeded(api).then(() => {
-          flushSyncQueueV2(false);
-        });
+        if (typeof carregarIndiceArquivosNuvem === "function") {
+          carregarIndiceArquivosNuvem(false).catch(() => null);
+        }
 
-        _unsubV2Docs.push(
-          api.observeSyncConfig(async (syncCfg) => {
-            const res = await aplicarEpochNuvemIfNeeded(syncCfg);
-            if (!res?.compatible) return;
-            if (!res.epochResetRequired) {
-              const pend = seEngine()?.listPendingSyncOps?.("principal")?.length || 0;
-              if (pend > 0) flushSyncQueueV2(false);
+        const cfgRef = obterSubcolDocConfigGeral();
+        const relRef = obterSubcolDocRelatorios();
+
+        if (estaEmArquivoAnual()) {
+          _v2EpochChecked = true;
+          _v2MigrationChecked = true;
+          _v2BaselineCompatBlocked = false;
+          sincronizadoInicial = true;
+          const anoCon = _anoArquivoAtivo;
+          coletarV2DocsDaNuvemECarregar(api).then(() => {
+            if (_anoArquivoAtivo !== anoCon) return;
+            _v2ApplyingRemote = true;
+            try {
+              try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
+              aplicarEstadoNaInterface();
+            } finally {
+              _v2ApplyingRemote = false;
             }
-          }, () => {})
-        );
+            reconciliarListenersSemanasV2();
+            return flushSyncQueueV2(false);
+          }).catch(() => null);
+        } else {
+          runMigrationV2IfNeeded(api).then(() => {
+            flushSyncQueueV2(false);
+          });
+
+          _unsubV2Docs.push(
+            api.observeSyncConfig(async (syncCfg) => {
+              const res = await aplicarEpochNuvemIfNeeded(syncCfg);
+              if (!res?.compatible) return;
+              if (!res.epochResetRequired) {
+                const pend = seEngine()?.listPendingSyncOps?.(getSyncScopePrincipal())?.length || 0;
+                if (pend > 0) flushSyncQueueV2(false);
+              }
+            }, () => {})
+          );
+        }
 
         _unsubV2Docs.push(
-          api.observeDocV2("dominios", "config_geral", (docData) => {
+          api.observeDocV2(cfgRef.subcol, cfgRef.docId, (docData) => {
             erroPermissaoNuvem = false;
             firebaseConectado = true;
             sincronizadoInicial = true;
             if (!docData || !docData.payload) {
-              if (temDadosLocaisReais(estado)) {
+              if (!estaEmArquivoAnual() && temDadosLocaisReais(estado)) {
                 marcarEscopoSujo("config_geral");
                 salvarNuvem();
               } else {
@@ -10963,15 +11635,15 @@
             try {
               const mudou = aplicarPayloadConfigGeral(estado, docData.payload);
               if (mudou) {
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+                try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
                 aplicarEstadoNaInterface();
               }
             } finally {
               _v2ApplyingRemote = false;
             }
             reconciliarListenersSemanasV2();
-            const pend = seEngine()?.listPendingSyncOps?.("principal")?.length || 0;
-            if (pend > 0 && _v2EpochChecked) flushSyncQueueV2(false);
+            const pend = seEngine()?.listPendingSyncOps?.(getSyncScopePrincipal())?.length || 0;
+            if (pend > 0 && (_v2EpochChecked || estaEmArquivoAnual())) flushSyncQueueV2(false);
             else if (pend === 0) atualizarStatusNuvem("☁️ Nuvem OK", "online");
           }, (err) => {
             console.warn("[PMCD] Erro no ouvinte config_geral:", err);
@@ -10987,10 +11659,10 @@
         );
 
         _unsubV2Docs.push(
-          api.observeDocV2("dominios", "relatorios_e_resumo", (docData) => {
+          api.observeDocV2(relRef.subcol, relRef.docId, (docData) => {
             sincronizadoInicial = true;
             if (!docData || !docData.payload) {
-              if ((estado.relatoriosCampo || []).some(r => r && !r._deleted) || contarPreenchidosReconhecimento(estado.resumoReconhecimento) > 0) {
+              if (!estaEmArquivoAnual() && ((estado.relatoriosCampo || []).some(r => r && !r._deleted) || contarPreenchidosReconhecimento(estado.resumoReconhecimento) > 0)) {
                 marcarEscopoSujo("relatorios_e_resumo");
                 salvarNuvem();
               }
@@ -11002,7 +11674,7 @@
             _v2ApplyingRemote = true;
             try {
               if (aplicarPayloadRelatoriosEResumo(estado, docData.payload)) {
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+                try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
                 marcarEstadoMutado();
                 delete _tabRenderSig["relatorio-campo"];
                 delete _tabRenderSig["resumo-reconhecimento"];
@@ -11021,21 +11693,29 @@
           }, () => {})
         );
 
-        // Fallback de leitura se resumo_reconhecimento legado receber algo
-        _unsubResumoRec = api.observeModulo("resumo_reconhecimento", (docData) => {
-          if (_v2ResumoRecRecebido) return;
-          if (docData && docData.payload && typeof docData.payload === "object") {
-            const clearedMs = Number(estado?.resumoReconhecimento?._clearedAtMs) || 0;
-            const legTs = Number(docData.payload._ts || docData.payload.atualizadoEmMs || docData.payload.timestamp) || 0;
-            if (clearedMs > 0 && clearedMs >= legTs) return;
-            aplicarAtualizacaoReconhecimentoNuvem(docData.payload, "Andamento");
-          }
-        }, () => {});
+        if (!estaEmArquivoAnual()) {
+          // Fallback de leitura se resumo_reconhecimento legado receber algo
+          _unsubResumoRec = api.observeModulo("resumo_reconhecimento", (docData) => {
+            if (_v2ResumoRecRecebido) return;
+            if (docData && docData.payload && typeof docData.payload === "object") {
+              const clearedMs = Number(estado?.resumoReconhecimento?._clearedAtMs) || 0;
+              const legTs = Number(docData.payload._ts || docData.payload.atualizadoEmMs || docData.payload.timestamp) || 0;
+              if (clearedMs > 0 && clearedMs >= legTs) return;
+              aplicarAtualizacaoReconhecimentoNuvem(docData.payload, "Andamento");
+            }
+          }, () => {});
+        }
 
         // Ouvintes v2 para buckets LIRAa e Ciclo (usados pela tabela Quarteirões do LIRAa)
+        const docAndBucketRef = (tipo, bIdx) => estaEmArquivoAnual()
+          ? { subcol: "arquivos", docId: `${_anoArquivoAtivo}_and_${tipo}_b${bIdx}` }
+          : { subcol: "andamentos", docId: `${tipo}_b${bIdx}` };
+
         [0, 1, 2, 3].forEach((bIdx) => {
+          const refLiraaB = docAndBucketRef("liraa", bIdx);
+          const refCicloB = docAndBucketRef("ciclo", bIdx);
           _unsubV2Docs.push(
-            api.observeDocV2("andamentos", `liraa_b${bIdx}`, (docData) => {
+            api.observeDocV2(refLiraaB.subcol, refLiraaB.docId, (docData) => {
               _v2LiraaBuckets[bIdx] = (docData && docData.payload) || {};
               const agg = agregarBucketsPorQuarteirao(_v2LiraaBuckets);
               if (Object.keys(agg.porQuarteirao).length > 0 && typeof window._sincronizarQuarteiroesLiraaComBoletins === "function") {
@@ -11044,7 +11724,7 @@
             }, () => {})
           );
           _unsubV2Docs.push(
-            api.observeDocV2("andamentos", `ciclo_b${bIdx}`, (docData) => {
+            api.observeDocV2(refCicloB.subcol, refCicloB.docId, (docData) => {
               _v2CicloBuckets[bIdx] = (docData && docData.payload) || {};
               const aggLiraa = agregarBucketsPorQuarteirao(_v2LiraaBuckets);
               const aggCiclo = agregarBucketsPorQuarteirao(_v2CicloBuckets);
@@ -11070,7 +11750,7 @@
             if (!navigator.onLine) {
               firebaseConectado = false;
               limparOuvintesFirestorePrincipal();
-              const pend = seEngine()?.listPendingSyncOps?.("principal")?.length || 0;
+              const pend = seEngine()?.listPendingSyncOps?.(getSyncScopePrincipal())?.length || 0;
               atualizarStatusNuvem((estado && estado._pendenteSync) || pend > 0 ? "💾 Salvo local (pendente)" : "💾 Modo Offline (salvo no aparelho)", "offline");
               return;
             }
@@ -11189,12 +11869,14 @@
         try {
           const qtd = contarTotalLancamentos(estado);
           const jsonEstado = JSON.stringify(estado);
-          localStorage.setItem(STORAGE_KEY, jsonEstado);
-          if (qtd > 0) {
-            localStorage.setItem("pmcd_backup_offline_seguro", jsonEstado);
-            localStorage.removeItem("pmcd_intencional_sem_lancamentos_v2");
-          } else {
-            localStorage.setItem("pmcd_intencional_sem_lancamentos_v2", "1");
+          localStorage.setItem(getStorageKeyPrincipal(), jsonEstado);
+          if (!estaEmArquivoAnual()) {
+            if (qtd > 0) {
+              localStorage.setItem("pmcd_backup_offline_seguro", jsonEstado);
+              localStorage.removeItem("pmcd_intencional_sem_lancamentos_v2");
+            } else {
+              localStorage.setItem("pmcd_intencional_sem_lancamentos_v2", "1");
+            }
           }
         } catch(e) {
           console.error("[PMCD] Erro ao salvar localmente:", e);
@@ -11221,7 +11903,7 @@
       }
       function salvarPreferenciaLocal() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+          localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado));
         } catch(e) {}
         if (typeof salvarEstadoNavegacaoAtual === "function") salvarEstadoNavegacaoAtual();
       }
@@ -11229,25 +11911,27 @@
         if (estadoInicial && typeof estadoInicial === "object") {
           estado = estadoInicial;
         } else {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(getStorageKeyPrincipal());
           if (raw) { try { const p = JSON.parse(raw); if (p && typeof p === "object") estado = p; } catch(e) {} }
           if (!estado || typeof estado !== "object") estado = {};
 
-          let intencionalSem = false;
-          try { intencionalSem = !!localStorage.getItem("pmcd_intencional_sem_lancamentos_v2"); } catch(e) {}
-          if (!intencionalSem && contarTotalLancamentos(estado) === 0 && !seEngine()?.getDeviceEpoch?.()) {
-            const { melhor, maxL, chaveEncontrada } = tentarRecuperarVersoesAnterioresLocalStorage();
-            if (melhor && maxL > 0) {
-              console.log(`[PMCD] Restaurando ${maxL} lançamentos encontrados na chave anterior: ${chaveEncontrada}`);
-              estado = melhor;
-              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+          if (!estaEmArquivoAnual()) {
+            let intencionalSem = false;
+            try { intencionalSem = !!localStorage.getItem("pmcd_intencional_sem_lancamentos_v2"); } catch(e) {}
+            if (!intencionalSem && contarTotalLancamentos(estado) === 0 && !seEngine()?.getDeviceEpoch?.()) {
+              const { melhor, maxL, chaveEncontrada } = tentarRecuperarVersoesAnterioresLocalStorage();
+              if (melhor && maxL > 0) {
+                console.log(`[PMCD] Restaurando ${maxL} lançamentos encontrados na chave anterior: ${chaveEncontrada}`);
+                estado = melhor;
+                try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
+              }
             }
           }
         }
 
         if (!estado.indicesLiraaForm) {
           try {
-            const rawInd = localStorage.getItem("pmcd_liraa_indices_formulario_v1");
+            const rawInd = localStorage.getItem(getStorageKeyContexto("pmcd_liraa_indices_formulario_v1"));
             if (rawInd) {
               const pInd = JSON.parse(rawInd);
               if (pInd && indicesLiraaTemDados(pInd)) estado.indicesLiraaForm = pInd;
@@ -11256,7 +11940,7 @@
         }
         if (!estado.indicesCicloForm) {
           try {
-            const rawIndCiclo = localStorage.getItem("pmcd_ciclo_indices_formulario_v1");
+            const rawIndCiclo = localStorage.getItem(getStorageKeyContexto("pmcd_ciclo_indices_formulario_v1"));
             if (rawIndCiclo) {
               const pIndCiclo = JSON.parse(rawIndCiclo);
               if (pIndCiclo && indicesLiraaTemDados(pIndCiclo)) estado.indicesCicloForm = pIndCiclo;
@@ -11265,7 +11949,7 @@
         }
         if (!estado.quarteiroesLiraaTabela) {
           try {
-            const rawQl = localStorage.getItem("LIRAA_FORM_DATA_STORAGE");
+            const rawQl = localStorage.getItem(getStorageKeyContexto("LIRAA_FORM_DATA_STORAGE"));
             if (rawQl) {
               const pQl = JSON.parse(rawQl);
               if (pQl && quarteiroesLiraaTabelaTemDados(pQl)) estado.quarteiroesLiraaTabela = pQl;
@@ -11310,7 +11994,16 @@
         if (!estado.configEstratoLiraa) estado.configEstratoLiraa = obterConfigEstratoPadrao("liraa");
         if (!estado.resumoReconhecimento || typeof estado.resumoReconhecimento !== "object") estado.resumoReconhecimento = obterResumoReconhecimentoPadrao();
         const r = repoAtivo();
-        if (Object.keys(r).length === 0) { const s = String(semanaAtualDoAno()); r[s] = criarSemana(null, s, estado.atividadeAtiva, "1"); estado.semanaAtiva = s; }
+        if (Object.keys(r).length === 0) {
+          const s = String(semanaAtualDoAno());
+          const dataIniArq = _anoArquivoAtivo ? obterSegundaFeiraSEPadrao(Number(_anoArquivoAtivo), Number(s)) : null;
+          r[s] = criarSemana(dataIniArq, s, estado.atividadeAtiva, "1");
+          if (_anoArquivoAtivo) {
+            r[s].ano = Number(_anoArquivoAtivo);
+            r[s]._placeholderArquivo = true;
+          }
+          estado.semanaAtiva = s;
+        }
         if (!estado.semanaAtiva || !r[estado.semanaAtiva]) estado.semanaAtiva = Object.keys(r)[0];
         [{ col: estado.semanas, at: "ciclo" }, { col: estado.semanasLiraa, at: "liraa" }, { col: estado.semanasBloqueio, at: "bloqueio" }].forEach(({ col, at }) => {
           if (!col) return;
@@ -11344,42 +12037,50 @@
         });
         autoCompletarConfigEquipeEEstrato(estado);
         let aplicouSeedEstratoListas = false;
-        try {
-          const seedsListasEstrato = [
-            [SEED_QUART_LIVRES_CICLO_FLAG, "quarteiroesLivresLista", QUARTEIROES_LIVRES_PADRAO_CICLO],
-            [SEED_QUART_PARCIAIS_CICLO_FLAG, "quarteiroesParciaisLista", QUARTEIROES_PARCIAIS_PADRAO_CICLO],
-            [SEED_QUART_CONFLAGRADOS_CICLO_FLAG, "quarteiroesConflagradosLista", QUARTEIROES_CONFLAGRADOS_PADRAO_CICLO]
-          ];
-          seedsListasEstrato.forEach(([flagKey, propLista, valPadrao]) => {
-            if (!localStorage.getItem(flagKey)) {
-              if (estado.configEstrato && typeof estado.configEstrato === "object") {
-                const listaAtual = String(estado.configEstrato[propLista] ?? "").trim();
-                const tsLista = Number(estado.configEstrato._fieldTs?.[propLista]) || 0;
-                if (listaAtual === valPadrao && tsLista <= 1) {
-                  const tsSeed = agoraSyncMs(Number(estado._cfgTs) || 0);
-                  if (!estado.configEstrato._fieldTs || typeof estado.configEstrato._fieldTs !== "object") estado.configEstrato._fieldTs = {};
-                  estado.configEstrato._fieldTs[propLista] = tsSeed;
-                  estado.configEstrato._ts = Math.max(Number(estado.configEstrato._ts) || 0, tsSeed);
-                  estado._cfgTs = Math.max(Number(estado._cfgTs) || 0, tsSeed);
-                  aplicouSeedEstratoListas = true;
+        if (!estaEmArquivoAnual()) {
+          try {
+            const seedsListasEstrato = [
+              [SEED_QUART_LIVRES_CICLO_FLAG, "quarteiroesLivresLista", QUARTEIROES_LIVRES_PADRAO_CICLO],
+              [SEED_QUART_PARCIAIS_CICLO_FLAG, "quarteiroesParciaisLista", QUARTEIROES_PARCIAIS_PADRAO_CICLO],
+              [SEED_QUART_CONFLAGRADOS_CICLO_FLAG, "quarteiroesConflagradosLista", QUARTEIROES_CONFLAGRADOS_PADRAO_CICLO]
+            ];
+            seedsListasEstrato.forEach(([flagKey, propLista, valPadrao]) => {
+              if (!localStorage.getItem(flagKey)) {
+                if (estado.configEstrato && typeof estado.configEstrato === "object") {
+                  const listaAtual = String(estado.configEstrato[propLista] ?? "").trim();
+                  const tsLista = Number(estado.configEstrato._fieldTs?.[propLista]) || 0;
+                  if (listaAtual === valPadrao && tsLista <= 1) {
+                    const tsSeed = agoraSyncMs(Number(estado._cfgTs) || 0);
+                    if (!estado.configEstrato._fieldTs || typeof estado.configEstrato._fieldTs !== "object") estado.configEstrato._fieldTs = {};
+                    estado.configEstrato._fieldTs[propLista] = tsSeed;
+                    estado.configEstrato._ts = Math.max(Number(estado.configEstrato._ts) || 0, tsSeed);
+                    estado._cfgTs = Math.max(Number(estado._cfgTs) || 0, tsSeed);
+                    aplicouSeedEstratoListas = true;
+                  }
                 }
+                localStorage.setItem(flagKey, "1");
               }
-              localStorage.setItem(flagKey, "1");
-            }
-          });
-        } catch(e) {}
+            });
+          } catch(e) {}
+        }
         sincronizarPeriodosSemanasCiclo();
         ajustarSemanaAtivaParaProgramacao(false);
         migrarObservacaoCiclo();
         if (aplicarExclusoesPermanentesSistema(estado)) {
           const tsFix = Math.max(Number(estado._cfgTs) || 0, 1795100000000);
           estado._cfgTs = tsFix;
-          try { seEngine()?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["programacao"], updatedAtMs: tsFix }); } catch(e) {}
+          try {
+            const cfgRefFix = obterSubcolDocConfigGeral();
+            seEngine()?.enqueueSyncOp?.(getSyncScopePrincipal(), cfgRefFix.subcol, cfgRefFix.docId, { dirtyKeys: ["programacao"], updatedAtMs: tsFix });
+          } catch(e) {}
         }
         if (aplicouSeedEstratoListas) {
-          try { seEngine()?.enqueueSyncOp?.("principal", "dominios", "config_geral", { dirtyKeys: ["configEstrato"], updatedAtMs: Number(estado._cfgTs) || agoraSyncMs() }); } catch(e) {}
+          try {
+            const cfgRefSeed = obterSubcolDocConfigGeral();
+            seEngine()?.enqueueSyncOp?.(getSyncScopePrincipal(), cfgRefSeed.subcol, cfgRefSeed.docId, { dirtyKeys: ["configEstrato"], updatedAtMs: Number(estado._cfgTs) || agoraSyncMs() });
+          } catch(e) {}
         }
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+        try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
       }
       function migrarObservacaoCiclo() {
         if (estado._migracaoObsCiclo) return;
@@ -11393,7 +12094,7 @@
           if (origem) estado.ciclo.rodape.observacao = origem;
         }
         estado._migracaoObsCiclo = true;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
+        try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch(e) {}
       }
       function exportarJSON() { salvar(); const b = new Blob([JSON.stringify(estado, null, 2)], { type: "application/json" }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = `backup_lancamentos_campo_${hojeISO()}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u); }
       function sanitizarEstadoImportado(rawObj) {
@@ -11502,12 +12203,12 @@
         }
         carregar(d);
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
-          if (contarTotalLancamentos(estado) > 0) {
+          localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado));
+          if (!estaEmArquivoAnual() && contarTotalLancamentos(estado) > 0) {
             localStorage.setItem("pmcd_backup_offline_seguro", JSON.stringify(estado));
             localStorage.removeItem("pmcd_intencional_sem_lancamentos_v2");
           }
-          if (flagKey) localStorage.setItem(flagKey, fonte);
+          if (flagKey && !estaEmArquivoAnual()) localStorage.setItem(flagKey, fonte);
         } catch(e) {}
         if (enfileirarNuvem) {
           salvar("tudo");
@@ -11620,12 +12321,12 @@
         aplicarExclusoesPermanentesSistema(estado);
         carregar(estado);
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
-          if (contarTotalLancamentos(estado) > 0) {
+          localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado));
+          if (!estaEmArquivoAnual() && contarTotalLancamentos(estado) > 0) {
             localStorage.setItem("pmcd_backup_offline_seguro", JSON.stringify(estado));
             localStorage.removeItem("pmcd_intencional_sem_lancamentos_v2");
           }
-          localStorage.setItem(SEED_LIRAA_BACKUP_FLAG, fonte);
+          if (!estaEmArquivoAnual()) localStorage.setItem(SEED_LIRAA_BACKUP_FLAG, fonte);
         } catch(e) {}
         if (enfileirarNuvem) {
           salvar("tudo");
@@ -11698,6 +12399,14 @@
         const ehAdmin = _sessaoUsuarioAtual?.papel === "admin" || _pmcdBridgeApi?.getState?.()?.access?.role === "admin";
         const card = document.getElementById("cardSeedCicloEscolha");
         const txt = document.getElementById("txtSeedCicloEscolha");
+        if (estaEmArquivoAnual()) {
+          if (card) card.style.display = "none";
+          const cAnd = document.getElementById("cardSeedAndamentoCicloEscolha");
+          if (cAnd) cAnd.style.display = "none";
+          const cLir = document.getElementById("cardSeedLiraaEscolha");
+          if (cLir) cLir.style.display = "none";
+          return;
+        }
         if (card) {
           let jaAplicou = "";
           try { jaAplicou = localStorage.getItem(SEED_CICLO_BACKUP_FLAG) || ""; } catch(e) {}
@@ -11899,20 +12608,33 @@
         } catch(e) {}
         return andamentoCicloLocalStorageStats();
       }
-      function construirPayloadsAndamentoCicloDoStorage() {
+      function construirPayloadsAndamentoGenericDoStorage(tipo = "ciclo", arqAnoPrefixo = "") {
         try {
-          const stats = andamentoCicloLocalStorageStats();
-          if (!stats.temDados) return null;
+          const tipoNorm = tipo === "liraa" ? "liraa" : "ciclo";
+          const pDiario = tipoNorm === "liraa" ? "diario_liraa_" : "diario_";
+          const pArq = arqAnoPrefixo ? `pmcd_arq_${arqAnoPrefixo}_` : "";
+          const kKey = (suf) => `${pArq}${pDiario}${suf}`;
           const eng = seEngine();
           const now = agoraSyncMs();
-          const semanas = JSON.parse(localStorage.getItem("diario_producao_v1") || "[]");
-          const statusQ = JSON.parse(localStorage.getItem("diario_status_quarteiroes_v1") || "{}");
-          const paginasObj = JSON.parse(localStorage.getItem("diario_paginas_v1") || "{}");
-          const cabObj = JSON.parse(localStorage.getItem("diario_cabecalhos_v1") || "{}");
-          const rodObj = JSON.parse(localStorage.getItem("diario_rodapes_v1") || "{}");
-          const df = JSON.parse(localStorage.getItem("diario_formularios_novos_v1") || "{}");
-          const liraaSel = JSON.parse(localStorage.getItem("diario_liraa_selecionados_v1") || "[]");
-          const v2Meta = JSON.parse(localStorage.getItem("diario_v2_meta_ts_v1") || "{}");
+          const semanas = JSON.parse(localStorage.getItem(kKey("producao_v1")) || "[]");
+          const statusQ = JSON.parse(localStorage.getItem(kKey("status_quarteiroes_v1")) || "{}");
+          const paginasObj = JSON.parse(localStorage.getItem(kKey("paginas_v1")) || "{}");
+          const cabObj = JSON.parse(localStorage.getItem(kKey("cabecalhos_v1")) || "{}");
+          const rodObj = JSON.parse(localStorage.getItem(kKey("rodapes_v1")) || "{}");
+          const df = JSON.parse(localStorage.getItem(kKey("formularios_novos_v1")) || "{}");
+          const liraaSel = JSON.parse(localStorage.getItem(kKey("liraa_selecionados_v1")) || "[]");
+          const v2Meta = JSON.parse(localStorage.getItem(kKey("v2_meta_ts_v1")) || "{}");
+          const porQRaw = (df.boletins && df.boletins.porQuarteirao) || {};
+          const qtdSems = Array.isArray(semanas) ? semanas.filter(s => s && !s._deleted).length : 0;
+          const qtdStatus = Object.keys(statusQ || {}).filter(k => statusQ[k] && statusQ[k] !== "nao_iniciado").length;
+          const qtdBol = Object.keys(porQRaw || {}).filter(k => porQRaw[k] && !porQRaw[k]._deleted).length;
+          const stats = {
+            temDados: qtdSems > 0 || qtdStatus > 0 || qtdBol > 0 || Object.keys(df.resumo || {}).length > 0 || Object.keys(df.coflagrados || {}).length > 0,
+            semanas: qtdSems,
+            concluidos: Object.values(statusQ || {}).filter(v => v === "concluido" || (v && v.status === "concluido")).length,
+            boletins: qtdBol
+          };
+          if (!stats.temDados) return null;
 
           const semsMerged = Array.isArray(semanas) ? semanas.slice() : [];
           if (v2Meta.semanasTombstones) {
@@ -11941,7 +12663,7 @@
           });
 
           const dadosSecoes = {};
-          ["resumo", "bases", "livres", "parciais", "coflagrados"].forEach(sec => {
+          ["resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados"].forEach(sec => {
             const secObj = Object.assign({}, (df && df[sec]) || {});
             secObj._tsMap = Object.assign({}, (v2Meta.secoesTs && v2Meta.secoesTs[sec]) || {});
             dadosSecoes[sec] = secObj;
@@ -11964,7 +12686,7 @@
             _ts: now
           };
 
-          const porQ = (df.boletins && df.boletins.porQuarteirao) || {};
+          const porQ = porQRaw;
           const cabsB = (cabObj.boletins && cabObj.boletins.porQuarteirao) || {};
           const rodsB = (rodObj.boletins && rodObj.boletins.porQuarteirao) || {};
           const tombsB = v2Meta.boletinsTombstones || {};
@@ -11999,7 +12721,6 @@
             }
           });
 
-          // Constrói resumoReconhecimento consolidado compatível com o painel Principal
           const mapaQuarteiroes = {};
           const listaQuarteiroes = [];
           const totais = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
@@ -12064,7 +12785,7 @@
             timestamp: now,
             atualizadoEmMs: now,
             _ts: now,
-            origem: "andamento_quarteiroes",
+            origem: tipoNorm === "liraa" ? "andamento_quarteiroes_liraa" : "andamento_quarteiroes",
             cabecalho: Object.assign({ uf: "", distrito: "", municipio: "", localidade: "", subdistrito: "", sublocal: "", categoria: "" }, cabRes0),
             cabecalhos: cabCop.resumo || {},
             rodape: Object.assign({ supervisor: "", responsavel: "" }, rodRes0),
@@ -12080,6 +12801,1009 @@
         } catch(e) {
           console.warn("[PMCD Build Andamento Storage]", e);
           return null;
+        }
+      }
+      function construirPayloadsAndamentoCicloDoStorage() {
+        return construirPayloadsAndamentoGenericDoStorage("ciclo", "");
+      }
+      // ============ ENGINE DE ARQUIVAMENTO ANUAL & GERENCIAMENTO DA BASE ATIVA ============
+      function listarAnosArquivadosOrdenados() {
+        const anosObj = (_arquivosIndiceLocal && _arquivosIndiceLocal.anos) || {};
+        return Object.keys(anosObj)
+          .filter(y => normalizarAnoArquivo(y) && anosObj[y] && !anosObj[y]._deleted)
+          .sort((a, b) => Number(b) - Number(a));
+      }
+      async function carregarIndiceArquivosNuvem(forcado = false) {
+        const api = _pmcdBridgeApi || window.PmcdFirebase;
+        const st = api?.getState?.();
+        if (!api || !st?.user || !st?.access?.autorizado || navigator.onLine === false) {
+          return _arquivosIndiceLocal;
+        }
+        try {
+          const doc = await api.getDocV2("arquivos", "indice", forcado, forcado);
+          if (doc && doc.payload && typeof doc.payload === "object") {
+            const eng = seEngine();
+            _arquivosIndiceLocal = eng?.mergeArquivoIndicePayload
+              ? eng.mergeArquivoIndicePayload(_arquivosIndiceLocal, doc.payload)
+              : JSON.parse(JSON.stringify(doc.payload));
+            salvarIndiceArquivosLocal();
+            if (typeof renderizarSeletorContextoAnual === "function") renderizarSeletorContextoAnual();
+          }
+        } catch (e) {
+          console.warn("[PMCD Arquivo] Falha ao ler índice de arquivos:", e);
+        }
+        return _arquivosIndiceLocal;
+      }
+      function aplicarPayloadsAndamentoNoCachePrefixado(tipo, arqAno, metaPayload, bucketsArr) {
+        const anoStr = normalizarAnoArquivo(arqAno);
+        if (!anoStr) return false;
+        const tipoNorm = tipo === "liraa" ? "liraa" : "ciclo";
+        const pKey = `pmcd_arq_${anoStr}_${tipoNorm === "liraa" ? "diario_liraa_" : "diario_"}`;
+        const meta = (metaPayload && typeof metaPayload === "object") ? metaPayload : null;
+        const listaBuckets = Array.isArray(bucketsArr) ? bucketsArr : [];
+        const temBucket = listaBuckets.some(b => b && b.porQuarteirao && Object.keys(b.porQuarteirao).length > 0);
+        if (!meta && !temBucket) return false;
+
+        const now = agoraSyncMs();
+        const sems = Array.isArray(meta?.semanas) ? meta.semanas.filter(s => s && !s._deleted) : [];
+        const statusQ = (meta?.statusQuarteiroes && typeof meta.statusQuarteiroes === "object") ? meta.statusQuarteiroes : {};
+        const liraaSel = Array.isArray(meta?.liraaSelecionados) ? meta.liraaSelecionados : [];
+        const pags = Object.assign({}, meta?.paginas || {});
+        const cabs = Object.assign({}, meta?.cabecalhos || {});
+        const rods = Object.assign({}, meta?.rodapes || {});
+        const df = {};
+        if (meta?.dadosSecoes && typeof meta.dadosSecoes === "object") {
+          Object.keys(meta.dadosSecoes).forEach(sec => {
+            const copia = Object.assign({}, meta.dadosSecoes[sec]);
+            delete copia._tsMap;
+            df[sec] = copia;
+          });
+        }
+        const porQ = {};
+        const cabsB = {};
+        const rodsB = {};
+        const tombsB = {};
+        listaBuckets.forEach(b => {
+          if (!b || !b.porQuarteirao || typeof b.porQuarteirao !== "object") return;
+          Object.keys(b.porQuarteirao).forEach(qKey => {
+            const qObj = b.porQuarteirao[qKey];
+            if (!qObj || typeof qObj !== "object") return;
+            if (qObj._deleted) {
+              tombsB[qKey] = qObj;
+              return;
+            }
+            porQ[qKey] = {
+              _ts: Number(qObj._ts) || now,
+              paginas: Math.max(1, Number(qObj.paginas) || 1),
+              paginasExtra: Math.max(1, Number(qObj.paginasExtra || qObj.paginas) || 1),
+              _paginasTs: Number(qObj._paginasTs) || Number(qObj._ts) || now,
+              imoveis: qObj.imoveis || {},
+              _imoveisTs: qObj._imoveisTs || {},
+              resumo: qObj.resumo || {},
+              _resumoTs: Number(qObj._resumoTs) || Number(qObj._ts) || now
+            };
+            if (qObj.cabecalho) cabsB[qKey] = qObj.cabecalho;
+            if (qObj.rodape) rodsB[qKey] = qObj.rodape;
+          });
+        });
+        df.boletins = { porQuarteirao: porQ };
+        cabs.boletins = { porQuarteirao: cabsB };
+        rods.boletins = { porQuarteirao: rodsB };
+        pags.boletins = Math.max(1, Number(pags.boletins) || 1);
+
+        const secoesTs = {};
+        if (meta?.dadosSecoes) {
+          Object.keys(meta.dadosSecoes).forEach(sec => {
+            if (meta.dadosSecoes[sec]?._tsMap) secoesTs[sec] = meta.dadosSecoes[sec]._tsMap;
+          });
+        }
+        const v2Meta = {
+          statusTs: meta?._statusTs || {},
+          liraaSelMap: meta?._liraaSelMap || {},
+          paginasTs: meta?._paginasTs || {},
+          cabecalhosTs: meta?._cabecalhosTs || {},
+          rodapesTs: meta?._rodapesTs || {},
+          secoesTs,
+          boletinsTombstones: tombsB,
+          semanasTombstones: {}
+        };
+        const tsMax = Math.max(Number(meta?._ts) || 0, ...listaBuckets.map(b => Number(b?._ts) || 0), now);
+
+        try {
+          localStorage.setItem(pKey + "producao_v1", JSON.stringify(sems));
+          localStorage.setItem(pKey + "status_quarteiroes_v1", JSON.stringify(statusQ));
+          localStorage.setItem(pKey + "liraa_selecionados_v1", JSON.stringify(liraaSel));
+          localStorage.setItem(pKey + "paginas_v1", JSON.stringify(pags));
+          localStorage.setItem(pKey + "cabecalhos_v1", JSON.stringify(cabs));
+          localStorage.setItem(pKey + "rodapes_v1", JSON.stringify(rods));
+          localStorage.setItem(pKey + "formularios_novos_v1", JSON.stringify(df));
+          localStorage.setItem(pKey + "v2_meta_ts_v1", JSON.stringify(v2Meta));
+          localStorage.setItem(pKey + "ultimo_timestamp_v1", String(tsMax));
+          if (!localStorage.getItem(pKey + "boletins_selecao")) {
+            localStorage.setItem(pKey + "boletins_selecao", "{}");
+          }
+          return true;
+        } catch (e) {
+          console.warn("[PMCD Arquivo] Erro ao gravar cache de andamento:", e);
+          return false;
+        }
+      }
+      async function baixarAndamentosArquivoParaCacheLocal(api, arqAno) {
+        const anoStr = normalizarAnoArquivo(arqAno);
+        if (!api || !anoStr) return false;
+        let algum = false;
+        for (const tipo of ["ciclo", "liraa"]) {
+          const prefixo = `${anoStr}_and_${tipo}`;
+          const [metaDoc, b0, b1, b2, b3] = await Promise.all([
+            api.getDocV2("arquivos", `${prefixo}_meta`, true, true).catch(() => null),
+            api.getDocV2("arquivos", `${prefixo}_b0`, true, true).catch(() => null),
+            api.getDocV2("arquivos", `${prefixo}_b1`, true, true).catch(() => null),
+            api.getDocV2("arquivos", `${prefixo}_b2`, true, true).catch(() => null),
+            api.getDocV2("arquivos", `${prefixo}_b3`, true, true).catch(() => null)
+          ]);
+          const metaP = metaDoc?.payload || null;
+          const bArr = [b0?.payload || null, b1?.payload || null, b2?.payload || null, b3?.payload || null];
+          if (aplicarPayloadsAndamentoNoCachePrefixado(tipo, anoStr, metaP, bArr)) {
+            algum = true;
+          }
+        }
+        return algum;
+      }
+      function obterAnoDeRegistroRelatorio(r) {
+        if (!r || typeof r !== "object") return 0;
+        if (Number(r.ano) >= 2020) return Number(r.ano);
+        const dt = String(r.data || r.dataInicio || r.dataRegistro || "").trim();
+        if (/^20\d{2}-/.test(dt)) return Number(dt.slice(0, 4));
+        const br = dt.match(/^(\d{2})\/(\d{2})\/(20\d{2})$/);
+        if (br) return Number(br[3]);
+        const ts = Number(r.criadoEm || r.atualizadoEm || 0);
+        if (ts > 1577836800000) return new Date(ts).getFullYear();
+        return 0;
+      }
+      function filtrarEstadoPorAnoParaArquivo(estOrig, anoAlvo) {
+        const anoNum = Number(normalizarAnoArquivo(anoAlvo)) || new Date().getFullYear();
+        const anoStr = String(anoNum);
+        const base = (estOrig && typeof estOrig === "object") ? estOrig : {};
+        const clone = (v, fb) => {
+          try { return v !== undefined ? JSON.parse(JSON.stringify(v)) : fb; } catch (e) { return fb; }
+        };
+        const filtrarRepoSemanas = (col) => {
+          const out = {};
+          if (!col || typeof col !== "object") return out;
+          Object.keys(col).forEach(sk => {
+            const sem = col[sk];
+            if (!sem || typeof sem !== "object" || sem._deleted || sem._placeholderArquivo) return;
+            const anoSem = Number(sem.ano) || obterAnoSemana(sem);
+            if (anoSem === anoNum) out[sk] = clone(sem, {});
+          });
+          return out;
+        };
+        const progFiltrada = Array.isArray(base.programacao)
+          ? base.programacao.filter(p => p && !p._deleted && (!p.ano || Number(p.ano) === anoNum)).map(p => clone(p, null)).filter(Boolean)
+          : [];
+        const ciclosFiltrados = {};
+        if (base.ciclosConfig && typeof base.ciclosConfig === "object") {
+          Object.keys(base.ciclosConfig).forEach(ck => {
+            if (String(ck).startsWith(anoStr + "_")) ciclosFiltrados[ck] = clone(base.ciclosConfig[ck], {});
+          });
+        }
+        const semsInativasFiltradas = {};
+        if (base.semanasInativas && typeof base.semanasInativas === "object") {
+          Object.keys(base.semanasInativas).forEach(ik => {
+            if (String(ik).startsWith(anoStr + "_")) semsInativasFiltradas[ik] = clone(base.semanasInativas[ik], {});
+          });
+        }
+        const excecoesFiltradas = {};
+        if (base.calendarioExcecoes && typeof base.calendarioExcecoes === "object") {
+          Object.keys(base.calendarioExcecoes).forEach(iso => {
+            if (String(iso).startsWith(anoStr + "-")) excecoesFiltradas[iso] = clone(base.calendarioExcecoes[iso], {});
+          });
+        }
+        const licencasFiltradas = Array.isArray(base.licencasMedicas)
+          ? base.licencasMedicas.filter(l => {
+              if (!l || l._deleted) return false;
+              const dI = String(l.dataInicio || l.data || "").slice(0, 4);
+              const dF = String(l.dataTermino || l.data || "").slice(0, 4);
+              return (!dI && !dF) || dI === anoStr || dF === anoStr || (dI && dF && dI <= anoStr && dF >= anoStr);
+            }).map(l => clone(l, null)).filter(Boolean)
+          : [];
+        const relsFiltrados = Array.isArray(base.relatoriosCampo)
+          ? base.relatoriosCampo.filter(r => {
+              if (!r || r._deleted) return false;
+              const aRel = obterAnoDeRegistroRelatorio(r);
+              return !aRel || aRel === anoNum;
+            }).map(r => clone(r, null)).filter(Boolean)
+          : [];
+        return {
+          semanas: filtrarRepoSemanas(base.semanas),
+          semanasLiraa: filtrarRepoSemanas(base.semanasLiraa),
+          semanasBloqueio: filtrarRepoSemanas(base.semanasBloqueio),
+          _semanasTombstones: {},
+          programacao: progFiltrada,
+          ciclosConfig: ciclosFiltrados,
+          semanasInativas: semsInativasFiltradas,
+          calendarioExcecoes: excecoesFiltradas,
+          licencasMedicas: licencasFiltradas,
+          relatoriosCampo: relsFiltrados,
+          quarteiroesConcluidos: clone(base.quarteiroesConcluidos, {}),
+          resumoReconhecimento: clone(base.resumoReconhecimento, obterResumoReconhecimentoPadrao()),
+          configEquipe: clone(base.configEquipe, obterConfigEquipePadrao()),
+          configEstrato: clone(base.configEstrato, obterConfigEstratoPadrao("ciclo")),
+          configEstratoLiraa: clone(base.configEstratoLiraa, obterConfigEstratoPadrao("liraa")),
+          usuariosPermitidos: clone(base.usuariosPermitidos, []),
+          indicesLiraaForm: clone(base.indicesLiraaForm, null),
+          indicesCicloForm: clone(base.indicesCicloForm, null),
+          quarteiroesLiraaTabela: clone(base.quarteiroesLiraaTabela, null),
+          ciclo: clone(base.ciclo, { cabecalho: {}, rodape: {} }),
+          cicloLiraa: clone(base.cicloLiraa, { cabecalho: {}, rodape: {} }),
+          atividadeAtiva: base.atividadeAtiva || "ciclo",
+          diaAtivo: base.diaAtivo || "segunda",
+          _ultimaSemanaPorAtividade: { ciclo: "", liraa: "", bloqueio: "" },
+          _migracaoObsCiclo: !!base._migracaoObsCiclo,
+          _cfgTs: agoraSyncMs(),
+          _relTs: agoraSyncMs(),
+          _atualizadoEm: agoraSyncMs(),
+          _ultimaEdicaoDadosEm: agoraSyncMs(),
+          _anoArquivado: anoStr
+        };
+      }
+      async function arquivarAnoNaNuvem(anoAlvo, opcoes = {}) {
+        const anoStr = normalizarAnoArquivo(anoAlvo);
+        if (!anoStr) throw new Error("Ano inválido para arquivamento.");
+        if (estaEmArquivoAnual()) throw new Error("Volte para a Base Ativa antes de gerar um novo arquivo anual.");
+        const api = _pmcdBridgeApi || window.PmcdFirebase;
+        const st = api?.getState?.();
+        if (!api || !st?.user || !st?.access?.autorizado) {
+          throw new Error("Conecte sua conta Google na nuvem antes de arquivar um ano.");
+        }
+        if (navigator.onLine === false) {
+          throw new Error("É necessário estar conectado à internet para gravar o arquivo na nuvem.");
+        }
+        const eng = seEngine();
+        const progCb = typeof opcoes?.onProgress === "function" ? opcoes.onProgress : (() => {});
+        const now = agoraSyncMs();
+
+        progCb(5, `Preparando retrato de ${anoStr}...`);
+        const snap = filtrarEstadoPorAnoParaArquivo(estado, anoStr);
+        const semDocs = [];
+        [{ col: snap.semanas, at: "ciclo" }, { col: snap.semanasLiraa, at: "liraa" }, { col: snap.semanasBloqueio, at: "bloqueio" }].forEach(({ col, at }) => {
+          Object.keys(col || {}).forEach(sk => {
+            const s = col[sk];
+            if (!s || s._deleted) return;
+            const docId = eng?.arquivoSemanaDocId ? eng.arquivoSemanaDocId(anoStr, at, anoStr, sk) : `${anoStr}_sem_${at}_${anoStr}_${sk}`;
+            semDocs.push({ docId, at, sk, sem: s });
+          });
+        });
+
+        const semIndexArq = {};
+        semDocs.forEach(({ docId, at, sk, sem }) => {
+          semIndexArq[docId] = { atividade: at, ano: Number(anoStr), semana: String(sk), _deleted: false, _ts: Number(sem._ts) || now };
+        });
+
+        const cfgPayload = extrairPayloadConfigGeral(snap);
+        cfgPayload.semanasIndex = semIndexArq;
+        cfgPayload._ts = now;
+        const relPayload = extrairPayloadRelatoriosEResumo(snap);
+        relPayload._ts = now;
+
+        // Salva retrato local para acesso offline imediato
+        try {
+          localStorage.setItem(`pmcd_arq_${anoStr}_estado_v1`, JSON.stringify(snap));
+          if (snap.indicesLiraaForm) localStorage.setItem(`pmcd_arq_${anoStr}_pmcd_liraa_indices_formulario_v1`, JSON.stringify(snap.indicesLiraaForm));
+          if (snap.indicesCicloForm) localStorage.setItem(`pmcd_arq_${anoStr}_pmcd_ciclo_indices_formulario_v1`, JSON.stringify(snap.indicesCicloForm));
+          if (snap.quarteiroesLiraaTabela) localStorage.setItem(`pmcd_arq_${anoStr}_LIRAA_FORM_DATA_STORAGE`, JSON.stringify(snap.quarteiroesLiraaTabela));
+        } catch (e) {}
+
+        progCb(15, `Coletando Andamento dos Quarteirões (Ciclo e LIRAa)...`);
+        const payloadsAnd = {};
+        for (const tipo of ["ciclo", "liraa"]) {
+          let p = construirPayloadsAndamentoGenericDoStorage(tipo, "");
+          if (!p) {
+            const [mDoc, b0, b1, b2, b3] = await Promise.all([
+              api.getDocV2("andamentos", `${tipo}_meta`, true, true).catch(() => null),
+              api.getDocV2("andamentos", `${tipo}_b0`, true, true).catch(() => null),
+              api.getDocV2("andamentos", `${tipo}_b1`, true, true).catch(() => null),
+              api.getDocV2("andamentos", `${tipo}_b2`, true, true).catch(() => null),
+              api.getDocV2("andamentos", `${tipo}_b3`, true, true).catch(() => null)
+            ]);
+            const mP = mDoc?.payload || null;
+            const bArr = [b0?.payload || null, b1?.payload || null, b2?.payload || null, b3?.payload || null];
+            if (mP || bArr.some(x => x && Object.keys(x.porQuarteirao || {}).length > 0)) {
+              const qCount = bArr.reduce((acc, b) => acc + Object.keys(b?.porQuarteirao || {}).filter(k => !b.porQuarteirao[k]?._deleted).length, 0);
+              p = {
+                meta: Object.assign({}, mP || {}, { _ts: now }),
+                buckets: [0, 1, 2, 3].map(idx => Object.assign({ bucket: idx, porQuarteirao: {} }, bArr[idx] || {}, { _ts: now })),
+                stats: { semanas: (mP?.semanas || []).filter(s => s && !s._deleted).length, boletins: qCount }
+              };
+            }
+          }
+          if (p) {
+            payloadsAnd[tipo] = p;
+            aplicarPayloadsAndamentoNoCachePrefixado(tipo, anoStr, p.meta, p.buckets);
+          }
+        }
+
+        const totalSteps = 3 + semDocs.length + Object.keys(payloadsAnd).length * 5;
+        let doneSteps = 0;
+        const stepProg = (msg) => {
+          doneSteps++;
+          const pct = Math.min(96, 20 + Math.round((doneSteps / Math.max(1, totalSteps)) * 75));
+          progCb(pct, msg);
+        };
+
+        await api.commitDocV2("arquivos", `${anoStr}_config`, () => ({ payload: cfgPayload, atualizadoEmMs: now }), { manual: true });
+        stepProg(`Configurações e programação de ${anoStr} gravadas na nuvem...`);
+
+        await api.commitDocV2("arquivos", `${anoStr}_relatorios`, () => ({ payload: relPayload, atualizadoEmMs: now }), { manual: true });
+        stepProg(`Relatórios e resumo de reconhecimento gravados...`);
+
+        for (let i = 0; i < semDocs.length; i++) {
+          const item = semDocs[i];
+          const pSem = extrairPayloadSemana(item.at, item.sk, item.sem, item.docId);
+          await api.commitDocV2("arquivos", item.docId, () => ({ payload: pSem, atualizadoEmMs: now }), { manual: true });
+          stepProg(`Semana ${i + 1}/${semDocs.length}: SE ${pad2(item.sk)} (${obterAtividadeLabel(item.at)})`);
+        }
+
+        for (const tipo of Object.keys(payloadsAnd)) {
+          const p = payloadsAnd[tipo];
+          await api.commitDocV2("arquivos", `${anoStr}_and_${tipo}_meta`, () => ({ payload: p.meta, atualizadoEmMs: now }), { manual: true });
+          stepProg(`Andamento ${tipo.toUpperCase()} (metadados) arquivado...`);
+          for (let bIdx = 0; bIdx < 4; bIdx++) {
+            const bPayload = p.buckets[bIdx] || { bucket: bIdx, porQuarteirao: {}, _ts: now };
+            await api.commitDocV2("arquivos", `${anoStr}_and_${tipo}_b${bIdx}`, () => ({ payload: bPayload, atualizadoEmMs: now }), { manual: true });
+            stepProg(`Andamento ${tipo.toUpperCase()} (lote ${bIdx + 1}/4) arquivado...`);
+          }
+        }
+
+        const resumoContagens = {
+          semanasCiclo: Object.keys(snap.semanas || {}).length,
+          semanasLiraa: Object.keys(snap.semanasLiraa || {}).length,
+          semanasBloqueio: Object.keys(snap.semanasBloqueio || {}).length,
+          lancamentos: contarTotalLancamentos(snap),
+          programacoes: (snap.programacao || []).length,
+          relatorios: (snap.relatoriosCampo || []).length,
+          quarteiroesAndCiclo: payloadsAnd.ciclo?.stats?.boletins || 0,
+          quarteiroesAndLiraa: payloadsAnd.liraa?.stats?.boletins || 0
+        };
+        if (!_arquivosIndiceLocal || typeof _arquivosIndiceLocal !== "object") _arquivosIndiceLocal = { anos: {}, _ts: 0 };
+        if (!_arquivosIndiceLocal.anos) _arquivosIndiceLocal.anos = {};
+        _arquivosIndiceLocal.anos[anoStr] = {
+          ano: anoStr,
+          arquivadoEmMs: now,
+          atualizadoEmMs: now,
+          _ts: now,
+          arquivadoPorEmail: st.access?.email || st.user?.email || "",
+          resumoContagens,
+          semDocIds: semDocs.map(d => d.docId)
+        };
+        _arquivosIndiceLocal._ts = now;
+        await api.commitDocV2("arquivos", "indice", (remoteDoc) => {
+          const merged = eng?.mergeArquivoIndicePayload
+            ? eng.mergeArquivoIndicePayload(_arquivosIndiceLocal, remoteDoc?.payload || null)
+            : _arquivosIndiceLocal;
+          _arquivosIndiceLocal = merged;
+          salvarIndiceArquivosLocal();
+          return { payload: merged, atualizadoEmMs: now };
+        }, { manual: true });
+        stepProg(`Índice de arquivos atualizado!`);
+
+        if (Array.isArray(opcoes?.limparBaseCategorias) && opcoes.limparBaseCategorias.length > 0) {
+          progCb(98, `Limpando categorias selecionadas na Base Ativa...`);
+          await excluirDadosBaseAtivaPorCategoria(anoStr, opcoes.limparBaseCategorias, { semConfirmacao: true });
+        }
+
+        progCb(100, `Arquivo ${anoStr} salvo com sucesso na nuvem!`);
+        if (typeof renderizarSeletorContextoAnual === "function") renderizarSeletorContextoAnual();
+        return { ano: anoStr, resumoContagens };
+      }
+      async function entrarContextoArquivo(anoAlvo) {
+        const anoStr = normalizarAnoArquivo(anoAlvo);
+        if (!anoStr) return false;
+        if (_anoArquivoAtivo === anoStr) return true;
+        try { if (typeof salvarEstadoNavegacaoAtual === "function") salvarEstadoNavegacaoAtual(); } catch (e) {}
+        try { flushSalvarPendente({ semNuvem: true }); } catch (e) {}
+        const atividadePreferida = estado?.atividadeAtiva || "ciclo";
+
+        limparOuvintesFirestorePrincipal();
+        _v2RemoteSemanasIndex = {};
+        _v2LiraaBuckets = [{}, {}, {}, {}];
+        _v2CicloBuckets = [{}, {}, {}, {}];
+        _v2ResumoRecRecebido = false;
+        _ultimoPullServidorMs = 0;
+
+        _anoArquivoAtivo = anoStr;
+        _sugarboCalAnoUI = null;
+        _sugarboCalMesUI = null;
+        _sugarboCalDataSelUI = null;
+        let estadoArq = null;
+        try {
+          const raw = localStorage.getItem(getStorageKeyPrincipal());
+          if (raw) estadoArq = JSON.parse(raw);
+        } catch (e) {}
+        if (!estadoArq || typeof estadoArq !== "object") {
+          estadoArq = { atividadeAtiva: atividadePreferida };
+        }
+        carregar(estadoArq);
+        aplicarEstadoNaInterface();
+        if (typeof atualizarUIContextoAnual === "function") atualizarUIContextoAnual();
+        recarregarIframeAndamentoContexto();
+
+        const api = _pmcdBridgeApi || window.PmcdFirebase;
+        const st = api?.getState?.();
+        if (api && st?.user && st?.access?.autorizado && navigator.onLine !== false) {
+          conectarListenersFirestore(api);
+        }
+        return true;
+      }
+      async function sairContextoArquivo() {
+        if (!_anoArquivoAtivo) return true;
+        try { if (typeof salvarEstadoNavegacaoAtual === "function") salvarEstadoNavegacaoAtual(); } catch (e) {}
+        try { flushSalvarPendente({ semNuvem: true }); } catch (e) {}
+        const atividadePreferida = estado?.atividadeAtiva || "ciclo";
+
+        limparOuvintesFirestorePrincipal();
+        _v2RemoteSemanasIndex = {};
+        _v2LiraaBuckets = [{}, {}, {}, {}];
+        _v2CicloBuckets = [{}, {}, {}, {}];
+        _v2ResumoRecRecebido = false;
+        _ultimoPullServidorMs = 0;
+
+        _anoArquivoAtivo = null;
+        _sugarboCalAnoUI = null;
+        _sugarboCalMesUI = null;
+        _sugarboCalDataSelUI = null;
+        estado = {};
+        carregar(null);
+        if (atividadePreferida) estado.atividadeAtiva = normalizarAtividade(atividadePreferida);
+        aplicarEstadoNaInterface();
+        if (typeof atualizarUIContextoAnual === "function") atualizarUIContextoAnual();
+        recarregarIframeAndamentoContexto();
+
+        const api = _pmcdBridgeApi || window.PmcdFirebase;
+        const st = api?.getState?.();
+        if (api && st?.user && st?.access?.autorizado && navigator.onLine !== false) {
+          conectarListenersFirestore(api);
+        }
+        return true;
+      }
+      async function excluirArquivoAnualNuvem(anoAlvo) {
+        const anoStr = normalizarAnoArquivo(anoAlvo);
+        if (!anoStr) return false;
+        const api = _pmcdBridgeApi || window.PmcdFirebase;
+        const st = api?.getState?.();
+        const ehAdmin = _sessaoUsuarioAtual?.papel === "admin" || st?.access?.role === "admin";
+        if (!ehAdmin) {
+          alert("🔒 Somente o administrador da equipe pode excluir permanentemente um arquivo anual da nuvem.");
+          return false;
+        }
+        if (!api || !st?.user || !st?.access?.autorizado || navigator.onLine === false) {
+          alert("⚠️ Conecte-se à internet e ao Google para excluir o arquivo da nuvem.");
+          return false;
+        }
+        if (!confirm(`🗑️ Excluir permanentemente o arquivo do ano ${anoStr} da nuvem?\n\nA Base Ativa atual NÃO será afetada. Essa ação removerá os documentos de ${anoStr} salvos no histórico da equipe.`)) {
+          return false;
+        }
+        if (_anoArquivoAtivo === anoStr) {
+          await sairContextoArquivo();
+        }
+        const ent = _arquivosIndiceLocal?.anos?.[anoStr] || {};
+        const docIds = new Set([`${anoStr}_config`, `${anoStr}_relatorios`]);
+        (Array.isArray(ent.semDocIds) ? ent.semDocIds : []).forEach(id => docIds.add(id));
+        ["ciclo", "liraa"].forEach(tipo => {
+          docIds.add(`${anoStr}_and_${tipo}_meta`);
+          [0, 1, 2, 3].forEach(b => docIds.add(`${anoStr}_and_${tipo}_b${b}`));
+        });
+        for (const docId of docIds) {
+          try { await api.deleteDocV2("arquivos", docId); } catch (e) {}
+        }
+        try {
+          const prefArq = `pmcd_arq_${anoStr}_`;
+          const paraRemover = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(prefArq)) paraRemover.push(k);
+          }
+          paraRemover.forEach(k => localStorage.removeItem(k));
+        } catch (e) {}
+        const now = agoraSyncMs();
+        if (!_arquivosIndiceLocal) _arquivosIndiceLocal = { anos: {}, _ts: 0 };
+        if (!_arquivosIndiceLocal.anos) _arquivosIndiceLocal.anos = {};
+        _arquivosIndiceLocal.anos[anoStr] = { ano: anoStr, _deleted: true, _deletedAtMs: now, _ts: now };
+        _arquivosIndiceLocal._ts = now;
+        const eng = seEngine();
+        await api.commitDocV2("arquivos", "indice", (remoteDoc) => {
+          const merged = eng?.mergeArquivoIndicePayload
+            ? eng.mergeArquivoIndicePayload(_arquivosIndiceLocal, remoteDoc?.payload || null)
+            : _arquivosIndiceLocal;
+          _arquivosIndiceLocal = merged;
+          salvarIndiceArquivosLocal();
+          return { payload: merged, atualizadoEmMs: now };
+        }, { manual: true });
+        if (typeof atualizarUIContextoAnual === "function") atualizarUIContextoAnual();
+        return true;
+      }
+      function contarDadosBaseAtivaParaLimpeza(anoCorte) {
+        const yNum = Number(anoCorte) || (new Date().getFullYear() - 1);
+        const yStr = String(yNum);
+        let src = estado;
+        if (estaEmArquivoAnual()) {
+          try { src = JSON.parse(localStorage.getItem("lancamentos_campo_v27") || "{}") || {}; } catch (e) { src = {}; }
+        }
+        const contarSems = (col) => {
+          let qtd = 0;
+          Object.keys(col || {}).forEach(sk => {
+            const s = col[sk];
+            if (!s || s._deleted) return;
+            const aS = Number(s.ano) || obterAnoSemana(s) || 0;
+            if (aS > 0 && aS <= yNum) qtd++;
+          });
+          return qtd;
+        };
+        const progs = Array.isArray(src.programacao) ? src.programacao.filter(p => p && !p._deleted && Number(p.ano) > 0 && Number(p.ano) <= yNum).length : 0;
+        const excecoes = Object.keys(src.calendarioExcecoes || {}).filter(iso => Number(String(iso).slice(0, 4)) <= yNum).length;
+        const rels = Array.isArray(src.relatoriosCampo) ? src.relatoriosCampo.filter(r => {
+          if (!r || r._deleted) return false;
+          const aR = obterAnoDeRegistroRelatorio(r);
+          return aR > 0 && aR <= yNum;
+        }).length : 0;
+        const resumoQ = contarPreenchidosReconhecimento(src.resumoReconhecimento);
+        const andCicloStats = construirPayloadsAndamentoGenericDoStorage("ciclo", "")?.stats || { semanas: 0, boletins: 0 };
+        const andLiraaStats = construirPayloadsAndamentoGenericDoStorage("liraa", "")?.stats || { semanas: 0, boletins: 0 };
+        return {
+          anoCorte: yStr,
+          semanasCiclo: contarSems(src.semanas),
+          semanasLiraa: contarSems(src.semanasLiraa),
+          semanasBloqueio: contarSems(src.semanasBloqueio),
+          programacao: progs + excecoes,
+          andamentoCiclo: andCicloStats.boletins + andCicloStats.semanas,
+          andamentoLiraa: andLiraaStats.boletins + andLiraaStats.semanas,
+          relatoriosCampo: rels,
+          resumoReconhecimento: resumoQ
+        };
+      }
+      async function excluirDadosBaseAtivaPorCategoria(anoCorte, categorias = [], opcoes = {}) {
+        if (estaEmArquivoAnual()) {
+          alert("⚠️ Volte à Base Ativa antes de excluir dados da Base Ativa.");
+          return false;
+        }
+        const yNum = Number(anoCorte) || (new Date().getFullYear() - 1);
+        const setCat = new Set(Array.isArray(categorias) ? categorias : []);
+        if (setCat.size === 0) return false;
+        if (!opcoes?.semConfirmacao) {
+          if (!confirm(`🧹 Confirma remover permanentemente da BASE ATIVA as ${setCat.size} categoria(s) selecionada(s) (até ${yNum})?\n\nOs dados já arquivados em "📁 Arquivo YYYY" na nuvem permanecerão intactos.`)) {
+            return false;
+          }
+        }
+        const now = agoraSyncMs();
+        const eng = seEngine();
+        const limparRepoSemanas = (col, at) => {
+          if (!col || typeof col !== "object") return;
+          if (!estado._semanasTombstones) estado._semanasTombstones = {};
+          Object.keys(col).forEach(sk => {
+            const s = col[sk];
+            if (!s) return;
+            const aS = Number(s.ano) || obterAnoSemana(s) || 0;
+            if (aS > 0 && aS <= yNum) {
+              const docId = obterDocIdSemana(at, aS, sk);
+              estado._semanasTombstones[docId] = { _deleted: true, _deletedAtMs: now, _ts: now };
+              delete col[sk];
+              marcarEscopoSujo("semana", { atividade: at, ano: aS, semanaKey: sk, docId, comIndex: true });
+            }
+          });
+        };
+        if (setCat.has("semanasCiclo")) limparRepoSemanas(estado.semanas, "ciclo");
+        if (setCat.has("semanasLiraa")) limparRepoSemanas(estado.semanasLiraa, "liraa");
+        if (setCat.has("semanasBloqueio")) limparRepoSemanas(estado.semanasBloqueio, "bloqueio");
+
+        let sujouCfg = false;
+        if (setCat.has("programacao")) {
+          if (Array.isArray(estado.programacao)) {
+            estado.programacao.forEach(p => {
+              if (p && !p._deleted && Number(p.ano) > 0 && Number(p.ano) <= yNum) {
+                p._deleted = true;
+                p._deletedAtMs = now;
+                p.atualizadoEm = now;
+              }
+            });
+          }
+          Object.keys(estado.semanasInativas || {}).forEach(ik => {
+            const anoIk = Number(String(ik).split("_")[0]);
+            if (anoIk > 0 && anoIk <= yNum) delete estado.semanasInativas[ik];
+          });
+          Object.keys(estado.ciclosConfig || {}).forEach(ck => {
+            const anoCk = Number(String(ck).split("_")[0]);
+            if (anoCk > 0 && anoCk <= yNum) delete estado.ciclosConfig[ck];
+          });
+          Object.keys(estado.calendarioExcecoes || {}).forEach(iso => {
+            const anoIso = Number(String(iso).slice(0, 4));
+            if (anoIso > 0 && anoIso <= yNum) {
+              estado.calendarioExcecoes[iso] = { tipo: "", _deleted: true, atualizadoEm: now };
+            }
+          });
+          sujouCfg = true;
+        }
+        if (sujouCfg) marcarEscopoSujo("config_geral", { dirtyKeys: ["programacao", "ciclosConfig", "semanasInativas", "calendarioExcecoes"] });
+
+        let sujouRel = false;
+        if (setCat.has("relatoriosCampo") && Array.isArray(estado.relatoriosCampo)) {
+          estado.relatoriosCampo.forEach(r => {
+            if (!r || r._deleted) return;
+            const aR = obterAnoDeRegistroRelatorio(r);
+            if (aR > 0 && aR <= yNum) {
+              r._deleted = true;
+              r._deletedAtMs = now;
+              r.atualizadoEm = now;
+            }
+          });
+          sujouRel = true;
+        }
+        if (setCat.has("resumoReconhecimento")) {
+          const recVazio = obterResumoReconhecimentoPadrao();
+          recVazio._clearedAtMs = now;
+          recVazio._ts = now;
+          recVazio.atualizadoEmMs = now;
+          recVazio.timestamp = now;
+          estado.resumoReconhecimento = recVazio;
+          estado.quarteiroesConcluidos = {};
+          sujouRel = true;
+        }
+        if (sujouRel) marcarEscopoSujo("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo", "resumoReconhecimento", "quarteiroesConcluidos"] });
+
+        const limparAndamentoTipo = async (tipo) => {
+          const p = tipo === "liraa" ? "diario_liraa_" : "diario_";
+          ["producao_v1", "status_quarteiroes_v1", "paginas_v1", "cabecalhos_v1", "rodapes_v1", "formularios_novos_v1", "boletins_selecao", "liraa_selecionados_v1", "v2_meta_ts_v1", "pendente_nuvem_v1", "backup_completo_offline_v1", "ultimo_timestamp_v1", "backup_emergencia_v1", "boletins_ciclo_sync_v1"].forEach(s => {
+            try { localStorage.removeItem(p + s); } catch (e) {}
+          });
+          eng?.clearPendingSyncOps?.(`andamento_${tipo}`);
+          if (tipo === "ciclo") {
+            try { localStorage.setItem(SEED_ANDAMENTO_CICLO_BACKUP_FLAG, "cleared_manual_" + now); } catch (e) {}
+          }
+          const api = _pmcdBridgeApi || window.PmcdFirebase;
+          const st = api?.getState?.();
+          if (api && st?.user && st?.access?.autorizado && navigator.onLine !== false) {
+            const metaVazio = {
+              semanas: [], statusQuarteiroes: {}, _statusTs: {}, liraaSelecionados: [], _liraaSelMap: {},
+              paginas: {}, _paginasTs: {}, cabecalhos: {}, _cabecalhosTs: {}, rodapes: {}, _rodapesTs: {},
+              dadosSecoes: {}, timestamp: now, _ts: now
+            };
+            await api.commitDocV2("andamentos", `${tipo}_meta`, () => ({ payload: metaVazio, atualizadoEmMs: now }), { manual: true }).catch(() => null);
+            for (let b = 0; b < 4; b++) {
+              await api.commitDocV2("andamentos", `${tipo}_b${b}`, () => ({ payload: { bucket: b, porQuarteirao: {}, _ts: now }, atualizadoEmMs: now }), { manual: true }).catch(() => null);
+            }
+          }
+        };
+        if (setCat.has("andamentoCiclo")) await limparAndamentoTipo("ciclo");
+        if (setCat.has("andamentoLiraa")) await limparAndamentoTipo("liraa");
+
+        if (setCat.has("semanasCiclo")) {
+          try { localStorage.setItem(SEED_CICLO_BACKUP_FLAG, "cleared_manual_" + now); } catch (e) {}
+        }
+        if (setCat.has("semanasLiraa")) {
+          try { localStorage.setItem(SEED_LIRAA_BACKUP_FLAG, "cleared_manual_" + now); } catch (e) {}
+        }
+
+        normalizarEstruturaEstadoSemUI();
+        salvar("tudo", { imediato: true });
+        if (firebaseConectado && navigator.onLine !== false) {
+          await flushSyncQueueV2(true).catch(() => null);
+        }
+        aplicarEstadoNaInterface();
+        if (setCat.has("andamentoCiclo") || setCat.has("andamentoLiraa")) {
+          recarregarIframeAndamentoContexto();
+        }
+        return true;
+      }
+      function renderizarSeletorContextoAnual() {
+        const sel = document.getElementById("seletorContextoAnual");
+        if (!sel) return;
+        const anos = listarAnosArquivadosOrdenados();
+        const opcoes = ['<option value="">📅 Base Ativa</option>'];
+        const mapa = new Set(anos);
+        if (_anoArquivoAtivo && !mapa.has(_anoArquivoAtivo)) {
+          anos.unshift(_anoArquivoAtivo);
+        }
+        anos.forEach(y => {
+          opcoes.push(`<option value="${escaparHtmlSegura(y)}">📁 Arquivo ${escaparHtmlSegura(y)}</option>`);
+        });
+        sel.innerHTML = opcoes.join("");
+        sel.value = _anoArquivoAtivo || "";
+        sel.classList.toggle("em-arquivo", Boolean(_anoArquivoAtivo));
+        const badgeArq = document.getElementById("badgeResumoArquivosSugarbo");
+        if (badgeArq) {
+          badgeArq.textContent = anos.length > 0 ? `${anos.length} ano(s) arquivado(s)` : "Nenhum arquivo salvo ainda";
+        }
+      }
+      function atualizarUIContextoAnual() {
+        renderizarSeletorContextoAnual();
+        const emArq = estaEmArquivoAnual();
+        document.body.classList.toggle("modo-arquivo-anual", emArq);
+        const banner = document.getElementById("bannerModoArquivoAnual");
+        const bannerTxt = document.getElementById("bannerArquivoAnoTexto");
+        if (bannerTxt) bannerTxt.textContent = _anoArquivoAtivo || "";
+        if (banner) banner.style.display = emArq ? "flex" : "none";
+        const avisoSugarbo = document.getElementById("avisoSugarboModoArquivo");
+        if (avisoSugarbo) avisoSugarbo.style.display = emArq ? "block" : "none";
+        const bArq = document.getElementById("btnAbrirArquivarAno");
+        const bLimp = document.getElementById("btnAbrirLimparBaseAtiva");
+        if (bArq) bArq.disabled = emArq;
+        if (bLimp) bLimp.disabled = emArq;
+      }
+      function sugerirAnoPadraoArquivamento() {
+        const atual = new Date().getFullYear();
+        const candid = new Set();
+        [estado?.semanas, estado?.semanasLiraa, estado?.semanasBloqueio].forEach(col => {
+          Object.values(col || {}).forEach(s => {
+            if (!s || s._deleted) return;
+            const y = Number(s.ano) || obterAnoSemana(s) || 0;
+            if (y >= 2020 && y <= atual) candid.add(y);
+          });
+        });
+        (estado?.programacao || []).forEach(p => {
+          if (p && !p._deleted && Number(p.ano) >= 2020 && Number(p.ano) <= atual) candid.add(Number(p.ano));
+        });
+        if (candid.has(atual - 1)) return atual - 1;
+        if (candid.has(2026)) return 2026;
+        const arr = Array.from(candid).sort((a, b) => b - a);
+        return arr[0] || (atual - 1);
+      }
+      function atualizarPreviewModalArquivarAno() {
+        const inp = document.getElementById("arqAnoAlvo");
+        const prevEl = document.getElementById("arqPreviewContagens");
+        const statusEl = document.getElementById("arqStatusAnoExistente");
+        if (!prevEl) return;
+        const anoStr = normalizarAnoArquivo(inp?.value || "") || String(sugerirAnoPadraoArquivamento());
+        const snap = filtrarEstadoPorAnoParaArquivo(estado, anoStr);
+        const andC = construirPayloadsAndamentoGenericDoStorage("ciclo", "")?.stats?.boletins || 0;
+        const andL = construirPayloadsAndamentoGenericDoStorage("liraa", "")?.stats?.boletins || 0;
+        const tiles = [
+          { lbl: "Semanas Ciclo", val: Object.keys(snap.semanas || {}).length },
+          { lbl: "Semanas LIRAa", val: Object.keys(snap.semanasLiraa || {}).length },
+          { lbl: "Semanas Bloqueio", val: Object.keys(snap.semanasBloqueio || {}).length },
+          { lbl: "Lançamentos", val: contarTotalLancamentos(snap) },
+          { lbl: "Programações", val: (snap.programacao || []).length },
+          { lbl: "Feriados/PF", val: Object.keys(snap.calendarioExcecoes || {}).length },
+          { lbl: "Relatórios Campo", val: (snap.relatoriosCampo || []).length },
+          { lbl: "And. Ciclo / LIRAa", val: `${andC} / ${andL}` }
+        ];
+        prevEl.innerHTML = tiles.map(t => `
+          <div class="arq-resumo-tile">
+            <div class="arq-resumo-tile-lbl">${escaparHtmlSegura(t.lbl)}</div>
+            <div class="arq-resumo-tile-val">${escaparHtmlSegura(String(t.val))}</div>
+          </div>
+        `).join("");
+        const reg = _arquivosIndiceLocal?.anos?.[anoStr];
+        if (statusEl) {
+          if (reg && !reg._deleted) {
+            const dtFmt = reg.atualizadoEmMs ? new Date(reg.atualizadoEmMs).toLocaleString("pt-BR") : "";
+            statusEl.style.color = "#b45309";
+            statusEl.textContent = `⚠️ Já arquivado${dtFmt ? " em " + dtFmt : ""} (será atualizado)`;
+          } else {
+            statusEl.style.color = "#15803d";
+            statusEl.textContent = "✅ Novo arquivo anual";
+          }
+        }
+      }
+      function renderizarListaArquivosModal() {
+        const box = document.getElementById("listaArquivosNuvemModal");
+        if (!box) return;
+        const anos = listarAnosArquivadosOrdenados();
+        if (anos.length === 0) {
+          box.innerHTML = `<div style="font-size:0.78rem; color:#64748b; padding:10px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px; text-align:center;">Nenhum ano arquivado na nuvem até o momento.</div>`;
+          return;
+        }
+        const api = _pmcdBridgeApi || window.PmcdFirebase;
+        const st = api?.getState?.();
+        const ehAdmin = _sessaoUsuarioAtual?.papel === "admin" || st?.access?.role === "admin";
+        box.innerHTML = anos.map(y => {
+          const reg = _arquivosIndiceLocal.anos[y] || {};
+          const rc = reg.resumoContagens || {};
+          const dtFmt = reg.atualizadoEmMs ? new Date(reg.atualizadoEmMs).toLocaleString("pt-BR") : "Data indisponível";
+          const autor = reg.arquivadoPorEmail ? ` · ${escaparHtmlSegura(reg.arquivadoPorEmail)}` : "";
+          const ativoAgora = _anoArquivoAtivo === y;
+          return `
+            <div class="arq-lista-item ${ativoAgora ? "ativo" : ""}">
+              <div style="min-width:0; flex:1;">
+                <div style="font-weight:800; color:#0f172a; font-size:0.84rem;">📁 Arquivo ${escaparHtmlSegura(y)} ${ativoAgora ? '<span style="color:#92400e;">(Aberto)</span>' : ""}</div>
+                <div style="font-size:0.72rem; color:#475569; margin-top:2px;">Salvo em ${escaparHtmlSegura(dtFmt)}${autor}</div>
+                <div style="font-size:0.72rem; color:#64748b; margin-top:2px;">
+                  Ciclo: <strong>${Number(rc.semanasCiclo || 0)}</strong> sem. · LIRAa: <strong>${Number(rc.semanasLiraa || 0)}</strong> sem. · Bloqueio: <strong>${Number(rc.semanasBloqueio || 0)}</strong> sem. · Lançamentos: <strong>${Number(rc.lancamentos || 0)}</strong>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-verde btn-abrir-arquivo-modal" data-ano="${escaparHtmlSegura(y)}" style="padding:5px 10px; font-size:0.75rem;">📂 Abrir Arquivo</button>
+                ${ehAdmin ? `<button type="button" class="btn btn-cinza btn-excluir-arquivo-modal" data-ano="${escaparHtmlSegura(y)}" style="padding:5px 9px; font-size:0.75rem; background:#fee2e2; color:#991b1b; border-color:#fca5a5;">🗑️ Excluir</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+        box.querySelectorAll(".btn-abrir-arquivo-modal").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const y = btn.getAttribute("data-ano");
+            fecharModalArquivarAno();
+            await entrarContextoArquivo(y);
+          });
+        });
+        box.querySelectorAll(".btn-excluir-arquivo-modal").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const y = btn.getAttribute("data-ano");
+            btn.disabled = true;
+            try {
+              await excluirArquivoAnualNuvem(y);
+              renderizarListaArquivosModal();
+              atualizarPreviewModalArquivarAno();
+            } finally {
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+      async function abrirModalArquivarAno() {
+        if (estaEmArquivoAnual()) {
+          alert("⚠️ Volte à Base Ativa pelo seletor no topo antes de gerar um novo arquivo anual.");
+          return;
+        }
+        const m = document.getElementById("modalArquivarAno");
+        if (!m) return;
+        const inp = document.getElementById("arqAnoAlvo");
+        if (inp && !inp.value) inp.value = String(sugerirAnoPadraoArquivamento());
+        const rManter = document.getElementById("arqModoManterTudo");
+        if (rManter) rManter.checked = true;
+        const wrapLimpar = document.getElementById("arqWrapCategoriasLimpar");
+        if (wrapLimpar) wrapLimpar.style.display = "none";
+        document.querySelectorAll(".chk-arq-limpar-cat").forEach(c => { c.checked = false; });
+        const progWrap = document.getElementById("arqProgressoWrap");
+        if (progWrap) progWrap.classList.remove("visivel");
+        atualizarPreviewModalArquivarAno();
+        renderizarListaArquivosModal();
+        m.classList.add("ativo");
+        await carregarIndiceArquivosNuvem(true).catch(() => null);
+        atualizarPreviewModalArquivarAno();
+        renderizarListaArquivosModal();
+      }
+      function fecharModalArquivarAno() {
+        document.getElementById("modalArquivarAno")?.classList.remove("ativo");
+      }
+      async function executarArquivamentoAnualUI() {
+        const inp = document.getElementById("arqAnoAlvo");
+        const anoStr = normalizarAnoArquivo(inp?.value || "");
+        if (!anoStr) {
+          alert("⚠️ Informe um ano válido (ex.: 2026).");
+          return;
+        }
+        const limparSel = document.getElementById("arqModoLimparSel")?.checked;
+        const limparCats = limparSel
+          ? Array.from(document.querySelectorAll(".chk-arq-limpar-cat:checked")).map(c => c.value)
+          : [];
+        if (limparSel && limparCats.length === 0) {
+          alert("⚠️ Selecione ao menos uma categoria para remover da Base Ativa, ou escolha 'Manter tudo ativo'.");
+          return;
+        }
+        if (limparCats.length > 0 && !confirm(`📦 Confirma arquivar ${anoStr} na nuvem e, em seguida, remover ${limparCats.length} categoria(s) selecionada(s) da Base Ativa?\n\nO arquivo de ${anoStr} permanecerá salvo na nuvem para consulta.`)) {
+          return;
+        }
+        const btn = document.getElementById("btnExecutarArquivarAno");
+        const progWrap = document.getElementById("arqProgressoWrap");
+        const progTxt = document.getElementById("arqProgressoTexto");
+        const progPct = document.getElementById("arqProgressoPct");
+        const progBar = document.getElementById("arqProgressoBar");
+        if (btn) btn.disabled = true;
+        if (progWrap) progWrap.classList.add("visivel");
+        try {
+          const res = await arquivarAnoNaNuvem(anoStr, {
+            limparBaseCategorias: limparCats,
+            onProgress: (pct, msg) => {
+              const p = Math.max(0, Math.min(100, Number(pct) || 0));
+              if (progBar) progBar.style.width = `${p}%`;
+              if (progPct) progPct.textContent = `${p}%`;
+              if (progTxt && msg) progTxt.textContent = msg;
+            }
+          });
+          atualizarUIContextoAnual();
+          renderizarListaArquivosModal();
+          atualizarPreviewModalArquivarAno();
+          alert(`✅ Ano ${res.ano} arquivado na nuvem com sucesso!\n• Semanas: ${res.resumoContagens.semanasCiclo} Ciclo, ${res.resumoContagens.semanasLiraa} LIRAa, ${res.resumoContagens.semanasBloqueio} Bloqueio\n• Lançamentos: ${res.resumoContagens.lancamentos}\n\nPara consultar ou corrigir este ano depois, use o seletor no topo ("📁 Arquivo ${res.ano}").`);
+        } catch (err) {
+          alert("❌ Erro ao arquivar ano: " + (err?.message || err));
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+      function renderizarCategoriasLimparBaseAtiva() {
+        const inp = document.getElementById("limparBaseAnoCorte");
+        const avisoEl = document.getElementById("limparBaseAvisoArquivo");
+        const listaEl = document.getElementById("limparBaseListaCategorias");
+        if (!listaEl) return;
+        const anoCorte = normalizarAnoArquivo(inp?.value || "") || String(sugerirAnoPadraoArquivamento());
+        const cnt = contarDadosBaseAtivaParaLimpeza(anoCorte);
+        const regArq = _arquivosIndiceLocal?.anos?.[anoCorte];
+        if (avisoEl) {
+          if (regArq && !regArq._deleted) {
+            const dtFmt = regArq.atualizadoEmMs ? new Date(regArq.atualizadoEmMs).toLocaleString("pt-BR") : "";
+            avisoEl.style.background = "#f0fdf4";
+            avisoEl.style.border = "1px solid #86efac";
+            avisoEl.style.color = "#14532d";
+            avisoEl.innerHTML = `<span>✅ O ano <strong>${escaparHtmlSegura(anoCorte)}</strong> já possui arquivo salvo na nuvem${dtFmt ? " (" + escaparHtmlSegura(dtFmt) + ")" : ""}.</span>`;
+          } else {
+            avisoEl.style.background = "#fffbeb";
+            avisoEl.style.border = "1px solid #fde68a";
+            avisoEl.style.color = "#92400e";
+            avisoEl.innerHTML = `
+              <span>⚠️ O ano <strong>${escaparHtmlSegura(anoCorte)}</strong> ainda não foi arquivado na nuvem. Recomenda-se arquivar antes de remover dados ativos.</span>
+              <button type="button" class="btn btn-verde" id="btnAtalhoArquivarAntesLimpar" style="padding:4px 9px; font-size:0.73rem;">📦 Arquivar ${escaparHtmlSegura(anoCorte)}</button>
+            `;
+            document.getElementById("btnAtalhoArquivarAntesLimpar")?.addEventListener("click", () => {
+              fecharModalLimparBaseAtiva();
+              const arqInp = document.getElementById("arqAnoAlvo");
+              if (arqInp) arqInp.value = anoCorte;
+              abrirModalArquivarAno();
+            });
+          }
+        }
+        const itens = [
+          { key: "semanasCiclo", titulo: "Semanas e Lançamentos — Ciclo de Visita", sub: `Até o ano ${anoCorte}`, qtd: cnt.semanasCiclo, un: "semana(s)" },
+          { key: "semanasLiraa", titulo: "Semanas e Lançamentos — LIRAa", sub: `Até o ano ${anoCorte}`, qtd: cnt.semanasLiraa, un: "semana(s)" },
+          { key: "semanasBloqueio", titulo: "Semanas e Lançamentos — Bloqueio", sub: `Até o ano ${anoCorte}`, qtd: cnt.semanasBloqueio, un: "semana(s)" },
+          { key: "programacao", titulo: "Programação Anual SUGARBO, Ciclos e Feriados", sub: `Registros até ${anoCorte}`, qtd: cnt.programacao, un: "item(ns)" },
+          { key: "andamentoCiclo", titulo: "Andamento dos Quarteirões — Ciclo", sub: "Módulo de acompanhamento completo", qtd: cnt.andamentoCiclo, un: "registro(s)" },
+          { key: "andamentoLiraa", titulo: "Andamento dos Quarteirões — LIRAa", sub: "Módulo de acompanhamento completo", qtd: cnt.andamentoLiraa, un: "registro(s)" },
+          { key: "relatoriosCampo", titulo: "Relatórios de Campo", sub: `Registros até ${anoCorte}`, qtd: cnt.relatoriosCampo, un: "relatório(s)" },
+          { key: "resumoReconhecimento", titulo: "Resumo de Reconhecimento e Concluídos", sub: "Tabela consolidada de quarteirões", qtd: cnt.resumoReconhecimento, un: "quarteirão(ões)" }
+        ];
+        listaEl.innerHTML = itens.map(it => `
+          <label class="limpar-cat-item">
+            <div class="limpar-cat-esq">
+              <input type="checkbox" class="chk-limpar-base-cat" value="${escaparHtmlSegura(it.key)}" data-qtd="${Number(it.qtd || 0)}" />
+              <div>
+                <div style="font-size:0.8rem; font-weight:700; color:#0f172a;">${escaparHtmlSegura(it.titulo)}</div>
+                <div style="font-size:0.71rem; color:#64748b;">${escaparHtmlSegura(it.sub)}</div>
+              </div>
+            </div>
+            <span class="limpar-cat-cnt">${Number(it.qtd || 0)} ${escaparHtmlSegura(it.un)}</span>
+          </label>
+        `).join("");
+      }
+      async function abrirModalLimparBaseAtiva() {
+        if (estaEmArquivoAnual()) {
+          alert("⚠️ Volte à Base Ativa pelo seletor no topo antes de gerenciar os dados ativos.");
+          return;
+        }
+        const m = document.getElementById("modalLimparBaseAtiva");
+        if (!m) return;
+        const inp = document.getElementById("limparBaseAnoCorte");
+        if (inp && !inp.value) inp.value = String(sugerirAnoPadraoArquivamento());
+        renderizarCategoriasLimparBaseAtiva();
+        m.classList.add("ativo");
+        await carregarIndiceArquivosNuvem(false).catch(() => null);
+        renderizarCategoriasLimparBaseAtiva();
+      }
+      function fecharModalLimparBaseAtiva() {
+        document.getElementById("modalLimparBaseAtiva")?.classList.remove("ativo");
+      }
+      async function executarLimparBaseAtivaUI() {
+        const inp = document.getElementById("limparBaseAnoCorte");
+        const anoCorte = normalizarAnoArquivo(inp?.value || "");
+        if (!anoCorte) {
+          alert("⚠️ Informe um ano de corte válido (ex.: 2026).");
+          return;
+        }
+        const selecionadas = Array.from(document.querySelectorAll(".chk-limpar-base-cat:checked")).map(c => c.value);
+        if (selecionadas.length === 0) {
+          alert("⚠️ Selecione ao menos uma categoria para remover da Base Ativa.");
+          return;
+        }
+        const btn = document.getElementById("btnExecutarLimparBaseAtiva");
+        if (btn) btn.disabled = true;
+        try {
+          const ok = await excluirDadosBaseAtivaPorCategoria(anoCorte, selecionadas);
+          if (ok) {
+            renderizarCategoriasLimparBaseAtiva();
+            atualizarUIContextoAnual();
+            alert("✅ Categorias selecionadas removidas da Base Ativa com sucesso.");
+          }
+        } catch (err) {
+          alert("❌ Erro ao remover categorias da Base Ativa: " + (err?.message || err));
+        } finally {
+          if (btn) btn.disabled = false;
         }
       }
       async function carregarSeedAndamentoCicloEnviado(opcoes = {}) {
@@ -12128,6 +13852,7 @@
         } catch (e) {}
       }
       async function autoCarregarSeedCicloSeNecessario() {
+        if (estaEmArquivoAnual()) return;
         try {
           const jaAplicou = localStorage.getItem(SEED_CICLO_BACKUP_FLAG);
           const epLocal = seEngine()?.getDeviceEpoch?.() || 0;
@@ -13106,7 +14831,7 @@
         let ql = estado?.quarteiroesLiraaTabela;
         if (!ql || typeof ql !== "object") {
           try {
-            const raw = localStorage.getItem("LIRAA_FORM_DATA_STORAGE");
+            const raw = localStorage.getItem(getStorageKeyContexto("LIRAA_FORM_DATA_STORAGE"));
             if (raw) ql = JSON.parse(raw);
           } catch (e) {}
         }
@@ -18278,7 +20003,7 @@
             porSemana: porSemanaPrev,
             atualizadoEm: agoraSyncMs()
           };
-          localStorage.setItem(STORAGE_LIRAA_INDICES_FORM, JSON.stringify(objIndices));
+          localStorage.setItem(getStorageKeyContexto(STORAGE_LIRAA_INDICES_FORM), JSON.stringify(objIndices));
           if (estado && typeof estado === "object" && !estaModoLeitura()) {
             estado.indicesLiraaForm = objIndices;
             salvar("config_geral", { dirtyKeys: ["indicesLiraaForm"], imediato: Boolean(imediato) });
@@ -18288,11 +20013,29 @@
 
       function carregarFormularioIndicesLiraa() {
         try {
-          const raw = localStorage.getItem(STORAGE_LIRAA_INDICES_FORM);
+          const raw = localStorage.getItem(getStorageKeyContexto(STORAGE_LIRAA_INDICES_FORM));
           const dados = (estado?.indicesLiraaForm && typeof estado.indicesLiraaForm === "object")
             ? estado.indicesLiraaForm
             : (raw ? JSON.parse(raw) : null);
-          if (!dados || typeof dados !== "object") return;
+          if (!dados || typeof dados !== "object") {
+            if (estaEmArquivoAnual()) {
+              const qCont = document.getElementById("quarteiroesTabelaContainer");
+              if (qCont) qCont.innerHTML = "";
+              const oCont = document.getElementById("campoOcorrencias");
+              if (oCont) oCont.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+              const detEl = document.getElementById("campoDetalhamento");
+              if (detEl) detEl.innerHTML = "&nbsp;";
+              const selConc = document.getElementById("cabConcluido");
+              if (selConc) selConc.value = "NAO";
+              const secInd = document.getElementById("aba-indices-liraa");
+              if (secInd) {
+                secInd.querySelectorAll("input[id^='cab'], select[id^='cab']").forEach(el => {
+                  if (el.id !== "cabConcluido") el.value = "";
+                });
+              }
+            }
+            return;
+          }
           if (dados.campos && typeof dados.campos === "object") {
             Object.keys(dados.campos).forEach(id => {
               const el = document.getElementById(id);
@@ -19222,7 +20965,7 @@
             porCiclo: porCicloPrev,
             atualizadoEm: agoraSyncMs()
           };
-          localStorage.setItem(STORAGE_CICLO_INDICES_FORM, JSON.stringify(objIndices));
+          localStorage.setItem(getStorageKeyContexto(STORAGE_CICLO_INDICES_FORM), JSON.stringify(objIndices));
           if (estado && typeof estado === "object" && !estaModoLeitura()) {
             estado.indicesCicloForm = objIndices;
             salvar("config_geral", { dirtyKeys: ["indicesCicloForm"], imediato: Boolean(imediato) });
@@ -19232,11 +20975,27 @@
 
       function carregarFormularioIndicesCiclo() {
         try {
-          const raw = localStorage.getItem(STORAGE_CICLO_INDICES_FORM);
+          const raw = localStorage.getItem(getStorageKeyContexto(STORAGE_CICLO_INDICES_FORM));
           const dados = (estado?.indicesCicloForm && typeof estado.indicesCicloForm === "object")
             ? estado.indicesCicloForm
             : (raw ? JSON.parse(raw) : null);
-          if (!dados || typeof dados !== "object") return;
+          if (!dados || typeof dados !== "object") {
+            if (estaEmArquivoAnual()) {
+              const oCont = document.getElementById("campoOcorrenciasCiclo");
+              if (oCont) oCont.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+              const detEl = document.getElementById("campoDetalhamentoCiclo");
+              if (detEl) detEl.innerHTML = "&nbsp;";
+              const selConc = document.getElementById("cabConcluidoCiclo");
+              if (selConc) selConc.value = "NAO";
+              const secIndC = document.getElementById("aba-indices-ciclo");
+              if (secIndC) {
+                secIndC.querySelectorAll("input[id^='cab'], select[id^='cab']").forEach(el => {
+                  if (el.id !== "cabConcluidoCiclo") el.value = "";
+                });
+              }
+            }
+            return;
+          }
           if (dados.campos && typeof dados.campos === "object") {
             Object.keys(dados.campos).forEach(id => {
               const el = document.getElementById(id);
@@ -20116,7 +21875,7 @@
             let ql = estado?.quarteiroesLiraaTabela;
             if (!ql || typeof ql !== "object") {
               try {
-                const rawQl = localStorage.getItem("LIRAA_FORM_DATA_STORAGE");
+                const rawQl = localStorage.getItem(getStorageKeyContexto("LIRAA_FORM_DATA_STORAGE"));
                 if (rawQl) ql = JSON.parse(rawQl);
               } catch (e) {}
             }
@@ -21347,7 +23106,7 @@
           alvo = lista[novoIdx];
         }
         if (!alvo) return;
-        garantirSemanaCriadaNaProgramacao(alvo, at);
+        if (!garantirSemanaCriadaNaProgramacao(alvo, at, { permitirPromptSubstituicao: true })) return;
         estado.semanaAtiva = String(alvo.se);
         if (!estado._ultimaSemanaPorAtividade) estado._ultimaSemanaPorAtividade = {};
         estado._ultimaSemanaPorAtividade[at] = String(alvo.se);
@@ -21400,7 +23159,7 @@
           alert(`⚠️ A SE ${pad2(num)} não está programada para ${nomeAt} na aba SUGARBO – Programação Anual.\n\nSemanas ativas programadas: ${seList}`);
           return false;
         }
-        garantirSemanaCriadaNaProgramacao(alvo, at);
+        if (!garantirSemanaCriadaNaProgramacao(alvo, at, { permitirPromptSubstituicao: true })) return false;
         estado.semanaAtiva = String(alvo.se);
         if (!estado._ultimaSemanaPorAtividade) estado._ultimaSemanaPorAtividade = {};
         estado._ultimaSemanaPorAtividade[at] = String(alvo.se);
@@ -21807,16 +23566,25 @@
       }
 
       function construirEspelhoResumoAndamentoLocal() {
-        const rawForm = localStorage.getItem("diario_formularios_novos_v1");
-        let df = rawForm ? lerObjetoJsonLocalStorageSeguro("diario_formularios_novos_v1") : null;
-        let cabAll = lerObjetoJsonLocalStorageSeguro("diario_cabecalhos_v1");
-        let rodAll = lerObjetoJsonLocalStorageSeguro("diario_rodapes_v1");
-        let pagAll = lerObjetoJsonLocalStorageSeguro("diario_paginas_v1");
-        let metaTs = lerObjetoJsonLocalStorageSeguro("diario_v2_meta_ts_v1");
+        const kForm = getStorageKeyContexto("diario_formularios_novos_v1");
+        const kCab = getStorageKeyContexto("diario_cabecalhos_v1");
+        const kRod = getStorageKeyContexto("diario_rodapes_v1");
+        const kPag = getStorageKeyContexto("diario_paginas_v1");
+        const kMetaTs = getStorageKeyContexto("diario_v2_meta_ts_v1");
+        const kBkpFull = getStorageKeyContexto("diario_backup_completo_offline_v1");
+        const kBkpEmerg = getStorageKeyContexto("diario_backup_emergencia_v1");
+        const kProd = getStorageKeyContexto("diario_producao_v1");
+
+        const rawForm = localStorage.getItem(kForm);
+        let df = rawForm ? lerObjetoJsonLocalStorageSeguro(kForm) : null;
+        let cabAll = lerObjetoJsonLocalStorageSeguro(kCab);
+        let rodAll = lerObjetoJsonLocalStorageSeguro(kRod);
+        let pagAll = lerObjetoJsonLocalStorageSeguro(kPag);
+        let metaTs = lerObjetoJsonLocalStorageSeguro(kMetaTs);
         let backupUsado = null;
 
         if (!df) {
-          const bkp = lerObjetoJsonLocalStorageSeguro("diario_backup_completo_offline_v1") || lerObjetoJsonLocalStorageSeguro("diario_backup_emergencia_v1");
+          const bkp = lerObjetoJsonLocalStorageSeguro(kBkpFull) || lerObjetoJsonLocalStorageSeguro(kBkpEmerg);
           if (bkp && typeof bkp === "object" && (bkp.formularios || bkp.cabecalhos || bkp.rodapes)) {
             backupUsado = bkp;
             df = bkp.formularios || null;
@@ -21837,7 +23605,7 @@
         // 1. Espelho exato de coletarResumosBoletins() em public/andamento-quarteiroes.html
         const diarioQSet = new Set();
         try {
-          const semsProd = lerObjetoJsonLocalStorageSeguro("diario_producao_v1");
+          const semsProd = lerObjetoJsonLocalStorageSeguro(kProd);
           if (Array.isArray(semsProd)) {
             semsProd.forEach(s => {
               if (!s || s._deleted || !s.valores || typeof s.valores !== "object") return;
@@ -21974,7 +23742,7 @@
         const tsAndamento = Math.max(
           Number(metaTs?.resumoTs) || 0,
           Number(metaTs?.boletinsTs) || 0,
-          Number(localStorage.getItem("diario_ultimo_timestamp_v1")) || 0,
+          Number(localStorage.getItem(getStorageKeyContexto("diario_ultimo_timestamp_v1"))) || 0,
           Number(backupUsado?.timestamp) || 0
         );
 
@@ -22064,7 +23832,7 @@
           atual._ts = novoTs;
           atual.atualizadoEmMs = novoTs;
           atual.timestamp = novoTs;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch (e) {}
+          try { localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado)); } catch (e) {}
         }
 
         if (renderizar) renderizarResumoReconhecimento();
@@ -22090,25 +23858,31 @@
 
       function persistirCabecalhoRodapeResumoNoAndamentoLocal(rec) {
         try {
-          const rawCab = localStorage.getItem("diario_cabecalhos_v1");
-          const rawRod = localStorage.getItem("diario_rodapes_v1");
-          const rawForm = localStorage.getItem("diario_formularios_novos_v1");
+          const kCab = getStorageKeyContexto("diario_cabecalhos_v1");
+          const kRod = getStorageKeyContexto("diario_rodapes_v1");
+          const kForm = getStorageKeyContexto("diario_formularios_novos_v1");
+          const kMeta = getStorageKeyContexto("diario_v2_meta_ts_v1");
+          const kTs = getStorageKeyContexto("diario_ultimo_timestamp_v1");
+
+          const rawCab = localStorage.getItem(kCab);
+          const rawRod = localStorage.getItem(kRod);
+          const rawForm = localStorage.getItem(kForm);
           if (rawCab === null && rawRod === null && rawForm === null) return;
 
           const agora = agoraSyncMs();
-          const cabAll = lerObjetoJsonLocalStorageSeguro("diario_cabecalhos_v1") || {};
+          const cabAll = lerObjetoJsonLocalStorageSeguro(kCab) || {};
           cabAll.resumo = JSON.parse(JSON.stringify(rec.cabecalhos || {}));
-          localStorage.setItem("diario_cabecalhos_v1", JSON.stringify(cabAll));
+          localStorage.setItem(kCab, JSON.stringify(cabAll));
 
-          const rodAll = lerObjetoJsonLocalStorageSeguro("diario_rodapes_v1") || {};
+          const rodAll = lerObjetoJsonLocalStorageSeguro(kRod) || {};
           rodAll.resumo = JSON.parse(JSON.stringify(rec.rodapes || {}));
-          localStorage.setItem("diario_rodapes_v1", JSON.stringify(rodAll));
+          localStorage.setItem(kRod, JSON.stringify(rodAll));
 
-          const metaTs = lerObjetoJsonLocalStorageSeguro("diario_v2_meta_ts_v1") || {};
+          const metaTs = lerObjetoJsonLocalStorageSeguro(kMeta) || {};
           metaTs.resumoTs = Math.max(Number(metaTs.resumoTs) || 0, agora);
           metaTs.resumoCabTs = Object.assign({}, metaTs.resumoCabTs || {}, rec._cabTs || {});
-          localStorage.setItem("diario_v2_meta_ts_v1", JSON.stringify(metaTs));
-          localStorage.setItem("diario_ultimo_timestamp_v1", String(agora));
+          localStorage.setItem(kMeta, JSON.stringify(metaTs));
+          localStorage.setItem(kTs, String(agora));
         } catch (e) {}
       }
 
@@ -22719,7 +24493,7 @@
             const st = _pmcdBridgeApi?.getState?.();
             if (st?.user && st?.access?.autorizado) {
               conectarListenersFirestore(_pmcdBridgeApi);
-              const pend = seEngine()?.listPendingSyncOps?.("principal")?.length || 0;
+              const pend = seEngine()?.listPendingSyncOps?.(getSyncScopePrincipal())?.length || 0;
               if (pend > 0 || (estado && estado._pendenteSync)) {
                 atualizarStatusNuvem("🔄 Enviando pendências...", "salvando");
                 flushSyncQueueV2(true);
@@ -22743,9 +24517,9 @@
             if (!estado || estaModoLeitura()) return;
             try {
               const teveFlush = typeof flushSalvarPendente === "function" ? flushSalvarPendente({ semNuvem: true }) : false;
-              if (!teveFlush) localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+              if (!teveFlush) localStorage.setItem(getStorageKeyPrincipal(), JSON.stringify(estado));
             } catch(e) {}
-            const pend = seEngine()?.listPendingSyncOps?.("principal")?.length || 0;
+            const pend = seEngine()?.listPendingSyncOps?.(getSyncScopePrincipal())?.length || 0;
             if (pend > 0 && navigator.onLine !== false && firebaseConectado && !_v2ApplyingRemote) {
               clearTimeout(timeoutSalvarNuvem);
               flushSyncQueueV2(false);
@@ -22997,10 +24771,19 @@
               }
             }
             if (id === "sugarbo") {
+              const entrouNaAba = secAnterior?.id !== "aba-sugarbo";
+              if (entrouNaAba) {
+                const refCiclo = obterMesAnoCicloCorrenteSugarbo();
+                _sugarboCalAnoUI = refCiclo.ano;
+                _sugarboCalMesUI = refCiclo.mes;
+                _sugarboCalDataSelUI = null;
+              }
               const sigSug = `${_estadoMutacaoSeq}|${atAtual}`;
               if (_tabRenderSig.sugarbo !== sigSug) {
                 renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo();
                 _tabRenderSig.sugarbo = sigSug;
+              } else if (entrouNaAba) {
+                renderizarCalendarioSugarbo();
               }
             }
             if (id === "lancamentos") {
@@ -23700,6 +25483,8 @@
               fecharModalLoginEditor();
               fecharModalGerenciarUsuarios();
               fecharModalGerenciarSemanasCiclo();
+              fecharModalArquivarAno();
+              fecharModalLimparBaseAtiva();
             }
           });
 
@@ -23837,6 +25622,81 @@
           const mGerUsers = document.getElementById("modalGerenciarUsuarios");
           if (mGerUsers) mGerUsers.addEventListener("click", (e) => { if (e.target === mGerUsers) fecharModalGerenciarUsuarios(); });
 
+          const selCtxAnual = document.getElementById("seletorContextoAnual");
+          if (selCtxAnual) {
+            selCtxAnual.addEventListener("change", async (e) => {
+              const alvo = String(e.target.value || "").trim();
+              selCtxAnual.disabled = true;
+              try {
+                if (!alvo) await sairContextoArquivo();
+                else await entrarContextoArquivo(alvo);
+              } finally {
+                selCtxAnual.disabled = false;
+              }
+            });
+          }
+          const btnVoltarBase = document.getElementById("btnVoltarBaseAtivaBanner");
+          if (btnVoltarBase) btnVoltarBase.addEventListener("click", () => { sairContextoArquivo(); });
+
+          const btnAbrirArq = document.getElementById("btnAbrirArquivarAno");
+          if (btnAbrirArq) btnAbrirArq.addEventListener("click", () => { abrirModalArquivarAno(); });
+          const btnFecArq1 = document.getElementById("btnFecharModalArquivarAno");
+          if (btnFecArq1) btnFecArq1.addEventListener("click", fecharModalArquivarAno);
+          const btnFecArq2 = document.getElementById("btnCancelarModalArquivarAno");
+          if (btnFecArq2) btnFecArq2.addEventListener("click", fecharModalArquivarAno);
+          const mArqAno = document.getElementById("modalArquivarAno");
+          if (mArqAno) mArqAno.addEventListener("click", (e) => { if (e.target === mArqAno) fecharModalArquivarAno(); });
+          const inpArqAno = document.getElementById("arqAnoAlvo");
+          if (inpArqAno) inpArqAno.addEventListener("input", atualizarPreviewModalArquivarAno);
+          document.querySelectorAll('input[name="arqModoBasePos"]').forEach(r => {
+            r.addEventListener("change", () => {
+              const wrapLimpar = document.getElementById("arqWrapCategoriasLimpar");
+              if (wrapLimpar) wrapLimpar.style.display = document.getElementById("arqModoLimparSel")?.checked ? "grid" : "none";
+            });
+          });
+          const btnAtualizaListaArq = document.getElementById("btnAtualizarListaArquivos");
+          if (btnAtualizaListaArq) {
+            btnAtualizaListaArq.addEventListener("click", async () => {
+              btnAtualizaListaArq.disabled = true;
+              try {
+                await carregarIndiceArquivosNuvem(true);
+                renderizarListaArquivosModal();
+                atualizarPreviewModalArquivarAno();
+              } finally {
+                btnAtualizaListaArq.disabled = false;
+              }
+            });
+          }
+          const btnExecArq = document.getElementById("btnExecutarArquivarAno");
+          if (btnExecArq) btnExecArq.addEventListener("click", executarArquivamentoAnualUI);
+
+          const btnAbrirLimparBase = document.getElementById("btnAbrirLimparBaseAtiva");
+          if (btnAbrirLimparBase) btnAbrirLimparBase.addEventListener("click", () => { abrirModalLimparBaseAtiva(); });
+          const btnFecLimp1 = document.getElementById("btnFecharModalLimparBase");
+          if (btnFecLimp1) btnFecLimp1.addEventListener("click", fecharModalLimparBaseAtiva);
+          const btnFecLimp2 = document.getElementById("btnCancelarModalLimparBase");
+          if (btnFecLimp2) btnFecLimp2.addEventListener("click", fecharModalLimparBaseAtiva);
+          const mLimparBase = document.getElementById("modalLimparBaseAtiva");
+          if (mLimparBase) mLimparBase.addEventListener("click", (e) => { if (e.target === mLimparBase) fecharModalLimparBaseAtiva(); });
+          const inpLimparAno = document.getElementById("limparBaseAnoCorte");
+          if (inpLimparAno) inpLimparAno.addEventListener("input", renderizarCategoriasLimparBaseAtiva);
+          const btnLimpMarcar = document.getElementById("btnLimparBaseMarcarPreenchidos");
+          if (btnLimpMarcar) {
+            btnLimpMarcar.addEventListener("click", () => {
+              document.querySelectorAll(".chk-limpar-base-cat").forEach(c => {
+                c.checked = Number(c.getAttribute("data-qtd") || 0) > 0;
+              });
+            });
+          }
+          const btnLimpDesm = document.getElementById("btnLimparBaseDesmarcarTodos");
+          if (btnLimpDesm) {
+            btnLimpDesm.addEventListener("click", () => {
+              document.querySelectorAll(".chk-limpar-base-cat").forEach(c => { c.checked = false; });
+            });
+          }
+          const btnExecLimpar = document.getElementById("btnExecutarLimparBaseAtiva");
+          if (btnExecLimpar) btnExecLimpar.addEventListener("click", executarLimparBaseAtivaUI);
+
           const formNovoUser = document.getElementById("formNovoUsuarioPermitido");
           if (formNovoUser) {
             formNovoUser.addEventListener("submit", (e) => {
@@ -23947,6 +25807,7 @@
               iniciarAnimacaoAbertura();
             }
           }
+          atualizarUIContextoAnual();
           if (typeof window !== "undefined") {
             window.salvar = salvar;
             window.renderizar = renderizar;
@@ -23967,7 +25828,7 @@
           (function initQuarteiroesLiraaTab() {
             const secQL = document.getElementById("aba-quarteiroes-liraa");
             if (!secQL) return;
-            const STORAGE_KEY_QL = "LIRAA_FORM_DATA_STORAGE";
+            const getStorageKeyQl = () => getStorageKeyContexto("LIRAA_FORM_DATA_STORAGE");
             const NUM_LINHAS = 32;
             const NUM_COLUNAS = 9;
             const COLUNAS_SOMA = [2, 3, 4, 5, 6];
@@ -24254,7 +26115,7 @@
               const gravar = () => {
                 try {
                   const dados = coletarDadosCompletos();
-                  localStorage.setItem(STORAGE_KEY_QL, JSON.stringify(dados));
+                  localStorage.setItem(getStorageKeyQl(), JSON.stringify(dados));
                   if (estado && typeof estado === "object" && !estaModoLeitura() && !_v2ApplyingRemote) {
                     estado.quarteiroesLiraaTabela = dados;
                     salvar("config_geral", { dirtyKeys: ["quarteiroesLiraaTabela"] });
@@ -24317,6 +26178,30 @@
               atualizarTabelaLiraa();
             }
             window._aplicarQuarteiroesLiraaRemoto = restaurarDadosCompletos;
+            window._recarregarQuarteiroesLiraaLocal = function() {
+              try {
+                let dados = (estado?.quarteiroesLiraaTabela && typeof estado.quarteiroesLiraaTabela === "object") ? estado.quarteiroesLiraaTabela : null;
+                if (!dados) {
+                  const raw = localStorage.getItem(getStorageKeyQl());
+                  if (raw) dados = JSON.parse(raw);
+                }
+                if (dados && typeof dados === "object") {
+                  restaurarDadosCompletos(dados);
+                } else {
+                  secQL.querySelectorAll("[data-sync]").forEach(c => { c.textContent = ""; });
+                  secQL.querySelectorAll(".campo-total-quarteiroes").forEach(c => { c.textContent = "0"; });
+                  secQL.querySelectorAll(".tabela-dados tbody tr:not(.total)").forEach(tr => {
+                    for (let c = 1; c <= 6; c++) tr.children[c].textContent = "";
+                    tr.children[COL_TOTAL_LINHA].textContent = "";
+                    tr.children[COL_LIRAA].textContent = "";
+                    tr.classList.remove("selecionada");
+                  });
+                  selecionadas.clear();
+                  recalcularTodosOsTotais();
+                  atualizarTabelaLiraa();
+                }
+              } catch (e) {}
+            };
 
             function atualizarLinhaEEntorno(td) {
               const tr = td.parentElement;
@@ -24729,11 +26614,11 @@
               }
 
               const liraaPorQ = lerPorQuarteiraoStorageQL(
-                "diario_liraa_formularios_novos_v1",
-                ["diario_liraa_backup_completo_offline_v1", "diario_liraa_backup_emergencia_v1"]
+                getStorageKeyContexto("diario_liraa_formularios_novos_v1"),
+                [getStorageKeyContexto("diario_liraa_backup_completo_offline_v1"), getStorageKeyContexto("diario_liraa_backup_emergencia_v1")]
               );
               const tsLiraa = (function() {
-                try { return parseInt(localStorage.getItem("diario_liraa_ultimo_timestamp_v1") || "0", 10) || 0; }
+                try { return parseInt(localStorage.getItem(getStorageKeyContexto("diario_liraa_ultimo_timestamp_v1")) || "0", 10) || 0; }
                 catch (e) { return 0; }
               })();
 
@@ -24760,8 +26645,8 @@
               // Caso o usuário tenha registrado Boletins no Ciclo e ainda não tenha aberto o módulo Andamento LIRAa,
               // aproveita os quarteirões com imóveis sem complemento que ainda não constam no cache local do LIRAa.
               const cicloPorQ = lerPorQuarteiraoStorageQL(
-                "diario_formularios_novos_v1",
-                ["diario_backup_completo_offline_v1", "diario_backup_emergencia_v1"]
+                getStorageKeyContexto("diario_formularios_novos_v1"),
+                [getStorageKeyContexto("diario_backup_completo_offline_v1"), getStorageKeyContexto("diario_backup_emergencia_v1")]
               );
               Object.keys(cicloPorQ).forEach(qKey => {
                 const normQ = normalizarChaveQuarteiraoQL(qKey);
@@ -24873,7 +26758,7 @@
               if (bar) bar.classList.remove("ativo");
             });
 
-            const dadosSalvos = localStorage.getItem(STORAGE_KEY_QL);
+            const dadosSalvos = localStorage.getItem(getStorageKeyQl());
             if (dadosSalvos) {
               try {
                 restaurarDadosCompletos(JSON.parse(dadosSalvos));
@@ -24893,12 +26778,12 @@
             window.addEventListener("storage", e => {
               if (!e || !e.key) return;
               if ([
-                "diario_liraa_formularios_novos_v1",
-                "diario_liraa_backup_completo_offline_v1",
-                "diario_liraa_backup_emergencia_v1",
-                "diario_formularios_novos_v1",
-                "diario_backup_completo_offline_v1",
-                "diario_backup_emergencia_v1"
+                getStorageKeyContexto("diario_liraa_formularios_novos_v1"),
+                getStorageKeyContexto("diario_liraa_backup_completo_offline_v1"),
+                getStorageKeyContexto("diario_liraa_backup_emergencia_v1"),
+                getStorageKeyContexto("diario_formularios_novos_v1"),
+                getStorageKeyContexto("diario_backup_completo_offline_v1"),
+                getStorageKeyContexto("diario_backup_emergencia_v1")
               ].includes(e.key)) {
                 delete _tabRenderSig["quarteiroes-liraa"];
                 if (abaEstaAtiva("quarteiroes-liraa")) {
@@ -24909,14 +26794,14 @@
                 }
               }
               if ([
-                "diario_formularios_novos_v1",
-                "diario_cabecalhos_v1",
-                "diario_rodapes_v1",
-                "diario_paginas_v1",
-                "diario_v2_meta_ts_v1",
-                "diario_ultimo_timestamp_v1",
-                "diario_backup_completo_offline_v1",
-                "diario_backup_emergencia_v1"
+                getStorageKeyContexto("diario_formularios_novos_v1"),
+                getStorageKeyContexto("diario_cabecalhos_v1"),
+                getStorageKeyContexto("diario_rodapes_v1"),
+                getStorageKeyContexto("diario_paginas_v1"),
+                getStorageKeyContexto("diario_v2_meta_ts_v1"),
+                getStorageKeyContexto("diario_ultimo_timestamp_v1"),
+                getStorageKeyContexto("diario_backup_completo_offline_v1"),
+                getStorageKeyContexto("diario_backup_emergencia_v1")
               ].includes(e.key)) {
                 _resumoRecSyncPendente = true;
                 delete _tabRenderSig["resumo-reconhecimento"];

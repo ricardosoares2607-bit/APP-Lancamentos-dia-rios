@@ -502,6 +502,68 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "PmcdArquivoAnual": {
+      "title": "PmcdArquivoAnual",
+      "description": "Catálogo índice ou documento particionado de ano epidemiológico arquivado para consulta e edição corretiva.",
+      "type": "object",
+      "properties": {
+        "equipeId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "arquivoId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 80
+        },
+        "payload": {
+          "type": "object"
+        },
+        "versao": {
+          "type": "integer"
+        },
+        "syncProtocolVersion": {
+          "type": "integer"
+        },
+        "baselineEpoch": {
+          "type": "integer"
+        },
+        "atualizadoEmMs": {
+          "type": "number"
+        },
+        "atualizadoPorUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "atualizadoPorEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "equipeId",
+        "arquivoId",
+        "payload",
+        "versao",
+        "syncProtocolVersion",
+        "baselineEpoch",
+        "atualizadoEmMs",
+        "atualizadoPorUid",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -544,6 +606,10 @@
     "/equipes/{equipeId}/andamentos/{andamentoId}": {
       "schema": { "$ref": "#/entities/PmcdAndamentoDados" },
       "description": "Andamento e boletins dos quarteirões particionados em buckets com OCC."
+    },
+    "/equipes/{equipeId}/arquivos/{arquivoId}": {
+      "schema": { "$ref": "#/entities/PmcdArquivoAnual" },
+      "description": "Arquivos históricos anuais particionados por ano e módulo com OCC para consulta e correções."
     }
   }
 }

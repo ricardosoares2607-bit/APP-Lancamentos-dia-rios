@@ -1,14 +1,14 @@
 # Especificação de Segurança Firestore — PMCD Sistema Unificado (Sync v2)
 
 ## 1. Invariantes de Dados
-1. Nenhum documento em `/equipes/{equipeId}/modulos/{moduloId}`, `/dominios/{dominioId}`, `/semanas/{semanaId}`, `/andamentos/{andamentoId}` ou `/meta/{metaId}` pode ser criado ou atualizado sem que `/equipes/{equipeId}` exista e sem que o usuário seja administrador (`isAdmin()`) ou membro ativo em `/equipes/{equipeId}/membros/{uid}`.
+1. Nenhum documento em `/equipes/{equipeId}/modulos/{moduloId}`, `/dominios/{dominioId}`, `/semanas/{semanaId}`, `/andamentos/{andamentoId}`, `/arquivos/{arquivoId}` ou `/meta/{metaId}` pode ser criado ou atualizado sem que `/equipes/{equipeId}` exista e sem que o usuário seja administrador (`isAdmin()`) ou membro ativo em `/equipes/{equipeId}/membros/{uid}`.
 2. Somente contas Google com `request.auth.token.email_verified == true` podem autenticar solicitações de leitura ou escrita no Firestore.
 3. Um usuário comum NÃO pode se auto-promover a `admin` ao criar seu próprio perfil em `/users/{userId}/private/profile` nem ao aceitar um convite em `/equipes/{equipeId}/membros/{memberUid}`.
 4. Somente administradores (`isAdmin()`) podem criar ou atualizar `/equipes/{equipeId}/meta/{metaId}` (controle de `minClientVersion`, `baselineEpoch` e registro `migracao_v2`).
 5. Dados pessoais (PII: `email`, `displayName`) ficam isolados em `/users/{userId}/private/profile`, acessíveis somente ao próprio dono (`isOwner(userId)`) ou a administradores (`isAdmin()`).
-6. **Controle de Concorrência Otimista (OCC):** Todas as atualizações em `/dominios/*`, `/semanas/*`, `/andamentos/*`, `/meta/*` e atualizações de membros em `/modulos/*` devem incrementar estritamente `versao` em exato `+1` (`incoming().versao == existing().versao + 1`), impedindo sobrescritas cegas por clientes desatualizados.
-7. Todos os campos de carimbo temporal (`createdAt`, `updatedAt`) devem coincidir exatamente com `request.time`; `createdAt`, `uid`, `equipeId`, `moduloId`, `dominioId`, `semanaId`, `andamentoId`, `metaId` e `ownerId` são imutáveis após a criação.
-8. Todas as variáveis de caminho (`userId`, `equipeId`, `memberUid`, `conviteId`, `moduloId`, `dominioId`, `semanaId`, `andamentoId`, `metaId`) passam por `isValidId()`. Nenhuma subcoleção de dados expõe `allow list` com `get()`/`exists()`.
+6. **Controle de Concorrência Otimista (OCC):** Todas as atualizações em `/dominios/*`, `/semanas/*`, `/andamentos/*`, `/arquivos/*`, `/meta/*` e atualizações de membros em `/modulos/*` devem incrementar estritamente `versao` em exato `+1` (`incoming().versao == existing().versao + 1`), impedindo sobrescritas cegas por clientes desatualizados.
+7. Todos os campos de carimbo temporal (`createdAt`, `updatedAt`) devem coincidir exatamente com `request.time`; `createdAt`, `uid`, `equipeId`, `moduloId`, `dominioId`, `semanaId`, `andamentoId`, `arquivoId`, `metaId` e `ownerId` são imutáveis após a criação.
+8. Todas as variáveis de caminho (`userId`, `equipeId`, `memberUid`, `conviteId`, `moduloId`, `dominioId`, `semanaId`, `andamentoId`, `arquivoId`, `metaId`) passam por `isValidId()` (e `isValidArquivoId()` para `/arquivos`). Nenhuma subcoleção de dados expõe `allow list` com `get()`/`exists()`.
 9. Todos os campos de texto possuem validação obrigatória de tamanho (`.size() <= MAX`) e nenhum campo fantasma (shadow field) é aceito devido ao bloqueio `hasAll` + `hasOnly` na criação e `affectedKeys().hasOnly(...)` na atualização.
 
 ## 2. Payloads "Dirty Dozen" (Devem Retornar PERMISSION_DENIED)
