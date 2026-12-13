@@ -684,9 +684,49 @@
       .tabela-programacao th, .tabela-programacao td { border: 1px solid #cbd5e1; padding: 5px 3px; text-align: center; }
       .tabela-programacao th { background: #f1f5f9; font-weight: 700; }
       .lista-chips-semanas { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 6px; }
-      .chip-semana-ciclo { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 700; cursor: pointer; border: 1.5px solid #86efac; background: #dcfce7; color: #14532d; transition: all 0.15s ease; }
-      .chip-semana-ciclo:hover { filter: brightness(0.95); transform: translateY(-1px); }
+      .chip-semana-ciclo { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 5px; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: 1px solid #86efac; background: #dcfce7; color: #14532d; transition: filter 0.15s ease, transform 0.15s ease; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .chip-semana-ciclo:hover { filter: brightness(0.96); transform: translateY(-1px); }
       .chip-semana-ciclo.inativa { background: #fee2e2; color: #991b1b; border-color: #fca5a5; text-decoration: line-through; opacity: 0.88; }
+      .sugarbo-se-meta { font-weight: 600; opacity: 0.86; font-size: 0.68rem; }
+      .sugarbo-ciclos-toolbar { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .sugarbo-ciclos-toolbar-acoes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .sugarbo-ciclos-lista { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+      .sugarbo-ciclo-bloco { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+      .sugarbo-ciclo-bloco.ciclo-atual { border-color: #86efac; }
+      .sugarbo-ciclo-header { display: flex; align-items: stretch; justify-content: space-between; gap: 6px; background: #f8fafc; }
+      .sugarbo-ciclo-bloco.ciclo-atual .sugarbo-ciclo-header { background: #f0fdf4; }
+      .sugarbo-ciclo-toggle { flex: 1; min-width: 0; min-height: 44px; background: transparent; border: none; padding: 8px 12px; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; color: #0f172a; transition: background-color 0.15s ease; }
+      .sugarbo-ciclo-toggle:hover { background: rgba(15, 23, 42, 0.03); }
+      .sugarbo-ciclo-toggle:focus-visible { outline: 2px solid #0284c7; outline-offset: -2px; }
+      .sugarbo-ciclo-chevron { font-size: 0.82rem; color: #475569; width: 14px; text-align: center; flex-shrink: 0; }
+      .sugarbo-ciclo-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+      .sugarbo-ciclo-titulo-linha { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; line-height: 1.3; }
+      .sugarbo-ciclo-meta-linha { font-size: 0.73rem; color: #475569; line-height: 1.35; font-variant-numeric: tabular-nums; }
+      .sugarbo-ciclo-acoes { display: flex; align-items: center; gap: 4px; padding: 6px 10px 6px 0; flex-shrink: 0; }
+      .sugarbo-ciclo-corpo { display: none; padding: 10px 12px 12px; border-top: 1px solid #e2e8f0; background: #ffffff; }
+      .sugarbo-ciclo-bloco.expandido .sugarbo-ciclo-corpo { display: block; }
+      .sugarbo-meses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+      .sugarbo-mes-grupo { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; }
+      .sugarbo-mes-topo { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+      .sugarbo-mes-nome { font-size: 0.8rem; font-weight: 800; color: #1e293b; }
+      .sugarbo-mes-resumo { font-size: 0.7rem; color: #475569; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .sugarbo-mes-semanas { display: flex; flex-wrap: wrap; gap: 5px; }
+      .sugarbo-ciclo-feriados { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+      .sugarbo-ciclo-feriados-topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+      .sugarbo-ciclo-feriados-titulo { font-size: 0.82rem; font-weight: 800; color: #1e293b; }
+      .sugarbo-ciclo-feriados-meta { font-size: 0.72rem; color: #475569; margin-top: 1px; font-variant-numeric: tabular-nums; }
+      .sugarbo-ciclo-feriados-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 10px; align-items: start; }
+      @media (max-width: 900px) { .sugarbo-ciclo-feriados-layout { grid-template-columns: 1fr; } }
+      .sugarbo-ciclo-cal-meses { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; }
+      .sugarbo-ciclo-cal-mes { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+      .sugarbo-ciclo-cal-mes-topo { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; padding-bottom: 3px; border-bottom: 1px solid #e2e8f0; }
+      .sugarbo-ciclo-cal-mes-nome { font-size: 0.77rem; font-weight: 800; color: #0f172a; }
+      .sugarbo-ciclo-cal-mes-resumo { font-size: 0.68rem; color: #475569; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .sugarbo-ciclo-cal-dia { min-height: 32px; }
+      .sugarbo-ciclo-cal-dia.fora-periodo { opacity: 0.56; }
+      .sugarbo-ciclo-cal-dia.fora-periodo.dia-selecionado { opacity: 1; }
+      .sugarbo-ciclo-cal-painel-dir { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 9px 10px; display: flex; flex-direction: column; gap: 8px; }
+      .sugarbo-ciclo-cal-exc-wrap { border-top: 1px solid #e2e8f0; padding-top: 8px; }
       .painel-semanas-inativas { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
       .painel-semanas-inativas-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
       .linha-semana-gerenciar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; flex-wrap: wrap; }
@@ -1224,7 +1264,10 @@
       body.modo-leitura-ativo .btn-toggle-semana-ciclo,
       body.modo-leitura-ativo #boxInativarSemanaManualSugarbo,
       body.modo-leitura-ativo #btnAbrirArquivarAno,
-      body.modo-leitura-ativo #btnAbrirLimparBaseAtiva {
+      body.modo-leitura-ativo #btnAbrirLimparBaseAtiva,
+      body.modo-leitura-ativo .sugarbo-ciclo-btn-import,
+      body.modo-leitura-ativo .sugarbo-ciclo-cal-controles,
+      body.modo-leitura-ativo .sugarbo-ciclo-exc-rev {
         display: none !important;
       }
       body.modo-leitura-ativo .chip-semana-ciclo {
@@ -3461,10 +3504,17 @@
         #aba-sugarbo .tabela-programacao {
           min-width: 580px;
         }
+        #aba-sugarbo .sugarbo-meses-grid,
+        #aba-sugarbo .sugarbo-ciclo-cal-meses {
+          grid-template-columns: 1fr;
+        }
+        #aba-sugarbo .sugarbo-ciclo-cal-dia {
+          min-height: 40px;
+        }
         #aba-sugarbo .chip-semana-ciclo {
-          min-height: 30px;
-          padding: 4px 8px;
-          font-size: 0.76rem;
+          min-height: 36px;
+          padding: 5px 9px;
+          font-size: 0.75rem;
         }
         #aba-sugarbo #btnInativarManualSE,
         #aba-sugarbo #btnReativarManualSE {
@@ -4447,16 +4497,18 @@
               </div>
             </div>
           </form>
-          <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span style="font-size:0.8rem; font-weight:700; color:#334155;" id="tituloTabelaProgramacoes">📋 Programações Cadastradas (clique em uma semana SE para <strong>Inativar</strong> ou <strong>Reativar</strong>):</span>
-            <span style="font-size:0.74rem; color:#64748b;">✅ Ativa na Atividade &nbsp;|&nbsp; 🚫 Inativa</span>
+          <div class="sugarbo-ciclos-toolbar">
+            <div>
+              <span style="font-size:0.82rem; font-weight:800; color:#1e293b;" id="tituloTabelaProgramacoes">📋 Programações Cadastradas por Ciclo</span>
+              <span style="font-size:0.74rem; color:#64748b; margin-left:6px;">Clique no ciclo para expandir ou recolher · clique na SE para inativar/reativar</span>
+            </div>
+            <div class="sugarbo-ciclos-toolbar-acoes">
+              <span style="font-size:0.73rem; color:#64748b; margin-right:4px;">✅ Ativa · 🚫 Inativa</span>
+              <button type="button" class="btn btn-cinza" id="btnSugarboExpandirTodos" style="padding:4px 9px; font-size:0.73rem;">▾ Expandir todos</button>
+              <button type="button" class="btn btn-cinza" id="btnSugarboRecolherTodos" style="padding:4px 9px; font-size:0.73rem;">▸ Recolher todos</button>
+            </div>
           </div>
-          <div style="max-height: 420px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #cbd5e1; border-radius: 8px; margin-top:8px;">
-            <table class="tabela-programacao">
-              <thead><tr><th>Ano</th><th>Atividade</th><th id="thProgCiclo">Ciclo</th><th>Período e Semanas Programadas</th><th>Ações</th></tr></thead>
-              <tbody id="corpoTabelaProg"></tbody>
-            </table>
-          </div>
+          <div id="listaCiclosProgramados" class="sugarbo-ciclos-lista"></div>
           <div class="sugarbo-cal-painel" id="painelCalendarioSugarbo">
             <div class="sugarbo-cal-header">
               <div>
@@ -7637,6 +7689,8 @@
         _sugarboCalAnoUI = null;
         _sugarboCalMesUI = null;
         _sugarboCalDataSelUI = null;
+        if (typeof _sugarboCiclosExpandidos !== "undefined" && _sugarboCiclosExpandidos) _sugarboCiclosExpandidos.clear();
+        if (typeof _sugarboCicloCalSelPorProg !== "undefined" && _sugarboCicloCalSelPorProg) _sugarboCicloCalSelPorProg.clear();
         const r = repoAtivo(alvo);
         if (Object.keys(r).length === 0) {
           const s = String(semanaAtualDoAno());
@@ -9191,6 +9245,8 @@
       let _sugarboCalAnoUI = null;
       let _sugarboCalMesUI = null;
       let _sugarboCalDataSelUI = null;
+      const _sugarboCiclosExpandidos = new Map();
+      const _sugarboCicloCalSelPorProg = new Map();
 
       function ehDataISOValida(iso) {
         return /^\d{4}-\d{2}-\d{2}$/.test(String(iso || "").trim());
@@ -9970,11 +10026,12 @@
           }
         }
       }
-      function abrirModalImportarFeriados() {
+      function abrirModalImportarFeriados(anoPreferido = null) {
         const m = document.getElementById("modalImportarFeriados");
         if (!m) return;
         const inAno = document.getElementById("importFeriadosAno");
-        const anoBase = Number(_sugarboCalAnoUI) || Number(document.getElementById("sugarboCalAno")?.value) || obterAnoSemana(semana()) || new Date().getFullYear();
+        const anoPrefNum = (typeof anoPreferido === "number" && anoPreferido >= 2020 && anoPreferido <= 2035) ? anoPreferido : 0;
+        const anoBase = anoPrefNum || Number(_sugarboCalAnoUI) || Number(document.getElementById("sugarboCalAno")?.value) || obterAnoSemana(semana()) || new Date().getFullYear();
         if (inAno) inAno.value = anoBase;
         renderizarListaImportarFeriados();
         m.classList.add("ativo");
@@ -10231,27 +10288,291 @@
         const m = document.getElementById("modalGerenciarSemanasCiclo");
         if (m) m.classList.remove("ativo");
       }
+      function obterMesesDoPeriodoCiclo(p, gruposMes = [], anoP = new Date().getFullYear()) {
+        let iniRef = p?.cicloDataInicio || p?.dataInicio || "";
+        let fimRef = p?.cicloDataTermino || p?.dataTermino || "";
+        if ((!ehDataISOValida(iniRef) || !ehDataISOValida(fimRef)) && Array.isArray(gruposMes)) {
+          gruposMes.forEach(grp => {
+            (grp.semanas || []).forEach(({ pSem }) => {
+              if (ehDataISOValida(pSem?.inicioISO) && (!iniRef || pSem.inicioISO < iniRef)) iniRef = pSem.inicioISO;
+              if (ehDataISOValida(pSem?.terminoISO) && (!fimRef || pSem.terminoISO > fimRef)) fimRef = pSem.terminoISO;
+            });
+          });
+        }
+        if (!ehDataISOValida(iniRef) || !ehDataISOValida(fimRef) || iniRef > fimRef) return [];
+        const [aIni, mIni] = iniRef.split("-").map(Number);
+        const [aFim, mFim] = fimRef.split("-").map(Number);
+        const meses = [];
+        let curAno = aIni;
+        let curMes = mIni - 1;
+        let guarda = 0;
+        while ((curAno < aFim || (curAno === aFim && curMes <= (mFim - 1))) && guarda < 12) {
+          const ultDia = new Date(curAno, curMes + 1, 0).getDate();
+          const mm = String(curMes + 1).padStart(2, "0");
+          meses.push({
+            ano: curAno,
+            mes: curMes,
+            label: `${NOMES_MESES[curMes] || ""} de ${curAno}`,
+            labelCurto: `${(NOMES_MESES[curMes] || "").slice(0, 3)}/${curAno}`,
+            iniMes: `${curAno}-${mm}-01`,
+            fimMes: `${curAno}-${mm}-${String(ultDia).padStart(2, "0")}`,
+            ultDia
+          });
+          curMes++;
+          if (curMes > 11) { curMes = 0; curAno++; }
+          guarda++;
+        }
+        return meses;
+      }
+      function renderizarBlocoFeriadosCiclo(containerEl, ctx) {
+        if (!containerEl || !ctx) return;
+        const { progKey, p, at, anoP, dIniP, dFimP, mesesPeriodo, resProg } = ctx;
+        if (!Array.isArray(mesesPeriodo) || mesesPeriodo.length === 0) {
+          containerEl.innerHTML = `<div style="font-size:0.75rem; color:#64748b;">Defina as datas de início e término do ciclo para visualizar o calendário de feriados e pontos facultativos.</div>`;
+          return;
+        }
+        const iniPer = dIniP || mesesPeriodo[0].iniMes;
+        const fimPer = dFimP || mesesPeriodo[mesesPeriodo.length - 1].fimMes;
+        const hoje = hojeISO();
+        const dataDentroDosMeses = (iso) => ehDataISOValida(iso) && mesesPeriodo.some(m => anoDeISO(iso) === m.ano && (Number(iso.split("-")[1]) - 1) === m.mes);
+
+        let isoSel = _sugarboCicloCalSelPorProg.get(progKey) || "";
+        if (!dataDentroDosMeses(isoSel)) {
+          if (dataDentroDosMeses(hoje) && (!iniPer || !fimPer || (hoje >= iniPer && hoje <= fimPer))) {
+            isoSel = hoje;
+          } else if (ehDataISOValida(iniPer) && ehDataISOValida(fimPer) && iniPer <= fimPer) {
+            let dCand = iniPer;
+            let escolhido = iniPer;
+            for (let i = 0; i < 14 && dCand <= fimPer; i++) {
+              if (!diaEhFimDeSemanaISO(dCand)) { escolhido = dCand; break; }
+              dCand = adicionarDiasISO(dCand, 1);
+            }
+            isoSel = escolhido;
+          } else {
+            isoSel = mesesPeriodo[0].iniMes;
+          }
+          _sugarboCicloCalSelPorProg.set(progKey, isoSel);
+        }
+
+        const mapaProd = obterMapaProducaoPorData();
+        const mapaExcs = estado?.calendarioExcecoes || {};
+        const listaExcMeses = Object.keys(mapaExcs)
+          .filter(iso => dataDentroDosMeses(iso))
+          .map(iso => ({ iso, ...normalizarExcecaoCalendarioReg(mapaExcs[iso]) }))
+          .filter(x => x.tipo === "Feriado" || x.tipo === "Ponto Facultativo")
+          .sort((a, b) => a.iso.localeCompare(b.iso));
+
+        const resumoMeta = resProg
+          ? `${resProg.diasUteisEfetivos}/${resProg.diasSegundaASexta} dias úteis no ciclo · ${resProg.diasFeriado} FER · ${resProg.diasPontoFacultativo} PF`
+          : `${listaExcMeses.length} marcação(ões) nos meses do período`;
+
+        const mesesCardsHtml = mesesPeriodo.map(m => {
+          const resMes = resumirPeriodoCalendario(m.iniMes, m.fimMes, { ano: m.ano, atividade: at });
+          const primeiroDiaSem = new Date(m.ano, m.mes, 1).getDay();
+          let celulasHtml = "";
+          for (let i = 0; i < primeiroDiaSem; i++) {
+            celulasHtml += `<div class="sugarbo-cal-dia sugarbo-ciclo-cal-dia vazio"></div>`;
+          }
+          for (let d = 1; d <= m.ultDia; d++) {
+            const iso = `${m.ano}-${String(m.mes + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+            const ehFds = diaEhFimDeSemanaISO(iso);
+            const exc = obterExcecaoCalendarioData(iso);
+            const classif = obterClassificacaoEfetivaData(iso);
+            const temProd = Boolean(mapaProd[iso]);
+            const foraPeriodo = Boolean((iniPer && iso < iniPer) || (fimPer && iso > fimPer));
+            let cls = "sugarbo-cal-dia sugarbo-ciclo-cal-dia ";
+            let tag = "";
+            if (classif === "Feriado") { cls += "dia-feriado"; tag = "FER"; }
+            else if (classif === "Ponto Facultativo") { cls += "dia-pf"; tag = "PF"; }
+            else if (ehFds) { cls += "dia-fimsemana"; }
+            else { cls += "dia-util"; }
+            if (foraPeriodo) cls += " fora-periodo";
+            if (iso === isoSel) cls += " dia-selecionado";
+            const tituloDia = `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)})${classif ? ` · ${classif}` : (ehFds ? " · Fim de semana" : " · Dia útil")}${foraPeriodo ? " · Fora das datas do ciclo" : ""}${exc.descricao ? ` — ${exc.descricao}` : ""}${temProd ? " · Possui produção lançada" : ""}`;
+            celulasHtml += `<button type="button" class="${cls}" data-ciclo-iso="${iso}" title="${escaparHtmlSegura(tituloDia)}">${temProd ? `<span class="sugarbo-cal-dia-prod" title="Possui lançamento de produção preservado"></span>` : ""}<span class="sugarbo-cal-dia-num">${String(d).padStart(2, "0")}</span>${tag ? `<span class="sugarbo-cal-dia-tag">${tag}</span>` : ""}</button>`;
+          }
+          const resumoMesTxt = `${resMes.diasUteisEfetivos} úteis${resMes.diasExcluidos > 0 ? ` · ${resMes.diasFeriado} FER · ${resMes.diasPontoFacultativo} PF` : ""}`;
+          return `
+            <div class="sugarbo-ciclo-cal-mes">
+              <div class="sugarbo-ciclo-cal-mes-topo">
+                <span class="sugarbo-ciclo-cal-mes-nome">${escaparHtmlSegura(m.label)}</span>
+                <span class="sugarbo-ciclo-cal-mes-resumo">${escaparHtmlSegura(resumoMesTxt)}</span>
+              </div>
+              <div class="sugarbo-cal-weekdays">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+              <div class="sugarbo-cal-grid">${celulasHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+        const excSel = obterExcecaoCalendarioData(isoSel);
+        const classifSel = obterClassificacaoEfetivaData(isoSel);
+        const fdsSel = diaEhFimDeSemanaISO(isoSel);
+        const prodSel = mapaProd[isoSel];
+        const seSel = obterSemanaEpidemiologicaDeISO(isoSel);
+        const foraPerSel = Boolean((iniPer && isoSel < iniPer) || (fimPer && isoSel > fimPer));
+
+        const listaExcHtml = listaExcMeses.length === 0
+          ? `<div style="font-size:0.74rem; color:#64748b; padding:7px; text-align:center; background:#fff; border-radius:5px; border:1px dashed #cbd5e1;">Nenhum feriado ou ponto facultativo marcado nos meses deste período.</div>`
+          : `<div class="sugarbo-excecoes-lista">${listaExcMeses.map(item => {
+              const semSE = obterSemanaEpidemiologicaDeISO(item.iso);
+              const foraPerItem = Boolean((iniPer && item.iso < iniPer) || (fimPer && item.iso > fimPer));
+              return `
+                <div class="sugarbo-excecao-item ${item.tipo === "Feriado" ? "feriado" : "pf"}">
+                  <div style="display:flex; flex-direction:column; gap:1px; cursor:pointer; min-width:0; flex:1;" class="sugarbo-ciclo-exc-info" data-exc-iso="${item.iso}">
+                    <div style="font-weight:800; color:${item.tipo === "Feriado" ? "#991b1b" : "#92400e"}; font-variant-numeric:tabular-nums;">
+                      ${formatarDataBR(item.iso)} (${(diaSemanaDeISO(item.iso) || "").slice(0, 3)}) · SE ${pad2(semSE)} — ${item.tipo === "Feriado" ? "FER" : "PF"}${foraPerItem ? " · fora do ciclo" : ""}
+                    </div>
+                    <div style="font-size:0.7rem; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      ${item.descricao ? escaparHtmlSegura(item.descricao) : "Sem descrição"}
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-cinza sugarbo-ciclo-exc-rev" data-rev-iso="${item.iso}" style="padding:3px 7px; font-size:0.7rem; font-weight:700; white-space:nowrap;">↩️ Reverter</button>
+                </div>
+              `;
+            }).join("")}</div>`;
+
+        containerEl.innerHTML = `
+          <div class="sugarbo-ciclo-feriados-topo">
+            <div>
+              <div class="sugarbo-ciclo-feriados-titulo">📆 Feriados e Pontos Facultativos</div>
+              <div class="sugarbo-ciclo-feriados-meta">${escaparHtmlSegura(resumoMeta)} · clique em um dia do calendário para marcar</div>
+            </div>
+            <button type="button" class="btn btn-cinza sugarbo-ciclo-btn-import" style="padding:4px 9px; font-size:0.73rem;">📥 Importar Feriados (${anoP})</button>
+          </div>
+          <div class="sugarbo-ciclo-feriados-layout">
+            <div>
+              <div class="sugarbo-ciclo-cal-meses">${mesesCardsHtml}</div>
+              <div class="sugarbo-cal-legenda" style="margin-top:6px;">
+                <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#ffffff; border-color:#cbd5e1;"></span>Útil</span>
+                <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fef2f2; border-color:#fca5a5;"></span>FER (Feriado)</span>
+                <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fffbeb; border-color:#fcd34d;"></span>PF (Ponto Fac.)</span>
+                <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f8fafc; border-color:#e2e8f0;"></span>Dom/Sáb</span>
+                <span class="sugarbo-cal-leg-item"><span style="opacity:0.56;">Dia esmaecido:</span> fora das datas do ciclo</span>
+              </div>
+            </div>
+            <div class="sugarbo-ciclo-cal-painel-dir">
+              <div>
+                <div style="font-size:0.68rem; font-weight:700; color:#64748b; font-variant-numeric:tabular-nums;">SE ${pad2(seSel)} · ${classifSel || (fdsSel ? "Fim de semana" : "Dia normal de trabalho")}${foraPerSel ? " · fora das datas do ciclo" : ""}</div>
+                <div style="font-size:0.88rem; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums;">${formatarDataBR(isoSel)} — ${escaparHtmlSegura(diaSemanaDeISO(isoSel) || "")}</div>
+              </div>
+              ${prodSel ? `<div style="padding:4px 7px; border-radius:5px; background:#eff6ff; border:1px solid #bfdbfe; font-size:0.7rem; color:#1e3a8a; font-weight:600;">Possui lançamentos (${Array.from(prodSel.atividades).map(a => obterAtividadeLabel(a)).join(", ")}) — preservados ao classificar.</div>` : ""}
+              ${fdsSel ? `<div style="padding:4px 7px; border-radius:5px; background:#fff; border:1px solid #e2e8f0; font-size:0.7rem; color:#64748b;">Fim de semana já não conta como dia útil.</div>` : ""}
+              <div class="sugarbo-ciclo-cal-controles" style="display:flex; flex-direction:column; gap:7px;">
+                <div class="sugarbo-cal-btns-tipo">
+                  <button type="button" class="sugarbo-btn-tipo-dia ${!classifSel ? "ativo-normal" : ""}" data-ciclo-cal-tipo="">
+                    <span>✓ Dia normal</span><span style="font-size:0.63rem; font-weight:500; opacity:0.85;">Dia útil</span>
+                  </button>
+                  <button type="button" class="sugarbo-btn-tipo-dia ${classifSel === "Feriado" ? "ativo-feriado" : ""}" data-ciclo-cal-tipo="Feriado">
+                    <span>⛔ Feriado</span><span style="font-size:0.63rem; font-weight:500; opacity:0.85;">Não útil</span>
+                  </button>
+                  <button type="button" class="sugarbo-btn-tipo-dia ${classifSel === "Ponto Facultativo" ? "ativo-pf" : ""}" data-ciclo-cal-tipo="Ponto Facultativo">
+                    <span>⏸️ Ponto Fac.</span><span style="font-size:0.63rem; font-weight:500; opacity:0.85;">Não útil</span>
+                  </button>
+                </div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                  <input type="text" class="sugarbo-ciclo-cal-desc" value="${escaparHtmlSegura(excSel.descricao || "")}" placeholder="Descrição/motivo (opcional)..." style="flex:1; min-width:130px; padding:5px 7px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.74rem; background:#fff;" />
+                  <button type="button" class="btn btn-cinza sugarbo-ciclo-btn-salvar-desc" style="padding:5px 8px; font-size:0.71rem;" ${!classifSel ? "disabled" : ""}>Salvar nota</button>
+                  ${classifSel ? `<button type="button" class="btn btn-cinza sugarbo-ciclo-btn-rev-sel" style="padding:5px 8px; font-size:0.71rem; font-weight:700;">↩️ Reverter</button>` : ""}
+                </div>
+              </div>
+              <div class="sugarbo-ciclo-cal-exc-wrap">
+                <div style="font-size:0.72rem; font-weight:700; color:#475569; margin-bottom:5px; font-variant-numeric:tabular-nums;">Marcados nos meses do período (${listaExcMeses.length})</div>
+                ${listaExcHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        const btnImp = containerEl.querySelector(".sugarbo-ciclo-btn-import");
+        if (btnImp) btnImp.addEventListener("click", () => abrirModalImportarFeriados(anoP));
+
+        containerEl.querySelectorAll("[data-ciclo-iso]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const novoIso = btn.getAttribute("data-ciclo-iso");
+            if (!novoIso) return;
+            _sugarboCicloCalSelPorProg.set(progKey, novoIso);
+            renderizarBlocoFeriadosCiclo(containerEl, ctx);
+            const focoDia = containerEl.querySelector(`[data-ciclo-iso="${novoIso}"]`);
+            if (focoDia) try { focoDia.focus({ preventScroll: true }); } catch(e) {}
+          });
+        });
+
+        containerEl.querySelectorAll("[data-ciclo-cal-tipo]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            const novoTipo = btn.getAttribute("data-ciclo-cal-tipo") || "";
+            const descInp = containerEl.querySelector(".sugarbo-ciclo-cal-desc");
+            const desc = novoTipo ? (descInp ? descInp.value.trim() : excSel.descricao) : "";
+            _sugarboCalAnoUI = anoDeISO(isoSel) || _sugarboCalAnoUI;
+            _sugarboCalMesUI = Math.max(0, Math.min(11, (Number(isoSel.split("-")[1]) || 1) - 1));
+            _sugarboCalDataSelUI = isoSel;
+            definirExcecaoCalendarioData(isoSel, novoTipo, { descricao: desc, origem: "manual" });
+          });
+        });
+
+        const btnSalvarDesc = containerEl.querySelector(".sugarbo-ciclo-btn-salvar-desc");
+        if (btnSalvarDesc) {
+          btnSalvarDesc.addEventListener("click", () => {
+            if (estaModoLeitura() || !classifSel) return;
+            const desc = containerEl.querySelector(".sugarbo-ciclo-cal-desc")?.value?.trim() || "";
+            definirExcecaoCalendarioData(isoSel, classifSel, { descricao: desc, origem: excSel.origem || "manual", forcarMesmoValor: true });
+          });
+        }
+
+        const btnRevSel = containerEl.querySelector(".sugarbo-ciclo-btn-rev-sel");
+        if (btnRevSel) {
+          btnRevSel.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            definirExcecaoCalendarioData(isoSel, "", { descricao: "", origem: "manual" });
+          });
+        }
+
+        containerEl.querySelectorAll(".sugarbo-ciclo-exc-info").forEach(el => {
+          el.addEventListener("click", () => {
+            const isoJump = el.getAttribute("data-exc-iso");
+            if (!isoJump) return;
+            _sugarboCicloCalSelPorProg.set(progKey, isoJump);
+            renderizarBlocoFeriadosCiclo(containerEl, ctx);
+          });
+        });
+
+        containerEl.querySelectorAll(".sugarbo-ciclo-exc-rev").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            const isoRev = btn.getAttribute("data-rev-iso");
+            if (!isoRev) return;
+            definirExcecaoCalendarioData(isoRev, "", { descricao: "", origem: "manual" });
+          });
+        });
+      }
       function renderizarTabelaProgramacao() {
         const at = normalizarAtividade();
-        const ehLiraa = at === "liraa";
-        const ehBloqueio = at === "bloqueio";
-        const c = document.getElementById("corpoTabelaProg"); if (!c) return;
+        const c = document.getElementById("listaCiclosProgramados"); if (!c) return;
         c.innerHTML = "";
         const listaAt = (estado.programacao || []).filter(p => p && progCorrespondeAtividade(p, at));
+        const btnExpAll = document.getElementById("btnSugarboExpandirTodos");
+        const btnRecAll = document.getElementById("btnSugarboRecolherTodos");
+        if (btnExpAll) btnExpAll.style.display = listaAt.length > 1 ? "" : "none";
+        if (btnRecAll) btnRecAll.style.display = listaAt.length > 1 ? "" : "none";
         if (listaAt.length === 0) {
-          c.innerHTML = `<tr><td colspan="5" style="padding: 12px; color: #64748b;">Nenhuma programação de ${obterAtividadeLabel(at)} cadastrada.</td></tr>`;
+          c.innerHTML = `<div style="padding: 14px; color: #64748b; background:#fff; border:1px dashed #cbd5e1; border-radius:8px; text-align:center; font-size:0.82rem;">Nenhuma programação de ${obterAtividadeLabel(at)} cadastrada.</div>`;
           renderizarCalendarioSugarbo();
           renderizarPainelSemanasInativas();
           return;
         }
-        const ord = [...listaAt].sort((a,b) => a.ano !== b.ano ? a.ano - b.ano : (a.cicloSemanaInicio||0) - (b.cicloSemanaInicio||0));
+        const ord = [...listaAt].sort((a, b) => a.ano !== b.ano ? a.ano - b.ano : (a.cicloSemanaInicio || 0) - (b.cicloSemanaInicio || 0));
+        const hoje = hojeISO();
+        const anoHoje = anoDeISO(hoje) || new Date().getFullYear();
+        const anoArq = (typeof _anoArquivoAtivo === "string" && /^\d{4}$/.test(_anoArquivoAtivo)) ? Number(_anoArquivoAtivo) : 0;
+        const sAtual = semana();
+        const anoPref = anoArq || (sAtual ? obterAnoSemana(sAtual) : 0) || anoHoje;
+        const progHoje = (!anoArq || anoArq === anoHoje) ? consultarProgramacaoPorData(hoje, at)[0] : null;
+        const progAtualRef = progHoje || obterProgramacaoReferenciaSugarbo(anoPref) || ord[ord.length - 1];
+        const repoSem = repoAtivo(at) || {};
+
         ord.forEach(p => {
-          const tr = document.createElement("tr");
-          const t = ehLiraa
-            ? `<span style="background:#dbeafe; color:#1e40af; font-weight:700; padding:2px 6px; border-radius:4px;">LIRAa</span>`
-            : (ehBloqueio
-              ? `<span style="background:#ffedd5; color:#9a3412; font-weight:700; padding:2px 6px; border-radius:4px;">Bloqueio</span>`
-              : `<span style="background:#dcfce7; color:#14532d; font-weight:700; padding:2px 6px; border-radius:4px;">Ciclo</span>`);
           const sI = Number(p.cicloSemanaInicio || p.semana);
           const sF = Number(p.cicloSemanaTermino || p.semana || sI);
           const anoP = Number(p.ano) || new Date().getFullYear();
@@ -10259,27 +10580,166 @@
           const dFimP = p.cicloDataTermino || p.dataTermino || "";
           const resProg = (dIniP && dFimP) ? resumirPeriodoCalendario(dIniP, dFimP, { ano: anoP, ciclo: p.ciclo, atividade: at }) : null;
           const mapSemStats = new Map((resProg?.porSemana || []).map(sw => [Number(sw.se), sw]));
-          const sFaixa = (p.cicloSemanaInicio || p.semana) ? `<br><small style="color:${ehLiraa ? "#1d4ed8" : (ehBloqueio ? "#c2410c" : "#166534")}; font-weight:700;">SE: ${pad2(sI)} a ${pad2(sF)}</small>` : "";
-          const resumoDiasTxt = resProg
-            ? `<div style="font-size:0.72rem; color:#334155; margin-top:2px; font-variant-numeric:tabular-nums;"><strong>${resProg.diasUteisEfetivos}/${resProg.diasSegundaASexta} dias úteis</strong>${resProg.diasExcluidos > 0 ? ` · <span style="color:#b45309; font-weight:700;">${resProg.diasExcluidos} feriado(s)/PF</span>` : ""}</div>`
-            : "";
-          let chipsHtml = "";
+
+          const gruposMes = [];
+          const mapaGruposMes = new Map();
+          let qtdSemanasTotal = 0;
+          let qtdSemanasInativas = 0;
+
           if (!isNaN(sI) && !isNaN(sF) && sI > 0 && sF >= sI) {
-            const chips = [];
             for (let w = sI; w <= sF; w++) {
+              qtdSemanasTotal++;
               const inat = semanaEstaInativa(w, anoP, at);
+              if (inat) qtdSemanasInativas++;
               const sw = mapSemStats.get(w);
-              const diasSemTxt = (!inat && sw) ? ` · ${sw.diasUteis}/${sw.diasSegundaASexta}d` : "";
-              const excSemInfo = sw && (sw.feriados.length + sw.pontosFacultativos.length > 0)
-                ? ` (${[...sw.feriados.map(f => f.br.slice(0,5) + " FER"), ...sw.pontosFacultativos.map(f => f.br.slice(0,5) + " PF")].join(", ")})`
-                : "";
-              chips.push(`<button type="button" class="chip-semana-ciclo ${inat ? "inativa" : ""}" data-se="${w}" data-ano="${anoP}" title="${inat ? `SE ${pad2(w)} inativa — clique para reativar` : `SE ${pad2(w)} ativa${excSemInfo} — clique para inativar`}">${inat ? "🚫" : "✅"} SE ${pad2(w)}${diasSemTxt}</button>`);
+              let pSem = null;
+              if (dIniP) {
+                const seg = adicionarDiasISO(dIniP, (w - sI) * 7);
+                const sex = adicionarDiasISO(seg, 4);
+                pSem = {
+                  inicioISO: seg,
+                  terminoISO: sex,
+                  inicioBR: formatarDataBR(seg),
+                  terminoBR: formatarDataBR(sex)
+                };
+              } else {
+                pSem = obterPeriodoDaSemana(w, anoP, p.ciclo, at);
+              }
+              const semExist = repoSem[String(w)] || null;
+              const mesNome = obterMesDaSemana(semExist, pSem) || obterNomeMesDeData(pSem?.inicioISO) || "Outros";
+              const anoSemIso = anoDeISO(pSem?.inicioISO) || anoP;
+              const keyMes = `${mesNome}_${anoSemIso}`;
+              if (!mapaGruposMes.has(keyMes)) {
+                const grp = {
+                  mesNome,
+                  anoSemIso,
+                  semanas: [],
+                  diasUteis: 0,
+                  diasSegundaASexta: 0,
+                  inativas: 0
+                };
+                mapaGruposMes.set(keyMes, grp);
+                gruposMes.push(grp);
+              }
+              const grp = mapaGruposMes.get(keyMes);
+              grp.semanas.push({ w, inat, sw, pSem });
+              if (inat) {
+                grp.inativas++;
+              } else if (sw) {
+                grp.diasUteis += Number(sw.diasUteis || 0);
+                grp.diasSegundaASexta += Number(sw.diasSegundaASexta || 0);
+              }
             }
-            chipsHtml = `<div class="lista-chips-semanas">${chips.join("")}</div>`;
           }
-          tr.innerHTML = `<td><strong>${p.ano}</strong></td><td>${t}</td><td>${formatarCicloTexto(p.ciclo, at)}</td><td>${formatarDataBR(dIniP)} a ${formatarDataBR(dFimP)}${sFaixa}${resumoDiasTxt}${chipsHtml}</td><td style="display:flex; justify-content:center; gap:4px;"><button class="btn btn-cinza btn-editar-prog" data-id="${p.id}" style="padding: 4px 8px; color: #0284c7;">✏️</button><button class="btn btn-cinza btn-remover-prog" data-id="${p.id}" style="padding: 4px 8px; color: #dc2626; background:#fee2e2;">🗑️</button></td>`;
-          c.appendChild(tr);
+
+          const anosDistintosMes = new Set(gruposMes.map(g => g.anoSemIso));
+          const nomesMesesCiclo = gruposMes.map(g => anosDistintosMes.size > 1 ? `${g.mesNome}/${g.anoSemIso}` : g.mesNome);
+          const ehCicloAtual = Boolean(progAtualRef && progAtualRef.id === p.id);
+          const progKey = String(p.id || `${anoP}_${p.ciclo}_${at}`);
+          const expandido = _sugarboCiclosExpandidos.has(progKey) ? Boolean(_sugarboCiclosExpandidos.get(progKey)) : ehCicloAtual;
+          const mesesPeriodo = obterMesesDoPeriodoCiclo(p, gruposMes, anoP);
+
+          const bloco = document.createElement("div");
+          bloco.className = `sugarbo-ciclo-bloco${ehCicloAtual ? " ciclo-atual" : ""}${expandido ? " expandido" : ""}`;
+          bloco.dataset.progKey = progKey;
+
+          const metaPartes = [];
+          if (dIniP || dFimP) metaPartes.push(`${formatarDataBR(dIniP)} a ${formatarDataBR(dFimP)}`);
+          if (!isNaN(sI) && !isNaN(sF) && sI > 0) metaPartes.push(`SE ${pad2(sI)} a ${pad2(sF)} (${qtdSemanasTotal} sem.)`);
+          if (nomesMesesCiclo.length > 0) metaPartes.push(nomesMesesCiclo.join(", "));
+          if (resProg) metaPartes.push(`${resProg.diasUteisEfetivos}/${resProg.diasSegundaASexta} dias úteis`);
+          if (resProg && resProg.diasExcluidos > 0) metaPartes.push(`<span style="color:#b45309; font-weight:700;">${resProg.diasExcluidos} feriado(s)/PF</span>`);
+          if (qtdSemanasInativas > 0) metaPartes.push(`<span style="color:#991b1b; font-weight:700;">${qtdSemanasInativas} inativa(s)</span>`);
+
+          let corpoHtml = "";
+          if (gruposMes.length > 0) {
+            corpoHtml = `<div class="sugarbo-meses-grid">${gruposMes.map(grp => {
+              const rotuloMes = anosDistintosMes.size > 1 ? `${grp.mesNome} / ${grp.anoSemIso}` : grp.mesNome;
+              const resumoMesPartes = [`${grp.semanas.length} sem.`];
+              if (grp.diasSegundaASexta > 0) resumoMesPartes.push(`${grp.diasUteis}/${grp.diasSegundaASexta} úteis`);
+              if (grp.inativas > 0) resumoMesPartes.push(`<span style="color:#991b1b;">${grp.inativas} inat.</span>`);
+
+              const chipsMesHtml = grp.semanas.map(({ w, inat, sw, pSem }) => {
+                const periodoCurto = (pSem?.inicioBR && pSem?.terminoBR)
+                  ? `${pSem.inicioBR.slice(0, 5)}–${pSem.terminoBR.slice(0, 5)}`
+                  : "";
+                const diasSemTxt = (!inat && sw) ? ` · ${sw.diasUteis}/${sw.diasSegundaASexta}d` : "";
+                const excSemInfo = sw && (sw.feriados.length + sw.pontosFacultativos.length > 0)
+                  ? ` (${[...sw.feriados.map(f => f.br.slice(0, 5) + " FER"), ...sw.pontosFacultativos.map(f => f.br.slice(0, 5) + " PF")].join(", ")})`
+                  : "";
+                const metaChip = (periodoCurto || diasSemTxt) ? `<small class="sugarbo-se-meta">${escaparHtmlSegura(periodoCurto)}${escaparHtmlSegura(diasSemTxt)}</small>` : "";
+                const titleTip = inat
+                  ? `SE ${pad2(w)} (${rotuloMes}${periodoCurto ? ", " + periodoCurto : ""}) inativa — clique para reativar`
+                  : `SE ${pad2(w)} (${rotuloMes}${periodoCurto ? ", " + periodoCurto : ""}) ativa${excSemInfo} — clique para inativar`;
+                return `<button type="button" class="chip-semana-ciclo ${inat ? "inativa" : ""}" data-se="${w}" data-ano="${anoP}" title="${escaparHtmlSegura(titleTip)}">${inat ? "🚫" : "✅"} <span>SE ${pad2(w)}</span>${metaChip}</button>`;
+              }).join("");
+
+              return `
+                <div class="sugarbo-mes-grupo">
+                  <div class="sugarbo-mes-topo">
+                    <span class="sugarbo-mes-nome">📅 ${escaparHtmlSegura(rotuloMes)}</span>
+                    <span class="sugarbo-mes-resumo">${resumoMesPartes.join(" · ")}</span>
+                  </div>
+                  <div class="sugarbo-mes-semanas">${chipsMesHtml}</div>
+                </div>
+              `;
+            }).join("")}</div>`;
+          } else {
+            corpoHtml = `<div style="font-size:0.78rem; color:#64748b;">Nenhuma semana vinculada a este ciclo.</div>`;
+          }
+
+          bloco.innerHTML = `
+            <div class="sugarbo-ciclo-header">
+              <button type="button" class="sugarbo-ciclo-toggle" aria-expanded="${expandido ? "true" : "false"}">
+                <span class="sugarbo-ciclo-chevron">${expandido ? "▾" : "▸"}</span>
+                <div class="sugarbo-ciclo-info">
+                  <div class="sugarbo-ciclo-titulo-linha">
+                    <strong>${escaparHtmlSegura(formatarCicloTexto(p.ciclo, at))} · ${anoP}</strong>
+                    <span style="font-size:0.73rem; color:#475569;">${escaparHtmlSegura(obterAtividadeLabel(at))}</span>
+                    ${ehCicloAtual ? `<span style="font-size:0.72rem; font-weight:800; color:#15803d;">· Ciclo atual</span>` : ""}
+                  </div>
+                  <div class="sugarbo-ciclo-meta-linha">${metaPartes.join(" · ")}</div>
+                </div>
+              </button>
+              <div class="sugarbo-ciclo-acoes">
+                <button type="button" class="btn btn-cinza btn-editar-prog" data-id="${escaparHtmlSegura(p.id)}" title="Editar programação" style="padding: 5px 9px; color: #0284c7;">✏️</button>
+                <button type="button" class="btn btn-cinza btn-remover-prog" data-id="${escaparHtmlSegura(p.id)}" title="Excluir programação" style="padding: 5px 9px; color: #dc2626; background:#fee2e2;">🗑️</button>
+              </div>
+            </div>
+            <div class="sugarbo-ciclo-corpo">
+              ${corpoHtml}
+              <div class="sugarbo-ciclo-feriados"></div>
+            </div>
+          `;
+
+          const feriadosCont = bloco.querySelector(".sugarbo-ciclo-feriados");
+          if (feriadosCont) {
+            renderizarBlocoFeriadosCiclo(feriadosCont, {
+              progKey,
+              p,
+              at,
+              anoP,
+              dIniP,
+              dFimP,
+              mesesPeriodo,
+              resProg
+            });
+          }
+
+          const btnToggle = bloco.querySelector(".sugarbo-ciclo-toggle");
+          const chev = bloco.querySelector(".sugarbo-ciclo-chevron");
+          if (btnToggle) {
+            btnToggle.addEventListener("click", () => {
+              const abertoAgora = bloco.classList.toggle("expandido");
+              _sugarboCiclosExpandidos.set(progKey, abertoAgora);
+              btnToggle.setAttribute("aria-expanded", abertoAgora ? "true" : "false");
+              if (chev) chev.textContent = abertoAgora ? "▾" : "▸";
+            });
+          }
+
+          c.appendChild(bloco);
         });
+
         c.querySelectorAll(".chip-semana-ciclo").forEach(b => b.addEventListener("click", () => alternarSemanaInativa(Number(b.dataset.se), Number(b.dataset.ano), at)));
         c.querySelectorAll(".btn-editar-prog").forEach(b => b.addEventListener("click", () => editarProgramacao(b.dataset.id)));
         c.querySelectorAll(".btn-remover-prog").forEach(b => b.addEventListener("click", () => solicitarExclusaoProgramacao(b.dataset.id)));
@@ -13215,6 +13675,8 @@
         _sugarboCalAnoUI = null;
         _sugarboCalMesUI = null;
         _sugarboCalDataSelUI = null;
+        _sugarboCiclosExpandidos.clear();
+        _sugarboCicloCalSelPorProg.clear();
         let estadoArq = null;
         try {
           const raw = localStorage.getItem(getStorageKeyPrincipal());
@@ -13252,6 +13714,8 @@
         _sugarboCalAnoUI = null;
         _sugarboCalMesUI = null;
         _sugarboCalDataSelUI = null;
+        _sugarboCiclosExpandidos.clear();
+        _sugarboCicloCalSelPorProg.clear();
         estado = {};
         carregar(null);
         if (atividadePreferida) estado.atividadeAtiva = normalizarAtividade(atividadePreferida);
@@ -24901,6 +25365,30 @@
           if (inPA) inPA.addEventListener("change", e => { atualizarLimitesSemanas(e.target.value); const c = document.getElementById("progCiclo"); preencherDadosCicloNoModalProg(e.target.value, c ? c.value : "1"); });
           const iPc = document.getElementById("progCiclo"); if (iPc) iPc.addEventListener("change", e => preencherDadosCicloNoModalProg(inPA ? inPA.value : new Date().getFullYear(), e.target.value));
           const iPa = document.getElementById("progAtividade"); if (iPa) iPa.addEventListener("change", () => preencherDadosCicloNoModalProg(inPA ? inPA.value : new Date().getFullYear(), iPc ? iPc.value : "1"));
+          const bExpTodos = document.getElementById("btnSugarboExpandirTodos");
+          if (bExpTodos) bExpTodos.addEventListener("click", () => {
+            document.querySelectorAll("#listaCiclosProgramados .sugarbo-ciclo-bloco").forEach(b => {
+              const k = b.dataset.progKey;
+              if (k) _sugarboCiclosExpandidos.set(k, true);
+              b.classList.add("expandido");
+              const tgl = b.querySelector(".sugarbo-ciclo-toggle");
+              const chev = b.querySelector(".sugarbo-ciclo-chevron");
+              if (tgl) tgl.setAttribute("aria-expanded", "true");
+              if (chev) chev.textContent = "▾";
+            });
+          });
+          const bRecTodos = document.getElementById("btnSugarboRecolherTodos");
+          if (bRecTodos) bRecTodos.addEventListener("click", () => {
+            document.querySelectorAll("#listaCiclosProgramados .sugarbo-ciclo-bloco").forEach(b => {
+              const k = b.dataset.progKey;
+              if (k) _sugarboCiclosExpandidos.set(k, false);
+              b.classList.remove("expandido");
+              const tgl = b.querySelector(".sugarbo-ciclo-toggle");
+              const chev = b.querySelector(".sugarbo-ciclo-chevron");
+              if (tgl) tgl.setAttribute("aria-expanded", "false");
+              if (chev) chev.textContent = "▸";
+            });
+          });
           const bSugMesAnt = document.getElementById("btnSugarboMesAnt");
           if (bSugMesAnt) bSugMesAnt.addEventListener("click", () => {
             const anoAtual = Number(_sugarboCalAnoUI) || new Date().getFullYear();
