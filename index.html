@@ -255,12 +255,17 @@
       .btn-semana:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; opacity: 0.7; }
       .label-semana { font-weight: 700; color: #166534; font-size: 0.95rem; min-width: 150px; text-align: center; }
       .abas-dias { display: flex; gap: 5px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 5px; margin-bottom: 10px; overflow-x: auto; align-items: stretch; }
-      .aba-dia { flex: 1; min-width: 88px; background: #f3f4f6; border: 2px solid transparent; border-radius: 6px; padding: 6px 8px; font-size: 0.82rem; font-weight: 600; color: #374151; cursor: pointer; text-align: center; }
+      .aba-dia { flex: 1; min-width: 94px; background: #f3f4f6; border: 2px solid transparent; border-radius: 6px; padding: 6px 8px; font-size: 0.82rem; font-weight: 600; color: #374151; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.15; }
       .aba-dia:hover { background: #e5e7eb; }
       .aba-dia.ativa { background: #16a34a; color: #fff; border-color: #15803d; }
       .aba-dia.extra { flex: 0 0 auto; min-width: 108px; background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
       .aba-dia.extra:hover { background: #dbeafe; }
       .aba-dia.extra.ativa { background: #1d4ed8; color: #fff; border-color: #1e3a8a; }
+      .aba-dia-nome { display: block; font-size: 0.82rem; font-weight: 700; }
+      .aba-dia-data { display: block; font-size: 0.72rem; font-weight: 600; color: #4b5563; font-variant-numeric: tabular-nums; }
+      .aba-dia.ativa .aba-dia-data { color: #f0fdf4; opacity: 0.95; }
+      .aba-dia.extra .aba-dia-data { color: #1d4ed8; }
+      .aba-dia.extra.ativa .aba-dia-data { color: #eff6ff; }
       .btn-add-dia-extra { flex: 0 0 auto; white-space: nowrap; background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 6px; padding: 6px 10px; font-size: 0.76rem; font-weight: 700; color: #b45309; cursor: pointer; }
       .btn-add-dia-extra:hover { background: #fef3c7; border-style: solid; }
       .btn-rm-dia-extra { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 5px; padding: 4px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
@@ -3457,9 +3462,10 @@
           gap: 6px;
         }
         .aba-dia {
-          min-height: 40px;
-          min-width: 82px;
+          min-height: 44px;
+          min-width: 92px;
           display: inline-flex;
+          flex-direction: column;
           align-items: center;
           justify-content: center;
         }
@@ -16625,14 +16631,18 @@
           estado.diaAtivo = "segunda";
         }
         cont.innerHTML = "";
+        const anoSem = s ? obterAnoSemana(s) : new Date().getFullYear();
+        const cNSem = normalizarNumeroCiclo(s?.cabecalho?.ciclo || "1");
+        const perSem = s ? obterPeriodoDaSemana(estado.semanaAtiva, anoSem, cNSem, at) : null;
+        const offDias = { segunda: 0, terca: 1, quarta: 2, quinta: 3, sexta: 4 };
         if (at === "ciclo" && s) {
           obterDiasExtrasOrdenados(s).forEach(({ key, dia }) => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "aba-dia extra" + (estado.diaAtivo === key ? " ativa" : "");
             btn.dataset.dia = key;
-            const brCurto = dia?.data ? formatarDataBR(dia.data).slice(0, 5) : "";
-            btn.textContent = `📌 ${obterAbrevDia(dia?.data)} ${brCurto}`.trim();
+            const brFull = dia?.data ? formatarDataBR(dia.data) : "";
+            btn.innerHTML = `<span class="aba-dia-nome">📌 ${escaparHtmlSegura(obterAbrevDia(dia?.data))}</span>${brFull ? `<span class="aba-dia-data">${escaparHtmlSegura(brFull)}</span>` : ""}`;
             btn.title = `Dia extra pós-LIRAa: ${obterRotuloDiaSimples(dia, key)}`;
             btn.addEventListener("click", () => {
               estado.diaAtivo = key;
@@ -16653,7 +16663,9 @@
           btn.className = "aba-dia" + (estado.diaAtivo === dk ? " ativa" : "") + (ocDia ? " tem-ocorrencia-cal" : "");
           btn.dataset.dia = dk;
           const sigOc = ocDia === "Feriado" ? " (FER)" : (ocDia === "Ponto Facultativo" ? " (PF)" : "");
-          btn.textContent = (rotulosCurto[dk] || dk) + sigOc;
+          const isoDia = dObj?.data || (perSem?.inicioISO ? adicionarDiasISO(perSem.inicioISO, offDias[dk] || 0) : "");
+          const dataDiaBR = isoDia ? formatarDataBR(isoDia) : "";
+          btn.innerHTML = `<span class="aba-dia-nome">${escaparHtmlSegura((rotulosCurto[dk] || dk) + sigOc)}</span>${dataDiaBR ? `<span class="aba-dia-data">${escaparHtmlSegura(dataDiaBR)}</span>` : ""}`;
           if (ocDia) btn.title = `${rotulosCurto[dk] || dk}: ${ocDia} (Programação Anual SUGARBO)`;
           btn.addEventListener("click", () => {
             estado.diaAtivo = dk;
