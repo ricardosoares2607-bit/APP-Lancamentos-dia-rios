@@ -406,6 +406,7 @@
       .cabecalho-agente h3 { font-size: 0.95rem; color: #166534; padding: 2px 8px; border-radius: 6px; display: inline-block; }
       .cabecalho-agente .acoes button { font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; border: none; cursor: pointer; font-weight: 700; }
       .tag-inativo { font-size: 0.68rem; background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; border: 1px solid #fca5a5; display: inline-flex; align-items: center; gap: 4px; }
+      .tag-sub-sup { font-size: 0.68rem; background: #fffbeb; color: #92400e; padding: 2px 6px; border-radius: 4px; font-weight: 700; border: 1px solid #fcd34d; display: inline-flex; align-items: center; gap: 4px; }
       .bloco-tabela { width: 100%; overflow-x: auto; scrollbar-width: thin; contain: layout style; overscroll-behavior-x: contain; }
       .bloco-tabela table { width: 100%; border-collapse: collapse; font-size: 0.72rem; table-layout: fixed; min-width: 520px; }
       .bloco-tabela th, .bloco-tabela td { border: 1px solid #cbd5e1; padding: 3px 2px; text-align: center; }
@@ -5705,7 +5706,7 @@
               </div>
               <label class="sub-sup-check" for="chkSubSupInativarAgente">
                 <input type="checkbox" id="chkSubSupInativarAgente" />
-                <span>Inativar substituto(a) como agente de campo durante o período (apenas se estiver exercendo exclusivamente a supervisão, sem produção própria nos dias).</span>
+                <span>Afastar substituto(a) da produção de campo durante o período (deixe desmarcado se também for a campo produzir enquanto responde pela supervisão).</span>
               </label>
               <div id="erroSubSupForm" class="sub-sup-erro"></div>
               <div class="sub-sup-acoes-form">
@@ -16970,6 +16971,21 @@
             } else if (tagInat) {
               tagInat.remove();
             }
+            const subSupAg = ag.ativo && typeof obterSubstituicaoAtivaDoAgenteNaData === "function"
+              ? obterSubstituicaoAtivaDoAgenteNaData(ag, dS)
+              : null;
+            let tagSubSup = cabInfo.querySelector(".tag-sub-sup");
+            if (subSupAg) {
+              if (!tagSubSup) {
+                tagSubSup = document.createElement("span");
+                tagSubSup.className = "tag-sub-sup";
+                cabInfo.appendChild(tagSubSup);
+              }
+              tagSubSup.textContent = "👔 Na supervisão · Campo ativo";
+              tagSubSup.title = `Substituindo a supervisão neste período (${subSupAg.motivo || "Férias"}) com produção de campo liberada.`;
+            } else if (tagSubSup) {
+              tagSubSup.remove();
+            }
           }
           const bt = col.querySelector(".cabecalho-agente .acoes button");
           if (bt) {
@@ -17830,6 +17846,12 @@
           const motTxt = inAt ? formatarRotuloMotivoInatividade(inAt) : "";
           const labelInat = motTxt ? `🔒 INATIVO · ${motTxt}` : "🔒 INATIVO";
           info.innerHTML += `<span class="tag-inativo" title="${escaparHtmlSegura(motTxt ? `Motivo: ${motTxt}` : "Agente inativo")}">${escaparHtmlSegura(labelInat)}</span>`;
+        } else if (typeof obterSubstituicaoAtivaDoAgenteNaData === "function") {
+          const dDiaAt = diaAtual()?.data || hojeISO();
+          const subSupAg = obterSubstituicaoAtivaDoAgenteNaData(ag, dDiaAt);
+          if (subSupAg) {
+            info.innerHTML += `<span class="tag-sub-sup" title="${escaparHtmlSegura(`Substituindo a supervisão neste período (${subSupAg.motivo || "Férias"}) com produção de campo liberada.`)}">👔 Na supervisão · Campo ativo</span>`;
+          }
         }
         cab.appendChild(info);
         const ac = document.createElement("div"); ac.className = "acoes";
@@ -22680,6 +22702,16 @@
         if (!nm) return null;
         return lista.find(a => a && !a._deleted && String(a.nome || "").trim().toLowerCase() === nm) || null;
       }
+      function obterSubstituicaoAtivaDoAgenteNaData(agRef, dataISO = null) {
+        if (!agRef) return null;
+        const sub = obterSubstituicaoSupervisorNaData(dataISO);
+        if (!sub) return null;
+        const agId = String(agRef.id || "").trim();
+        const agNome = String(agRef.nome || "").trim().toLowerCase();
+        if (agId && sub.agenteId && agId === sub.agenteId) return sub;
+        if (agNome && sub.substituto && agNome === String(sub.substituto).trim().toLowerCase()) return sub;
+        return null;
+      }
       function garantirSubstituicaoSupervisorInicial(estAlvo = null) {
         const est = estAlvo || estado;
         if (!est || typeof est !== "object" || estaEmArquivoAnual()) return false;
@@ -23007,8 +23039,12 @@
             const periodoTxt = ativaHoje.dataFim
               ? `${formatarDataBR(ativaHoje.dataInicio)} até ${formatarDataBR(ativaHoje.dataFim)}`
               : `desde ${formatarDataBR(ativaHoje.dataInicio)} (em aberto)`;
+            const agSubAtiva = encontrarAgenteConfigSubstitutoSupervisor(ativaHoje.agenteId, ativaHoje.substituto);
+            const notaCampoAtivo = (!ativaHoje.inativarComoAgente && agSubAtiva && agSubAtiva.ativo !== false)
+              ? `<br><span>Atuação dupla: permanece ativa como agente de campo nos dias em que também produzir.</span>`
+              : "";
             banner.style.display = "flex";
-            banner.innerHTML = `<div class="sub-sup-banner-info"><strong>🏖️ Substituição ativa no período (${escaparHtmlSegura(ativaHoje.motivo || "Férias")}):</strong> <strong>${escaparHtmlSegura(ativaHoje.substituto)}</strong> está respondendo pela supervisão no lugar de <strong>${escaparHtmlSegura(titularExib)}</strong> (${escaparHtmlSegura(periodoTxt)}).</div><div class="sub-sup-banner-acoes"><button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" id="btnBannerEditarSubSup">✏️ Editar</button><button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" id="btnBannerRetornoSubSup">✅ Registrar Retorno</button></div>`;
+            banner.innerHTML = `<div class="sub-sup-banner-info"><strong>🏖️ Substituição ativa no período (${escaparHtmlSegura(ativaHoje.motivo || "Férias")}):</strong> <strong>${escaparHtmlSegura(ativaHoje.substituto)}</strong> está respondendo pela supervisão no lugar de <strong>${escaparHtmlSegura(titularExib)}</strong> (${escaparHtmlSegura(periodoTxt)}).${notaCampoAtivo}</div><div class="sub-sup-banner-acoes"><button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" id="btnBannerEditarSubSup">✏️ Editar</button><button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" id="btnBannerRetornoSubSup">✅ Registrar Retorno</button></div>`;
             banner.querySelector("#btnBannerEditarSubSup")?.addEventListener("click", () => preencherFormularioEdicaoSubSup(ativaHoje.id));
             banner.querySelector("#btnBannerRetornoSubSup")?.addEventListener("click", () => encerrarSubstituicaoSupervisor(ativaHoje.id));
           } else {
@@ -23033,7 +23069,10 @@
           const dias = sub.dataFim ? calcularDiasPeriodoInclusivoISO(sub.dataInicio, sub.dataFim) : 0;
           const diasTxt = dias > 0 ? ` · ${dias} dia(s)` : "";
           const descTxt = sub.descricao ? ` — ${sub.descricao}` : "";
-          const agTxt = sub.inativarComoAgente ? " · Substituto inativado como agente no período" : "";
+          const agMatchCard = encontrarAgenteConfigSubstitutoSupervisor(sub.agenteId, sub.substituto);
+          const agTxt = sub.inativarComoAgente
+            ? " · Afastado(a) da produção de campo no período"
+            : (agMatchCard ? " · Supervisão + produção em campo ativa" : "");
           const card = document.createElement("div");
           card.className = `sub-sup-card ${classeCard}`;
           card.innerHTML = `<div><div class="sub-sup-card-titulo">👔 ${escaparHtmlSegura(sub.substituto)} (${escaparHtmlSegura(rotuloStatus)})</div><div class="sub-sup-card-meta">${escaparHtmlSegura(sub.motivo || "Férias")}${escaparHtmlSegura(descTxt)}<br>Titular: ${escaparHtmlSegura(sub.titular || estado.configEquipe?.supervisor || "—")} · Período: ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}${escaparHtmlSegura(diasTxt)}${escaparHtmlSegura(agTxt)}</div></div><div class="sub-sup-card-acoes">${!sub.dataFim || sub.dataFim >= hj ? `<button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" data-sub-acao="retorno">✅ Retorno</button>` : ""}<button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" data-sub-acao="editar">✏️ Editar</button><button type="button" class="btn-acao-cfg excluir btn-sub-sup-acao" data-sub-acao="excluir">🗑️ Excluir</button></div>`;
@@ -23230,7 +23269,9 @@
         if (!ag || ag.ativo !== false) {
           const hist = Array.isArray(ag?.historicoInatividade) ? ag.historicoInatividade.filter(h => h && !h._deleted) : [];
           const lics = listarLicencasMedicasAgente(ag);
+          const subSupAtiva = typeof obterSubstituicaoAtivaDoAgenteNaData === "function" ? obterSubstituicaoAtivaDoAgenteNaData(ag, hojeISO()) : null;
           const resumoPartes = [];
+          if (subSupAtiva) resumoPartes.push("👔 Na supervisão · Campo ativo");
           if (hist.length > 0) resumoPartes.push(`${hist.length} inativ. ant.`);
           if (lics.length > 0) resumoPartes.push(`${lics.length} lic. méd.`);
           return `<div class="cfg-status-cell"><span class="tag-status-cfg ativo">🟢 Ativo</span>${resumoPartes.length > 0 ? `<span class="cfg-status-periodo">${escaparHtmlSegura(resumoPartes.join(" · "))}</span>` : ""}</div>`;
@@ -23715,13 +23756,6 @@
         limparFormularioSubstituicaoSupervisor();
         document.getElementById("btnSalvarSubSup")?.addEventListener("click", salvarSubstituicaoSupervisor);
         document.getElementById("btnCancelarSubSup")?.addEventListener("click", limparFormularioSubstituicaoSupervisor);
-        document.getElementById("inputSubSupSubstituto")?.addEventListener("change", e => {
-          const editId = String(document.getElementById("inputSubSupEditId")?.value || "").trim();
-          if (editId) return;
-          const ag = encontrarAgenteConfigSubstitutoSupervisor("", e.target.value);
-          const chk = document.getElementById("chkSubSupInativarAgente");
-          if (chk) chk.checked = Boolean(ag && ag.ativo !== false);
-        });
         const bAdd = document.getElementById("btnCadastrarAgenteEquipe"), inN = document.getElementById("inputNomeNovoAgente");
         if (bAdd && inN) { const ex = () => { const n = inN.value.trim(); if (!n) { alert("Digite o nome."); inN.focus(); return; } cadastrarAgenteConfig(n); inN.value = ""; }; bAdd.addEventListener("click", ex); inN.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); }
         const bS = document.getElementById("btnAplicarSemanaAtual");
