@@ -682,6 +682,96 @@
     font-size: 13px;
     font-weight: 700;
   }
+  .btn-config-semana {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .btn-config-semana:hover { background: rgba(255,255,255,0.28); }
+  .modal-config-semana-overlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: rgba(15, 23, 42, 0.72);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; box-sizing: border-box;
+  }
+  .modal-config-semana-card {
+    background: #ffffff;
+    border: 2px solid #0284c7;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 100%;
+    padding: 18px 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    text-align: left;
+    box-sizing: border-box;
+    animation: modalDivergenciaPop 0.18s ease-out;
+  }
+  .modal-config-semana-card h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    line-height: 1.3;
+    color: #0f172a;
+    font-weight: 800;
+  }
+  .modal-config-semana-sub {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #475569;
+  }
+  .modal-config-semana-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .modal-config-semana-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .modal-config-semana-campo label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .modal-config-semana-campo select,
+  .modal-config-semana-campo input[type="text"],
+  .modal-config-semana-campo input[type="number"],
+  .modal-config-semana-campo input[type="date"] {
+    padding: 7px 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .modal-config-semana-datas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 480px) {
+    .modal-config-semana-grid2, .modal-config-semana-datas { grid-template-columns: 1fr; }
+  }
+  .modal-config-semana-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+  }
   #painel-andamento .rodape-pagina,
   #painel-concluidos .rodape-pagina,
   #painel-resumo .rodape-pagina,
@@ -2559,7 +2649,7 @@
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
     body { background: #fff; margin: 0; padding: 0; font-size: 9.5px; }
-    h1, .status-nuvem-container, .abas, .barra-topo, .barra-botoes-tabelas, .barra-filtro, .contador, .aviso, .barra-selecao-quarteirao, .info-regra-bases, .dica-scroll-tabela, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .pdf-export-wrapper, .modal-divergencia-overlay, .painel-auditoria-boletins { display: none !important; }
+    h1, .status-nuvem-container, .abas, .barra-topo, .barra-botoes-tabelas, .barra-filtro, .contador, .aviso, .barra-selecao-quarteirao, .info-regra-bases, .dica-scroll-tabela, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .pdf-export-wrapper, .modal-divergencia-overlay, .modal-config-semana-overlay, .btn-config-semana, .painel-auditoria-boletins { display: none !important; }
     .tabela-boletins-imoveis tbody tr.linha-incoerencia-critica td,
     .tabela-boletins-imoveis tbody tr.linha-incoerencia-alerta td,
     .tabela-boletins-imoveis tbody tr.linha-auditoria-destaque td { background: #fff !important; box-shadow: none !important; }
@@ -2951,7 +3041,7 @@
 
 <div class="painel" id="painel-diario">
   <div class="barra-topo">
-    <button class="acao" onclick="criarSemana()">➕ Nova Semana</button>
+    <button class="acao" onclick="abrirModalConfigSemana(null)">➕ Nova Semana</button>
     <button class="acao" onclick="exportarCSV()">📥 Exportar CSV</button>
     <button class="acao sucesso" onclick="exportarBackupJSON()">💾 Backup JSON</button>
     <button class="acao info" onclick="dispararImportacaoJSON()">📂 Restaurar Backup</button>
@@ -2961,6 +3051,45 @@
   </div>
   <div class="aviso" id="aviso"></div>
   <div id="semanas"></div>
+  <div id="modalConfigSemana" class="modal-config-semana-overlay no-print" role="dialog" aria-modal="true" aria-labelledby="tituloModalConfigSemana" onclick="if (event.target === this) fecharModalConfigSemana();">
+    <div class="modal-config-semana-card">
+      <h3 id="tituloModalConfigSemana">📅 Configurar Semana</h3>
+      <p id="subModalConfigSemana" class="modal-config-semana-sub">A semana corrente é criada automaticamente com seus dias e datas. Se precisar, ajuste os dados abaixo ou configure manualmente.</p>
+      <div class="modal-config-semana-grid2">
+        <div class="modal-config-semana-campo">
+          <label for="cfgSemSelect">Semana Epidemiológica (SE)</label>
+          <select id="cfgSemSelect" onchange="aoAlterarSelecaoModalConfigSemana()"></select>
+        </div>
+        <div class="modal-config-semana-campo">
+          <label for="cfgSemAno">Ano</label>
+          <input type="number" id="cfgSemAno" min="2020" max="2035" onchange="aoAlterarSelecaoModalConfigSemana()" />
+        </div>
+      </div>
+      <div class="modal-config-semana-campo" id="cfgSemCustomWrap" style="display: none;">
+        <label for="cfgSemCustomNome">Identificação personalizada</label>
+        <input type="text" id="cfgSemCustomNome" placeholder="Ex.: Semana Especial / Complemento..." />
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin: 4px 0 8px; flex-wrap:wrap;">
+        <label style="font-size:12px; font-weight:700; color:#334155; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="cfgSemAutoSeq" checked style="width:auto;" />
+          Auto-completar Ter–Sex ao alterar Segunda ou SE
+        </label>
+        <button type="button" class="acao info" id="btnCfgSemPreencherDatas" onclick="preencherDatasModalConfigSemanaPorSE(true)" style="padding:5px 10px; font-size:12px;">📅 Preencher datas da SE</button>
+      </div>
+      <div class="modal-config-semana-datas">
+        <div class="modal-config-semana-campo"><label for="cfgSemData0">Segunda-feira</label><input type="date" id="cfgSemData0" onchange="aoAlterarSegundaModalConfigSemana()" /></div>
+        <div class="modal-config-semana-campo"><label for="cfgSemData1">Terça-feira</label><input type="date" id="cfgSemData1" /></div>
+        <div class="modal-config-semana-campo"><label for="cfgSemData2">Quarta-feira</label><input type="date" id="cfgSemData2" /></div>
+        <div class="modal-config-semana-campo"><label for="cfgSemData3">Quinta-feira</label><input type="date" id="cfgSemData3" /></div>
+        <div class="modal-config-semana-campo"><label for="cfgSemData4">Sexta-feira</label><input type="date" id="cfgSemData4" /></div>
+      </div>
+      <div class="modal-config-semana-acoes">
+        <button type="button" class="acao" id="btnCfgSemCancelar" style="background:#64748b;" onclick="fecharModalConfigSemana()">Cancelar</button>
+        <button type="button" class="acao info" id="btnCfgSemEmBranco" onclick="confirmarModalConfigSemana(true)">📝 Criar em Branco</button>
+        <button type="button" class="acao sucesso" id="btnCfgSemConfirmar" onclick="confirmarModalConfigSemana(false)">✅ Criar Semana</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="painel oculto" id="painel-semanal">
@@ -4058,7 +4187,14 @@
   // ============ PAYLOAD BUILDERS & MERGERS GRANULARES v2 (META + BUCKETS b0..b3) ============
   function extrairPayloadMetaLocal(incluirTombstones = true) {
     const now = agoraSyncMs();
-    const semsAtivas = normalizarArraySemanas(coletarDados());
+    const semsBrutas = normalizarArraySemanas(coletarDados());
+    const semsAtivas = semsBrutas.filter(s => {
+      const divEl = document.querySelector(`#semanas .semana[data-semana="${s.id}"]`);
+      if (divEl && divEl.dataset.autoNaoPersistida === "1" && !semanaTemValoresDigitadosDom(divEl)) {
+        return false;
+      }
+      return true;
+    });
     const semsMerged = [...semsAtivas];
     if (incluirTombstones && _v2Meta.semanasTombstones) {
       const activeIds = new Set(semsAtivas.map(s => Number(s.id)));
@@ -4666,10 +4802,16 @@
       ));
       const consolidado = reconstruirLegacyParaUi(mergedMeta, mergedBuckets);
       aplicarEstadoConsolidadoNaUi(consolidado);
+      if (!ARQ_ANO_ATIVO && !_v2CompatBlocked) {
+        garantirSemanaAtualAutomatica({ salvar: true, silencioso: true });
+      }
     } else if (temDadosReaisLocais() && !ARQ_ANO_ATIVO) {
+      document.querySelectorAll("#semanas .semana[data-auto-nao-persistida='1']").forEach(el => delete el.dataset.autoNaoPersistida);
       marcarMetaAndamentoSujo();
       marcarTodosBucketsSujos();
       await flushAndamentoSyncQueueV2(forcarServidor);
+    } else if (!ARQ_ANO_ATIVO && !_v2CompatBlocked) {
+      garantirSemanaAtualAutomatica({ salvar: false, autoNaoPersistida: true, silencioso: true });
     }
 
     if (relDoc && relDoc.payload && relDoc.payload.resumoReconhecimentoLiraa) {
@@ -5100,6 +5242,442 @@
     if (typeof atualizarOrientacaoImpressao === "function") atualizarOrientacaoImpressao(nome);
   }
 
+  function hojeLocalISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function adicionarDiasISOLocal(iso, deltaDias) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return "";
+    const p = String(iso).split("-").map(Number);
+    const ms = Date.UTC(p[0], p[1] - 1, p[2] + (Number(deltaDias) || 0));
+    const dt = new Date(ms);
+    return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+  }
+  function formatarDataCurtaBR(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return "";
+    const p = String(iso).split("-");
+    return `${p[2]}/${p[1]}/${p[0]}`;
+  }
+  function obterDomingoSE1AndamentoUTC(ano) {
+    const a = Number(ano) || new Date().getFullYear();
+    const jan4Dow = new Date(Date.UTC(a, 0, 4)).getUTCDay();
+    return Date.UTC(a, 0, 4 - jan4Dow);
+  }
+  function obterTotalSemanasAndamento(ano) {
+    const a = Number(ano) || new Date().getFullYear();
+    const s1 = obterDomingoSE1AndamentoUTC(a);
+    const s1Prox = obterDomingoSE1AndamentoUTC(a + 1);
+    return Math.round((s1Prox - s1) / (7 * 86400000));
+  }
+  function obterDatasTrabalhoSEAndamento(ano, se) {
+    const a = Number(ano) || new Date().getFullYear();
+    const s = Math.max(1, Number(se) || 1);
+    const seg1UTC = obterDomingoSE1AndamentoUTC(a) + 86400000;
+    const fmtUTC = (ms) => {
+      const x = new Date(ms);
+      return `${x.getUTCFullYear()}-${String(x.getUTCMonth() + 1).padStart(2, "0")}-${String(x.getUTCDate()).padStart(2, "0")}`;
+    };
+    const arr = [];
+    for (let i = 0; i < 5; i++) {
+      arr.push(fmtUTC(seg1UTC + ((s - 1) * 7 + i) * 86400000));
+    }
+    return arr;
+  }
+  function obterInfoSEPorDataISO(iso) {
+    const alvo = (iso && /^\d{4}-\d{2}-\d{2}$/.test(String(iso))) ? String(iso) : hojeLocalISO();
+    const p = alvo.split("-").map(Number);
+    const dtUTC = Date.UTC(p[0], p[1] - 1, p[2]);
+    const dow = new Date(dtUTC).getUTCDay();
+    const domUTC = dtUTC - dow * 86400000;
+    const quaUTC = domUTC + 3 * 86400000;
+    const epiAno = new Date(quaUTC).getUTCFullYear();
+    const s1UTC = obterDomingoSE1AndamentoUTC(epiAno);
+    const se = 1 + Math.round((domUTC - s1UTC) / (7 * 86400000));
+    const fmtUTC = (ms) => {
+      const x = new Date(ms);
+      return `${x.getUTCFullYear()}-${String(x.getUTCMonth() + 1).padStart(2, "0")}-${String(x.getUTCDate()).padStart(2, "0")}`;
+    };
+    const datas = [1, 2, 3, 4, 5].map(i => fmtUTC(domUTC + i * 86400000));
+    return {
+      se,
+      ano: epiAno,
+      domingoISO: fmtUTC(domUTC),
+      segundaISO: datas[0],
+      sabadoISO: fmtUTC(domUTC + 6 * 86400000),
+      datas,
+      titulo: `Semana ${String(se).padStart(2, "0")}`
+    };
+  }
+  function extrairNumeroSESemana(titulo) {
+    const m = String(titulo || "").trim().match(/(?:Semana|SE)\s*0*(\d{1,2})\b/i);
+    return m ? (Number(m[1]) || 0) : 0;
+  }
+  function semanaTemValoresDigitadosDom(divSemana) {
+    if (!divSemana) return false;
+    const inputs = divSemana.querySelectorAll("tbody input:not([data-formula])");
+    for (const inp of inputs) {
+      if (inp.dataset.usuarioDigitou === "1") return true;
+      const v = String(inp.value || "").trim();
+      if (inp.classList.contains("num")) {
+        if (inp.dataset.realVazio !== "1" && v !== "" && v !== "0" && v !== "00") return true;
+      } else if (v !== "") {
+        return true;
+      }
+    }
+    return false;
+  }
+  function inferirAnoSemanaPorDom(divSemana) {
+    if (divSemana) {
+      const datas = Array.from(divSemana.querySelectorAll('.dia input[type="date"]')).map(i => i.value).filter(Boolean);
+      for (const d of datas) {
+        if (/^\d{4}-/.test(d)) return Number(d.slice(0, 4)) || new Date().getFullYear();
+      }
+    }
+    const todasDatas = Array.from(document.querySelectorAll('#semanas .dia input[type="date"]')).map(i => i.value).filter(Boolean);
+    for (let i = todasDatas.length - 1; i >= 0; i--) {
+      if (/^\d{4}-/.test(todasDatas[i])) return Number(todasDatas[i].slice(0, 4)) || new Date().getFullYear();
+    }
+    return new Date().getFullYear();
+  }
+  function semanaRepresentaPeriodoSE(divSemana, infoSE) {
+    if (!divSemana || !infoSE) return false;
+    const selSem = divSemana.querySelector(".select-semana");
+    const tit = selSem ? selSem.value.trim() : "";
+    const datas = Array.from(divSemana.querySelectorAll('.dia input[type="date"]')).map(i => (i.value || "").trim());
+    for (const d of datas) {
+      if (d && d >= infoSE.domingoISO && d <= infoSE.sabadoISO) return true;
+    }
+    const seTit = extrairNumeroSESemana(tit);
+    if (seTit > 0 && seTit === infoSE.se) {
+      const preenchidas = datas.filter(Boolean);
+      if (preenchidas.length === 0) return true;
+      if (preenchidas.some(d => d.startsWith(String(infoSE.ano) + "-"))) return true;
+    }
+    return false;
+  }
+  function sugerirProximaSemanaConfig() {
+    const infoHoje = obterInfoSEPorDataISO(hojeLocalISO());
+    const divs = Array.from(document.querySelectorAll("#semanas .semana"));
+    const hojeJaExiste = divs.some(d => semanaRepresentaPeriodoSE(d, infoHoje));
+    if (!hojeJaExiste) return infoHoje;
+
+    let ultimoAno = infoHoje.ano;
+    let ultimaSe = infoHoje.se;
+    for (let i = divs.length - 1; i >= 0; i--) {
+      const div = divs[i];
+      const datas = Array.from(div.querySelectorAll('.dia input[type="date"]')).map(x => (x.value || "").trim()).filter(Boolean);
+      const tit = div.querySelector(".select-semana")?.value || "";
+      if (datas.length > 0) {
+        const info = obterInfoSEPorDataISO(datas[0]);
+        ultimoAno = info.ano;
+        ultimaSe = info.se;
+        break;
+      }
+      const seNum = extrairNumeroSESemana(tit);
+      if (seNum > 0) {
+        ultimaSe = seNum;
+        ultimoAno = inferirAnoSemanaPorDom(div);
+        break;
+      }
+    }
+    const totalAno = obterTotalSemanasAndamento(ultimoAno);
+    let proxAno = ultimoAno;
+    let proxSe = ultimaSe + 1;
+    if (proxSe > totalAno) {
+      proxAno = ultimoAno + 1;
+      proxSe = 1;
+    }
+    const datas = obterDatasTrabalhoSEAndamento(proxAno, proxSe);
+    return {
+      se: proxSe,
+      ano: proxAno,
+      datas,
+      segundaISO: datas[0],
+      titulo: `Semana ${String(proxSe).padStart(2, "0")}`
+    };
+  }
+  function garantirSemanaAtualAutomatica(opcoes = {}) {
+    if (ARQ_ANO_ATIVO || _v2CompatBlocked || _v2ApplyingRemote) return false;
+    const semContainer = document.getElementById("semanas");
+    if (!semContainer) return false;
+
+    const infoHoje = obterInfoSEPorDataISO(hojeLocalISO());
+    const divs = Array.from(semContainer.querySelectorAll(".semana"));
+    const existente = divs.find(d => semanaRepresentaPeriodoSE(d, infoHoje));
+    const agoraAuto = agoraSyncMs();
+
+    if (existente) {
+      const idEx = parseInt(existente.dataset.semana, 10);
+      const selSem = existente.querySelector(".select-semana");
+      const inpsData = Array.from(existente.querySelectorAll('.dia input[type="date"]'));
+      let alterou = false;
+      if (selSem && selSem.value.trim() === "") {
+        selSem.value = infoHoje.titulo;
+        marcarCarimboDiario(idEx, "titulo", null, agoraAuto);
+        alterou = true;
+      }
+      if (inpsData.length === 5 && inpsData.every(inp => !inp.value.trim())) {
+        inpsData.forEach((inp, idx) => {
+          inp.value = infoHoje.datas[idx] || "";
+          marcarCarimboDiario(idEx, "data", idx, agoraAuto);
+        });
+        alterou = true;
+      }
+      if (alterou) {
+        verificarBloqueioSemana(existente);
+        if (opcoes.salvar !== false && !opcoes.autoNaoPersistida) {
+          delete existente.dataset.autoNaoPersistida;
+          salvar(true, { scope: "meta" });
+        }
+      }
+      return alterou;
+    }
+
+    if (divs.length === 1) {
+      const unica = divs[0];
+      const titU = unica.querySelector(".select-semana")?.value?.trim() || "";
+      const datasU = Array.from(unica.querySelectorAll('.dia input[type="date"]')).some(i => i.value.trim() !== "");
+      if (!titU && !datasU && !semanaTemValoresDigitadosDom(unica)) {
+        const idU = parseInt(unica.dataset.semana, 10);
+        const selU = unica.querySelector(".select-semana");
+        if (selU) selU.value = infoHoje.titulo;
+        unica.querySelectorAll('.dia input[type="date"]').forEach((inp, idx) => {
+          inp.value = infoHoje.datas[idx] || "";
+          if (!opcoes.autoNaoPersistida) marcarCarimboDiario(idU, "data", idx, agoraAuto);
+        });
+        if (opcoes.autoNaoPersistida) {
+          unica.dataset.autoNaoPersistida = "1";
+          unica.dataset.autoPendente = "1";
+        } else {
+          delete unica.dataset.autoNaoPersistida;
+          marcarCarimboDiario(idU, "titulo", null, agoraAuto);
+        }
+        verificarBloqueioSemana(unica);
+        if (opcoes.salvar !== false && !opcoes.autoNaoPersistida) {
+          salvar(true, { scope: "meta" });
+        }
+        if (!opcoes.silencioso) {
+          mostrarAviso(`📅 ${infoHoje.titulo} (${formatarDataCurtaBR(infoHoje.datas[0])} a ${formatarDataCurtaBR(infoHoje.datas[4])}) criada automaticamente!`);
+        }
+        return true;
+      }
+    }
+
+    const dadosNova = {
+      id: semanaCount + 1,
+      titulo: infoHoje.titulo,
+      tituloTs: opcoes.autoNaoPersistida ? 0 : agoraAuto,
+      datas: infoHoje.datas.slice(),
+      datasTs: opcoes.autoNaoPersistida ? [0, 0, 0, 0, 0] : [agoraAuto, agoraAuto, agoraAuto, agoraAuto, agoraAuto],
+      valores: {},
+      valoresTs: {},
+      _ts: opcoes.autoNaoPersistida ? 0 : agoraAuto
+    };
+    criarSemana(dadosNova);
+    const novaDiv = semContainer.querySelector(`.semana[data-semana="${dadosNova.id}"]`);
+    if (novaDiv && opcoes.autoNaoPersistida) {
+      novaDiv.dataset.autoNaoPersistida = "1";
+      novaDiv.dataset.autoPendente = "1";
+    }
+    if (opcoes.salvar !== false && !opcoes.autoNaoPersistida) {
+      salvar(true, { scope: "meta" });
+    }
+    if (!opcoes.silencioso) {
+      mostrarAviso(`📅 ${infoHoje.titulo} (${formatarDataCurtaBR(infoHoje.datas[0])} a ${formatarDataCurtaBR(infoHoje.datas[4])}) criada automaticamente!`);
+    }
+    return true;
+  }
+
+  let _cfgSemEdicaoId = null;
+  function popularOpcoesSelectModalConfigSemana(ano, valorAtual) {
+    const sel = document.getElementById("cfgSemSelect");
+    if (!sel) return;
+    const total = obterTotalSemanasAndamento(ano);
+    sel.innerHTML = "";
+    const optV = document.createElement("option");
+    optV.value = "";
+    optV.textContent = "-- Definir manualmente (em branco) --";
+    sel.appendChild(optV);
+    for (let w = 1; w <= total; w++) {
+      const numFmt = String(w).padStart(2, "0");
+      const opt = document.createElement("option");
+      opt.value = `Semana ${numFmt}`;
+      opt.textContent = `Semana ${numFmt} (SE ${numFmt})`;
+      sel.appendChild(opt);
+    }
+    const optC = document.createElement("option");
+    optC.value = "__custom__";
+    optC.textContent = "✏️ Outro nome personalizado...";
+    sel.appendChild(optC);
+
+    const wrapC = document.getElementById("cfgSemCustomWrap");
+    const inpC = document.getElementById("cfgSemCustomNome");
+    if (!valorAtual) {
+      sel.value = "";
+      if (wrapC) wrapC.style.display = "none";
+      if (inpC) inpC.value = "";
+    } else if (Array.from(sel.options).some(o => o.value === valorAtual)) {
+      sel.value = valorAtual;
+      if (wrapC) wrapC.style.display = "none";
+      if (inpC) inpC.value = "";
+    } else {
+      sel.value = "__custom__";
+      if (wrapC) wrapC.style.display = "flex";
+      if (inpC) inpC.value = valorAtual;
+    }
+  }
+  function preencherDatasModalConfigSemanaPorSE(forcar = false) {
+    const sel = document.getElementById("cfgSemSelect");
+    const inpAno = document.getElementById("cfgSemAno");
+    const autoSeq = document.getElementById("cfgSemAutoSeq");
+    if (!sel || !inpAno) return;
+    if (!forcar && autoSeq && !autoSeq.checked) return;
+    const se = extrairNumeroSESemana(sel.value);
+    const ano = Number(inpAno.value) || new Date().getFullYear();
+    if (se > 0) {
+      const datas = obterDatasTrabalhoSEAndamento(ano, se);
+      for (let i = 0; i < 5; i++) {
+        const el = document.getElementById(`cfgSemData${i}`);
+        if (el) el.value = datas[i] || "";
+      }
+    }
+  }
+  function aoAlterarSelecaoModalConfigSemana() {
+    const sel = document.getElementById("cfgSemSelect");
+    const inpAno = document.getElementById("cfgSemAno");
+    const wrapC = document.getElementById("cfgSemCustomWrap");
+    if (!sel || !inpAno) return;
+    const valAntes = sel.value;
+    if (valAntes === "__custom__") {
+      if (wrapC) wrapC.style.display = "flex";
+      return;
+    }
+    if (wrapC) wrapC.style.display = "none";
+    const ano = Number(inpAno.value) || new Date().getFullYear();
+    popularOpcoesSelectModalConfigSemana(ano, valAntes);
+    preencherDatasModalConfigSemanaPorSE(false);
+  }
+  function aoAlterarSegundaModalConfigSemana() {
+    const autoSeq = document.getElementById("cfgSemAutoSeq");
+    const d0 = document.getElementById("cfgSemData0")?.value;
+    if (!autoSeq || !autoSeq.checked || !d0) return;
+    for (let i = 1; i < 5; i++) {
+      const el = document.getElementById(`cfgSemData${i}`);
+      if (el) el.value = adicionarDiasISOLocal(d0, i);
+    }
+  }
+  function abrirModalConfigSemana(idSemanaExistente = null) {
+    const modal = document.getElementById("modalConfigSemana");
+    if (!modal) {
+      criarSemana();
+      return;
+    }
+    _cfgSemEdicaoId = idSemanaExistente !== null && idSemanaExistente !== undefined ? Number(idSemanaExistente) : null;
+    const titEl = document.getElementById("tituloModalConfigSemana");
+    const btnBlank = document.getElementById("btnCfgSemEmBranco");
+    const btnConf = document.getElementById("btnCfgSemConfirmar");
+    const inpAno = document.getElementById("cfgSemAno");
+
+    if (_cfgSemEdicaoId !== null) {
+      const divSem = document.querySelector(`#semanas .semana[data-semana="${_cfgSemEdicaoId}"]`);
+      const titAtual = divSem?.querySelector(".select-semana")?.value || "";
+      const datasAtual = Array.from(divSem?.querySelectorAll('.dia input[type="date"]') || []).map(i => i.value || "");
+      const anoRef = inferirAnoSemanaPorDom(divSem);
+      if (inpAno) inpAno.value = String(anoRef);
+      popularOpcoesSelectModalConfigSemana(anoRef, titAtual);
+      for (let i = 0; i < 5; i++) {
+        const el = document.getElementById(`cfgSemData${i}`);
+        if (el) el.value = datasAtual[i] || "";
+      }
+      if (titEl) titEl.textContent = "⚙️ Configurar Semana Manualmente";
+      if (btnBlank) btnBlank.style.display = "none";
+      if (btnConf) btnConf.textContent = "💾 Salvar Configuração";
+    } else {
+      const sug = sugerirProximaSemanaConfig();
+      if (inpAno) inpAno.value = String(sug.ano);
+      popularOpcoesSelectModalConfigSemana(sug.ano, sug.titulo);
+      for (let i = 0; i < 5; i++) {
+        const el = document.getElementById(`cfgSemData${i}`);
+        if (el) el.value = sug.datas[i] || "";
+      }
+      if (titEl) titEl.textContent = "➕ Nova Semana";
+      if (btnBlank) btnBlank.style.display = "inline-block";
+      if (btnConf) btnConf.textContent = "✅ Criar Semana";
+    }
+    modal.style.display = "flex";
+  }
+  function fecharModalConfigSemana() {
+    const modal = document.getElementById("modalConfigSemana");
+    if (modal) modal.style.display = "none";
+    _cfgSemEdicaoId = null;
+  }
+  function confirmarModalConfigSemana(emBranco = false) {
+    const agora = agoraSyncMs();
+    let titulo = "";
+    let datas = ["", "", "", "", ""];
+
+    if (!emBranco) {
+      const selVal = document.getElementById("cfgSemSelect")?.value || "";
+      if (selVal === "__custom__") {
+        titulo = (document.getElementById("cfgSemCustomNome")?.value || "").trim();
+      } else {
+        titulo = selVal.trim();
+      }
+      for (let i = 0; i < 5; i++) {
+        datas[i] = (document.getElementById(`cfgSemData${i}`)?.value || "").trim();
+      }
+    }
+
+    if (_cfgSemEdicaoId !== null) {
+      const divSem = document.querySelector(`#semanas .semana[data-semana="${_cfgSemEdicaoId}"]`);
+      if (divSem) {
+        delete divSem.dataset.autoNaoPersistida;
+        const selSem = divSem.querySelector(".select-semana");
+        if (selSem) {
+          if (titulo && !Array.from(selSem.options).some(o => o.value === titulo)) {
+            const optC = selSem.querySelector('option[value="__custom__"]');
+            const novaOpt = document.createElement("option");
+            novaOpt.value = titulo;
+            novaOpt.textContent = titulo;
+            if (optC) selSem.insertBefore(novaOpt, optC);
+            else selSem.appendChild(novaOpt);
+          }
+          selSem.value = titulo;
+          marcarCarimboDiario(_cfgSemEdicaoId, "titulo", null, agora);
+        }
+        divSem.querySelectorAll('.dia input[type="date"]').forEach((inp, idx) => {
+          inp.value = datas[idx] || "";
+          marcarCarimboDiario(_cfgSemEdicaoId, "data", idx, agora);
+        });
+        verificarBloqueioSemana(divSem);
+        salvar(true, { scope: "meta" });
+        mostrarAviso(titulo ? `⚙️ ${titulo} atualizada!` : "⚙️ Semana atualizada!");
+      }
+    } else {
+      const novoId = semanaCount + 1;
+      const dados = {
+        id: novoId,
+        titulo,
+        tituloTs: titulo ? agora : 0,
+        datas,
+        datasTs: datas.map(d => (d ? agora : 0)),
+        valores: {},
+        valoresTs: {},
+        _ts: agora
+      };
+      criarSemana(dados);
+      const novaDiv = document.querySelector(`#semanas .semana[data-semana="${novoId}"]`);
+      if (novaDiv && !emBranco && (titulo || datas.some(Boolean))) {
+        salvar(true, { scope: "meta" });
+        mostrarAviso(titulo ? `✅ ${titulo} criada!` : "✅ Nova semana criada!");
+      } else {
+        mostrarAviso("📝 Semana em branco criada para configuração manual.");
+      }
+      if (novaDiv) novaDiv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    fecharModalConfigSemana();
+  }
+
   function criarSemana(dadosSemana) {
     semanaCount++;
     const idSemana = dadosSemana ? dadosSemana.id : semanaCount;
@@ -5169,6 +5747,7 @@
     }
 
     selectSem.addEventListener("change", () => {
+      delete divSemana.dataset.autoNaoPersistida;
       if (selectSem.value === "__custom__") {
         const digitado = prompt("Digite a identificação da semana:");
         if (digitado && digitado.trim()) {
@@ -5178,7 +5757,17 @@
           selectSem.value = digitado.trim();
         } else { selectSem.value = ""; }
       }
-      marcarCarimboDiario(idSemana, "titulo", null, agoraSyncMs());
+      const agoraMud = agoraSyncMs();
+      marcarCarimboDiario(idSemana, "titulo", null, agoraMud);
+      const seEsc = extrairNumeroSESemana(selectSem.value);
+      const inpsData = Array.from(divSemana.querySelectorAll('.dia input[type="date"]'));
+      if (seEsc > 0 && inpsData.length === 5 && inpsData.every(i => !i.value.trim())) {
+        const datasSE = obterDatasTrabalhoSEAndamento(inferirAnoSemanaPorDom(divSemana), seEsc);
+        inpsData.forEach((inp, idx) => {
+          inp.value = datasSE[idx] || "";
+          marcarCarimboDiario(idSemana, "data", idx, agoraMud);
+        });
+      }
       verificarBloqueioSemana(divSemana);
       salvarComAtraso({ scope: "meta" });
     });
@@ -5189,6 +5778,14 @@
     statusSemana.className = "status-semana status-pendente";
     statusSemana.textContent = "⚠️ Seleção Pendente";
     header.appendChild(statusSemana);
+
+    const btnCfgSem = document.createElement("button");
+    btnCfgSem.type = "button";
+    btnCfgSem.className = "btn-config-semana no-print";
+    btnCfgSem.textContent = "⚙️ Configurar";
+    btnCfgSem.title = "Configurar semana e datas manualmente";
+    btnCfgSem.addEventListener("click", () => abrirModalConfigSemana(idSemana));
+    header.appendChild(btnCfgSem);
 
     divSemana.appendChild(header);
 
@@ -5213,7 +5810,18 @@
       if (dadosSemana && dadosSemana.datas && dadosSemana.datas[dIdx]) inputData.value = dadosSemana.datas[dIdx];
 
       inputData.addEventListener("change", () => {
-        marcarCarimboDiario(idSemana, "data", dIdx, agoraSyncMs());
+        delete divSemana.dataset.autoNaoPersistida;
+        const agoraDt = agoraSyncMs();
+        marcarCarimboDiario(idSemana, "data", dIdx, agoraDt);
+        if (dIdx === 0 && inputData.value) {
+          const outros = Array.from(divSemana.querySelectorAll('.dia input[type="date"]')).slice(1);
+          if (outros.length === 4 && outros.every(i => !i.value.trim())) {
+            outros.forEach((inpOutro, oIdx) => {
+              inpOutro.value = adicionarDiasISOLocal(inputData.value, oIdx + 1);
+              marcarCarimboDiario(idSemana, "data", oIdx + 1, agoraDt);
+            });
+          }
+        }
         verificarBloqueioSemana(divSemana);
         salvarComAtraso({ scope: "meta" });
       });
@@ -5282,25 +5890,24 @@
         let semanaValida = selSem && selSem.value.trim() !== "";
         let dataValida = inpD && inpD.value.trim() !== "";
         if (!semanaValida || !dataValida) {
-          if (e.target !== inpD && e.target !== selSem) {
+          if (e.target !== inpD && e.target !== selSem && e.target !== btnCfgSem) {
             let autoDefiniu = false;
             const agoraAuto = agoraSyncMs();
+            const infoHojeClick = obterInfoSEPorDataISO(hojeLocalISO());
             if (!semanaValida) {
-              const numFmt = String(idSemana).padStart(2, "0");
-              const defaultSemana = `Semana ${numFmt}`;
-              selSem.value = defaultSemana;
+              selSem.value = infoHojeClick.titulo;
               marcarCarimboDiario(idSemana, "titulo", null, agoraAuto);
               semanaValida = true;
               autoDefiniu = true;
             }
             if (!dataValida) {
-              const hoje = new Date().toISOString().slice(0, 10);
-              inpD.value = hoje;
+              inpD.value = infoHojeClick.datas[dIdx] || hojeLocalISO();
               marcarCarimboDiario(idSemana, "data", dIdx, agoraAuto);
               dataValida = true;
               autoDefiniu = true;
             }
             if (autoDefiniu) {
+              delete divSemana.dataset.autoNaoPersistida;
               verificarBloqueioSemana(divSemana);
               salvarComAtraso({ scope: "meta" });
               mostrarAviso(`📅 Data e semana definidas. Lançamentos liberados!`);
@@ -10796,14 +11403,16 @@
       let semanaValida = selSem && selSem.value.trim() !== "";
       let dataValida = inpD && inpD.value.trim() !== "";
       if (!semanaValida || !dataValida) {
+        const infoHojeCol = obterInfoSEPorDataISO(hojeLocalISO());
         if (!semanaValida) {
-          selSem.value = `Semana ${String(idSemana).padStart(2, "0")}`;
+          selSem.value = infoHojeCol.titulo;
           marcarCarimboDiario(idSemana, "titulo", null, agoraDiarioCol);
         }
         if (!dataValida) {
-          inpD.value = new Date().toISOString().slice(0, 10);
+          inpD.value = infoHojeCol.datas[dIdx] || hojeLocalISO();
           marcarCarimboDiario(idSemana, "data", dIdx, agoraDiarioCol);
         }
+        delete semanaDiv.dataset.autoNaoPersistida;
         verificarBloqueioSemana(semanaDiv);
       }
     }
@@ -11606,7 +12215,7 @@
 
     const limparNoClone = (alvo) => {
       alvo.querySelectorAll(".bloco-quarteirao").forEach(b => b.classList.remove("oculto-por-selecao"));
-      alvo.querySelectorAll(".btn-status-mini, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline, .btn-remover-linha-inline, .titulo-bloco-quarteirao, .barra-botoes-tabelas, .barra-filtro, .aviso-sincronizacao, .barra-selecao-quarteirao, .legenda-codigos, .legenda-colagem, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .dica-scroll-tabela, .badge-auto, .badge-legado, .qd-badge-auto, .rodape-dia, .modal-divergencia-overlay").forEach(el => el.remove());
+      alvo.querySelectorAll(".btn-status-mini, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline, .btn-remover-linha-inline, .titulo-bloco-quarteirao, .barra-botoes-tabelas, .barra-filtro, .aviso-sincronizacao, .barra-selecao-quarteirao, .legenda-codigos, .legenda-colagem, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .dica-scroll-tabela, .badge-auto, .badge-legado, .qd-badge-auto, .rodape-dia, .modal-divergencia-overlay, .modal-config-semana-overlay, .btn-config-semana").forEach(el => el.remove());
       substituirInputsPorTextoNoClone(alvo);
     };
 
@@ -12041,14 +12650,16 @@
         const dIdx = todosDias.indexOf(diaEl);
         const selSem = semEl.querySelector(".select-semana");
         const inpD = diaEl.querySelector('input[type="date"]');
+        const infoHojeDesb = obterInfoSEPorDataISO(hojeLocalISO());
         if (selSem && !selSem.value.trim()) {
-          selSem.value = `Semana ${String(idSem).padStart(2, "0")}`;
+          selSem.value = infoHojeDesb.titulo;
           marcarCarimboDiario(idSem, "titulo", null, agoraDesb);
         }
         if (inpD && !inpD.value.trim()) {
-          inpD.value = new Date().toISOString().slice(0, 10);
+          inpD.value = (dIdx >= 0 ? infoHojeDesb.datas[dIdx] : "") || hojeLocalISO();
           if (dIdx >= 0) marcarCarimboDiario(idSem, "data", dIdx, agoraDesb);
         }
+        delete semEl.dataset.autoNaoPersistida;
         verificarBloqueioSemana(semEl);
       }
     }
@@ -13422,7 +14033,7 @@
     salvarV2Meta();
     document.getElementById("semanas").innerHTML = "";
     semanaCount = 0;
-    criarSemana();
+    garantirSemanaAtualAutomatica({ salvar: false, autoNaoPersistida: true, silencioso: true });
     invalidarCacheDiario();
     invalidarMemoBoletim();
     clearTimeout(timeoutSalvar);
@@ -13588,7 +14199,12 @@
   carregarRodapes();
   carregarFormularios();
 
-  if (!carregar()) criarSemana();
+  const _tinhaSemanasLocaisLiraa = carregar();
+  if (!_tinhaSemanasLocaisLiraa) {
+    garantirSemanaAtualAutomatica({ salvar: false, autoNaoPersistida: true, silencioso: true });
+  } else if (!ARQ_ANO_ATIVO) {
+    garantirSemanaAtualAutomatica({ salvar: true });
+  }
 
   garantirEstruturaBoletins();
   sanitizarBoletinsLiraaSemComplemento();
@@ -13669,6 +14285,9 @@
   window.addEventListener("beforeunload", flushPendenteAoSairAndamento);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") flushPendenteAoSairAndamento();
+    else if (document.visibilityState === "visible" && !ARQ_ANO_ATIVO) {
+      garantirSemanaAtualAutomatica({ salvar: true });
+    }
   });
 
   monitorarConexaoNuvem();
