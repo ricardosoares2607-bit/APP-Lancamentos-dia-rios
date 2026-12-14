@@ -851,29 +851,55 @@
       .cal-epi-grade-cab, .cal-epi-semana-row { display: grid; grid-template-columns: 34px repeat(7, minmax(0, 1fr)); gap: 3px; align-items: stretch; }
       .cal-epi-grade-cab { text-align: center; font-size: 0.63rem; font-weight: 800; color: #64748b; text-transform: uppercase; padding-bottom: 2px; }
       .cal-epi-grade-cab .cab-se { color: #0369a1; }
+      .cal-epi-grade-cab .cab-dom { color: #b91c1c; font-weight: 800; }
       .cal-epi-se-cell { display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 4px; font-variant-numeric: tabular-nums; min-height: 31px; }
       .cal-epi-se-cell.se-inativa { background: #fef2f2; border-color: #fecaca; color: #991b1b; text-decoration: line-through; }
       .cal-epi-dia { min-height: 31px; border: 1px solid #e2e8f0; border-radius: 4px; background: #ffffff; color: #0f172a; padding: 2px 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; font-variant-numeric: tabular-nums; transition: background-color 0.12s ease, border-color 0.12s ease; }
       .cal-epi-dia:hover:not(.vazio) { border-color: #64748b; background: #f8fafc; }
       .cal-epi-dia.vazio { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
-      .cal-epi-dia.dia-fds { background: #f8fafc; border-color: #f1f5f9; color: #64748b; }
+      .cal-epi-dia.dia-sabado { background: #f8fafc; border-color: #e2e8f0; color: #64748b; }
+      .cal-epi-dia.dia-domingo { background: #dc2626; border-color: #991b1b; color: #ffffff; }
+      .cal-epi-dia.dia-domingo:hover:not(.vazio) { background: #b91c1c; border-color: #7f1d1d; }
+      .cal-epi-dia.dia-domingo .cal-epi-dia-num { font-weight: 800; }
       .cal-epi-dia.dia-feriado { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
       .cal-epi-dia.dia-pf { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
       .cal-epi-dia.dia-oficial-ref { background: #fff1f2; border-color: #fda4af; color: #9f1239; border-style: dashed; }
       .cal-epi-dia.dia-pf-oficial-ref { background: #fefce8; border-color: #fde047; color: #854d0e; border-style: dashed; }
+      .cal-epi-dia.dia-domingo.dia-feriado,
+      .cal-epi-dia.dia-domingo.dia-oficial-ref { background: #991b1b; border-color: #7f1d1d; color: #ffffff; }
+      .cal-epi-dia.dia-domingo.dia-pf,
+      .cal-epi-dia.dia-domingo.dia-pf-oficial-ref { background: #b91c1c; border-color: #fbbf24; color: #ffffff; }
       .cal-epi-dia.dia-hoje { box-shadow: inset 0 0 0 1.5px #0284c7; font-weight: 800; }
+      .cal-epi-dia.dia-domingo.dia-hoje { box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 0 1.5px #0284c7; }
       .cal-epi-dia.dia-marcado { border-bottom: 3px solid #0284c7; }
       .cal-epi-dia.dia-marcado.marc-importante { border-bottom-color: #dc2626; }
+      .cal-epi-dia.dia-domingo.dia-marcado.marc-importante { border-bottom-color: #fef08a; }
       .cal-epi-dia.dia-marcado.marc-evento { border-bottom-color: #7c3aed; }
       .cal-epi-dia.dia-marcado.marc-alerta { border-bottom-color: #d97706; }
-      .cal-epi-dia.dia-selecionado { outline: 2px solid #0284c7; outline-offset: 0px; z-index: 2; background: #e0f2fe; }
+      .cal-epi-dia.dia-selecionado { outline: 2px solid #0284c7; outline-offset: 0px; z-index: 2; background: #e0f2fe; color: #0f172a; }
+      .cal-epi-dia.dia-domingo.dia-selecionado { background: #e0f2fe; color: #b91c1c; border-color: #dc2626; }
       .cal-epi-dia.dia-atenuado { opacity: 0.28; }
       .cal-epi-dia-num { font-size: 0.74rem; font-weight: 700; line-height: 1.05; }
       .cal-epi-dia-sub { font-size: 0.52rem; font-weight: 800; line-height: 1; text-transform: uppercase; letter-spacing: 0.15px; margin-top: 1px; }
       .cal-epi-dia-ponto-obs { position: absolute; top: 2px; right: 2px; width: 6px; height: 6px; border-radius: 50%; background: #0284c7; }
+      .cal-epi-dia.dia-domingo:not(.dia-selecionado) .cal-epi-dia-ponto-obs { background: #ffffff; }
       .cal-epi-dia.marc-importante .cal-epi-dia-ponto-obs { background: #dc2626; }
+      .cal-epi-dia.dia-domingo.marc-importante:not(.dia-selecionado) .cal-epi-dia-ponto-obs { background: #fef08a; }
       .cal-epi-dia.marc-evento .cal-epi-dia-ponto-obs { background: #7c3aed; }
       .cal-epi-dia.marc-alerta .cal-epi-dia-ponto-obs { background: #d97706; }
+      .cal-epi-mes-feriados { margin-top: auto; padding-top: 6px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 3px; }
+      .cal-epi-mes-fer-item { width: 100%; display: flex; align-items: baseline; gap: 6px; padding: 3px 5px; border: 1px solid transparent; border-radius: 4px; background: #f8fafc; color: #1e293b; font-size: 0.7rem; line-height: 1.25; text-align: left; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; }
+      .cal-epi-mes-fer-item:hover { background: #f1f5f9; border-color: #cbd5e1; }
+      .cal-epi-mes-fer-item.tipo-feriado { background: #fef2f2; color: #7f1d1d; }
+      .cal-epi-mes-fer-item.tipo-feriado:hover { border-color: #fca5a5; }
+      .cal-epi-mes-fer-item.tipo-pf { background: #fffbeb; color: #78350f; }
+      .cal-epi-mes-fer-item.tipo-pf:hover { border-color: #fcd34d; }
+      .cal-epi-mes-fer-item.sel { border-color: #0284c7; box-shadow: inset 0 0 0 1px #0284c7; }
+      .cal-epi-mes-fer-item.atenuado { opacity: 0.35; }
+      .cal-epi-mes-fer-data { font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+      .cal-epi-mes-fer-tipo { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.25px; flex-shrink: 0; color: #991b1b; }
+      .cal-epi-mes-fer-item.tipo-pf .cal-epi-mes-fer-tipo { color: #92400e; }
+      .cal-epi-mes-fer-motivo { flex: 1; min-width: 0; font-weight: 600; word-break: break-word; }
       .cal-epi-sidebar { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 12px; }
       @media (max-width: 1120px) { .cal-epi-sidebar { position: static; } }
       .cal-epi-painel { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
@@ -4616,7 +4642,8 @@
             <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#fffbeb; border-color:#fcd34d;"></span>Ponto Facultativo (PF)</span>
             <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#fff1f2; border-color:#fda4af; border-style:dashed;"></span>Feriado Oficial (ref.)</span>
             <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#ffffff; border-color:#cbd5e1; border-bottom:3px solid #0284c7;"></span>Dia marcado c/ observação</span>
-            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#f8fafc; border-color:#e2e8f0;"></span>Fim de semana</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#dc2626; border-color:#991b1b;"></span>Domingo</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#f8fafc; border-color:#cbd5e1;"></span>Sábado</span>
           </div>
 
           <div class="cal-epi-workspace">
@@ -10046,7 +10073,9 @@
                 continue;
               }
               const iso = `${ano}-${mesStr}-${String(diaNum).padStart(2, "0")}`;
-              const ehFds = c === 0 || c === 6;
+              const ehDomingo = c === 0;
+              const ehSabado = c === 6;
+              const ehFds = ehDomingo || ehSabado;
               diasAnoTotal++;
               if (ehFds) diasFdsTotal++;
               else diasUteisSegSex++;
@@ -10062,6 +10091,7 @@
 
               let cls = "cal-epi-dia";
               let subTag = "";
+              if (ehDomingo) cls += " dia-domingo";
               const temFerOuPf = Boolean(exc.tipo || (ofc && !(temExcExplicit && !exc.tipo)));
               if (exc.tipo === "Feriado") {
                 cls += " dia-feriado";
@@ -10075,8 +10105,8 @@
                 cls += ofc.tipoSugerido === "Ponto Facultativo" ? " dia-pf-oficial-ref" : " dia-oficial-ref";
                 subTag = ofc.tipoSugerido === "Ponto Facultativo" ? "PF*" : "FER*";
                 ferMesCount++;
-              } else if (ehFds) {
-                cls += " dia-fds";
+              } else if (ehSabado) {
+                cls += " dia-sabado";
               }
 
               if (iso === hoje) cls += " dia-hoje";
@@ -10120,6 +10150,26 @@
           if (ferMesCount > 0) extrasMeta.push(`${ferMesCount} fer.`);
           if (obsMesCount > 0) extrasMeta.push(`${obsMesCount} obs.`);
 
+          const feriadosMes = feriadosCombinadosLista.filter(f => !f.revertidoManual && Number(f.iso.slice(5, 7)) - 1 === m);
+          const feriadosMesHtml = feriadosMes.length > 0 ? `
+            <div class="cal-epi-mes-feriados" aria-label="Feriados e motivos de ${escaparHtmlSegura(NOMES_MESES[m] || "")}">
+              ${feriadosMes.map(f => {
+                const seF = obterSemanaEpidemiologicaDeISO(f.iso);
+                const ehPf = f.tipo === "Ponto Facultativo";
+                const tagF = ehPf ? (f.aplicadoNoControle ? "PF" : "PF*") : (f.aplicadoNoControle ? "FER" : "FER*");
+                const hayF = `${f.br} se ${pad2(seF)} ${f.descricao || ""} ${f.esfera || ""} ${f.tipo || ""}`.toLowerCase();
+                const atenuadoF = (filtroAtivo === "observacoes" && !obterObservacaoCalendarioData(f.iso).marcado) || (buscaTermo && !hayF.includes(buscaTermo));
+                return `
+                  <button type="button" class="cal-epi-mes-fer-item ${ehPf ? "tipo-pf" : "tipo-feriado"} ${f.iso === isoSel ? "sel" : ""} ${atenuadoF && f.iso !== isoSel ? "atenuado" : ""}" data-calepi-iso="${f.iso}" title="${escaparHtmlSegura(`${f.br} (${f.diaSemana}) · SE ${pad2(seF)} · ${f.tipo}${f.aplicadoNoControle ? "" : " (ref. oficial)"} · ${f.esfera}: ${f.descricao}`)}">
+                    <span class="cal-epi-mes-fer-data">${f.br.slice(0, 5)}</span>
+                    <span class="cal-epi-mes-fer-tipo">${tagF}</span>
+                    <span class="cal-epi-mes-fer-motivo">${escaparHtmlSegura(f.descricao)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          ` : "";
+
           mesesCardsHtml.push(`
             <article class="cal-epi-mes-card ${mesCorrente ? "mes-corrente" : ""}">
               <div class="cal-epi-mes-topo">
@@ -10127,9 +10177,10 @@
                 <span class="cal-epi-mes-meta">${escaparHtmlSegura(seFaixa)}${extrasMeta.length ? ` · ${escaparHtmlSegura(extrasMeta.join(" · "))}` : ""}</span>
               </div>
               <div class="cal-epi-grade-cab">
-                <span class="cab-se">SE</span><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                <span class="cab-se">SE</span><span class="cab-dom">Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
               </div>
               ${rowsHtml}
+              ${feriadosMesHtml}
             </article>
           `);
         }
