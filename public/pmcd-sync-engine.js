@@ -743,6 +743,19 @@
           }
           return agM;
         });
+        const origSubL = Array.isArray(eqL.substituicoesSupervisor) ? eqL.substituicoesSupervisor : [];
+        const origSubR = Array.isArray(eqR.substituicoesSupervisor) ? eqR.substituicoesSupervisor : [];
+        if (origSubL.length > 0 || origSubR.length > 0) {
+          eqR.substituicoesSupervisor = mergeArrayByIdWithTombstones(origSubL, origSubR, {
+            idField: 'id',
+            tsField: 'atualizadoEm'
+          });
+        } else if (!Array.isArray(eqR.substituicoesSupervisor) && Array.isArray(eqL.substituicoesSupervisor)) {
+          eqR.substituicoesSupervisor = [];
+        }
+        if (eqL._subSupSeeded202612 || eqR._subSupSeeded202612) {
+          eqR._subSupSeeded202612 = true;
+        }
         eqR._ts = Math.max(eqLTs, eqRTs);
       }
     }

@@ -727,6 +727,27 @@
       .sugarbo-ciclo-cal-dia.fora-periodo.dia-selecionado { opacity: 1; }
       .sugarbo-ciclo-cal-painel-dir { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 9px 10px; display: flex; flex-direction: column; gap: 8px; }
       .sugarbo-ciclo-cal-exc-wrap { border-top: 1px solid #e2e8f0; padding-top: 8px; }
+      .sub-sup-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; padding: 10px 12px; background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706; border-radius: 6px; }
+      .sub-sup-banner-info { font-size: 0.82rem; color: #78350f; line-height: 1.45; font-variant-numeric: tabular-nums; }
+      .sub-sup-banner-info strong { color: #92400e; }
+      .sub-sup-banner-acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+      .sub-sup-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px 12px; margin-bottom: 10px; }
+      .sub-sup-campo { display: flex; flex-direction: column; gap: 4px; }
+      .sub-sup-campo label { font-size: 0.76rem; font-weight: 700; color: #1e293b; }
+      .sub-sup-campo input, .sub-sup-campo select { width: 100%; min-height: 40px; padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; background: #f8fafc; color: #0f172a; outline: none; }
+      .sub-sup-campo input:focus, .sub-sup-campo select:focus { border-color: #16a34a; background: #fff; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14); }
+      .sub-sup-check { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.8rem; color: #334155; font-weight: 600; margin-bottom: 10px; cursor: pointer; }
+      .sub-sup-check input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: #166534; flex-shrink: 0; }
+      .sub-sup-acoes-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+      .sub-sup-erro { display: none; padding: 8px 10px; margin-bottom: 10px; border-radius: 6px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 0.8rem; font-weight: 700; }
+      .sub-sup-lista { display: flex; flex-direction: column; gap: 8px; }
+      .sub-sup-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; background: #fff; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+      .sub-sup-card.ativa { border-left: 4px solid #d97706; background: #fffbeb; }
+      .sub-sup-card.futura { border-left: 4px solid #2563eb; background: #f8fafc; }
+      .sub-sup-card.encerrada { border-left: 4px solid #64748b; background: #f8fafc; }
+      .sub-sup-card-titulo { font-size: 0.85rem; font-weight: 800; color: #0f172a; }
+      .sub-sup-card-meta { font-size: 0.77rem; color: #334155; margin-top: 3px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+      .sub-sup-card-acoes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
       .painel-semanas-inativas { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
       .painel-semanas-inativas-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
       .linha-semana-gerenciar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; flex-wrap: wrap; }
@@ -1267,7 +1288,9 @@
       body.modo-leitura-ativo #btnAbrirLimparBaseAtiva,
       body.modo-leitura-ativo .sugarbo-ciclo-btn-import,
       body.modo-leitura-ativo .sugarbo-ciclo-cal-controles,
-      body.modo-leitura-ativo .sugarbo-ciclo-exc-rev {
+      body.modo-leitura-ativo .sugarbo-ciclo-exc-rev,
+      body.modo-leitura-ativo #formSubstituicaoSupervisorWrap,
+      body.modo-leitura-ativo .btn-sub-sup-acao {
         display: none !important;
       }
       body.modo-leitura-ativo .chip-semana-ciclo {
@@ -5636,13 +5659,61 @@
               <div class="config-grupo"><label for="cfgBairro">🏡 Bairro:</label><input type="text" id="cfgBairro" /></div>
               <div class="config-grupo"><label for="cfgEstrato">📍 Estrato:</label><input type="text" id="cfgEstrato" /></div>
               <div class="config-grupo"><label for="cfgEquipe">👥 Equipe:</label><input type="text" id="cfgEquipe" /></div>
-              <div class="config-grupo"><label for="cfgSupervisor">👔 Supervisor:</label><input type="text" id="cfgSupervisor" /></div>
+              <div class="config-grupo"><label for="cfgSupervisor">👔 Supervisor Titular:</label><input type="text" id="cfgSupervisor" /></div>
               <div class="config-grupo"><label for="cfgResponsavel">✍️ Responsável:</label><input type="text" id="cfgResponsavel" /></div>
             </div>
+            <div id="bannerSubstituicaoSupervisorAtiva" class="sub-sup-banner" style="display:none;"></div>
             <div class="config-acoes-barra">
               <span id="statusSalvarConfig" class="status-config-msg">💾 Salvo automaticamente</span>
               <button type="button" class="btn btn-aplicar-semana" id="btnAplicarSemanaAtual">🔄 Sincronizar</button>
             </div>
+          </div>
+          <div class="config-card" id="cardSubstituicaoSupervisor">
+            <div class="config-card-header">
+              <h3>🏖️ Substituição / Férias do Supervisor</h3>
+              <p>Registre férias ou afastamentos do supervisor titular. Durante o período informado, o substituto assume automaticamente os cabeçalhos das semanas, consolidações e relatórios sem apagar o titular.</p>
+            </div>
+            <div id="formSubstituicaoSupervisorWrap">
+              <input type="hidden" id="inputSubSupEditId" value="" />
+              <div class="sub-sup-form-grid">
+                <div class="sub-sup-campo">
+                  <label for="inputSubSupSubstituto">👤 Substituto(a):</label>
+                  <input type="text" id="inputSubSupSubstituto" list="listaSugestoesSubstitutoSup" placeholder="Ex.: Augusta Rocha" />
+                  <datalist id="listaSugestoesSubstitutoSup"></datalist>
+                </div>
+                <div class="sub-sup-campo">
+                  <label for="selectSubSupMotivo">📋 Motivo:</label>
+                  <select id="selectSubSupMotivo">
+                    <option value="Férias">Férias</option>
+                    <option value="Licença">Licença</option>
+                    <option value="Afastamento">Afastamento</option>
+                    <option value="Outros motivos">Outros motivos</option>
+                  </select>
+                </div>
+                <div class="sub-sup-campo">
+                  <label for="inputSubSupDescricao">📝 Observação (opcional):</label>
+                  <input type="text" id="inputSubSupDescricao" placeholder="Ex.: Férias do supervisor titular" />
+                </div>
+                <div class="sub-sup-campo">
+                  <label for="inputSubSupInicio">📅 Início:</label>
+                  <input type="date" id="inputSubSupInicio" />
+                </div>
+                <div class="sub-sup-campo">
+                  <label for="inputSubSupFim">📅 Último dia (opcional):</label>
+                  <input type="date" id="inputSubSupFim" />
+                </div>
+              </div>
+              <label class="sub-sup-check" for="chkSubSupInativarAgente">
+                <input type="checkbox" id="chkSubSupInativarAgente" />
+                <span>Inativar substituto(a) como agente de campo durante o período (apenas se estiver exercendo exclusivamente a supervisão, sem produção própria nos dias).</span>
+              </label>
+              <div id="erroSubSupForm" class="sub-sup-erro"></div>
+              <div class="sub-sup-acoes-form">
+                <button type="button" class="btn btn-cadastrar-agente" id="btnSalvarSubSup">💾 Salvar Substituição</button>
+                <button type="button" class="btn btn-cinza" id="btnCancelarSubSup" style="display:none;">✖ Cancelar Edição</button>
+              </div>
+            </div>
+            <div id="listaSubstituicoesSupervisor" class="sub-sup-lista"></div>
           </div>
           <div class="config-card">
             <div class="config-card-header">
@@ -8859,7 +8930,11 @@
         cab.mes = (at === "ciclo") ? (mesDaSem || obterNomeMesDeData(seg) || mes || "") : (mes || obterNomeMesDeData(seg));
         cab.cicloInicio = formatarDataBR(dc.inicio); cab.cicloTermino = formatarDataBR(dc.termino);
         cab.semanaInicio = p.inicioBR; cab.semanaTermino = p.terminoBR;
-        if (estado.configEquipe) { if (estado.configEquipe.bairro) cab.bairro = estado.configEquipe.bairro; if (estado.configEquipe.estrato) cab.estrato = estado.configEquipe.estrato; if (estado.configEquipe.equipe) cab.equipe = estado.configEquipe.equipe; if (estado.configEquipe.supervisor) cab.supervisor = estado.configEquipe.supervisor; cab.agentesEquipe = ""; }
+        if (estado.configEquipe) { if (estado.configEquipe.bairro) cab.bairro = estado.configEquipe.bairro; if (estado.configEquipe.estrato) cab.estrato = estado.configEquipe.estrato; if (estado.configEquipe.equipe) cab.equipe = estado.configEquipe.equipe; cab.agentesEquipe = ""; }
+        const supEfetivoCriacao = typeof obterSupervisorEfetivoNoPeriodo === "function"
+          ? obterSupervisorEfetivoNoPeriodo(p.inicioISO, p.terminoISO, "", false, "semana")
+          : (estado.configEquipe?.supervisor || "");
+        if (supEfetivoCriacao) cab.supervisor = supEfetivoCriacao;
         const rod = criarRodapeVazio(); if (estado.configEquipe?.responsavel) rod.responsavel = estado.configEquipe.responsavel;
         return { atividade: at, ano, dias, resumo: { valores: {} }, cabecalho: cab, rodape: rod };
       }
@@ -11054,6 +11129,9 @@
         if (merged._migracaoObsCiclo) est._migracaoObsCiclo = true;
         est._cfgTs = Math.max(Number(est._cfgTs) || 0, Number(merged._ts) || 0);
         autoCompletarConfigEquipeEEstrato(est);
+        if (!estaEmArquivoAnual() && typeof garantirSubstituicaoSupervisorInicial === "function") {
+          garantirSubstituicaoSupervisorInicial(est);
+        }
         if (merged.semanasIndex && typeof merged.semanasIndex === "object") {
           _v2RemoteSemanasIndex = JSON.parse(JSON.stringify(merged.semanasIndex));
           if (!est._semanasTombstones) est._semanasTombstones = {};
@@ -11214,6 +11292,9 @@
         if (!estado.configEstrato) estado.configEstrato = obterConfigEstratoPadrao("ciclo");
         if (!estado.configEstratoLiraa) estado.configEstratoLiraa = obterConfigEstratoPadrao("liraa");
         autoCompletarConfigEquipeEEstrato(estado);
+        if (!estaEmArquivoAnual() && typeof garantirSubstituicaoSupervisorInicial === "function") {
+          garantirSubstituicaoSupervisorInicial(estado);
+        }
         aplicarExclusoesPermanentesSistema(estado);
       }
       function abaEstaAtiva(abaId) {
@@ -12496,6 +12577,9 @@
           });
         });
         autoCompletarConfigEquipeEEstrato(estado);
+        if (!estaEmArquivoAnual() && typeof garantirSubstituicaoSupervisorInicial === "function") {
+          garantirSubstituicaoSupervisorInicial(estado);
+        }
         let aplicouSeedEstratoListas = false;
         if (!estaEmArquivoAnual()) {
           try {
@@ -12756,6 +12840,9 @@
           }
         }
         autoCompletarConfigEquipeEEstrato(estado);
+        if (!estaEmArquivoAnual() && typeof garantirSubstituicaoSupervisorInicial === "function") {
+          garantirSubstituicaoSupervisorInicial(estado);
+        }
         if (Array.isArray(d.programacao)) {
           estado.programacao = eng && typeof eng.mergeArrayByIdWithTombstones === "function"
             ? eng.mergeArrayByIdWithTombstones(estado.programacao, d.programacao, { tsField: "atualizadoEm" })
@@ -16966,6 +17053,11 @@
             const valAgentes = (s?._cabAgentesManual && cab?.agentesEquipe !== undefined && cab.agentesEquipe !== "") ? cab.agentesEquipe : agentesTrabalharamSem;
             if (document.activeElement !== i) i.value = valAgentes;
           }
+          else if (k === "supervisor") {
+            const valSup = obterSupervisorEfetivoNoPeriodo(pA.inicioISO, pA.terminoISO, cab?.supervisor, Boolean(s?._cabSupervisorManual), "semana");
+            if (document.activeElement !== i) i.value = valSup;
+            if (cab && !s?._cabSupervisorManual && valSup && cab.supervisor !== valSup) cab.supervisor = valSup;
+          }
           else { const vd = (estado.configEquipe && estado.configEquipe[k]) ? estado.configEquipe[k] : ""; if (document.activeElement !== i) i.value = cab && cab[k] ? cab[k] : vd; if (cab && !cab[k] && vd) cab[k] = vd; }
         });
       }
@@ -19929,6 +20021,10 @@
               : (agentesTrabCiclo || cC.agentesEquipe || cA?.agentesEquipe || obterTextoAgentesEquipe() || "");
             if (document.activeElement !== i) i.value = valAgCiclo;
           }
+          else if (k === "supervisor") {
+            const valSupCiclo = obterSupervisorEfetivoNoPeriodo(dC.inicio, dC.termino, cC.supervisor || cA?.supervisor || "", Boolean(consObj?._cabSupervisorManual), "referencia");
+            if (document.activeElement !== i) i.value = valSupCiclo;
+          }
           else { const vd = (estado.configEquipe && estado.configEquipe[k]) ? estado.configEquipe[k] : ""; i.value = cC[k] || cA?.[k] || vd || ""; }
         });
         const cols12_20Ciclo = ehLiraa ? COLUNAS_12_20_LIRAA : COLUNAS_12_20;
@@ -20146,7 +20242,7 @@
           estrato: cab.estrato || estLiraa?.estrato || "",
           equipe: cab.equipe || estado.configEquipe?.equipe || "",
           agentes: (sem?._cabAgentesManual && cab.agentesEquipe) ? cab.agentesEquipe : obterAgentesQueTrabalharamNaSemana(sem).join(", "),
-          supervisor: cab.supervisor || estado.configEquipe?.supervisor || "",
+          supervisor: obterSupervisorEfetivoNoPeriodo(pS.inicioISO, pS.terminoISO, cab.supervisor || "", Boolean(sem?._cabSupervisorManual), "semana"),
           atividade: "LIRAa",
           ciclo: formatarCicloTexto(cN, "liraa"),
           mes: cab.mes || obterNomeMesDeData(pS.inicioISO),
@@ -21161,7 +21257,7 @@
           estrato: consCab.estrato || primeiraCab.estrato || estCiclo?.estrato || estado.configEquipe?.estrato || "",
           equipe: consCab.equipe || primeiraCab.equipe || estado.configEquipe?.equipe || "",
           agentes: (consObj?._cabAgentesManual && consCab.agentesEquipe) ? consCab.agentesEquipe : agentesTexto,
-          supervisor: consCab.supervisor || primeiraCab.supervisor || estado.configEquipe?.supervisor || "",
+          supervisor: obterSupervisorEfetivoNoPeriodo(inicioISO, terminoISO, consCab.supervisor || primeiraCab.supervisor || "", Boolean(consObj?._cabSupervisorManual), "referencia"),
           atividade: "Ciclo de Visita",
           ciclo: formatarCicloTexto(cI, "ciclo"),
           mes: mesTexto,
@@ -22498,12 +22594,454 @@
         const agora = agoraSyncMs();
         if (d?.agentes?.length > 0) ini = d.agentes.filter(a => a && !a._deleted).map(a => ({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", ativo: a.ativo !== false, atualizadoEm: a.atualizadoEm || agora }));
         else ini = NOMES_AGENTES_PADRAO.map(nome => ({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome, ativo: true, atualizadoEm: agora }));
-        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", responsavel: rod?.responsavel || "", agentes: ini, _ts: 0, _fieldTs: {} };
+        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", responsavel: rod?.responsavel || "", agentes: ini, substituicoesSupervisor: [], _ts: 0, _fieldTs: {} };
       }
       function obterTextoAgentesEquipe(sem) {
         if (estado.configEquipe?.agentes?.length > 0) { const a = estado.configEquipe.agentes.filter(x => x && !x._deleted && x.ativo !== false).map(x => String(x.nome || "").trim()).filter(Boolean); if (a.length > 0) return a.join(", "); }
         const s = sem || semana(); if (s?.dias) { const p = s.dias.segunda || Object.values(s.dias)[0]; if (p?.agentes) { const a = p.agentes.filter(x => x && !x._deleted && x.ativo !== false).map(x => String(x.nome || "").trim()).filter(Boolean); if (a.length > 0) return a.join(", "); } }
         return NOMES_AGENTES_PADRAO.join(", ");
+      }
+      const SUB_SUP_SEED_ID_202612 = "sub_sup_202612_jadson_augusta";
+      function normalizarSubstituicaoSupervisor(reg) {
+        if (!reg || typeof reg !== "object") return null;
+        return {
+          id: String(reg.id || "").trim() || ("sub_sup_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+          titular: String(reg.titular || "").trim(),
+          substituto: String(reg.substituto || "").trim(),
+          motivo: String(reg.motivo || "Férias").trim() || "Férias",
+          descricao: String(reg.descricao || "").trim(),
+          dataInicio: /^\d{4}-\d{2}-\d{2}$/.test(String(reg.dataInicio || "").trim()) ? String(reg.dataInicio).trim() : "",
+          dataFim: /^\d{4}-\d{2}-\d{2}$/.test(String(reg.dataFim || "").trim()) ? String(reg.dataFim).trim() : "",
+          agenteId: String(reg.agenteId || "").trim(),
+          inativarComoAgente: Boolean(reg.inativarComoAgente),
+          _deleted: Boolean(reg._deleted),
+          _deletedAtMs: Number(reg._deletedAtMs) || 0,
+          atualizadoEm: Number(reg.atualizadoEm) || 0
+        };
+      }
+      function listarSubstituicoesSupervisor(incluirExcluidos = false) {
+        const lista = Array.isArray(estado?.configEquipe?.substituicoesSupervisor)
+          ? estado.configEquipe.substituicoesSupervisor
+          : [];
+        return lista
+          .map(normalizarSubstituicaoSupervisor)
+          .filter(x => x && (incluirExcluidos || !x._deleted))
+          .sort((a, b) => {
+            const cmpIni = String(b.dataInicio || "").localeCompare(String(a.dataInicio || ""));
+            if (cmpIni !== 0) return cmpIni;
+            return (Number(b.atualizadoEm) || 0) - (Number(a.atualizadoEm) || 0);
+          });
+      }
+      function obterSubstituicaoSupervisorNaData(dataISO = null) {
+        const iso = /^\d{4}-\d{2}-\d{2}$/.test(String(dataISO || "").trim()) ? String(dataISO).trim() : hojeISO();
+        const ativas = listarSubstituicoesSupervisor(false);
+        return ativas.find(sub => sub.substituto && sub.dataInicio && iso >= sub.dataInicio && (!sub.dataFim || iso <= sub.dataFim)) || null;
+      }
+      function obterSubstituicaoSupervisorParaIntervalo(inicioISO, terminoISO, modo = "semana") {
+        const ini = /^\d{4}-\d{2}-\d{2}$/.test(String(inicioISO || "").trim()) ? String(inicioISO).trim() : "";
+        const fim = /^\d{4}-\d{2}-\d{2}$/.test(String(terminoISO || "").trim()) ? String(terminoISO).trim() : ini;
+        if (!ini) return obterSubstituicaoSupervisorNaData(hojeISO());
+        if (modo === "referencia") {
+          const hj = hojeISO();
+          if (hj >= ini && hj <= fim) return obterSubstituicaoSupervisorNaData(hj);
+          return obterSubstituicaoSupervisorNaData(fim);
+        }
+        const ativas = listarSubstituicoesSupervisor(false).filter(sub => {
+          if (!sub.substituto || !sub.dataInicio) return false;
+          if (sub.dataInicio > fim) return false;
+          if (sub.dataFim && sub.dataFim < ini) return false;
+          return true;
+        });
+        if (ativas.length === 0) return null;
+        const naFim = ativas.find(sub => fim >= sub.dataInicio && (!sub.dataFim || fim <= sub.dataFim));
+        return naFim || ativas[0];
+      }
+      function obterSupervisorEfetivoNaData(dataISO = null, fallback = "") {
+        const titular = String(estado?.configEquipe?.supervisor || "").trim();
+        const sub = obterSubstituicaoSupervisorNaData(dataISO);
+        if (sub && sub.substituto) return sub.substituto;
+        return titular || String(fallback || "").trim();
+      }
+      function obterSupervisorEfetivoNoPeriodo(inicioISO, terminoISO, valorCab = "", ehManual = false, modo = "semana") {
+        const titular = String(estado?.configEquipe?.supervisor || "").trim();
+        const valManual = String(valorCab || "").trim();
+        if (ehManual && valManual) return valManual;
+        const sub = obterSubstituicaoSupervisorParaIntervalo(inicioISO, terminoISO, modo);
+        if (sub && sub.substituto) return sub.substituto;
+        return titular || valManual || "";
+      }
+      function encontrarAgenteConfigSubstitutoSupervisor(agenteId, nomeSubstituto) {
+        const lista = Array.isArray(estado?.configEquipe?.agentes) ? estado.configEquipe.agentes : [];
+        if (agenteId) {
+          const porId = lista.find(a => a && !a._deleted && a.id === agenteId);
+          if (porId) return porId;
+        }
+        const nm = String(nomeSubstituto || "").trim().toLowerCase();
+        if (!nm) return null;
+        return lista.find(a => a && !a._deleted && String(a.nome || "").trim().toLowerCase() === nm) || null;
+      }
+      function garantirSubstituicaoSupervisorInicial(estAlvo = null) {
+        const est = estAlvo || estado;
+        if (!est || typeof est !== "object" || estaEmArquivoAnual()) return false;
+        if (!est.configEquipe || typeof est.configEquipe !== "object") return false;
+        if (!est.configEquipe._fieldTs || typeof est.configEquipe._fieldTs !== "object") est.configEquipe._fieldTs = {};
+        if (est.configEquipe._subSupSeeded202612 === true) {
+          if (!Array.isArray(est.configEquipe.substituicoesSupervisor)) est.configEquipe.substituicoesSupervisor = [];
+          return false;
+        }
+        const existentes = Array.isArray(est.configEquipe.substituicoesSupervisor) ? est.configEquipe.substituicoesSupervisor : [];
+        if (existentes.length > 0) {
+          est.configEquipe._subSupSeeded202612 = true;
+          return false;
+        }
+        const supAtual = String(est.configEquipe.supervisor || "").trim();
+        if (supAtual && !/jadson/i.test(supAtual)) {
+          est.configEquipe._subSupSeeded202612 = true;
+          est.configEquipe.substituicoesSupervisor = existentes;
+          return false;
+        }
+        if (!supAtual) {
+          est.configEquipe.supervisor = "Jadson Santana";
+          if (!Number(est.configEquipe._fieldTs.supervisor)) est.configEquipe._fieldTs.supervisor = 1;
+        }
+        const listaAg = Array.isArray(est.configEquipe.agentes) ? est.configEquipe.agentes : [];
+        const agAugusta = listaAg.find(a => a && !a._deleted && /^augusta\s+rocha$/i.test(String(a.nome || "").trim()));
+        est.configEquipe.substituicoesSupervisor = [{
+          id: SUB_SUP_SEED_ID_202612,
+          titular: supAtual || "Jadson Santana",
+          substituto: "Augusta Rocha",
+          motivo: "Férias",
+          descricao: "Substituição durante férias do supervisor titular",
+          dataInicio: "2026-12-13",
+          dataFim: "",
+          agenteId: agAugusta?.id || "",
+          inativarComoAgente: false,
+          _deleted: false,
+          _deletedAtMs: 0,
+          atualizadoEm: 1
+        }];
+        est.configEquipe._subSupSeeded202612 = true;
+        return true;
+      }
+      function removerInativacaoAgentePorSubstituicao(subId, agenteIdPreferido, nomeSubstituto, agoraTs) {
+        const ag = encontrarAgenteConfigSubstitutoSupervisor(agenteIdPreferido, nomeSubstituto);
+        if (!ag) return false;
+        const inatId = "inat_sub_" + String(subId || "").trim();
+        let alterou = false;
+        if (Array.isArray(ag.historicoInatividade)) {
+          ag.historicoInatividade.forEach(h => {
+            if (h && h.id === inatId && !h._deleted) {
+              h._deleted = true;
+              h._deletedAtMs = agoraTs;
+              h.atualizadoEm = agoraTs;
+              alterou = true;
+            }
+          });
+        }
+        if (ag.inatividadeAtual && ag.inatividadeAtual.id === inatId) {
+          ag.inatividadeAtual = null;
+          ag.ativo = true;
+          alterou = true;
+        }
+        if (alterou) ag.atualizadoEm = agoraTs;
+        return alterou;
+      }
+      function sincronizarAgenteComSubstituicaoSupervisor(sub, agoraTs) {
+        if (!sub || sub._deleted) return false;
+        if (!sub.inativarComoAgente) {
+          return removerInativacaoAgentePorSubstituicao(sub.id, sub.agenteId, sub.substituto, agoraTs);
+        }
+        const ag = encontrarAgenteConfigSubstitutoSupervisor(sub.agenteId, sub.substituto);
+        if (!ag) return false;
+        sub.agenteId = ag.id;
+        const inatId = "inat_sub_" + sub.id;
+        const hj = hojeISO();
+        const encerrouNoPassado = Boolean(sub.dataFim && sub.dataFim < hj);
+        const motDesc = `Substituindo supervisão (${sub.motivo || "Férias"})`;
+        if (!Array.isArray(ag.historicoInatividade)) ag.historicoInatividade = [];
+        let hist = ag.historicoInatividade.find(h => h && h.id === inatId);
+        if (!hist) {
+          hist = {
+            id: inatId,
+            motivo: "Outros motivos",
+            descricao: motDesc,
+            dataInicio: sub.dataInicio,
+            dataFimPrevista: sub.dataFim || "",
+            dataFim: encerrouNoPassado ? adicionarDiasISO(sub.dataFim, 1) : "",
+            encerradoEm: encerrouNoPassado ? agoraTs : 0,
+            atualizadoEm: agoraTs,
+            _deleted: false
+          };
+          ag.historicoInatividade.push(hist);
+        } else {
+          hist._deleted = false;
+          hist.motivo = "Outros motivos";
+          hist.descricao = motDesc;
+          hist.dataInicio = sub.dataInicio;
+          hist.dataFimPrevista = sub.dataFim || "";
+          hist.dataFim = encerrouNoPassado ? adicionarDiasISO(sub.dataFim, 1) : "";
+          hist.encerradoEm = encerrouNoPassado ? agoraTs : 0;
+          hist.atualizadoEm = agoraTs;
+        }
+        if (encerrouNoPassado) {
+          if (ag.inatividadeAtual && ag.inatividadeAtual.id === inatId) {
+            ag.inatividadeAtual = null;
+            ag.ativo = true;
+          }
+        } else if (ag.ativo !== false || (ag.inatividadeAtual && ag.inatividadeAtual.id === inatId)) {
+          ag.ativo = false;
+          ag.inatividadeAtual = {
+            id: inatId,
+            motivo: "Outros motivos",
+            descricao: motDesc,
+            dataInicio: sub.dataInicio,
+            dataFimPrevista: sub.dataFim || "",
+            criadoEm: ag.inatividadeAtual?.criadoEm || agoraTs,
+            atualizadoEm: agoraTs
+          };
+        }
+        ag.atualizadoEm = agoraTs;
+        return true;
+      }
+      function limparFormularioSubstituicaoSupervisor() {
+        const inpId = document.getElementById("inputSubSupEditId");
+        const inpSub = document.getElementById("inputSubSupSubstituto");
+        const selMot = document.getElementById("selectSubSupMotivo");
+        const inpDesc = document.getElementById("inputSubSupDescricao");
+        const inpIni = document.getElementById("inputSubSupInicio");
+        const inpFim = document.getElementById("inputSubSupFim");
+        const chkAg = document.getElementById("chkSubSupInativarAgente");
+        const btnSav = document.getElementById("btnSalvarSubSup");
+        const btnCan = document.getElementById("btnCancelarSubSup");
+        const err = document.getElementById("erroSubSupForm");
+        if (inpId) inpId.value = "";
+        if (inpSub) inpSub.value = "";
+        if (selMot) selMot.value = "Férias";
+        if (inpDesc) inpDesc.value = "";
+        if (inpIni) inpIni.value = hojeISO();
+        if (inpFim) inpFim.value = "";
+        if (chkAg) chkAg.checked = false;
+        if (btnSav) btnSav.textContent = "💾 Salvar Substituição";
+        if (btnCan) btnCan.style.display = "none";
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+      }
+      function preencherFormularioEdicaoSubSup(subId) {
+        if (estaModoLeitura()) return;
+        const sub = listarSubstituicoesSupervisor(false).find(x => x.id === subId);
+        if (!sub) return;
+        const inpId = document.getElementById("inputSubSupEditId");
+        const inpSub = document.getElementById("inputSubSupSubstituto");
+        const selMot = document.getElementById("selectSubSupMotivo");
+        const inpDesc = document.getElementById("inputSubSupDescricao");
+        const inpIni = document.getElementById("inputSubSupInicio");
+        const inpFim = document.getElementById("inputSubSupFim");
+        const chkAg = document.getElementById("chkSubSupInativarAgente");
+        const btnSav = document.getElementById("btnSalvarSubSup");
+        const btnCan = document.getElementById("btnCancelarSubSup");
+        const err = document.getElementById("erroSubSupForm");
+        if (inpId) inpId.value = sub.id;
+        if (inpSub) inpSub.value = sub.substituto || "";
+        if (selMot) selMot.value = sub.motivo || "Férias";
+        if (inpDesc) inpDesc.value = sub.descricao || "";
+        if (inpIni) inpIni.value = sub.dataInicio || hojeISO();
+        if (inpFim) inpFim.value = sub.dataFim || "";
+        if (chkAg) chkAg.checked = Boolean(sub.inativarComoAgente);
+        if (btnSav) btnSav.textContent = "💾 Atualizar Substituição";
+        if (btnCan) btnCan.style.display = "inline-flex";
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+        inpSub?.focus();
+      }
+      function atualizarSemanasNaoManuaisComSupervisorEfetivo(agoraTs) {
+        const col = repoAtivo();
+        if (!col || typeof col !== "object") return;
+        Object.keys(col).forEach(sk => {
+          const s = col[sk];
+          if (!s || s._deleted || s._cabSupervisorManual || !s.cabecalho) return;
+          const anoS = obterAnoSemana(s);
+          const cN = normalizarNumeroCiclo(s.cabecalho.ciclo || "1");
+          const pS = obterPeriodoDaSemana(sk, anoS, cN, s.atividade || estado.atividadeAtiva);
+          const supEf = obterSupervisorEfetivoNoPeriodo(pS.inicioISO, pS.terminoISO, "", false, "semana");
+          if (supEf && s.cabecalho.supervisor !== supEf) {
+            s.cabecalho.supervisor = supEf;
+            if (!s._cabTs) s._cabTs = {};
+            s._cabTs.supervisor = agoraTs;
+            s._ts = Math.max(Number(s._ts) || 0, agoraTs);
+          }
+        });
+      }
+      function salvarSubstituicaoSupervisor() {
+        if (estaModoLeitura()) return;
+        if (!estado.configEquipe) estado.configEquipe = obterConfigEquipePadrao();
+        if (!Array.isArray(estado.configEquipe.substituicoesSupervisor)) estado.configEquipe.substituicoesSupervisor = [];
+        const editId = String(document.getElementById("inputSubSupEditId")?.value || "").trim();
+        const substituto = String(document.getElementById("inputSubSupSubstituto")?.value || "").trim();
+        const motivo = String(document.getElementById("selectSubSupMotivo")?.value || "Férias").trim();
+        const descricao = String(document.getElementById("inputSubSupDescricao")?.value || "").trim();
+        const dataInicio = String(document.getElementById("inputSubSupInicio")?.value || "").trim();
+        const dataFim = String(document.getElementById("inputSubSupFim")?.value || "").trim();
+        const inativarComoAgente = Boolean(document.getElementById("chkSubSupInativarAgente")?.checked);
+        const err = document.getElementById("erroSubSupForm");
+        const mostrarErro = (msg) => {
+          if (err) { err.style.display = "block"; err.textContent = "⚠️ " + msg; }
+        };
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+        if (!substituto) {
+          mostrarErro("Informe o nome do(a) supervisor(a) substituto(a).");
+          document.getElementById("inputSubSupSubstituto")?.focus();
+          return;
+        }
+        if (!dataInicio || !/^\d{4}-\d{2}-\d{2}$/.test(dataInicio)) {
+          mostrarErro("Informe a data de início da substituição.");
+          document.getElementById("inputSubSupInicio")?.focus();
+          return;
+        }
+        if (dataFim && (!/^\d{4}-\d{2}-\d{2}$/.test(dataFim) || dataFim < dataInicio)) {
+          mostrarErro("A data final não pode ser anterior à data de início.");
+          document.getElementById("inputSubSupFim")?.focus();
+          return;
+        }
+        const agora = agoraSyncMs(Number(estado.configEquipe?._ts) || 0);
+        const titularAtual = String(estado.configEquipe.supervisor || "").trim();
+        const agMatch = encontrarAgenteConfigSubstitutoSupervisor("", substituto);
+        let reg = editId ? estado.configEquipe.substituicoesSupervisor.find(x => x && x.id === editId) : null;
+        if (reg) {
+          const nomeAnt = reg.substituto;
+          const agIdAnt = reg.agenteId;
+          reg.titular = reg.titular || titularAtual;
+          reg.substituto = substituto;
+          reg.motivo = motivo;
+          reg.descricao = descricao;
+          reg.dataInicio = dataInicio;
+          reg.dataFim = dataFim;
+          reg.inativarComoAgente = inativarComoAgente;
+          reg.agenteId = agMatch?.id || reg.agenteId || "";
+          reg._deleted = false;
+          reg._deletedAtMs = 0;
+          reg.atualizadoEm = agora;
+          if (!inativarComoAgente || (nomeAnt && nomeAnt.trim().toLowerCase() !== substituto.trim().toLowerCase())) {
+            removerInativacaoAgentePorSubstituicao(reg.id, agIdAnt, nomeAnt, agora);
+          }
+        } else {
+          reg = {
+            id: "sub_sup_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            titular: titularAtual,
+            substituto,
+            motivo,
+            descricao,
+            dataInicio,
+            dataFim,
+            agenteId: agMatch?.id || "",
+            inativarComoAgente,
+            _deleted: false,
+            _deletedAtMs: 0,
+            atualizadoEm: agora
+          };
+          estado.configEquipe.substituicoesSupervisor.push(reg);
+        }
+        estado.configEquipe._subSupSeeded202612 = true;
+        estado.configEquipe._ts = agora;
+        const mexeuAgente = sincronizarAgenteComSubstituicaoSupervisor(reg, agora);
+        if (mexeuAgente) sincronizarAgentesComSemanaAtiva(agora, true);
+        atualizarSemanasNaoManuaisComSupervisorEfetivo(agora);
+        salvar("tudo");
+        limparFormularioSubstituicaoSupervisor();
+        renderizar();
+        atualizarTotais();
+        renderizarConfigEquipe();
+      }
+      function encerrarSubstituicaoSupervisor(subId) {
+        if (estaModoLeitura() || !estado.configEquipe?.substituicoesSupervisor) return;
+        const reg = estado.configEquipe.substituicoesSupervisor.find(x => x && !x._deleted && x.id === subId);
+        if (!reg) return;
+        const hj = hojeISO();
+        const ultimoDia = (reg.dataInicio && hj > reg.dataInicio) ? adicionarDiasISO(hj, -1) : (reg.dataInicio || hj);
+        const agora = agoraSyncMs(Math.max(Number(reg.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0));
+        reg.dataFim = ultimoDia;
+        reg.atualizadoEm = agora;
+        estado.configEquipe._subSupSeeded202612 = true;
+        estado.configEquipe._ts = agora;
+        const mexeuAgente = sincronizarAgenteComSubstituicaoSupervisor(reg, agora);
+        if (mexeuAgente) sincronizarAgentesComSemanaAtiva(agora, true);
+        atualizarSemanasNaoManuaisComSupervisorEfetivo(agora);
+        salvar("tudo");
+        limparFormularioSubstituicaoSupervisor();
+        renderizar();
+        atualizarTotais();
+        renderizarConfigEquipe();
+      }
+      function excluirSubstituicaoSupervisor(subId) {
+        if (estaModoLeitura() || !estado.configEquipe?.substituicoesSupervisor) return;
+        const reg = estado.configEquipe.substituicoesSupervisor.find(x => x && !x._deleted && x.id === subId);
+        if (!reg) return;
+        if (!confirm(`Excluir a substituição de "${reg.substituto || "Substituto"}"?`)) return;
+        const agora = agoraSyncMs(Math.max(Number(reg.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0));
+        reg._deleted = true;
+        reg._deletedAtMs = agora;
+        reg.atualizadoEm = agora;
+        estado.configEquipe._subSupSeeded202612 = true;
+        estado.configEquipe._ts = agora;
+        const mexeuAgente = removerInativacaoAgentePorSubstituicao(reg.id, reg.agenteId, reg.substituto, agora);
+        if (mexeuAgente) sincronizarAgentesComSemanaAtiva(agora, true);
+        atualizarSemanasNaoManuaisComSupervisorEfetivo(agora);
+        salvar("tudo", { imediato: true });
+        limparFormularioSubstituicaoSupervisor();
+        renderizar();
+        atualizarTotais();
+        renderizarConfigEquipe();
+      }
+      function renderizarSubstituicoesSupervisor() {
+        const dl = document.getElementById("listaSugestoesSubstitutoSup");
+        if (dl) {
+          const nomes = (estado.configEquipe?.agentes || [])
+            .filter(a => a && !a._deleted && String(a.nome || "").trim())
+            .map(a => String(a.nome).trim());
+          dl.innerHTML = Array.from(new Set(nomes)).map(n => `<option value="${escaparHtmlSegura(n)}"></option>`).join("");
+        }
+        const hj = hojeISO();
+        const lista = listarSubstituicoesSupervisor(false);
+        const ativaHoje = obterSubstituicaoSupervisorNaData(hj);
+        const banner = document.getElementById("bannerSubstituicaoSupervisorAtiva");
+        if (banner) {
+          if (ativaHoje) {
+            const titularExib = String(estado.configEquipe?.supervisor || ativaHoje.titular || "Supervisor Titular").trim();
+            const periodoTxt = ativaHoje.dataFim
+              ? `${formatarDataBR(ativaHoje.dataInicio)} até ${formatarDataBR(ativaHoje.dataFim)}`
+              : `desde ${formatarDataBR(ativaHoje.dataInicio)} (em aberto)`;
+            banner.style.display = "flex";
+            banner.innerHTML = `<div class="sub-sup-banner-info"><strong>🏖️ Substituição ativa no período (${escaparHtmlSegura(ativaHoje.motivo || "Férias")}):</strong> <strong>${escaparHtmlSegura(ativaHoje.substituto)}</strong> está respondendo pela supervisão no lugar de <strong>${escaparHtmlSegura(titularExib)}</strong> (${escaparHtmlSegura(periodoTxt)}).</div><div class="sub-sup-banner-acoes"><button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" id="btnBannerEditarSubSup">✏️ Editar</button><button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" id="btnBannerRetornoSubSup">✅ Registrar Retorno</button></div>`;
+            banner.querySelector("#btnBannerEditarSubSup")?.addEventListener("click", () => preencherFormularioEdicaoSubSup(ativaHoje.id));
+            banner.querySelector("#btnBannerRetornoSubSup")?.addEventListener("click", () => encerrarSubstituicaoSupervisor(ativaHoje.id));
+          } else {
+            banner.style.display = "none";
+            banner.innerHTML = "";
+          }
+        }
+        const cont = document.getElementById("listaSubstituicoesSupervisor");
+        if (!cont) return;
+        cont.innerHTML = "";
+        if (lista.length === 0) {
+          cont.innerHTML = `<div style="font-size:0.8rem; color:#64748b; padding:10px; border:1px dashed #cbd5e1; border-radius:6px; text-align:center;">Nenhuma substituição registrada.</div>`;
+          return;
+        }
+        lista.forEach(sub => {
+          const emAndamento = sub.dataInicio && hj >= sub.dataInicio && (!sub.dataFim || hj <= sub.dataFim);
+          const futura = sub.dataInicio && sub.dataInicio > hj;
+          const classeCard = emAndamento ? "ativa" : (futura ? "futura" : "encerrada");
+          const rotuloStatus = emAndamento ? "Em andamento" : (futura ? "Programada" : "Encerrada");
+          const iniTxt = sub.dataInicio ? formatarDataBR(sub.dataInicio) : "—";
+          const fimTxt = sub.dataFim ? formatarDataBR(sub.dataFim) : "Em aberto";
+          const dias = sub.dataFim ? calcularDiasPeriodoInclusivoISO(sub.dataInicio, sub.dataFim) : 0;
+          const diasTxt = dias > 0 ? ` · ${dias} dia(s)` : "";
+          const descTxt = sub.descricao ? ` — ${sub.descricao}` : "";
+          const agTxt = sub.inativarComoAgente ? " · Substituto inativado como agente no período" : "";
+          const card = document.createElement("div");
+          card.className = `sub-sup-card ${classeCard}`;
+          card.innerHTML = `<div><div class="sub-sup-card-titulo">👔 ${escaparHtmlSegura(sub.substituto)} (${escaparHtmlSegura(rotuloStatus)})</div><div class="sub-sup-card-meta">${escaparHtmlSegura(sub.motivo || "Férias")}${escaparHtmlSegura(descTxt)}<br>Titular: ${escaparHtmlSegura(sub.titular || estado.configEquipe?.supervisor || "—")} · Período: ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}${escaparHtmlSegura(diasTxt)}${escaparHtmlSegura(agTxt)}</div></div><div class="sub-sup-card-acoes">${!sub.dataFim || sub.dataFim >= hj ? `<button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" data-sub-acao="retorno">✅ Retorno</button>` : ""}<button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" data-sub-acao="editar">✏️ Editar</button><button type="button" class="btn-acao-cfg excluir btn-sub-sup-acao" data-sub-acao="excluir">🗑️ Excluir</button></div>`;
+          card.querySelector('[data-sub-acao="retorno"]')?.addEventListener("click", () => encerrarSubstituicaoSupervisor(sub.id));
+          card.querySelector('[data-sub-acao="editar"]')?.addEventListener("click", () => preencherFormularioEdicaoSubSup(sub.id));
+          card.querySelector('[data-sub-acao="excluir"]')?.addEventListener("click", () => excluirSubstituicaoSupervisor(sub.id));
+          cont.appendChild(card);
+        });
       }
       const MOTIVOS_INATIVIDADE_PADRAO = ["Férias", "Licença-prêmio", "Outros motivos"];
       function escaparHtmlSegura(val) {
@@ -23066,6 +23604,7 @@
         const cfg = estado.configEquipe;
         const ins = [["cfgBairro","bairro"],["cfgEstrato","estrato"],["cfgEquipe","equipe"],["cfgSupervisor","supervisor"],["cfgResponsavel","responsavel"]];
         ins.forEach(([id, k]) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = cfg[k] || ""; });
+        renderizarSubstituicoesSupervisor();
         const tb = document.getElementById("listaAgentesConfigTbody"); if (!tb) return;
         const a = Array.isArray(cfg.agentes) ? cfg.agentes.filter(x => x && !x._deleted) : [];
         const tot = a.length; const at = a.filter(x => x.ativo !== false).length; const inat = tot - at;
@@ -23154,10 +23693,34 @@
               }
             }
             const s = semana();
-            if (cab && s?.cabecalho) { s.cabecalho[cab] = e.target.value; if (!s._cabTs) s._cabTs = {}; s._cabTs[cab] = agora; }
+            if (cab && s?.cabecalho) {
+              let aplicarNaSemanaAtual = true;
+              if (cab === "supervisor") {
+                const pSem = obterPeriodoDaSemana(estado.semanaAtiva, obterAnoSemana(s), normalizarNumeroCiclo(s.cabecalho.ciclo || "1"), normalizarAtividade());
+                if (obterSubstituicaoSupervisorParaIntervalo(pSem.inicioISO, pSem.terminoISO, "semana")) {
+                  aplicarNaSemanaAtual = false;
+                }
+              }
+              if (aplicarNaSemanaAtual) {
+                s.cabecalho[cab] = e.target.value;
+                if (!s._cabTs) s._cabTs = {};
+                s._cabTs[cab] = agora;
+              }
+            }
             if (rod && s?.rodape) { s.rodape[rod] = e.target.value; if (!s._rodTs) s._rodTs = {}; s._rodTs[rod] = agora; }
+            if (prop === "supervisor") renderizarSubstituicoesSupervisor();
             salvar("tudo"); renderizarCabecalhoResumo(); renderizarRodape(); renderizarCiclo();
           });
+        });
+        limparFormularioSubstituicaoSupervisor();
+        document.getElementById("btnSalvarSubSup")?.addEventListener("click", salvarSubstituicaoSupervisor);
+        document.getElementById("btnCancelarSubSup")?.addEventListener("click", limparFormularioSubstituicaoSupervisor);
+        document.getElementById("inputSubSupSubstituto")?.addEventListener("change", e => {
+          const editId = String(document.getElementById("inputSubSupEditId")?.value || "").trim();
+          if (editId) return;
+          const ag = encontrarAgenteConfigSubstitutoSupervisor("", e.target.value);
+          const chk = document.getElementById("chkSubSupInativarAgente");
+          if (chk) chk.checked = Boolean(ag && ag.ativo !== false);
         });
         const bAdd = document.getElementById("btnCadastrarAgenteEquipe"), inN = document.getElementById("inputNomeNovoAgente");
         if (bAdd && inN) { const ex = () => { const n = inN.value.trim(); if (!n) { alert("Digite o nome."); inN.focus(); return; } cadastrarAgenteConfig(n); inN.value = ""; }; bAdd.addEventListener("click", ex); inN.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); }
@@ -23168,7 +23731,11 @@
           const s = semana();
           if (s?.cabecalho && estado.configEquipe) {
             if (!s._cabTs) s._cabTs = {};
-            ["bairro","estrato","equipe","supervisor"].forEach(k => { s.cabecalho[k] = estado.configEquipe[k] || ""; s._cabTs[k] = agora; });
+            ["bairro","estrato","equipe"].forEach(k => { s.cabecalho[k] = estado.configEquipe[k] || ""; s._cabTs[k] = agora; });
+            const pSem = obterPeriodoDaSemana(estado.semanaAtiva, obterAnoSemana(s), normalizarNumeroCiclo(s.cabecalho.ciclo || "1"), s.atividade || estado.atividadeAtiva);
+            s._cabSupervisorManual = false;
+            s.cabecalho.supervisor = obterSupervisorEfetivoNoPeriodo(pSem.inicioISO, pSem.terminoISO, "", false, "semana");
+            s._cabTs.supervisor = agora;
             if (!s._cabAgentesManual) {
               s.cabecalho.agentesEquipe = obterAgentesQueTrabalharamNaSemana(s).join(", ");
               s._cabTs.agentesEquipe = agora;
@@ -23767,7 +24334,7 @@
           gerarPDF("areaRelatorioCampo", `PMCD_Relatorio_Campo_${d}_${hojeISO()}.pdf`, { orientacao: "portrait" }).catch(e => alert("❌ " + (e?.message || e)));
         });
         document.querySelectorAll("[data-rc]").forEach(inp => { const k = inp.dataset.rc; const ev = (inp.tagName === "SELECT" || inp.type === "checkbox") ? "change" : "input"; inp.addEventListener(ev, () => { const r = obterRelatorioCampoAtivo(); const agora = agoraSyncMs(); if (inp.type === "checkbox") r[k] = !!inp.checked; else r[k] = inp.value; if (!r._fieldTs) r._fieldTs = {}; r._fieldTs[k] = agora; r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); }); });
-        const b4 = document.getElementById("btnRcAutoPreencher"); if (b4) b4.addEventListener("click", () => { const r = obterRelatorioCampoAtivo(); const c = estado.configEquipe || {}; const agora = agoraSyncMs(); if (!r._fieldTs) r._fieldTs = {}; if (c.estrato && !r.estrato) { r.estrato = c.estrato; r._fieldTs.estrato = agora; } if (c.bairro && !r.localidade) { r.localidade = c.bairro; r._fieldTs.localidade = agora; } if (c.supervisor && !r.supervisorNome) { r.supervisorNome = c.supervisor; r._fieldTs.supervisorNome = agora; } if (c.responsavel && !r.agenteNome) { r.agenteNome = c.responsavel; r._fieldTs.agenteNome = agora; } r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); renderizarRelatorioCampo(); const b = b4; const t = b.textContent; b.textContent = "✅ Preenchido!"; setTimeout(() => { b.textContent = t; }, 1500); });
+        const b4 = document.getElementById("btnRcAutoPreencher"); if (b4) b4.addEventListener("click", () => { const r = obterRelatorioCampoAtivo(); const c = estado.configEquipe || {}; const agora = agoraSyncMs(); if (!r._fieldTs) r._fieldTs = {}; if (c.estrato && !r.estrato) { r.estrato = c.estrato; r._fieldTs.estrato = agora; } if (c.bairro && !r.localidade) { r.localidade = c.bairro; r._fieldTs.localidade = agora; } const supAtivoRc = obterSupervisorEfetivoNaData(r.dataAtividade || hojeISO(), c.supervisor || ""); if (supAtivoRc && !r.supervisorNome) { r.supervisorNome = supAtivoRc; r._fieldTs.supervisorNome = agora; } if (c.responsavel && !r.agenteNome) { r.agenteNome = c.responsavel; r._fieldTs.agenteNome = agora; } r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); renderizarRelatorioCampo(); const b = b4; const t = b.textContent; b.textContent = "✅ Preenchido!"; setTimeout(() => { b.textContent = t; }, 1500); });
       }
 
       const REC_CAMPOS_CABECALHO = ["uf", "distrito", "municipio", "localidade", "subdistrito", "sublocal", "categoria"];
@@ -25522,9 +26089,17 @@
                 s.cabecalho[k] = inp.value;
                 if (atCab !== "liraa" && k === "mes") s._cabMesManual = String(inp.value || "").trim() !== "";
                 if (k === "agentesEquipe") s._cabAgentesManual = String(inp.value || "").trim() !== "";
+                if (k === "supervisor") s._cabSupervisorManual = String(inp.value || "").trim() !== "";
                 if (!s._cabTs) s._cabTs = {}; s._cabTs[k] = agora; s._ts = agora;
               }
-              const tocouEquipe = ehCicloCab && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
+              let permiteAtualizarTitular = true;
+              if (k === "supervisor" && s?.cabecalho) {
+                const pSemCab = obterPeriodoDaSemana(estado.semanaAtiva, obterAnoSemana(s), normalizarNumeroCiclo(s.cabecalho.ciclo || "1"), atCab);
+                if (obterSubstituicaoSupervisorParaIntervalo(pSemCab.inicioISO, pSemCab.terminoISO, "semana")) {
+                  permiteAtualizarTitular = false;
+                }
+              }
+              const tocouEquipe = ehCicloCab && permiteAtualizarTitular && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
               if (tocouEquipe) {
                 estado.configEquipe[k] = inp.value;
                 if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
@@ -25577,8 +26152,23 @@
               const cons = objConsolidadoAtivo();
               cons.cabecalho[k] = inp.value;
               if (k === "agentesEquipe") cons._cabAgentesManual = String(inp.value || "").trim() !== "";
+              if (k === "supervisor") cons._cabSupervisorManual = String(inp.value || "").trim() !== "";
               cons._ts = agora;
-              const tocouEquipe = ehCicloCab && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
+              let permiteAtualizarTitularCiclo = true;
+              if (k === "supervisor") {
+                const atCabCiclo = normalizarAtividade();
+                const cICab = obterFiltroConsolidadoAtivo() || identificarCicloAtivo();
+                const anPrefCab = obterAnoSemana(semana());
+                const progCab =
+                  (estado.programacao || []).find(p => p && !p._deleted && Number(p.ano) === Number(anPrefCab) && normalizarNumeroCiclo(p.ciclo) === cICab && progCorrespondeAtividade(p, atCabCiclo)) ||
+                  (estado.programacao || []).find(p => p && !p._deleted && normalizarNumeroCiclo(p.ciclo) === cICab && progCorrespondeAtividade(p, atCabCiclo));
+                const anCab = progCab && progCab.ano ? Number(progCab.ano) : anPrefCab;
+                const dCCab = obterDatasCicloEfetivas(anCab, cICab, atCabCiclo);
+                if (obterSubstituicaoSupervisorParaIntervalo(dCCab.inicio, dCCab.termino, "referencia")) {
+                  permiteAtualizarTitularCiclo = false;
+                }
+              }
+              const tocouEquipe = ehCicloCab && permiteAtualizarTitularCiclo && estado.configEquipe && ["bairro","estrato","equipe","supervisor"].includes(k) && String(inp.value || "").trim() !== "";
               if (tocouEquipe) {
                 estado.configEquipe[k] = inp.value;
                 if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
