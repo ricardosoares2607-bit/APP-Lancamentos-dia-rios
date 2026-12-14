@@ -212,6 +212,7 @@
       }
       .btn-aba-nav .aba-icone { font-size: 0.95rem; }
       .btn-aba-nav[data-aba="dashboard"] { --tab-bg: #1d4ed8; --tab-accent: #93c5fd; --tab-text-active: #1e40af; --tab-active-bg: #eff6ff; }
+      .btn-aba-nav[data-aba="calendario"] { --tab-bg: #0284c7; --tab-accent: #7dd3fc; --tab-text-active: #0369a1; --tab-active-bg: #f0f9ff; }
       .btn-aba-nav[data-aba="sugarbo"] { --tab-bg: #a21caf; --tab-accent: #f0abfc; --tab-text-active: #86198f; --tab-active-bg: #fdf4ff; }
       .btn-aba-nav[data-aba="config-equipe"] { --tab-bg: #475569; --tab-accent: #cbd5e1; --tab-text-active: #334155; --tab-active-bg: #f1f5f9; }
       .btn-aba-nav[data-aba="config-estrato"] { --tab-bg: #b45309; --tab-accent: #fcd34d; --tab-text-active: #92400e; --tab-active-bg: #fffbeb; }
@@ -814,6 +815,88 @@
       .sugarbo-sem-dist-table th, .sugarbo-sem-dist-table td { border-bottom: 1px solid #e2e8f0; padding: 5px 7px; text-align: center; }
       .sugarbo-sem-dist-table th { background: #f1f5f9; font-weight: 800; color: #334155; font-size: 0.68rem; text-transform: uppercase; }
       .aba-dia.tem-ocorrencia-cal { border-bottom: 3px solid #d97706 !important; }
+      /* Aba Calendário Epidemiológico Anual */
+      .cal-epi-container { display: flex; flex-direction: column; gap: 12px; }
+      .cal-epi-toolbar { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+      .cal-epi-toolbar-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .cal-epi-ano-ctrl { display: inline-flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #fff; }
+      .cal-epi-ano-btn { min-width: 36px; min-height: 36px; border: none; background: #f8fafc; color: #0f172a; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.14s ease; }
+      .cal-epi-ano-btn:hover { background: #e2e8f0; }
+      .cal-epi-ano-input { width: 76px; min-height: 36px; border: none; border-left: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; text-align: center; font-weight: 800; font-size: 0.94rem; color: #0f172a; font-variant-numeric: tabular-nums; background: #fff; }
+      .cal-epi-ctrl-input, .cal-epi-ctrl-select { min-height: 36px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem; color: #0f172a; background: #fff; }
+      .cal-epi-btn-sec { min-height: 36px; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #0f172a; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.14s ease, border-color 0.14s ease; }
+      .cal-epi-btn-sec:hover { background: #e2e8f0; border-color: #94a3b8; }
+      .cal-epi-btn-prim { min-height: 36px; padding: 6px 12px; border: 1px solid #0284c7; border-radius: 6px; background: #0284c7; color: #ffffff; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.14s ease; }
+      .cal-epi-btn-prim:hover { background: #0369a1; }
+      .cal-epi-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      @media (max-width: 900px) { .cal-epi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 520px) { .cal-epi-kpis { grid-template-columns: 1fr; } }
+      .cal-epi-kpi { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+      .cal-epi-kpi-lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35px; color: #64748b; }
+      .cal-epi-kpi-val { font-size: 1.05rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+      .cal-epi-kpi-sub { font-size: 0.72rem; color: #475569; font-variant-numeric: tabular-nums; }
+      .cal-epi-legenda { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 0.74rem; color: #334155; }
+      .cal-epi-leg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+      .cal-epi-leg-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid #cbd5e1; display: inline-block; flex-shrink: 0; }
+      .cal-epi-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start; }
+      @media (max-width: 1120px) { .cal-epi-workspace { grid-template-columns: 1fr; } }
+      .cal-epi-meses-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      @media (max-width: 1440px) { .cal-epi-meses-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 720px) { .cal-epi-meses-grid { grid-template-columns: 1fr; } }
+      .cal-epi-mes-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; break-inside: avoid; page-break-inside: avoid; }
+      .cal-epi-mes-card.mes-corrente { border-color: #7dd3fc; box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.14); }
+      .cal-epi-mes-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid #e2e8f0; }
+      .cal-epi-mes-nome { font-size: 0.88rem; font-weight: 800; color: #0f172a; }
+      .cal-epi-mes-meta { font-size: 0.68rem; font-weight: 700; color: #64748b; font-variant-numeric: tabular-nums; }
+      .cal-epi-grade-cab, .cal-epi-semana-row { display: grid; grid-template-columns: 34px repeat(7, minmax(0, 1fr)); gap: 3px; align-items: stretch; }
+      .cal-epi-grade-cab { text-align: center; font-size: 0.63rem; font-weight: 800; color: #64748b; text-transform: uppercase; padding-bottom: 2px; }
+      .cal-epi-grade-cab .cab-se { color: #0369a1; }
+      .cal-epi-se-cell { display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 4px; font-variant-numeric: tabular-nums; min-height: 31px; }
+      .cal-epi-se-cell.se-inativa { background: #fef2f2; border-color: #fecaca; color: #991b1b; text-decoration: line-through; }
+      .cal-epi-dia { min-height: 31px; border: 1px solid #e2e8f0; border-radius: 4px; background: #ffffff; color: #0f172a; padding: 2px 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; font-variant-numeric: tabular-nums; transition: background-color 0.12s ease, border-color 0.12s ease; }
+      .cal-epi-dia:hover:not(.vazio) { border-color: #64748b; background: #f8fafc; }
+      .cal-epi-dia.vazio { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+      .cal-epi-dia.dia-fds { background: #f8fafc; border-color: #f1f5f9; color: #64748b; }
+      .cal-epi-dia.dia-feriado { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+      .cal-epi-dia.dia-pf { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+      .cal-epi-dia.dia-oficial-ref { background: #fff1f2; border-color: #fda4af; color: #9f1239; border-style: dashed; }
+      .cal-epi-dia.dia-pf-oficial-ref { background: #fefce8; border-color: #fde047; color: #854d0e; border-style: dashed; }
+      .cal-epi-dia.dia-hoje { box-shadow: inset 0 0 0 1.5px #0284c7; font-weight: 800; }
+      .cal-epi-dia.dia-marcado { border-bottom: 3px solid #0284c7; }
+      .cal-epi-dia.dia-marcado.marc-importante { border-bottom-color: #dc2626; }
+      .cal-epi-dia.dia-marcado.marc-evento { border-bottom-color: #7c3aed; }
+      .cal-epi-dia.dia-marcado.marc-alerta { border-bottom-color: #d97706; }
+      .cal-epi-dia.dia-selecionado { outline: 2px solid #0284c7; outline-offset: 0px; z-index: 2; background: #e0f2fe; }
+      .cal-epi-dia.dia-atenuado { opacity: 0.28; }
+      .cal-epi-dia-num { font-size: 0.74rem; font-weight: 700; line-height: 1.05; }
+      .cal-epi-dia-sub { font-size: 0.52rem; font-weight: 800; line-height: 1; text-transform: uppercase; letter-spacing: 0.15px; margin-top: 1px; }
+      .cal-epi-dia-ponto-obs { position: absolute; top: 2px; right: 2px; width: 6px; height: 6px; border-radius: 50%; background: #0284c7; }
+      .cal-epi-dia.marc-importante .cal-epi-dia-ponto-obs { background: #dc2626; }
+      .cal-epi-dia.marc-evento .cal-epi-dia-ponto-obs { background: #7c3aed; }
+      .cal-epi-dia.marc-alerta .cal-epi-dia-ponto-obs { background: #d97706; }
+      .cal-epi-sidebar { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 12px; }
+      @media (max-width: 1120px) { .cal-epi-sidebar { position: static; } }
+      .cal-epi-painel { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+      .cal-epi-painel-titulo { font-size: 0.84rem; font-weight: 800; color: #0f172a; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
+      .cal-epi-marcadores-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .cal-epi-marc-btn { min-height: 36px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #1e293b; font-size: 0.73rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 5px; justify-content: center; transition: background-color 0.12s ease, border-color 0.12s ease; }
+      .cal-epi-marc-btn:hover { background: #f8fafc; }
+      .cal-epi-marc-btn.ativo[data-marcador="observacao"] { background: #e0f2fe; border-color: #0284c7; color: #075985; }
+      .cal-epi-marc-btn.ativo[data-marcador="importante"] { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+      .cal-epi-marc-btn.ativo[data-marcador="evento"] { background: #f3e8ff; border-color: #7c3aed; color: #5b21b6; }
+      .cal-epi-marc-btn.ativo[data-marcador="alerta"] { background: #fef3c7; border-color: #d97706; color: #92400e; }
+      .cal-epi-obs-textarea { width: 100%; min-height: 78px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem; font-family: inherit; resize: vertical; color: #0f172a; background: #fff; }
+      .cal-epi-obs-textarea:focus { outline: none; border-color: #0284c7; background: #f0f9ff; }
+      .cal-epi-lista-scroll { display: flex; flex-direction: column; gap: 6px; max-height: 290px; overflow-y: auto; padding-right: 2px; }
+      .cal-epi-lista-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 6px; background: #f8fafc; cursor: pointer; transition: border-color 0.12s ease, background 0.12s ease; text-align: left; }
+      .cal-epi-lista-item:hover { border-color: #94a3b8; background: #f1f5f9; }
+      .cal-epi-lista-item.sel { border-color: #0284c7; background: #f0f9ff; }
+      .cal-epi-lista-item.tipo-feriado { background: #fef2f2; border-color: #fecaca; }
+      .cal-epi-lista-item.tipo-pf { background: #fffbeb; border-color: #fde68a; }
+      .cal-epi-lista-item.tipo-obs { background: #f0f9ff; border-color: #bae6fd; }
+      .cal-epi-subtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .cal-epi-subtab { min-height: 36px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #334155; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+      .cal-epi-subtab.ativo { background: #0284c7; border-color: #0284c7; color: #ffffff; }
       #aba-resumo .area-impressao { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 24px 22px 28px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }
       #aba-resumo .cabecalho-resumo { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1.5px solid #cbd5e1; }
       #aba-resumo .titulo-doc { text-align: center; font-size: 1.15rem; font-weight: 800; color: #14532d; letter-spacing: 0.6px; margin-bottom: 4px; }
@@ -902,7 +985,10 @@
         body.autenticacao-pendente *, body.atividade-pendente * { display: none !important; }
         main { padding: 0 !important; }
         .conteudo-aba { display: none !important; }
-        #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-producao-individual.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo { display: block !important; }
+        #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-producao-individual.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo, #aba-calendario.ativo { display: block !important; }
+        #aba-calendario.ativo .cal-epi-toolbar, #aba-calendario.ativo .cal-epi-sidebar { display: none !important; }
+        #aba-calendario.ativo .cal-epi-workspace { grid-template-columns: 1fr !important; }
+        #aba-calendario.ativo .cal-epi-meses-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
         #aba-quarteiroes-liraa.ativo { background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
         #aba-quarteiroes-liraa.ativo .topo, #aba-quarteiroes-liraa.ativo .barra-acoes, #aba-quarteiroes-liraa.ativo .aviso, #aba-quarteiroes-liraa.ativo .ql-confirm-bar { display: none !important; }
         #aba-quarteiroes-liraa.ativo #conteudo-pdf { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
@@ -1296,7 +1382,10 @@
       body.modo-leitura-ativo .sugarbo-ciclo-cal-controles,
       body.modo-leitura-ativo .sugarbo-ciclo-exc-rev,
       body.modo-leitura-ativo #formSubstituicaoSupervisorWrap,
-      body.modo-leitura-ativo .btn-sub-sup-acao {
+      body.modo-leitura-ativo .btn-sub-sup-acao,
+      body.modo-leitura-ativo #btnCalEpiImportarOficiais,
+      body.modo-leitura-ativo #calEpiEditorMarcacaoForm,
+      body.modo-leitura-ativo #calEpiEditorAcoesClassif {
         display: none !important;
       }
       body.modo-leitura-ativo .chip-semana-ciclo {
@@ -4363,6 +4452,7 @@
     <nav class="barra-abas-horizontal" aria-label="Navegação do aplicativo">
       <div class="abas-navegacao-lista">
         <button type="button" class="btn-aba-nav ativa" data-aba="dashboard" data-atividades="ciclo,liraa"><span class="aba-icone">📈</span><span class="aba-rotulo" id="rotuloAbaDashboard">Dashboard</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="calendario" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📅</span><span class="aba-rotulo" id="rotuloAbaCalendario">Calendário</span></button>
         <button type="button" class="btn-aba-nav" data-aba="sugarbo" data-atividades="ciclo,liraa"><span class="aba-icone">🍬</span><span class="aba-rotulo" id="rotuloAbaSugarbo">SUGARBO</span></button>
         <button type="button" class="btn-aba-nav" data-aba="config-equipe" data-atividades="ciclo,liraa"><span class="aba-icone">⚙️</span><span class="aba-rotulo">Configuração da Equipe</span></button>
         <button type="button" class="btn-aba-nav" data-aba="config-estrato" data-atividades="ciclo,liraa"><span class="aba-icone">🗺️</span><span class="aba-rotulo">Configuração do Estrato</span></button>
@@ -4489,6 +4579,62 @@
             <div class="tabela-agentes-config-wrap">
               <table class="dash-tabela" id="dashTabelaSemanas"></table>
             </div>
+          </div>
+        </div>
+      </section>
+      <section id="aba-calendario" class="conteudo-aba">
+        <h2 id="tituloAbaCalendario">📅 Calendário Epidemiológico Anual</h2>
+        <div class="cal-epi-container">
+          <div class="cal-epi-toolbar">
+            <div class="cal-epi-toolbar-grupo">
+              <div class="cal-epi-ano-ctrl" role="group" aria-label="Selecionar ano do calendário epidemiológico">
+                <button type="button" class="cal-epi-ano-btn" id="btnCalEpiAnoAnt" title="Ano anterior" aria-label="Ano anterior">◀</button>
+                <input type="number" id="calEpiAno" class="cal-epi-ano-input filtro-livre" min="2020" max="2035" aria-label="Ano do calendário epidemiológico" />
+                <button type="button" class="cal-epi-ano-btn" id="btnCalEpiAnoProx" title="Próximo ano" aria-label="Próximo ano">▶</button>
+              </div>
+              <button type="button" class="cal-epi-btn-sec" id="btnCalEpiHoje">📅 Hoje</button>
+              <select id="calEpiFiltro" class="cal-epi-ctrl-select filtro-livre" aria-label="Destacar datas no calendário">
+                <option value="todos">Exibir todos os dias</option>
+                <option value="observacoes">Destacar dias com observação</option>
+                <option value="feriados">Destacar feriados e pontos fac.</option>
+                <option value="programado">Destacar semanas programadas</option>
+              </select>
+              <input type="text" id="calEpiBusca" class="cal-epi-ctrl-input filtro-livre" placeholder="Buscar feriado ou observação..." style="min-width: 195px;" />
+            </div>
+            <div class="cal-epi-toolbar-grupo">
+              <button type="button" class="cal-epi-btn-prim" id="btnCalEpiImportarOficiais">📥 Aplicar Feriados Oficiais</button>
+              <button type="button" class="cal-epi-btn-sec" id="btnCalEpiImprimir">🖨️ Imprimir / PDF</button>
+            </div>
+          </div>
+
+          <div class="cal-epi-kpis" id="calEpiKpis"></div>
+
+          <div class="cal-epi-legenda">
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#f0f9ff; border-color:#7dd3fc;"></span>SE (Semana Epidemiológica)</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#ffffff; border-color:#0284c7; box-shadow:inset 0 0 0 1px #0284c7;"></span>Hoje</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#fef2f2; border-color:#fca5a5;"></span>Feriado (FER)</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#fffbeb; border-color:#fcd34d;"></span>Ponto Facultativo (PF)</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#fff1f2; border-color:#fda4af; border-style:dashed;"></span>Feriado Oficial (ref.)</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#ffffff; border-color:#cbd5e1; border-bottom:3px solid #0284c7;"></span>Dia marcado c/ observação</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#f8fafc; border-color:#e2e8f0;"></span>Fim de semana</span>
+          </div>
+
+          <div class="cal-epi-workspace">
+            <div class="cal-epi-meses-grid" id="calEpiMesesGrid"></div>
+            <aside class="cal-epi-sidebar">
+              <div class="cal-epi-painel" id="calEpiDiaInspector"></div>
+              <div class="cal-epi-painel">
+                <div class="cal-epi-painel-titulo">
+                  <span id="calEpiListaTitulo">📌 Agenda e Feriados do Ano</span>
+                  <span id="calEpiListaCont" style="font-size:0.74rem; color:#0369a1; font-variant-numeric:tabular-nums;">0</span>
+                </div>
+                <div class="cal-epi-subtabs" role="tablist" aria-label="Listas do calendário anual">
+                  <button type="button" class="cal-epi-subtab ativo" id="btnCalEpiSubObs" data-cal-subtab="observacoes">📌 Marcações (<span id="cntCalEpiSubObs">0</span>)</button>
+                  <button type="button" class="cal-epi-subtab" id="btnCalEpiSubFer" data-cal-subtab="feriados">📆 Feriados (<span id="cntCalEpiSubFer">0</span>)</button>
+                </div>
+                <div class="cal-epi-lista-scroll" id="calEpiListaItens"></div>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -7767,6 +7913,11 @@
         _sugarboCalAnoUI = null;
         _sugarboCalMesUI = null;
         _sugarboCalDataSelUI = null;
+        _calEpiAnoUI = null;
+        _calEpiDataSelUI = null;
+        _calEpiFiltroUI = "todos";
+        _calEpiBuscaUI = "";
+        _calEpiMarcadorDraft = "";
         if (typeof _sugarboCiclosExpandidos !== "undefined" && _sugarboCiclosExpandidos) _sugarboCiclosExpandidos.clear();
         if (typeof _sugarboCicloCalSelPorProg !== "undefined" && _sugarboCicloCalSelPorProg) _sugarboCicloCalSelPorProg.clear();
         const r = repoAtivo(alvo);
@@ -8187,7 +8338,7 @@
         cicloFiltroConsolidado: "1", liraaFiltroConsolidado: "1",
         semanas: {}, semanasLiraa: {}, semanasBloqueio: {},
         programacao: [], ciclosConfig: {}, licencasMedicas: [],
-        semanasInativas: {}, calendarioExcecoes: {},
+        semanasInativas: {}, calendarioExcecoes: {}, calendarioObservacoes: {},
         ciclo: { cabecalho: {}, rodape: {} }, cicloLiraa: { cabecalho: {}, rodape: {} },
         configEquipe: null, configEstrato: null, configEstratoLiraa: null,
         relatoriosCampo: [], _migracaoObsCiclo: false,
@@ -9672,17 +9823,579 @@
         _estadoMutacaoSeq++;
         _lancamentosDomDirty = true;
         delete _tabRenderSig.sugarbo;
+        delete _tabRenderSig.calendario;
         delete _tabRenderSig.dashboard;
         delete _tabRenderSig["quarteiroes-designados"];
         delete _tabRenderSig.ciclo;
         delete _tabRenderSig.resumo;
         try { atualizarPreviewPeriodoCiclo(); } catch(e) {}
         try { if (abaEstaAtiva("sugarbo")) renderizarTabelaProgramacao(); else renderizarCalendarioSugarbo(); } catch(e) {}
+        try { if (abaEstaAtiva("calendario")) renderizarCalendarioEpidemiologico(); } catch(e) {}
         try { renderizar(); atualizarTotais(); } catch(e) {}
         try { if (abaEstaAtiva("quarteiroes-designados")) renderizarQuarteiroesDesignados(); } catch(e) {}
         try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
         try { if (abaEstaAtiva("ciclo")) renderizarCiclo(); } catch(e) {}
         try { if (abaEstaAtiva("resumo")) { renderizarCabecalhoResumo(); renderizarRodape(); renderizarResumo(); } } catch(e) {}
+      }
+      const CAL_EPI_MARCADORES = {
+        observacao: { label: "Observação", icone: "📌", cor: "#0284c7" },
+        importante: { label: "Importante", icone: "⭐", cor: "#dc2626" },
+        evento: { label: "Evento / Reunião", icone: "📋", cor: "#7c3aed" },
+        alerta: { label: "Alerta / Ocorrência", icone: "⚠️", cor: "#d97706" }
+      };
+      let _calEpiAnoUI = null;
+      let _calEpiDataSelUI = null;
+      let _calEpiFiltroUI = "todos";
+      let _calEpiBuscaUI = "";
+      let _calEpiSubTabUI = "observacoes";
+      let _calEpiMarcadorDraft = "";
+
+      function normalizarMarcadorCalendarioDia(m) {
+        const s = String(m || "").trim().toLowerCase();
+        if (s === "observacao" || s === "importante" || s === "evento" || s === "alerta") return s;
+        return "";
+      }
+      function normalizarObservacaoCalendarioReg(reg) {
+        if (!reg || typeof reg !== "object" || reg._deleted) {
+          return { marcado: false, marcador: "", texto: "", _deleted: Boolean(reg && reg._deleted), atualizadoEm: Number(reg?.atualizadoEm) || 0 };
+        }
+        const texto = String(reg.texto || "").trim();
+        let marcador = normalizarMarcadorCalendarioDia(reg.marcador);
+        if (!marcador && texto) marcador = "observacao";
+        const marcado = Boolean(marcador || texto);
+        return {
+          marcado,
+          marcador,
+          texto,
+          _deleted: false,
+          atualizadoEm: Number(reg.atualizadoEm) || 0
+        };
+      }
+      function obterObservacaoCalendarioData(iso, estObj = null) {
+        const alvo = estObj || estado;
+        if (!ehDataISOValida(iso) || !alvo || !alvo.calendarioObservacoes) {
+          return { marcado: false, marcador: "", texto: "", _deleted: false, atualizadoEm: 0 };
+        }
+        return normalizarObservacaoCalendarioReg(alvo.calendarioObservacoes[String(iso).trim()]);
+      }
+      function definirObservacaoCalendarioData(iso, dados = {}, opcoes = {}) {
+        if (estaModoLeitura()) return false;
+        const isoNorm = String(iso || "").trim();
+        if (!ehDataISOValida(isoNorm)) return false;
+        if (!estado.calendarioObservacoes || typeof estado.calendarioObservacoes !== "object") estado.calendarioObservacoes = {};
+        const atual = obterObservacaoCalendarioData(isoNorm);
+        const remover = dados.marcado === false;
+        const texto = remover ? "" : String(dados.texto ?? "").trim();
+        let marcador = remover ? "" : normalizarMarcadorCalendarioDia(dados.marcador);
+        if (!remover && !marcador && texto) marcador = "observacao";
+        const agora = Math.max(agoraSyncMs(Number(estado._cfgTs) || 0), (Number(atual.atualizadoEm) || 0) + 1);
+        if (remover || (!marcador && !texto)) {
+          estado.calendarioObservacoes[isoNorm] = { marcador: "", texto: "", _deleted: true, atualizadoEm: agora };
+        } else {
+          estado.calendarioObservacoes[isoNorm] = { marcador, texto, _deleted: false, atualizadoEm: agora };
+        }
+        if (!opcoes.naoSalvar) {
+          salvar("config_geral", { dirtyKeys: ["calendarioObservacoes"] });
+        }
+        if (!opcoes.naoRenderizar) {
+          atualizarInterfaceAposMudancaCalendario();
+        }
+        return true;
+      }
+      function obterAnoPadraoCalendarioEpidemiologico() {
+        const anoArq = (typeof _anoArquivoAtivo === "string" && /^\d{4}$/.test(_anoArquivoAtivo)) ? Number(_anoArquivoAtivo) : 0;
+        if (anoArq >= 2020 && anoArq <= 2035) return anoArq;
+        const sAtual = semana();
+        const anoSem = sAtual ? (obterAnoSemana(sAtual) || 0) : 0;
+        if (anoSem >= 2020 && anoSem <= 2035) return anoSem;
+        return anoDeISO(hojeISO()) || new Date().getFullYear();
+      }
+      function renderizarCalendarioEpidemiologico() {
+        const gridEl = document.getElementById("calEpiMesesGrid");
+        const kpisEl = document.getElementById("calEpiKpis");
+        const inspEl = document.getElementById("calEpiDiaInspector");
+        const listaEl = document.getElementById("calEpiListaItens");
+        if (!gridEl || !inspEl) return;
+
+        const hoje = hojeISO();
+        const at = normalizarAtividade();
+        const anoPadrao = obterAnoPadraoCalendarioEpidemiologico();
+        if (_calEpiAnoUI === null || _calEpiAnoUI < 2020 || _calEpiAnoUI > 2035) {
+          _calEpiAnoUI = anoPadrao;
+        }
+        const ano = Number(_calEpiAnoUI) || anoPadrao;
+
+        const inAno = document.getElementById("calEpiAno");
+        if (inAno && Number(inAno.value) !== ano) inAno.value = String(ano);
+        const selFiltro = document.getElementById("calEpiFiltro");
+        if (selFiltro && selFiltro.value !== _calEpiFiltroUI) selFiltro.value = _calEpiFiltroUI;
+        const inBusca = document.getElementById("calEpiBusca");
+        if (inBusca && inBusca.value !== _calEpiBuscaUI) inBusca.value = _calEpiBuscaUI;
+
+        if (!_calEpiDataSelUI || anoDeISO(_calEpiDataSelUI) !== ano) {
+          const novoSel = (anoDeISO(hoje) === ano) ? hoje : `${ano}-01-01`;
+          if (novoSel !== _calEpiDataSelUI) _calEpiMarcadorDraft = "";
+          _calEpiDataSelUI = novoSel;
+        }
+        const isoSel = _calEpiDataSelUI;
+
+        const totalSEs = obterTotalSemanasEpidemiologicas(ano);
+        const oficiaisLista = gerarFeriadosOficiaisAno(ano);
+        const oficiaisMap = new Map(oficiaisLista.map(f => [f.iso, f]));
+        const progsAno = (estado.programacao || []).filter(p => p && !p._deleted && progCorrespondeAtividade(p, at) && Number(p.ano) === ano);
+        const semanasProgSet = new Set(obterSemanasProgramadas(at, ano, { incluirInativas: true }).map(x => Number(x.se)));
+        const mapaProd = obterMapaProducaoPorData();
+
+        const anoPrefix = `${ano}-`;
+        const obsAnoLista = [];
+        Object.keys(estado?.calendarioObservacoes || {}).forEach(iso => {
+          if (!String(iso).startsWith(anoPrefix) || !ehDataISOValida(iso)) return;
+          const reg = obterObservacaoCalendarioData(iso);
+          if (reg.marcado) obsAnoLista.push({ iso, ...reg });
+        });
+        obsAnoLista.sort((a, b) => a.iso.localeCompare(b.iso));
+
+        let diasUteisSegSex = 0;
+        let diasFdsTotal = 0;
+        let diasAnoTotal = 0;
+        let feriadosEfetivos = 0;
+        let pfsEfetivos = 0;
+        const feriadosCombinadosMap = new Map();
+
+        oficiaisLista.forEach(ofc => {
+          const exc = obterExcecaoCalendarioData(ofc.iso);
+          const temExcExplicit = Boolean(estado?.calendarioExcecoes && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, ofc.iso));
+          const tipoEfetivo = temExcExplicit ? exc.tipo : ofc.tipoSugerido;
+          feriadosCombinadosMap.set(ofc.iso, {
+            iso: ofc.iso,
+            br: ofc.br,
+            diaSemana: ofc.diaSemana,
+            ehFds: ofc.ehFimDeSemana,
+            tipo: tipoEfetivo,
+            revertidoManual: temExcExplicit && !exc.tipo,
+            descricao: (temExcExplicit && exc.descricao) ? exc.descricao : ofc.descricao,
+            esfera: ofc.esfera,
+            origem: temExcExplicit ? (exc.origem || "manual") : "oficial_ref",
+            aplicadoNoControle: temExcExplicit && Boolean(exc.tipo)
+          });
+        });
+
+        Object.keys(estado?.calendarioExcecoes || {}).forEach(iso => {
+          if (!String(iso).startsWith(anoPrefix) || !ehDataISOValida(iso)) return;
+          const exc = obterExcecaoCalendarioData(iso);
+          if (!exc.tipo) return;
+          const existing = feriadosCombinadosMap.get(iso);
+          if (existing) {
+            existing.tipo = exc.tipo;
+            existing.revertidoManual = false;
+            existing.aplicadoNoControle = true;
+            if (exc.descricao) existing.descricao = exc.descricao;
+          } else {
+            feriadosCombinadosMap.set(iso, {
+              iso,
+              br: formatarDataBR(iso),
+              diaSemana: diaSemanaDeISO(iso) || "",
+              ehFds: diaEhFimDeSemanaISO(iso),
+              tipo: exc.tipo,
+              revertidoManual: false,
+              descricao: exc.descricao || (exc.tipo === "Feriado" ? "Feriado cadastrado" : "Ponto Facultativo cadastrado"),
+              esfera: "Cadastro equipe",
+              origem: exc.origem || "manual",
+              aplicadoNoControle: true
+            });
+          }
+        });
+
+        const feriadosCombinadosLista = Array.from(feriadosCombinadosMap.values()).sort((a, b) => a.iso.localeCompare(b.iso));
+        const filtroAtivo = _calEpiFiltroUI || "todos";
+        const buscaTermo = String(_calEpiBuscaUI || "").trim().toLowerCase();
+
+        const dataEstaEmProg = (iso) => progsAno.some(p => {
+          const dI = p.cicloDataInicio || p.dataInicio;
+          const dF = p.cicloDataTermino || p.dataTermino;
+          return dI && dF && iso >= dI && iso <= dF;
+        });
+
+        const mesesCardsHtml = [];
+        for (let m = 0; m < 12; m++) {
+          const ultDia = new Date(ano, m + 1, 0).getDate();
+          const startDow = new Date(ano, m, 1).getDay();
+          const numRows = Math.ceil((startDow + ultDia) / 7);
+          const mesStr = String(m + 1).padStart(2, "0");
+          const mesCorrente = anoDeISO(hoje) === ano && Number(hoje.split("-")[1]) - 1 === m;
+          const seSetMes = new Set();
+          let obsMesCount = 0;
+          let ferMesCount = 0;
+          let rowsHtml = "";
+
+          for (let r = 0; r < numRows; r++) {
+            const dtThu = new Date(ano, m, 1 - startDow + r * 7 + 4);
+            const thuISO = `${dtThu.getFullYear()}-${String(dtThu.getMonth() + 1).padStart(2, "0")}-${String(dtThu.getDate()).padStart(2, "0")}`;
+            const seRowStr = obterSemanaEpidemiologicaDeISO(thuISO);
+            const seRowNum = Number(seRowStr) || 0;
+            const anoThu = dtThu.getFullYear();
+            const seInativa = seRowNum > 0 && anoThu === ano && semanaEstaInativa(seRowNum, ano, at);
+            if (seRowNum > 0) seSetMes.add(`${anoThu === ano ? "" : anoThu + "/"}SE ${pad2(seRowNum)}`);
+
+            let cellsHtml = `<div class="cal-epi-se-cell ${seInativa ? "se-inativa" : ""}" title="${escaparHtmlSegura(`Semana Epidemiológica ${pad2(seRowNum)}${anoThu !== ano ? ` (${anoThu})` : ""}${seInativa ? ` · Inativa em ${obterAtividadeLabel(at)}` : ""}`)}">${pad2(seRowNum)}</div>`;
+
+            for (let c = 0; c < 7; c++) {
+              const diaNum = r * 7 + c - startDow + 1;
+              if (diaNum < 1 || diaNum > ultDia) {
+                cellsHtml += `<div class="cal-epi-dia vazio"></div>`;
+                continue;
+              }
+              const iso = `${ano}-${mesStr}-${String(diaNum).padStart(2, "0")}`;
+              const ehFds = c === 0 || c === 6;
+              diasAnoTotal++;
+              if (ehFds) diasFdsTotal++;
+              else diasUteisSegSex++;
+
+              const exc = obterExcecaoCalendarioData(iso);
+              const temExcExplicit = Boolean(estado?.calendarioExcecoes && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, iso));
+              const ofc = oficiaisMap.get(iso);
+              const obs = obterObservacaoCalendarioData(iso);
+              const seDia = obterSemanaEpidemiologicaDeISO(iso);
+
+              if (exc.tipo === "Feriado") feriadosEfetivos++;
+              else if (exc.tipo === "Ponto Facultativo") pfsEfetivos++;
+
+              let cls = "cal-epi-dia";
+              let subTag = "";
+              const temFerOuPf = Boolean(exc.tipo || (ofc && !(temExcExplicit && !exc.tipo)));
+              if (exc.tipo === "Feriado") {
+                cls += " dia-feriado";
+                subTag = "FER";
+                ferMesCount++;
+              } else if (exc.tipo === "Ponto Facultativo") {
+                cls += " dia-pf";
+                subTag = "PF";
+                ferMesCount++;
+              } else if (ofc && !(temExcExplicit && !exc.tipo)) {
+                cls += ofc.tipoSugerido === "Ponto Facultativo" ? " dia-pf-oficial-ref" : " dia-oficial-ref";
+                subTag = ofc.tipoSugerido === "Ponto Facultativo" ? "PF*" : "FER*";
+                ferMesCount++;
+              } else if (ehFds) {
+                cls += " dia-fds";
+              }
+
+              if (iso === hoje) cls += " dia-hoje";
+              if (obs.marcado) {
+                cls += ` dia-marcado marc-${obs.marcador || "observacao"}`;
+                obsMesCount++;
+              }
+              if (iso === isoSel) cls += " dia-selecionado";
+
+              // Filtro visual opcional
+              let atenuado = false;
+              if (filtroAtivo === "observacoes" && !obs.marcado) atenuado = true;
+              else if (filtroAtivo === "feriados" && !temFerOuPf) atenuado = true;
+              else if (filtroAtivo === "programado" && !dataEstaEmProg(iso) && !semanasProgSet.has(Number(seDia))) atenuado = true;
+              if (buscaTermo) {
+                const hay = `${formatarDataBR(iso)} se ${pad2(seDia)} ${exc.descricao || ""} ${ofc?.descricao || ""} ${obs.texto || ""}`.toLowerCase();
+                if (!hay.includes(buscaTermo)) atenuado = true;
+              }
+              if (atenuado && iso !== isoSel) cls += " dia-atenuado";
+
+              const partesTitle = [
+                `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)})`,
+                `SE ${pad2(seDia)}`
+              ];
+              if (exc.tipo) partesTitle.push(`${exc.tipo}${exc.descricao ? `: ${exc.descricao}` : ""}`);
+              else if (ofc) partesTitle.push(`Oficial (${ofc.tipoSugerido}): ${ofc.descricao}`);
+              if (obs.marcado) {
+                const mInfo = CAL_EPI_MARCADORES[obs.marcador || "observacao"];
+                partesTitle.push(`${mInfo?.label || "Observação"}${obs.texto ? `: ${obs.texto}` : ""}`);
+              }
+              if (mapaProd[iso]) partesTitle.push("Possui lançamentos de produção");
+
+              cellsHtml += `<button type="button" class="${cls}" data-calepi-iso="${iso}" title="${escaparHtmlSegura(partesTitle.join(" · "))}">${obs.marcado ? `<span class="cal-epi-dia-ponto-obs" aria-hidden="true"></span>` : ""}<span class="cal-epi-dia-num">${String(diaNum).padStart(2, "0")}</span>${subTag ? `<span class="cal-epi-dia-sub">${subTag}</span>` : ""}</button>`;
+            }
+            rowsHtml += `<div class="cal-epi-semana-row">${cellsHtml}</div>`;
+          }
+
+          const seArr = Array.from(seSetMes);
+          const seFaixa = seArr.length > 1 ? `${seArr[0]} – ${seArr[seArr.length - 1]}` : (seArr[0] || "");
+          const extrasMeta = [];
+          if (ferMesCount > 0) extrasMeta.push(`${ferMesCount} fer.`);
+          if (obsMesCount > 0) extrasMeta.push(`${obsMesCount} obs.`);
+
+          mesesCardsHtml.push(`
+            <article class="cal-epi-mes-card ${mesCorrente ? "mes-corrente" : ""}">
+              <div class="cal-epi-mes-topo">
+                <span class="cal-epi-mes-nome">${escaparHtmlSegura(NOMES_MESES[m] || "")}</span>
+                <span class="cal-epi-mes-meta">${escaparHtmlSegura(seFaixa)}${extrasMeta.length ? ` · ${escaparHtmlSegura(extrasMeta.join(" · "))}` : ""}</span>
+              </div>
+              <div class="cal-epi-grade-cab">
+                <span class="cab-se">SE</span><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+              ${rowsHtml}
+            </article>
+          `);
+        }
+
+        gridEl.innerHTML = mesesCardsHtml.join("");
+
+        if (kpisEl) {
+          const oficiaisQtd = oficiaisLista.length;
+          kpisEl.innerHTML = `
+            <div class="cal-epi-kpi">
+              <span class="cal-epi-kpi-lbl">Semanas Epidemiológicas</span>
+              <span class="cal-epi-kpi-val" style="color:#0369a1;">${totalSEs} SEs</span>
+              <span class="cal-epi-kpi-sub">Ano ${ano} · ${diasAnoTotal} dias corridos</span>
+            </div>
+            <div class="cal-epi-kpi">
+              <span class="cal-epi-kpi-lbl">Expediente (Seg–Sex)</span>
+              <span class="cal-epi-kpi-val">${diasUteisSegSex} dias</span>
+              <span class="cal-epi-kpi-sub">${diasFdsTotal} sábados e domingos</span>
+            </div>
+            <div class="cal-epi-kpi">
+              <span class="cal-epi-kpi-lbl">Feriados e Pontos Fac.</span>
+              <span class="cal-epi-kpi-val" style="color:#991b1b;">${feriadosEfetivos} FER · ${pfsEfetivos} PF</span>
+              <span class="cal-epi-kpi-sub">${oficiaisQtd} datas oficiais de referência</span>
+            </div>
+            <div class="cal-epi-kpi">
+              <span class="cal-epi-kpi-lbl">Dias Marcados c/ Obs.</span>
+              <span class="cal-epi-kpi-val" style="color:#0284c7;">${obsAnoLista.length} ${obsAnoLista.length === 1 ? "marcação" : "marcações"}</span>
+              <span class="cal-epi-kpi-sub">${obsAnoLista.length > 0 ? "Clique em uma data para editar" : "Selecione um dia para anotar"}</span>
+            </div>
+          `;
+        }
+
+        // Inspector do dia selecionado
+        const excSel = obterExcecaoCalendarioData(isoSel);
+        const temExcSel = Boolean(estado?.calendarioExcecoes && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, isoSel));
+        const ofcSel = oficiaisMap.get(isoSel);
+        const obsSel = obterObservacaoCalendarioData(isoSel);
+        const fdsSel = diaEhFimDeSemanaISO(isoSel);
+        const prodSel = mapaProd[isoSel];
+        const seSelISO = obterSemanaEpidemiologicaDeISO(isoSel);
+        const progsDia = consultarProgramacaoPorData(isoSel, at);
+        const cAtivoDia = progsDia[0]?.ciclo || identificarCicloAtivo();
+        const seProgDia = progsDia.length > 0 && typeof identificarSemanaDaData === "function"
+          ? identificarSemanaDaData(isoSel, ano, cAtivoDia, at)
+          : "";
+        const marcadorAtual = _calEpiMarcadorDraft || obsSel.marcador || "observacao";
+        const leitura = estaModoLeitura();
+
+        const infoStatusDia = excSel.tipo
+          ? `${excSel.tipo}${excSel.descricao ? ` — ${excSel.descricao}` : ""}`
+          : (ofcSel && !(temExcSel && !excSel.tipo)
+              ? `Feriado Oficial (${ofcSel.tipoSugerido}): ${ofcSel.descricao}`
+              : (fdsSel ? "Fim de semana" : "Dia útil normal"));
+
+        inspEl.innerHTML = `
+          <div class="cal-epi-painel-titulo">
+            <span>📌 Dia Selecionado</span>
+            <span style="font-size:0.74rem; color:#0369a1; font-variant-numeric:tabular-nums;">SE ${pad2(seSelISO)}${seProgDia && seProgDia !== seSelISO ? ` · Prog SE ${pad2(seProgDia)}` : ""}</span>
+          </div>
+          <div>
+            <div style="font-size:1rem; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums;">${formatarDataBR(isoSel)} — ${escaparHtmlSegura(diaSemanaDeISO(isoSel) || "")}</div>
+            <div style="font-size:0.76rem; color:#475569; margin-top:2px;">${escaparHtmlSegura(infoStatusDia)}</div>
+            ${progsDia.length > 0 ? `<div style="font-size:0.74rem; color:#14532d; font-weight:700; margin-top:4px;">📋 ${escaparHtmlSegura(obterAtividadeLabel(at))}: ${escaparHtmlSegura(formatarCicloTexto(progsDia[0].ciclo, at))}</div>` : ""}
+            ${prodSel ? `<div style="font-size:0.73rem; color:#1e40af; font-weight:600; margin-top:3px;">📝 Possui lançamentos em: ${escaparHtmlSegura(Array.from(prodSel.atividades).map(a => obterAtividadeLabel(a)).join(", "))}</div>` : ""}
+          </div>
+
+          ${ofcSel && !excSel.tipo ? `
+            <div style="padding:7px 9px; border-radius:6px; background:#fff1f2; border:1px solid #fecdd3; font-size:0.74rem; color:#9f1239;">
+              <strong>📅 Data Oficial (${escaparHtmlSegura(ofcSel.esfera)}):</strong> ${escaparHtmlSegura(ofcSel.descricao)}
+              ${!leitura ? `<div style="margin-top:6px;"><button type="button" class="btn btn-cinza" id="btnCalEpiAplicarOficialDia" style="padding:4px 9px; font-size:0.72rem; font-weight:700;">Aplicar como ${escaparHtmlSegura(ofcSel.tipoSugerido)} no expediente</button></div>` : ""}
+            </div>
+          ` : ""}
+
+          ${obsSel.marcado ? `
+            <div style="padding:8px 10px; border-radius:6px; background:#f0f9ff; border:1px solid #bae6fd;">
+              <div style="font-size:0.74rem; font-weight:800; color:#0369a1;">
+                ${CAL_EPI_MARCADORES[obsSel.marcador || "observacao"]?.icone || "📌"} ${escaparHtmlSegura(CAL_EPI_MARCADORES[obsSel.marcador || "observacao"]?.label || "Observação")} salva neste dia
+              </div>
+              <div style="font-size:0.78rem; color:#0f172a; margin-top:3px; white-space:pre-wrap; word-break:break-word;">${obsSel.texto ? escaparHtmlSegura(obsSel.texto) : "<em style='color:#64748b;'>Dia marcado sem texto adicional.</em>"}</div>
+            </div>
+          ` : ""}
+
+          <div id="calEpiEditorMarcacaoForm" style="display:flex; flex-direction:column; gap:8px; padding-top:4px; border-top:1px solid #e2e8f0;">
+            <div style="font-size:0.75rem; font-weight:800; color:#334155;">Marcar dia e registrar observação</div>
+            <div class="cal-epi-marcadores-grid">
+              ${Object.keys(CAL_EPI_MARCADORES).map(mk => `
+                <button type="button" class="cal-epi-marc-btn ${marcadorAtual === mk ? "ativo" : ""}" data-marcador="${mk}">
+                  <span>${CAL_EPI_MARCADORES[mk].icone}</span>
+                  <span>${escaparHtmlSegura(CAL_EPI_MARCADORES[mk].label)}</span>
+                </button>
+              `).join("")}
+            </div>
+            <textarea id="calEpiObsTexto" class="cal-epi-obs-textarea" placeholder="Escreva a observação deste dia (ex.: reunião, mutirão, capacitação, chuva intensa, ponto de apoio)...">${escaparHtmlSegura(obsSel.texto || "")}</textarea>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="cal-epi-btn-prim" id="btnCalEpiSalvarObs" style="flex:1; justify-content:center;">💾 Salvar Marcação</button>
+              ${obsSel.marcado ? `<button type="button" class="cal-epi-btn-sec" id="btnCalEpiRemoverObs" style="color:#991b1b; border-color:#fca5a5; background:#fef2f2;">🗑️ Desmarcar</button>` : ""}
+            </div>
+          </div>
+
+          <div id="calEpiEditorAcoesClassif" style="display:flex; flex-direction:column; gap:6px; padding-top:8px; border-top:1px solid #e2e8f0;">
+            <div style="font-size:0.73rem; font-weight:800; color:#475569;">Classificação de expediente (sincronizada com SUGARBO)</div>
+            <div class="sugarbo-cal-btns-tipo">
+              <button type="button" class="sugarbo-btn-tipo-dia ${!excSel.tipo ? "ativo-normal" : ""}" data-calepi-tipo="">
+                <span>✓ Normal</span>
+              </button>
+              <button type="button" class="sugarbo-btn-tipo-dia ${excSel.tipo === "Feriado" ? "ativo-feriado" : ""}" data-calepi-tipo="Feriado">
+                <span>⛔ Feriado</span>
+              </button>
+              <button type="button" class="sugarbo-btn-tipo-dia ${excSel.tipo === "Ponto Facultativo" ? "ativo-pf" : ""}" data-calepi-tipo="Ponto Facultativo">
+                <span>⏸️ Ponto Fac.</span>
+              </button>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <input type="text" id="calEpiExcDescInput" value="${escaparHtmlSegura(excSel.descricao || "")}" placeholder="Nome do feriado / motivo..." style="flex:1; min-width:120px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.75rem;" />
+              <button type="button" class="btn btn-cinza" id="btnCalEpiSalvarExcDesc" style="padding:5px 9px; font-size:0.72rem;" ${!excSel.tipo ? "disabled" : ""}>Salvar</button>
+            </div>
+          </div>
+        `;
+
+        // Eventos do inspector
+        const btnAplicarOfc = document.getElementById("btnCalEpiAplicarOficialDia");
+        if (btnAplicarOfc && ofcSel) {
+          btnAplicarOfc.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            definirExcecaoCalendarioData(isoSel, ofcSel.tipoSugerido, { descricao: ofcSel.descricao, origem: "oficial" });
+          });
+        }
+        inspEl.querySelectorAll("[data-marcador]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const mk = btn.getAttribute("data-marcador") || "observacao";
+            _calEpiMarcadorDraft = mk;
+            inspEl.querySelectorAll("[data-marcador]").forEach(b => b.classList.toggle("ativo", b.getAttribute("data-marcador") === mk));
+          });
+        });
+        const btnSalvarObs = document.getElementById("btnCalEpiSalvarObs");
+        if (btnSalvarObs) {
+          btnSalvarObs.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            const ativoBtn = inspEl.querySelector("[data-marcador].ativo");
+            const mk = ativoBtn ? ativoBtn.getAttribute("data-marcador") : (_calEpiMarcadorDraft || "observacao");
+            const txt = document.getElementById("calEpiObsTexto")?.value || "";
+            definirObservacaoCalendarioData(isoSel, { marcador: mk, texto: txt, marcado: true });
+            _calEpiMarcadorDraft = "";
+            if (typeof mostrarToast === "function") mostrarToast(`📌 Marcação salva em ${formatarDataBR(isoSel)}.`, "ok");
+          });
+        }
+        const btnRemObs = document.getElementById("btnCalEpiRemoverObs");
+        if (btnRemObs) {
+          btnRemObs.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            _calEpiMarcadorDraft = "";
+            definirObservacaoCalendarioData(isoSel, { marcado: false });
+          });
+        }
+        inspEl.querySelectorAll("[data-calepi-tipo]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            const novoTipo = btn.getAttribute("data-calepi-tipo") || "";
+            const descInp = document.getElementById("calEpiExcDescInput");
+            let desc = novoTipo ? (descInp ? descInp.value.trim() : excSel.descricao) : "";
+            if (novoTipo && !desc && ofcSel) desc = ofcSel.descricao;
+            definirExcecaoCalendarioData(isoSel, novoTipo, { descricao: desc, origem: ofcSel ? "oficial" : "manual" });
+          });
+        });
+        const btnExcDesc = document.getElementById("btnCalEpiSalvarExcDesc");
+        if (btnExcDesc) {
+          btnExcDesc.addEventListener("click", () => {
+            if (estaModoLeitura() || !excSel.tipo) return;
+            const desc = document.getElementById("calEpiExcDescInput")?.value?.trim() || "";
+            definirExcecaoCalendarioData(isoSel, excSel.tipo, { descricao: desc, origem: excSel.origem || "manual", forcarMesmoValor: true });
+          });
+        }
+
+        // Lista lateral: Marcações e Feriados do Ano
+        const obsFiltradas = obsAnoLista.filter(item => {
+          if (!buscaTermo) return true;
+          const seI = obterSemanaEpidemiologicaDeISO(item.iso);
+          const hay = `${formatarDataBR(item.iso)} se ${pad2(seI)} ${item.texto} ${CAL_EPI_MARCADORES[item.marcador || "observacao"]?.label || ""}`.toLowerCase();
+          return hay.includes(buscaTermo);
+        });
+        const ferFiltrados = feriadosCombinadosLista.filter(item => {
+          if (!buscaTermo) return true;
+          const seI = obterSemanaEpidemiologicaDeISO(item.iso);
+          const hay = `${formatarDataBR(item.iso)} se ${pad2(seI)} ${item.descricao} ${item.esfera} ${item.tipo}`.toLowerCase();
+          return hay.includes(buscaTermo);
+        });
+
+        const cntObsEl = document.getElementById("cntCalEpiSubObs");
+        const cntFerEl = document.getElementById("cntCalEpiSubFer");
+        const btnSubObs = document.getElementById("btnCalEpiSubObs");
+        const btnSubFer = document.getElementById("btnCalEpiSubFer");
+        const listaContEl = document.getElementById("calEpiListaCont");
+        if (cntObsEl) cntObsEl.textContent = String(obsFiltradas.length);
+        if (cntFerEl) cntFerEl.textContent = String(ferFiltrados.length);
+        if (btnSubObs) btnSubObs.classList.toggle("ativo", _calEpiSubTabUI === "observacoes");
+        if (btnSubFer) btnSubFer.classList.toggle("ativo", _calEpiSubTabUI === "feriados");
+
+        if (listaEl) {
+          if (_calEpiSubTabUI === "observacoes") {
+            if (listaContEl) listaContEl.textContent = `${obsFiltradas.length} de ${obsAnoLista.length}`;
+            if (obsFiltradas.length === 0) {
+              listaEl.innerHTML = `<div style="font-size:0.76rem; color:#64748b; padding:12px 8px; text-align:center; background:#f8fafc; border-radius:6px; border:1px dashed #cbd5e1;">${buscaTermo ? "Nenhuma marcação encontrada para essa busca." : `Nenhuma marcação ou observação registrada em ${ano}. Clique em um dia para marcar.`}</div>`;
+            } else {
+              listaEl.innerHTML = obsFiltradas.map(item => {
+                const mkInfo = CAL_EPI_MARCADORES[item.marcador || "observacao"] || CAL_EPI_MARCADORES.observacao;
+                const seI = obterSemanaEpidemiologicaDeISO(item.iso);
+                return `
+                  <button type="button" class="cal-epi-lista-item tipo-obs ${item.iso === isoSel ? "sel" : ""}" data-calepi-jump="${item.iso}">
+                    <div style="min-width:0; flex:1;">
+                      <div style="font-size:0.75rem; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums;">
+                        ${mkInfo.icone} ${formatarDataBR(item.iso)} (${escaparHtmlSegura((diaSemanaDeISO(item.iso) || "").slice(0, 3))}) · SE ${pad2(seI)}
+                      </div>
+                      <div style="font-size:0.72rem; color:#334155; margin-top:2px; word-break:break-word;">
+                        ${item.texto ? escaparHtmlSegura(item.texto) : `<em>${escaparHtmlSegura(mkInfo.label)}</em>`}
+                      </div>
+                    </div>
+                  </button>
+                `;
+              }).join("");
+            }
+          } else {
+            if (listaContEl) listaContEl.textContent = `${ferFiltrados.length}`;
+            if (ferFiltrados.length === 0) {
+              listaEl.innerHTML = `<div style="font-size:0.76rem; color:#64748b; padding:12px 8px; text-align:center; background:#f8fafc; border-radius:6px; border:1px dashed #cbd5e1;">Nenhum feriado encontrado para esse filtro.</div>`;
+            } else {
+              listaEl.innerHTML = ferFiltrados.map(item => {
+                const seI = obterSemanaEpidemiologicaDeISO(item.iso);
+                const clsTipo = item.revertidoManual ? "" : (item.tipo === "Ponto Facultativo" ? "tipo-pf" : "tipo-feriado");
+                const statusBadge = item.revertidoManual
+                  ? "Revertido p/ normal"
+                  : (item.aplicadoNoControle ? `${item.tipo}` : `${item.tipo} (ref. oficial)`);
+                return `
+                  <button type="button" class="cal-epi-lista-item ${clsTipo} ${item.iso === isoSel ? "sel" : ""}" data-calepi-jump="${item.iso}">
+                    <div style="min-width:0; flex:1;">
+                      <div style="font-size:0.75rem; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums;">
+                        ${item.br} (${escaparHtmlSegura((item.diaSemana || "").slice(0, 3))}) · SE ${pad2(seI)}
+                      </div>
+                      <div style="font-size:0.72rem; color:#334155; margin-top:1px;">${escaparHtmlSegura(item.descricao)}</div>
+                      <div style="font-size:0.66rem; color:#64748b; margin-top:2px;">${escaparHtmlSegura(item.esfera)} · ${escaparHtmlSegura(statusBadge)}</div>
+                    </div>
+                  </button>
+                `;
+              }).join("");
+            }
+          }
+          listaEl.querySelectorAll("[data-calepi-jump]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const isoJump = btn.getAttribute("data-calepi-jump");
+              if (!isoJump) return;
+              _calEpiMarcadorDraft = "";
+              _calEpiDataSelUI = isoJump;
+              renderizarCalendarioEpidemiologico();
+            });
+          });
+        }
+
+        // Cliques nos dias do grid anual
+        gridEl.querySelectorAll("[data-calepi-iso]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const novoIso = btn.getAttribute("data-calepi-iso");
+            if (!novoIso) return;
+            _calEpiMarcadorDraft = "";
+            _calEpiDataSelUI = novoIso;
+            renderizarCalendarioEpidemiologico();
+          });
+        });
       }
       function calcularPascoaISO(ano) {
         const y = Number(ano) || new Date().getFullYear();
@@ -11092,6 +11805,7 @@
           usuariosPermitidos: Array.isArray(est.usuariosPermitidos) ? JSON.parse(JSON.stringify(est.usuariosPermitidos)) : [],
           semanasInativas: est.semanasInativas ? JSON.parse(JSON.stringify(est.semanasInativas)) : {},
           calendarioExcecoes: est.calendarioExcecoes ? JSON.parse(JSON.stringify(est.calendarioExcecoes)) : {},
+          calendarioObservacoes: est.calendarioObservacoes ? JSON.parse(JSON.stringify(est.calendarioObservacoes)) : {},
           semanasIndex,
           indicesLiraaForm: est.indicesLiraaForm ? JSON.parse(JSON.stringify(est.indicesLiraaForm)) : null,
           indicesCicloForm: est.indicesCicloForm ? JSON.parse(JSON.stringify(est.indicesCicloForm)) : null,
@@ -11113,7 +11827,8 @@
         const antes = JSON.stringify({
           configEquipe: est.configEquipe, configEstrato: est.configEstrato, configEstratoLiraa: est.configEstratoLiraa,
           ciclosConfig: est.ciclosConfig, programacao: est.programacao, licencasMedicas: est.licencasMedicas, usuariosPermitidos: est.usuariosPermitidos,
-          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
+          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, calendarioObservacoes: est.calendarioObservacoes,
+          indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
           quarteiroesLiraaTabela: est.quarteiroesLiraaTabela, ciclo: est.ciclo, cicloLiraa: est.cicloLiraa
         });
         if (merged.configEquipe) est.configEquipe = merged.configEquipe;
@@ -11128,6 +11843,7 @@
         }
         if (merged.semanasInativas) est.semanasInativas = merged.semanasInativas;
         if (merged.calendarioExcecoes && typeof merged.calendarioExcecoes === "object") est.calendarioExcecoes = merged.calendarioExcecoes;
+        if (merged.calendarioObservacoes && typeof merged.calendarioObservacoes === "object") est.calendarioObservacoes = merged.calendarioObservacoes;
         if (merged.indicesLiraaForm) est.indicesLiraaForm = merged.indicesLiraaForm;
         if (merged.indicesCicloForm) est.indicesCicloForm = merged.indicesCicloForm;
         if (merged.quarteiroesLiraaTabela) est.quarteiroesLiraaTabela = merged.quarteiroesLiraaTabela;
@@ -11170,7 +11886,8 @@
         const depois = JSON.stringify({
           configEquipe: est.configEquipe, configEstrato: est.configEstrato, configEstratoLiraa: est.configEstratoLiraa,
           ciclosConfig: est.ciclosConfig, programacao: est.programacao, licencasMedicas: est.licencasMedicas, usuariosPermitidos: est.usuariosPermitidos,
-          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
+          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, calendarioObservacoes: est.calendarioObservacoes,
+          indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
           quarteiroesLiraaTabela: est.quarteiroesLiraaTabela, ciclo: est.ciclo, cicloLiraa: est.cicloLiraa
         });
         return antes !== depois;
@@ -11281,6 +11998,7 @@
         if (!Array.isArray(estado.usuariosPermitidos)) estado.usuariosPermitidos = [];
         if (!estado.semanasInativas || typeof estado.semanasInativas !== "object") estado.semanasInativas = {};
         if (!estado.calendarioExcecoes || typeof estado.calendarioExcecoes !== "object") estado.calendarioExcecoes = {};
+        if (!estado.calendarioObservacoes || typeof estado.calendarioObservacoes !== "object") estado.calendarioObservacoes = {};
         if (!estado.ciclosConfig) estado.ciclosConfig = {};
         if (!Array.isArray(estado.relatoriosCampo)) estado.relatoriosCampo = [];
         if (!estado.quarteiroesConcluidos || typeof estado.quarteiroesConcluidos !== "object") estado.quarteiroesConcluidos = {};
@@ -11499,7 +12217,7 @@
           try {
             estado = {
               semanas: {}, semanasLiraa: {}, semanasBloqueio: {}, _semanasTombstones: {}, programacao: [], licencasMedicas: [], usuariosPermitidos: [],
-              semanasInativas: {}, calendarioExcecoes: {}, ciclosConfig: {}, relatoriosCampo: [], quarteiroesConcluidos: {},
+              semanasInativas: {}, calendarioExcecoes: {}, calendarioObservacoes: {}, ciclosConfig: {}, relatoriosCampo: [], quarteiroesConcluidos: {},
               resumoReconhecimento: obterResumoReconhecimentoPadrao(),
               configEquipe: obterConfigEquipePadrao(), configEstrato: obterConfigEstratoPadrao("ciclo"), configEstratoLiraa: obterConfigEstratoPadrao("liraa"),
               atividadeAtiva: estado?.atividadeAtiva || "ciclo", diaAtivo: "segunda",
@@ -11766,7 +12484,7 @@
           Object.assign(res, {
             configEquipe: cfgMerged.configEquipe, configEstrato: cfgMerged.configEstrato, configEstratoLiraa: cfgMerged.configEstratoLiraa,
             ciclosConfig: cfgMerged.ciclosConfig, programacao: cfgMerged.programacao, licencasMedicas: cfgMerged.licencasMedicas || [], usuariosPermitidos: cfgMerged.usuariosPermitidos,
-            semanasInativas: cfgMerged.semanasInativas, calendarioExcecoes: cfgMerged.calendarioExcecoes || {}, indicesLiraaForm: cfgMerged.indicesLiraaForm, indicesCicloForm: cfgMerged.indicesCicloForm,
+            semanasInativas: cfgMerged.semanasInativas, calendarioExcecoes: cfgMerged.calendarioExcecoes || {}, calendarioObservacoes: cfgMerged.calendarioObservacoes || {}, indicesLiraaForm: cfgMerged.indicesLiraaForm, indicesCicloForm: cfgMerged.indicesCicloForm,
             quarteiroesLiraaTabela: cfgMerged.quarteiroesLiraaTabela, ciclo: cfgMerged.ciclo, cicloLiraa: cfgMerged.cicloLiraa
           });
           const relMerged = eng.mergeRelatoriosEResumoPayload(extrairPayloadRelatoriosEResumo(local), extrairPayloadRelatoriosEResumo(nuvem));
@@ -12515,6 +13233,7 @@
         sincronizarCacheUsuariosPermitidos();
         if (!estado.semanasInativas || typeof estado.semanasInativas !== "object") estado.semanasInativas = {};
         if (!estado.calendarioExcecoes || typeof estado.calendarioExcecoes !== "object") estado.calendarioExcecoes = {};
+        if (!estado.calendarioObservacoes || typeof estado.calendarioObservacoes !== "object") estado.calendarioObservacoes = {};
         if (!estado.ciclosConfig) estado.ciclosConfig = {};
         if (!estado.cicloFiltroConsolidado) estado.cicloFiltroConsolidado = "1";
         if (!estado.liraaFiltroConsolidado) estado.liraaFiltroConsolidado = "1";
@@ -12699,6 +13418,17 @@
               reg.tipo = normalizarOcorrenciaCalendarioDia(reg.tipo);
               if (!reg.atualizadoEm) reg.atualizadoEm = agora;
             } else delete d.calendarioExcecoes[iso];
+          });
+        }
+        if (!d.calendarioObservacoes || typeof d.calendarioObservacoes !== "object") d.calendarioObservacoes = {};
+        else {
+          Object.keys(d.calendarioObservacoes).forEach(iso => {
+            const reg = d.calendarioObservacoes[iso];
+            if (reg && typeof reg === "object") {
+              reg.marcador = normalizarMarcadorCalendarioDia(reg.marcador);
+              reg.texto = String(reg.texto || "").trim();
+              if (!reg.atualizadoEm) reg.atualizadoEm = agora;
+            } else delete d.calendarioObservacoes[iso];
           });
         }
         if (Array.isArray(d.relatoriosCampo)) {
@@ -13553,6 +14283,12 @@
             if (String(iso).startsWith(anoStr + "-")) excecoesFiltradas[iso] = clone(base.calendarioExcecoes[iso], {});
           });
         }
+        const observacoesFiltradas = {};
+        if (base.calendarioObservacoes && typeof base.calendarioObservacoes === "object") {
+          Object.keys(base.calendarioObservacoes).forEach(iso => {
+            if (String(iso).startsWith(anoStr + "-")) observacoesFiltradas[iso] = clone(base.calendarioObservacoes[iso], {});
+          });
+        }
         const licencasFiltradas = Array.isArray(base.licencasMedicas)
           ? base.licencasMedicas.filter(l => {
               if (!l || l._deleted) return false;
@@ -13577,6 +14313,7 @@
           ciclosConfig: ciclosFiltrados,
           semanasInativas: semsInativasFiltradas,
           calendarioExcecoes: excecoesFiltradas,
+          calendarioObservacoes: observacoesFiltradas,
           licencasMedicas: licencasFiltradas,
           relatoriosCampo: relsFiltrados,
           quarteiroesConcluidos: clone(base.quarteiroesConcluidos, {}),
@@ -13769,6 +14506,9 @@
         _sugarboCalAnoUI = null;
         _sugarboCalMesUI = null;
         _sugarboCalDataSelUI = null;
+        _calEpiAnoUI = null;
+        _calEpiDataSelUI = null;
+        _calEpiMarcadorDraft = "";
         _sugarboCiclosExpandidos.clear();
         _sugarboCicloCalSelPorProg.clear();
         let estadoArq = null;
@@ -13808,6 +14548,9 @@
         _sugarboCalAnoUI = null;
         _sugarboCalMesUI = null;
         _sugarboCalDataSelUI = null;
+        _calEpiAnoUI = null;
+        _calEpiDataSelUI = null;
+        _calEpiMarcadorDraft = "";
         _sugarboCiclosExpandidos.clear();
         _sugarboCicloCalSelPorProg.clear();
         estado = {};
@@ -13978,9 +14721,15 @@
               estado.calendarioExcecoes[iso] = { tipo: "", _deleted: true, atualizadoEm: now };
             }
           });
+          Object.keys(estado.calendarioObservacoes || {}).forEach(iso => {
+            const anoIso = Number(String(iso).slice(0, 4));
+            if (anoIso > 0 && anoIso <= yNum) {
+              estado.calendarioObservacoes[iso] = { marcador: "", texto: "", _deleted: true, atualizadoEm: now };
+            }
+          });
           sujouCfg = true;
         }
-        if (sujouCfg) marcarEscopoSujo("config_geral", { dirtyKeys: ["programacao", "ciclosConfig", "semanasInativas", "calendarioExcecoes"] });
+        if (sujouCfg) marcarEscopoSujo("config_geral", { dirtyKeys: ["programacao", "ciclosConfig", "semanasInativas", "calendarioExcecoes", "calendarioObservacoes"] });
 
         let sujouRel = false;
         if (setCat.has("relatoriosCampo") && Array.isArray(estado.relatoriosCampo)) {
@@ -25718,14 +26467,14 @@
           aplicarFonte(fS);
           const selF = document.getElementById("selectFonte"); if (selF) selF.addEventListener("change", e => aplicarFonte(e.target.value));
           const inPA = document.getElementById("progAno"); if (inPA && !inPA.value) inPA.value = new Date().getFullYear();
-          const MAPA = { "dashboard": { icone: "📈", titulo: "Dashboard" }, "sugarbo": { icone: "🍬", titulo: "SUGARBO" }, "config-equipe": { icone: "⚙️", titulo: "Configuração da Equipe" }, "config-estrato": { icone: "🗺️", titulo: "Configuração do Estrato" }, "quarteiroes-liraa": { icone: "🏘️", titulo: "Quarteirões para o LIRAa" }, "lancamentos": { icone: "📝", titulo: "Lançamentos Diários" }, "resumo": { icone: "📊", titulo: "Resumo da Semana" }, "ciclo": { icone: "🔄", titulo: "Resumo do Ciclo" }, "indices-liraa": { icone: "🔬", titulo: "Índices LIRAa" }, "indices-ciclo": { icone: "📋", titulo: "Índices do Ciclo" }, "producao-individual": { icone: "👤", titulo: "Produção Individual" }, "quarteiroes-designados": { icone: "🧱", titulo: "Quarteirões Designados" }, "resumo-reconhecimento": { icone: "🗺️", titulo: "Resumo de reconhecimento" }, "andamento-quarteiroes": { icone: "🏘️", titulo: "Andamento dos Quarteirões" }, "relatorio-campo": { icone: "📄", titulo: "Relatório de Campo" } };
+          const MAPA = { "dashboard": { icone: "📈", titulo: "Dashboard" }, "calendario": { icone: "📅", titulo: "Calendário" }, "sugarbo": { icone: "🍬", titulo: "SUGARBO" }, "config-equipe": { icone: "⚙️", titulo: "Configuração da Equipe" }, "config-estrato": { icone: "🗺️", titulo: "Configuração do Estrato" }, "quarteiroes-liraa": { icone: "🏘️", titulo: "Quarteirões para o LIRAa" }, "lancamentos": { icone: "📝", titulo: "Lançamentos Diários" }, "resumo": { icone: "📊", titulo: "Resumo da Semana" }, "ciclo": { icone: "🔄", titulo: "Resumo do Ciclo" }, "indices-liraa": { icone: "🔬", titulo: "Índices LIRAa" }, "indices-ciclo": { icone: "📋", titulo: "Índices do Ciclo" }, "producao-individual": { icone: "👤", titulo: "Produção Individual" }, "quarteiroes-designados": { icone: "🧱", titulo: "Quarteirões Designados" }, "resumo-reconhecimento": { icone: "🗺️", titulo: "Resumo de reconhecimento" }, "andamento-quarteiroes": { icone: "🏘️", titulo: "Andamento dos Quarteirões" }, "relatorio-campo": { icone: "📄", titulo: "Relatório de Campo" } };
           function atualizarOrientacaoImpressaoIndex(abaId) {
             let alvoId = abaId;
             if (!alvoId) {
               const ativa = document.querySelector(".conteudo-aba.ativo");
               if (ativa && ativa.id) alvoId = ativa.id.replace(/^aba-/, "");
             }
-            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "dashboard");
+            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "dashboard" || alvoId === "calendario");
             let st = document.getElementById("pmcd-print-orientacao-style");
             if (!st) {
               st = document.createElement("style");
@@ -25845,6 +26594,17 @@
               if (_tabRenderSig["indices-ciclo"] !== sigIC) {
                 renderizarIndicesCiclo();
                 _tabRenderSig["indices-ciclo"] = sigIC;
+              }
+            }
+            if (id === "calendario") {
+              const entrouCal = secAnterior?.id !== "aba-calendario";
+              if (entrouCal && _calEpiAnoUI === null) {
+                _calEpiAnoUI = obterAnoPadraoCalendarioEpidemiologico();
+              }
+              const sigCal = `${_estadoMutacaoSeq}|${atAtual}|${_calEpiAnoUI}|${_calEpiDataSelUI || ""}|${_calEpiFiltroUI}|${_calEpiBuscaUI}|${_calEpiSubTabUI}`;
+              if (_tabRenderSig.calendario !== sigCal || entrouCal) {
+                renderizarCalendarioEpidemiologico();
+                _tabRenderSig.calendario = sigCal;
               }
             }
             if (id === "sugarbo") {
@@ -26022,6 +26782,63 @@
           if (selSugMes) selSugMes.addEventListener("change", e => { _sugarboCalMesUI = Number(e.target.value) || 0; renderizarCalendarioSugarbo(); });
           const inSugAno = document.getElementById("sugarboCalAno");
           if (inSugAno) inSugAno.addEventListener("change", e => { const y = Number(e.target.value); if (y >= 2020 && y <= 2035) { _sugarboCalAnoUI = y; renderizarCalendarioSugarbo(); } });
+          const bCalAnt = document.getElementById("btnCalEpiAnoAnt");
+          if (bCalAnt) bCalAnt.addEventListener("click", () => {
+            _calEpiAnoUI = Math.max(2020, (Number(_calEpiAnoUI) || obterAnoPadraoCalendarioEpidemiologico()) - 1);
+            _calEpiMarcadorDraft = "";
+            renderizarCalendarioEpidemiologico();
+          });
+          const bCalProx = document.getElementById("btnCalEpiAnoProx");
+          if (bCalProx) bCalProx.addEventListener("click", () => {
+            _calEpiAnoUI = Math.min(2035, (Number(_calEpiAnoUI) || obterAnoPadraoCalendarioEpidemiologico()) + 1);
+            _calEpiMarcadorDraft = "";
+            renderizarCalendarioEpidemiologico();
+          });
+          const inCalAno = document.getElementById("calEpiAno");
+          if (inCalAno) inCalAno.addEventListener("change", e => {
+            const y = Number(e.target.value);
+            if (y >= 2020 && y <= 2035) {
+              _calEpiAnoUI = y;
+              _calEpiMarcadorDraft = "";
+              renderizarCalendarioEpidemiologico();
+            } else {
+              e.target.value = String(_calEpiAnoUI || obterAnoPadraoCalendarioEpidemiologico());
+            }
+          });
+          const bCalHoje = document.getElementById("btnCalEpiHoje");
+          if (bCalHoje) bCalHoje.addEventListener("click", () => {
+            const h = hojeISO();
+            _calEpiAnoUI = anoDeISO(h) || new Date().getFullYear();
+            _calEpiDataSelUI = h;
+            _calEpiMarcadorDraft = "";
+            renderizarCalendarioEpidemiologico();
+          });
+          const selCalFiltro = document.getElementById("calEpiFiltro");
+          if (selCalFiltro) selCalFiltro.addEventListener("change", e => {
+            _calEpiFiltroUI = e.target.value || "todos";
+            renderizarCalendarioEpidemiologico();
+          });
+          const inCalBusca = document.getElementById("calEpiBusca");
+          if (inCalBusca) inCalBusca.addEventListener("input", e => {
+            _calEpiBuscaUI = e.target.value || "";
+            renderizarCalendarioEpidemiologico();
+          });
+          const bCalSubObs = document.getElementById("btnCalEpiSubObs");
+          if (bCalSubObs) bCalSubObs.addEventListener("click", () => {
+            _calEpiSubTabUI = "observacoes";
+            renderizarCalendarioEpidemiologico();
+          });
+          const bCalSubFer = document.getElementById("btnCalEpiSubFer");
+          if (bCalSubFer) bCalSubFer.addEventListener("click", () => {
+            _calEpiSubTabUI = "feriados";
+            renderizarCalendarioEpidemiologico();
+          });
+          const bCalImpOfc = document.getElementById("btnCalEpiImportarOficiais");
+          if (bCalImpOfc) bCalImpOfc.addEventListener("click", () => {
+            abrirModalImportarFeriados(Number(_calEpiAnoUI) || obterAnoPadraoCalendarioEpidemiologico());
+          });
+          const bCalImpr = document.getElementById("btnCalEpiImprimir");
+          if (bCalImpr) bCalImpr.addEventListener("click", () => { window.print(); });
           const bAbrirImpFer = document.getElementById("btnAbrirImportarFeriados"); if (bAbrirImpFer) bAbrirImpFer.addEventListener("click", abrirModalImportarFeriados);
           const bFecImp1 = document.getElementById("btnFecharModalImportarFeriados"); if (bFecImp1) bFecImp1.addEventListener("click", fecharModalImportarFeriados);
           const bFecImp2 = document.getElementById("btnCancelarModalImportarFeriados"); if (bFecImp2) bFecImp2.addEventListener("click", fecharModalImportarFeriados);

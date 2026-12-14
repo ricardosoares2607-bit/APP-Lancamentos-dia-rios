@@ -854,6 +854,22 @@
       }
     });
 
+    // 5c. calendarioObservacoes (marcações e observações de dias no Calendário Epidemiológico)
+    res.calendarioObservacoes = { ...(res.calendarioObservacoes || {}) };
+    const coL = localCfg.calendarioObservacoes || {};
+    Object.keys(coL).forEach((iso) => {
+      const vL = coL[iso];
+      const vR = res.calendarioObservacoes[iso];
+      if (!vL || typeof vL !== 'object') return;
+      const tL = toMs(vL.atualizadoEm, tsL);
+      const tR = vR && typeof vR === 'object' ? toMs(vR.atualizadoEm, tsR) : 0;
+      const hasContentL = !vL._deleted && (String(vL.marcador || '') !== '' || String(vL.texto || '').trim() !== '');
+      const hasContentR = vR && typeof vR === 'object' && !vR._deleted && (String(vR.marcador || '') !== '' || String(vR.texto || '').trim() !== '');
+      if (!vR || tL > tR || (tL === tR && hasContentL && !hasContentR)) {
+        res.calendarioObservacoes[iso] = cloneDeep(vL);
+      }
+    });
+
     // 6. semanasIndex (mapa de documentos em /semanas/{semanaDocId})
     res.semanasIndex = { ...(res.semanasIndex || {}) };
     const idxL = localCfg.semanasIndex || {};
