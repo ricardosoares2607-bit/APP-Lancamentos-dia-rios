@@ -853,6 +853,7 @@
       .cal-epi-grade-cab .cab-se { color: #0369a1; }
       .cal-epi-grade-cab .cab-dom { color: #b91c1c; font-weight: 800; }
       .cal-epi-se-cell { display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 4px; font-variant-numeric: tabular-nums; min-height: 31px; }
+      .cal-epi-se-cell.se-outro-ano { background: #f1f5f9; border-color: #cbd5e1; border-style: dashed; color: #475569; }
       .cal-epi-se-cell.se-inativa { background: #fef2f2; border-color: #fecaca; color: #991b1b; text-decoration: line-through; }
       .cal-epi-dia { min-height: 31px; border: 1px solid #e2e8f0; border-radius: 4px; background: #ffffff; color: #0f172a; padding: 2px 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; font-variant-numeric: tabular-nums; transition: background-color 0.12s ease, border-color 0.12s ease; }
       .cal-epi-dia:hover:not(.vazio) { border-color: #64748b; background: #f8fafc; }
@@ -920,9 +921,18 @@
       .cal-epi-lista-item.tipo-feriado { background: #fef2f2; border-color: #fecaca; }
       .cal-epi-lista-item.tipo-pf { background: #fffbeb; border-color: #fde68a; }
       .cal-epi-lista-item.tipo-obs { background: #f0f9ff; border-color: #bae6fd; }
-      .cal-epi-subtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-      .cal-epi-subtab { min-height: 36px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #334155; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+      .cal-epi-subtabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .cal-epi-subtab { min-height: 36px; padding: 5px 5px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #334155; font-size: 0.71rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
       .cal-epi-subtab.ativo { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+      .cal-epi-se-tabela { width: 100%; border-collapse: collapse; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+      .cal-epi-se-tabela th { position: sticky; top: 0; background: #f1f5f9; color: #334155; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.25px; padding: 5px 6px; border-bottom: 1px solid #cbd5e1; text-align: left; }
+      .cal-epi-se-tabela td { padding: 5px 6px; border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+      .cal-epi-se-tabela tr.se-row-item { cursor: pointer; transition: background-color 0.12s ease; }
+      .cal-epi-se-tabela tr.se-row-item:hover { background: #f8fafc; }
+      .cal-epi-se-tabela tr.se-row-item.sel { background: #e0f2fe; font-weight: 700; }
+      .cal-epi-se-tabela tr.se-row-item.se-atual td:first-child { color: #0284c7; }
+      .cal-epi-se-tabela tr.se-row-item.se-inativa { background: #fef2f2; color: #991b1b; }
+      .cal-epi-nota-sinan { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; font-size: 0.74rem; color: #475569; line-height: 1.4; }
       #aba-resumo .area-impressao { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 24px 22px 28px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }
       #aba-resumo .cabecalho-resumo { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1.5px solid #cbd5e1; }
       #aba-resumo .titulo-doc { text-align: center; font-size: 1.15rem; font-weight: 800; color: #14532d; letter-spacing: 0.6px; margin-bottom: 4px; }
@@ -4658,10 +4668,14 @@
                 <div class="cal-epi-subtabs" role="tablist" aria-label="Listas do calendário anual">
                   <button type="button" class="cal-epi-subtab ativo" id="btnCalEpiSubObs" data-cal-subtab="observacoes">📌 Marcações (<span id="cntCalEpiSubObs">0</span>)</button>
                   <button type="button" class="cal-epi-subtab" id="btnCalEpiSubFer" data-cal-subtab="feriados">📆 Feriados (<span id="cntCalEpiSubFer">0</span>)</button>
+                  <button type="button" class="cal-epi-subtab" id="btnCalEpiSubSem" data-cal-subtab="semanas">🗓️ Semanas (<span id="cntCalEpiSubSem">52</span>)</button>
                 </div>
                 <div class="cal-epi-lista-scroll" id="calEpiListaItens"></div>
               </div>
             </aside>
+          </div>
+          <div class="cal-epi-nota-sinan">
+            <strong>Observação (SINANWEB / Ministério da Saúde):</strong> As semanas epidemiológicas (SE) são contadas de <strong>domingo a sábado</strong>. A primeira semana do ano é aquela que contém o maior número de dias de janeiro (mínimo de 4 dias em janeiro, podendo iniciar no fim de dezembro), e a última semana é a que contém o maior número de dias de dezembro.
           </div>
         </div>
       </section>
@@ -8922,7 +8936,17 @@
         const fallbackImpressao = () => { restaurar(); if (ehRetrato) { let st = document.getElementById('pmcd-page-size-override'); if (!st) { st = document.createElement('style'); st.id = 'pmcd-page-size-override'; st.textContent = '@media print { @page { size: A4 portrait; margin: 6mm; } }'; document.head.appendChild(st); } const limpar = () => { const s = document.getElementById('pmcd-page-size-override'); if (s) s.remove(); window.removeEventListener('afterprint', limpar); }; window.addEventListener('afterprint', limpar); setTimeout(() => window.print(), 120); } else { window.print(); } };
         return direto().then(restaurar).catch(() => fb().then(restaurar).catch(fallbackImpressao));
       }
-      function obterTotalSemanasEpidemiologicas(ano) { const a = Number(ano) || new Date().getFullYear(); function p(y) { return (y + Math.floor(y/4) - Math.floor(y/100) + Math.floor(y/400)) % 7; } return (p(a) === 4 || p(a-1) === 3) ? 53 : 52; }
+      function obterDomingoSE1EpidemiologicaUTC(ano) {
+        const a = Number(ano) || new Date().getFullYear();
+        const jan4Dow = new Date(Date.UTC(a, 0, 4)).getUTCDay();
+        return Date.UTC(a, 0, 4 - jan4Dow);
+      }
+      function obterTotalSemanasEpidemiologicas(ano) {
+        const a = Number(ano) || new Date().getFullYear();
+        const s1 = obterDomingoSE1EpidemiologicaUTC(a);
+        const s1Prox = obterDomingoSE1EpidemiologicaUTC(a + 1);
+        return Math.round((s1Prox - s1) / (7 * 86400000));
+      }
       function atualizarLimitesSemanas(ano) { const t = obterTotalSemanasEpidemiologicas(ano); ["progCicloSemanaInicio","progCicloSemanaTermino","semanaLancamento","corrSemana","dashSemanaRef"].forEach(id => { const el = document.getElementById(id); if (el) el.max = t; }); }
       function repoAtivo(at = null) {
         const alvo = normalizarAtividade(at);
@@ -9061,8 +9085,14 @@
       function chaveDiaDeISO(iso) { if (!iso) return null; const p = String(iso).split("-").map(Number); if (p.length !== 3 || p.some(isNaN)) return null; const d = new Date(p[0], p[1]-1, p[2]); const m = { 1: "segunda", 2: "terca", 3: "quarta", 4: "quinta", 5: "sexta" }; return isNaN(d.getTime()) ? null : (m[d.getDay()] || null); }
       function nomeDiaExibido(iso, ch) { return diaSemanaDeISO(iso) || NOMES_DIAS[ch] || ""; }
       function adicionarDiasISO(iso, d) { if (!iso) return ""; const p = String(iso).split("-").map(Number); if (p.length !== 3 || p.some(isNaN)) return ""; const dt = new Date(p[0], p[1]-1, p[2]); dt.setDate(dt.getDate() + Number(d)); return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`; }
-      function semanaAtualDoAno() { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + 3 - ((d.getDay()+6) % 7)); const w = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - w) / 86400000 - 3 + ((w.getDay()+6) % 7)) / 7); }
-      function obterSegundaFeiraSEPadrao(ano, se) { const a = Number(ano) || new Date().getFullYear(); const s = Number(se) || 1; const j4 = new Date(a, 0, 4); const dj4 = j4.getDay(); const dif = (dj4 === 0 ? -6 : 1 - dj4); const seg1 = new Date(a, 0, 4 + dif); seg1.setDate(seg1.getDate() + (s-1)*7); return `${seg1.getFullYear()}-${String(seg1.getMonth()+1).padStart(2,"0")}-${String(seg1.getDate()).padStart(2,"0")}`; }
+      function semanaAtualDoAno() { return Number(obterSemanaEpidemiologicaDeISO(hojeISO())) || 1; }
+      function obterSegundaFeiraSEPadrao(ano, se) {
+        const a = Number(ano) || new Date().getFullYear();
+        const s = Number(se) || 1;
+        const seg1UTC = obterDomingoSE1EpidemiologicaUTC(a) + 86400000;
+        const segUTC = new Date(seg1UTC + (s - 1) * 7 * 86400000);
+        return `${segUTC.getUTCFullYear()}-${String(segUTC.getUTCMonth() + 1).padStart(2, "0")}-${String(segUTC.getUTCDate()).padStart(2, "0")}`;
+      }
       function obterPeriodoDaSemana(semNum, ano, cN, at = null) {
         const atividade = at || (estado && estado.atividadeAtiva) || "ciclo";
         const sN = Number(semNum) || 1; const y = Number(ano) || new Date().getFullYear(); const c = normalizarNumeroCiclo(cN || "1");
@@ -9500,7 +9530,54 @@
         }
       }
       function preencherDadosCicloNoModalProg(ano, c) { const at = (document.getElementById("progAtividade")?.value) || estado.atividadeAtiva || "ciclo"; const cfg = obterCicloConfig(ano, c, at); if (cfg && (cfg.inicio || cfg.termino)) { const a = document.getElementById("progCicloDataInicio"); if (a) a.value = cfg.inicio || ""; const b = document.getElementById("progCicloDataTermino"); if (b) b.value = cfg.termino || ""; const si = document.getElementById("progCicloSemanaInicio"); if (si) si.value = cfg.semanaInicio || ""; const sf = document.getElementById("progCicloSemanaTermino"); if (sf) sf.value = cfg.semanaTermino || ""; atualizarPreviewPeriodoCiclo(); } }
-      function obterSemanaEpidemiologicaDeISO(iso) { if (!iso) return ""; const p = String(iso).split("-").map(Number); if (p.length !== 3 || p.some(isNaN)) return ""; const d = new Date(p[0], p[1]-1, p[2]); if (isNaN(d.getTime())) return ""; d.setHours(0,0,0,0); const t = new Date(d); t.setDate(t.getDate() + 3 - ((t.getDay()+6) % 7)); const w = new Date(t.getFullYear(), 0, 4); return String(1 + Math.round(((t - w) / 86400000 - 3 + ((w.getDay()+6) % 7)) / 7)); }
+      function obterInfoSemanaEpidemiologicaDeISO(iso) {
+        if (!iso) return null;
+        const p = String(iso).split("-").map(Number);
+        if (p.length !== 3 || p.some(isNaN)) return null;
+        const dtUTC = Date.UTC(p[0], p[1] - 1, p[2]);
+        if (isNaN(dtUTC)) return null;
+        const dow = new Date(dtUTC).getUTCDay();
+        const domUTC = dtUTC - dow * 86400000;
+        const quaUTC = domUTC + 3 * 86400000;
+        const epiAno = new Date(quaUTC).getUTCFullYear();
+        const s1UTC = obterDomingoSE1EpidemiologicaUTC(epiAno);
+        const se = 1 + Math.round((domUTC - s1UTC) / (7 * 86400000));
+        const sabUTC = domUTC + 6 * 86400000;
+        const fmtUTC = (ms) => {
+          const x = new Date(ms);
+          return `${x.getUTCFullYear()}-${String(x.getUTCMonth() + 1).padStart(2, "0")}-${String(x.getUTCDate()).padStart(2, "0")}`;
+        };
+        return { se, ano: epiAno, inicioISO: fmtUTC(domUTC), terminoISO: fmtUTC(sabUTC) };
+      }
+      function listarSemanasEpidemiologicasAno(ano) {
+        const a = Number(ano) || new Date().getFullYear();
+        const total = obterTotalSemanasEpidemiologicas(a);
+        const s1UTC = obterDomingoSE1EpidemiologicaUTC(a);
+        const fmtUTC = (ms) => {
+          const x = new Date(ms);
+          return `${x.getUTCFullYear()}-${String(x.getUTCMonth() + 1).padStart(2, "0")}-${String(x.getUTCDate()).padStart(2, "0")}`;
+        };
+        const lista = [];
+        for (let se = 1; se <= total; se++) {
+          const ini = s1UTC + (se - 1) * 7 * 86400000;
+          const fim = ini + 6 * 86400000;
+          const inicioISO = fmtUTC(ini);
+          const terminoISO = fmtUTC(fim);
+          lista.push({
+            se,
+            ano: a,
+            inicioISO,
+            terminoISO,
+            inicioBR: formatarDataBR(inicioISO),
+            terminoBR: formatarDataBR(terminoISO)
+          });
+        }
+        return lista;
+      }
+      function obterSemanaEpidemiologicaDeISO(iso) {
+        const info = obterInfoSemanaEpidemiologicaDeISO(iso);
+        return info ? String(info.se) : "";
+      }
       function listarDatasEntre(iI, fI) { const l = []; if (!iI || !fI) return l; const p1 = String(iI).split("-").map(Number); const p2 = String(fI).split("-").map(Number); if (p1.length !== 3 || p2.length !== 3 || p1.some(isNaN) || p2.some(isNaN)) return l; let d = new Date(p1[0], p1[1]-1, p1[2]); const f = new Date(p2[0], p2[1]-1, p2[2]); if (isNaN(d.getTime()) || isNaN(f.getTime()) || d > f) return l; while (d <= f) { const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; l.push({ iso, br: formatarDataBR(iso), diaSemana: DIAS_SEMANA_PT[d.getDay()] }); d.setDate(d.getDate()+1); } return l; }
       let _sugarboCalAnoUI = null;
       let _sugarboCalMesUI = null;
@@ -10056,15 +10133,17 @@
           let rowsHtml = "";
 
           for (let r = 0; r < numRows; r++) {
-            const dtThu = new Date(ano, m, 1 - startDow + r * 7 + 4);
-            const thuISO = `${dtThu.getFullYear()}-${String(dtThu.getMonth() + 1).padStart(2, "0")}-${String(dtThu.getDate()).padStart(2, "0")}`;
-            const seRowStr = obterSemanaEpidemiologicaDeISO(thuISO);
-            const seRowNum = Number(seRowStr) || 0;
-            const anoThu = dtThu.getFullYear();
-            const seInativa = seRowNum > 0 && anoThu === ano && semanaEstaInativa(seRowNum, ano, at);
-            if (seRowNum > 0) seSetMes.add(`${anoThu === ano ? "" : anoThu + "/"}SE ${pad2(seRowNum)}`);
+            const dtWed = new Date(ano, m, 1 - startDow + r * 7 + 3);
+            const wedISO = `${dtWed.getFullYear()}-${String(dtWed.getMonth() + 1).padStart(2, "0")}-${String(dtWed.getDate()).padStart(2, "0")}`;
+            const infoSeRow = obterInfoSemanaEpidemiologicaDeISO(wedISO);
+            const seRowNum = infoSeRow ? infoSeRow.se : 0;
+            const anoSeRow = infoSeRow ? infoSeRow.ano : dtWed.getFullYear();
+            const outroAnoSe = anoSeRow !== ano;
+            const seInativa = seRowNum > 0 && !outroAnoSe && semanaEstaInativa(seRowNum, ano, at);
+            if (seRowNum > 0) seSetMes.add(`${outroAnoSe ? anoSeRow + "/" : ""}SE ${pad2(seRowNum)}`);
 
-            let cellsHtml = `<div class="cal-epi-se-cell ${seInativa ? "se-inativa" : ""}" title="${escaparHtmlSegura(`Semana Epidemiológica ${pad2(seRowNum)}${anoThu !== ano ? ` (${anoThu})` : ""}${seInativa ? ` · Inativa em ${obterAtividadeLabel(at)}` : ""}`)}">${pad2(seRowNum)}</div>`;
+            const faixaRowTxt = infoSeRow ? ` · ${formatarDataBR(infoSeRow.inicioISO)} a ${formatarDataBR(infoSeRow.terminoISO)} (Dom–Sáb)` : "";
+            let cellsHtml = `<div class="cal-epi-se-cell ${outroAnoSe ? "se-outro-ano" : ""} ${seInativa ? "se-inativa" : ""}" title="${escaparHtmlSegura(`Semana Epidemiológica ${pad2(seRowNum)}${outroAnoSe ? ` (${anoSeRow})` : ""}${faixaRowTxt}${seInativa ? ` · Inativa em ${obterAtividadeLabel(at)}` : ""}`)}">${pad2(seRowNum)}</div>`;
 
             for (let c = 0; c < 7; c++) {
               const diaNum = r * 7 + c - startDow + 1;
@@ -10189,11 +10268,15 @@
 
         if (kpisEl) {
           const oficiaisQtd = oficiaisLista.length;
+          const semanasAnoLista = listarSemanasEpidemiologicasAno(ano);
+          const primeiraSe = semanasAnoLista[0];
+          const ultimaSe = semanasAnoLista[semanasAnoLista.length - 1];
+          const faixaSeAno = (primeiraSe && ultimaSe) ? `${primeiraSe.inicioBR} a ${ultimaSe.terminoBR}` : `Ano ${ano} · ${diasAnoTotal} dias`;
           kpisEl.innerHTML = `
             <div class="cal-epi-kpi">
               <span class="cal-epi-kpi-lbl">Semanas Epidemiológicas</span>
-              <span class="cal-epi-kpi-val" style="color:#0369a1;">${totalSEs} SEs</span>
-              <span class="cal-epi-kpi-sub">Ano ${ano} · ${diasAnoTotal} dias corridos</span>
+              <span class="cal-epi-kpi-val" style="color:#0369a1;">${totalSEs} SEs (Dom–Sáb)</span>
+              <span class="cal-epi-kpi-sub">${escaparHtmlSegura(faixaSeAno)}</span>
             </div>
             <div class="cal-epi-kpi">
               <span class="cal-epi-kpi-lbl">Expediente (Seg–Sex)</span>
@@ -10220,7 +10303,9 @@
         const obsSel = obterObservacaoCalendarioData(isoSel);
         const fdsSel = diaEhFimDeSemanaISO(isoSel);
         const prodSel = mapaProd[isoSel];
-        const seSelISO = obterSemanaEpidemiologicaDeISO(isoSel);
+        const seInfoSel = obterInfoSemanaEpidemiologicaDeISO(isoSel);
+        const seSelISO = seInfoSel ? String(seInfoSel.se) : "";
+        const seSelLabel = seInfoSel ? `SE ${pad2(seInfoSel.se)}${seInfoSel.ano !== ano ? `/${seInfoSel.ano}` : ""}` : "SE";
         const progsDia = consultarProgramacaoPorData(isoSel, at);
         const cAtivoDia = progsDia[0]?.ciclo || identificarCicloAtivo();
         const seProgDia = progsDia.length > 0 && typeof identificarSemanaDaData === "function"
@@ -10238,10 +10323,11 @@
         inspEl.innerHTML = `
           <div class="cal-epi-painel-titulo">
             <span>📌 Dia Selecionado</span>
-            <span style="font-size:0.74rem; color:#0369a1; font-variant-numeric:tabular-nums;">SE ${pad2(seSelISO)}${seProgDia && seProgDia !== seSelISO ? ` · Prog SE ${pad2(seProgDia)}` : ""}</span>
+            <span style="font-size:0.74rem; color:#0369a1; font-variant-numeric:tabular-nums;">${escaparHtmlSegura(seSelLabel)}${seProgDia && seProgDia !== seSelISO ? ` · Prog SE ${pad2(seProgDia)}` : ""}</span>
           </div>
           <div>
             <div style="font-size:1rem; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums;">${formatarDataBR(isoSel)} — ${escaparHtmlSegura(diaSemanaDeISO(isoSel) || "")}</div>
+            ${seInfoSel ? `<div style="font-size:0.72rem; color:#0369a1; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums;">🗓️ ${escaparHtmlSegura(seSelLabel)}: ${formatarDataBR(seInfoSel.inicioISO)} (Dom) a ${formatarDataBR(seInfoSel.terminoISO)} (Sáb)</div>` : ""}
             <div style="font-size:0.76rem; color:#475569; margin-top:2px;">${escaparHtmlSegura(infoStatusDia)}</div>
             ${progsDia.length > 0 ? `<div style="font-size:0.74rem; color:#14532d; font-weight:700; margin-top:4px;">📋 ${escaparHtmlSegura(obterAtividadeLabel(at))}: ${escaparHtmlSegura(formatarCicloTexto(progsDia[0].ciclo, at))}</div>` : ""}
             ${prodSel ? `<div style="font-size:0.73rem; color:#1e40af; font-weight:600; margin-top:3px;">📝 Possui lançamentos em: ${escaparHtmlSegura(Array.from(prodSel.atividades).map(a => obterAtividadeLabel(a)).join(", "))}</div>` : ""}
@@ -10368,15 +10454,26 @@
           return hay.includes(buscaTermo);
         });
 
+        const semanasAnoTodos = listarSemanasEpidemiologicasAno(ano);
+        const semanasFiltradas = semanasAnoTodos.filter(item => {
+          if (!buscaTermo) return true;
+          const hay = `se ${pad2(item.se)} semana ${item.se} ${item.inicioBR} ${item.terminoBR}`.toLowerCase();
+          return hay.includes(buscaTermo);
+        });
+
         const cntObsEl = document.getElementById("cntCalEpiSubObs");
         const cntFerEl = document.getElementById("cntCalEpiSubFer");
+        const cntSemEl = document.getElementById("cntCalEpiSubSem");
         const btnSubObs = document.getElementById("btnCalEpiSubObs");
         const btnSubFer = document.getElementById("btnCalEpiSubFer");
+        const btnSubSem = document.getElementById("btnCalEpiSubSem");
         const listaContEl = document.getElementById("calEpiListaCont");
         if (cntObsEl) cntObsEl.textContent = String(obsFiltradas.length);
         if (cntFerEl) cntFerEl.textContent = String(ferFiltrados.length);
+        if (cntSemEl) cntSemEl.textContent = String(semanasFiltradas.length);
         if (btnSubObs) btnSubObs.classList.toggle("ativo", _calEpiSubTabUI === "observacoes");
         if (btnSubFer) btnSubFer.classList.toggle("ativo", _calEpiSubTabUI === "feriados");
+        if (btnSubSem) btnSubSem.classList.toggle("ativo", _calEpiSubTabUI === "semanas");
 
         if (listaEl) {
           if (_calEpiSubTabUI === "observacoes") {
@@ -10400,6 +10497,38 @@
                   </button>
                 `;
               }).join("");
+            }
+          } else if (_calEpiSubTabUI === "semanas") {
+            if (listaContEl) listaContEl.textContent = `${semanasFiltradas.length} de ${totalSEs} SEs`;
+            if (semanasFiltradas.length === 0) {
+              listaEl.innerHTML = `<div style="font-size:0.76rem; color:#64748b; padding:12px 8px; text-align:center; background:#f8fafc; border-radius:6px; border:1px dashed #cbd5e1;">Nenhuma semana encontrada para essa busca.</div>`;
+            } else {
+              listaEl.innerHTML = `
+                <table class="cal-epi-se-tabela" aria-label="Semanas Epidemiológicas de ${ano} (Dom a Sáb)">
+                  <thead>
+                    <tr>
+                      <th>Semana</th>
+                      <th>Início (Dom)</th>
+                      <th>Término (Sáb)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${semanasFiltradas.map(sw => {
+                      const ehSel = isoSel >= sw.inicioISO && isoSel <= sw.terminoISO;
+                      const ehAtual = hoje >= sw.inicioISO && hoje <= sw.terminoISO;
+                      const inativa = semanaEstaInativa(sw.se, ano, at);
+                      const jumpIso = Number(sw.inicioISO.slice(0, 4)) === ano ? sw.inicioISO : `${ano}-01-01`;
+                      return `
+                        <tr class="se-row-item ${ehSel ? "sel" : ""} ${ehAtual ? "se-atual" : ""} ${inativa ? "se-inativa" : ""}" data-calepi-jump="${jumpIso}" title="Clique para selecionar a SE ${pad2(sw.se)} (${sw.inicioBR} a ${sw.terminoBR})">
+                          <td><b>SE ${pad2(sw.se)}</b>${ehAtual ? " · Atual" : ""}${inativa ? " · Inativa" : ""}</td>
+                          <td>${sw.inicioBR}</td>
+                          <td>${sw.terminoBR}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              `;
             }
           } else {
             if (listaContEl) listaContEl.textContent = `${ferFiltrados.length}`;
@@ -26882,6 +27011,11 @@
           const bCalSubFer = document.getElementById("btnCalEpiSubFer");
           if (bCalSubFer) bCalSubFer.addEventListener("click", () => {
             _calEpiSubTabUI = "feriados";
+            renderizarCalendarioEpidemiologico();
+          });
+          const bCalSubSem = document.getElementById("btnCalEpiSubSem");
+          if (bCalSubSem) bCalSubSem.addEventListener("click", () => {
+            _calEpiSubTabUI = "semanas";
             renderizarCalendarioEpidemiologico();
           });
           const bCalImpOfc = document.getElementById("btnCalEpiImportarOficiais");
