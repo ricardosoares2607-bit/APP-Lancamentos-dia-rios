@@ -1022,9 +1022,40 @@
         main { padding: 0 !important; }
         .conteudo-aba { display: none !important; }
         #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-producao-individual.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo, #aba-calendario.ativo { display: block !important; }
-        #aba-calendario.ativo .cal-epi-toolbar, #aba-calendario.ativo .cal-epi-sidebar { display: none !important; }
-        #aba-calendario.ativo .cal-epi-workspace { grid-template-columns: 1fr !important; }
-        #aba-calendario.ativo .cal-epi-meses-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+        #aba-calendario.ativo { margin: 0 !important; padding: 0 !important; }
+        #aba-calendario.ativo > h2,
+        #aba-calendario.ativo .cal-epi-toolbar,
+        #aba-calendario.ativo .cal-epi-sidebar { display: none !important; }
+        #aba-calendario.ativo .cal-epi-print-cab { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; border-bottom: 1.5px solid #0f172a !important; padding-bottom: 3px !important; margin-bottom: 1px !important; }
+        #aba-calendario.ativo .cal-epi-print-cab-titulo { font-size: 11px !important; font-weight: 900 !important; color: #0f172a !important; letter-spacing: 0.4px !important; }
+        #aba-calendario.ativo .cal-epi-print-cab-sub { font-size: 9px !important; font-weight: 800 !important; color: #0369a1 !important; }
+        #aba-calendario.ativo .cal-epi-container { gap: 4px !important; }
+        #aba-calendario.ativo .cal-epi-kpis { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 4px !important; }
+        #aba-calendario.ativo .cal-epi-kpi { padding: 3px 6px !important; border-radius: 5px !important; gap: 1px !important; }
+        #aba-calendario.ativo .cal-epi-kpi-lbl { font-size: 6.5px !important; }
+        #aba-calendario.ativo .cal-epi-kpi-val { font-size: 9.5px !important; line-height: 1.1 !important; }
+        #aba-calendario.ativo .cal-epi-kpi-sub { font-size: 6.5px !important; line-height: 1.1 !important; }
+        #aba-calendario.ativo .cal-epi-legenda { padding: 3px 6px !important; gap: 2px 8px !important; font-size: 7px !important; border-radius: 5px !important; }
+        #aba-calendario.ativo .cal-epi-leg-swatch { width: 9px !important; height: 9px !important; }
+        #aba-calendario.ativo .cal-epi-workspace { display: block !important; grid-template-columns: 1fr !important; }
+        #aba-calendario.ativo .cal-epi-meses-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
+        #aba-calendario.ativo .cal-epi-mes-card { padding: 4px 5px !important; gap: 2px !important; border-radius: 5px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+        #aba-calendario.ativo .cal-epi-mes-topo { padding-bottom: 2px !important; }
+        #aba-calendario.ativo .cal-epi-mes-nome { font-size: 9.5px !important; }
+        #aba-calendario.ativo .cal-epi-mes-meta { font-size: 6.5px !important; }
+        #aba-calendario.ativo .cal-epi-grade-cab,
+        #aba-calendario.ativo .cal-epi-semana-row { grid-template-columns: 22px repeat(7, minmax(0, 1fr)) !important; gap: 1.5px !important; }
+        #aba-calendario.ativo .cal-epi-grade-cab { font-size: 6.5px !important; padding-bottom: 1px !important; }
+        #aba-calendario.ativo .cal-epi-se-cell,
+        #aba-calendario.ativo .cal-epi-dia { min-height: 15px !important; padding: 1px 0 !important; border-radius: 2.5px !important; }
+        #aba-calendario.ativo .cal-epi-se-cell { font-size: 6.8px !important; }
+        #aba-calendario.ativo .cal-epi-dia-num { font-size: 7.8px !important; line-height: 1 !important; }
+        #aba-calendario.ativo .cal-epi-dia-sub { font-size: 4.8px !important; line-height: 1 !important; margin-top: 0.5px !important; }
+        #aba-calendario.ativo .cal-epi-dia-ponto-obs { width: 4px !important; height: 4px !important; top: 1px !important; right: 1px !important; }
+        #aba-calendario.ativo .cal-epi-mes-feriados { padding-top: 2px !important; gap: 1px !important; }
+        #aba-calendario.ativo .cal-epi-mes-fer-item { padding: 1px 3px !important; gap: 3px !important; font-size: 6.2px !important; line-height: 1.1 !important; }
+        #aba-calendario.ativo .cal-epi-mes-fer-tipo { font-size: 5.5px !important; }
+        #aba-calendario.ativo .cal-epi-nota-sinan { padding: 3px 6px !important; font-size: 6.8px !important; line-height: 1.25 !important; border-radius: 5px !important; }
         #aba-quarteiroes-liraa.ativo { background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
         #aba-quarteiroes-liraa.ativo .topo, #aba-quarteiroes-liraa.ativo .barra-acoes, #aba-quarteiroes-liraa.ativo .aviso, #aba-quarteiroes-liraa.ativo .ql-confirm-bar { display: none !important; }
         #aba-quarteiroes-liraa.ativo #conteudo-pdf { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
@@ -1084,6 +1115,39 @@
       #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela th, #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela td,
       .qd-pdf-page.capturando-pdf .resumo-tabela th, .qd-pdf-page.capturando-pdf .resumo-tabela td { padding: 5px 4px !important; font-size: 0.72rem !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word !important; word-break: normal !important; line-height: 1.25 !important; vertical-align: middle !important; }
       #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela th, .qd-pdf-page.capturando-pdf .resumo-tabela th { padding: 6px 4px !important; font-size: 0.73rem !important; }
+      .cal-epi-print-cab { display: none; }
+      #areaCalendarioImpressao.capturando-pdf { padding: 6px 8px !important; gap: 5px !important; background: #ffffff !important; border: none !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-toolbar,
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-sidebar { display: none !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-print-cab { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; border-bottom: 1.5px solid #0f172a !important; padding-bottom: 4px !important; margin-bottom: 2px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-print-cab-titulo { font-size: 14px !important; font-weight: 900 !important; color: #0f172a !important; letter-spacing: 0.5px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-print-cab-sub { font-size: 11px !important; font-weight: 800 !important; color: #0369a1 !important; margin-top: 1px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-kpis { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-kpi { padding: 5px 8px !important; border-radius: 6px !important; gap: 1px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-kpi-lbl { font-size: 8.5px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-kpi-val { font-size: 12px !important; line-height: 1.15 !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-kpi-sub { font-size: 8.5px !important; line-height: 1.15 !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-legenda { padding: 4px 8px !important; gap: 3px 10px !important; font-size: 9px !important; border-radius: 6px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-leg-swatch { width: 10px !important; height: 10px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-workspace { display: block !important; grid-template-columns: 1fr !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-meses-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-mes-card { padding: 6px 7px !important; gap: 3px !important; border-radius: 6px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-mes-topo { padding-bottom: 3px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-mes-nome { font-size: 11.5px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-mes-meta { font-size: 8px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-grade-cab,
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-semana-row { grid-template-columns: 26px repeat(7, minmax(0, 1fr)) !important; gap: 2px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-grade-cab { font-size: 8px !important; padding-bottom: 1px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-se-cell,
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-dia { min-height: 20px !important; padding: 1px 0 !important; border-radius: 3px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-se-cell { font-size: 8.5px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-dia-num { font-size: 9.5px !important; line-height: 1.05 !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-dia-sub { font-size: 6px !important; line-height: 1 !important; margin-top: 1px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-dia-ponto-obs { width: 5px !important; height: 5px !important; top: 1px !important; right: 1px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-mes-feriados { padding-top: 3px !important; gap: 2px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-mes-fer-item { padding: 1.5px 4px !important; gap: 4px !important; font-size: 8px !important; line-height: 1.15 !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-mes-fer-tipo { font-size: 7px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-nota-sinan { padding: 4px 8px !important; font-size: 8.5px !important; line-height: 1.25 !important; border-radius: 6px !important; }
       .sup-cab { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
       .sup-rotulo { font-weight: 800; color: #14532d; font-size: 0.74rem; white-space: nowrap; }
       .sup-sim-nao { padding: 2px 4px; border: 1.5px solid #cbd5e1; border-radius: 4px; font-size: 0.74rem; font-weight: 700; color: #14532d; background: #fff; outline: none; cursor: pointer; transition: all 0.2s ease; }
@@ -4620,7 +4684,11 @@
       </section>
       <section id="aba-calendario" class="conteudo-aba">
         <h2 id="tituloAbaCalendario">📅 Calendário Epidemiológico Anual</h2>
-        <div class="cal-epi-container">
+        <div class="cal-epi-container" id="areaCalendarioImpressao">
+          <div class="cal-epi-print-cab" id="calEpiPrintCab">
+            <div class="cal-epi-print-cab-titulo">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div>
+            <div class="cal-epi-print-cab-sub" id="calEpiPrintCabSub">CALENDÁRIO EPIDEMIOLÓGICO ANUAL</div>
+          </div>
           <div class="cal-epi-toolbar">
             <div class="cal-epi-toolbar-grupo">
               <div class="cal-epi-ano-ctrl" role="group" aria-label="Selecionar ano do calendário epidemiológico">
@@ -4639,7 +4707,8 @@
             </div>
             <div class="cal-epi-toolbar-grupo">
               <button type="button" class="cal-epi-btn-prim" id="btnCalEpiImportarOficiais">📥 Aplicar Feriados Oficiais</button>
-              <button type="button" class="cal-epi-btn-sec" id="btnCalEpiImprimir">🖨️ Imprimir / PDF</button>
+              <button type="button" class="cal-epi-btn-sec" id="btnCalEpiImprimir">🖨️ Imprimir</button>
+              <button type="button" class="cal-epi-btn-prim btn-pdf" id="btnCalEpiPdf">📄 Baixar PDF</button>
             </div>
           </div>
 
@@ -8547,6 +8616,7 @@
         else if (elementoId === "areaQuarteiroesDesignados") { fw = 1050; }
         else if (elementoId === "areaConfigEstrato") { fw = 1100; }
         else if (elementoId === "areaResumoReconhecimento") { fw = 750; }
+        else if (elementoId === "areaCalendarioImpressao") { fw = 960; }
         else if (elementoId === "areaIndicesLiraa" || elementoId === "formularioDiario" || elementoId === "formularioDiarioCiclo") { fw = 1020; }
         else if (ehRetrato) { fw = 1000; }
         else { fw = 1580; }
@@ -8585,6 +8655,9 @@
             }
             const cont = c || cd;
             const ehFormDiario = elementoId === "formularioDiario" || elementoId === "formularioDiarioCiclo";
+            if (elementoId === "areaCalendarioImpressao") {
+              cont.querySelectorAll('.cal-epi-toolbar, .cal-epi-sidebar').forEach(rm => rm.remove());
+            }
             cont.querySelectorAll('.qd-badge-auto, .qd-btn-regularizar, .qd-aviso-revisao-topo, .badge-auto, .badge-legado, .btn-adicionar, .btn-remover, .font-assinatura-select').forEach(rm => rm.remove());
             cont.querySelectorAll('input').forEach(inp => {
               if (inp.type === "checkbox") {
@@ -8881,7 +8954,15 @@
               const scale = maxContentW / cv.width;
               const totalPdfHeight = cv.height * scale;
 
-              if (totalPdfHeight <= maxContentH) {
+              if (elementoId === "areaCalendarioImpressao") {
+                const scaleFit = Math.min(maxContentW / cv.width, maxContentH / cv.height);
+                const drawW = cv.width * scaleFit;
+                const drawH = cv.height * scaleFit;
+                const posX = (pw - drawW) / 2;
+                const posY = Math.max(marginY, (ph - drawH) / 2);
+                const img = cv.toDataURL('image/png');
+                pdf.addImage(img, 'PNG', posX, posY, drawW, drawH, undefined, 'FAST');
+              } else if (totalPdfHeight <= maxContentH) {
                 const posY = Math.max(marginY, (ph - totalPdfHeight) / 2);
                 const img = cv.toDataURL('image/png');
                 pdf.addImage(img, 'PNG', marginX, posY, maxContentW, totalPdfHeight, undefined, 'FAST');
@@ -10266,6 +10347,11 @@
         }
 
         gridEl.innerHTML = mesesCardsHtml.join("");
+
+        const calPrintCabSub = document.getElementById("calEpiPrintCabSub");
+        if (calPrintCabSub) {
+          calPrintCabSub.textContent = `CALENDÁRIO EPIDEMIOLÓGICO ANUAL — ${ano} · ${obterAtividadeLabel(at).toUpperCase()}`;
+        }
 
         if (kpisEl) {
           const oficiaisQtd = oficiaisLista.length;
@@ -26747,7 +26833,7 @@
               const ativa = document.querySelector(".conteudo-aba.ativo");
               if (ativa && ativa.id) alvoId = ativa.id.replace(/^aba-/, "");
             }
-            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "dashboard" || alvoId === "calendario");
+            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "dashboard");
             let st = document.getElementById("pmcd-print-orientacao-style");
             if (!st) {
               st = document.createElement("style");
@@ -26756,7 +26842,9 @@
             }
             st.textContent = paisagem
               ? "@media print { @page { size: A4 landscape; margin: 5mm; } }"
-              : "@media print { @page { size: A4 portrait; margin: 6mm; } }";
+              : (alvoId === "calendario"
+                  ? "@media print { @page { size: A4 portrait; margin: 4mm; } }"
+                  : "@media print { @page { size: A4 portrait; margin: 6mm; } }");
           }
           window.addEventListener("beforeprint", () => {
             if (typeof flushSalvarPendente === "function") flushSalvarPendente({ semNuvem: true });
@@ -27116,7 +27204,16 @@
             abrirModalImportarFeriados(Number(_calEpiAnoUI) || obterAnoPadraoCalendarioEpidemiologico());
           });
           const bCalImpr = document.getElementById("btnCalEpiImprimir");
-          if (bCalImpr) bCalImpr.addEventListener("click", () => { window.print(); });
+          if (bCalImpr) bCalImpr.addEventListener("click", () => {
+            atualizarOrientacaoImpressaoIndex("calendario");
+            setTimeout(() => window.print(), 60);
+          });
+          const bCalPdf = document.getElementById("btnCalEpiPdf");
+          if (bCalPdf) bCalPdf.addEventListener("click", () => {
+            const anoCal = Number(_calEpiAnoUI) || obterAnoPadraoCalendarioEpidemiologico();
+            gerarPDF("areaCalendarioImpressao", `PMCD_Calendario_Epidemiologico_${anoCal}.pdf`, { orientacao: "portrait" })
+              .catch(e => alert("❌ " + (e?.message || e)));
+          });
           const bAbrirImpFer = document.getElementById("btnAbrirImportarFeriados"); if (bAbrirImpFer) bAbrirImpFer.addEventListener("click", abrirModalImportarFeriados);
           const bFecImp1 = document.getElementById("btnFecharModalImportarFeriados"); if (bFecImp1) bFecImp1.addEventListener("click", fecharModalImportarFeriados);
           const bFecImp2 = document.getElementById("btnCancelarModalImportarFeriados"); if (bFecImp2) bFecImp2.addEventListener("click", fecharModalImportarFeriados);
