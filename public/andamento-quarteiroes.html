@@ -4136,6 +4136,7 @@
     });
 
     const setQ = new Set(quarteiroesB);
+    const setQNorm = new Set(quarteiroesB.map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
     const legacy = [];
     const seen = new Set();
     const reg = dadosFormularios.resumo || {};
@@ -4143,8 +4144,10 @@
       const l = reg[rowKey] || {};
       if (l._deleted) return;
       const q = String(l.q || "").trim();
-      if (!q || setQ.has(q) || seen.has(q)) return;
-      seen.add(q);
+      const qNorm = normalizarChaveQuarteirao(q);
+      if (!q || setQ.has(q) || (qNorm && setQNorm.has(qNorm)) || seen.has(qNorm || q)) return;
+      if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
+      seen.add(qNorm || q);
       legacy.push({
         q,
         R: parseInt(l.r, 10) || 0,
@@ -7435,12 +7438,45 @@
     return entry.totaisMemo;
   }
 
+  function quarteiraoEstaConcluido(qKey) {
+    const qStr = String(qKey || "").trim();
+    if (!qStr || qStr === "_legacy") return false;
+    if (statusQuarteiroes && statusQuarteiroes[qStr] === "concluido") return true;
+    const norm = normalizarChaveQuarteirao(qStr);
+    if (!norm) return false;
+    const keys = Object.keys(statusQuarteiroes || {});
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (statusQuarteiroes[k] === "concluido" && normalizarChaveQuarteirao(k) === norm) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function quarteiraoLegacyBloqueadoPorAndamento(qKey) {
+    const qStr = String(qKey || "").trim();
+    if (!qStr || qStr === "_legacy") return false;
+    if (quarteiraoEstaConcluido(qStr)) return false;
+    const norm = normalizarChaveQuarteirao(qStr);
+    if (Object.prototype.hasOwnProperty.call(statusQuarteiroes || {}, qStr)) return true;
+    if (norm && Object.keys(statusQuarteiroes || {}).some(k => normalizarChaveQuarteirao(k) === norm)) return true;
+    const mapa = coletarQuarteiroesAgrupados();
+    if (Object.prototype.hasOwnProperty.call(mapa, qStr)) return true;
+    if (norm && Object.keys(mapa).some(k => normalizarChaveQuarteirao(k) === norm)) return true;
+    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    if (pQ[qStr] && !pQ[qStr]._deleted) return true;
+    if (norm && Object.keys(pQ).some(k => pQ[k] && !pQ[k]._deleted && normalizarChaveQuarteirao(k) === norm)) return true;
+    return false;
+  }
+
   function coletarResumosBoletins() {
     const resultado = {};
     const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
     Object.keys(pQ).forEach(q => {
       const form = pQ[q];
       if (!form || form._deleted) return;
+      if (q !== "_legacy" && !quarteiraoEstaConcluido(q)) return;
       const t = _obterTotaisImoveisBoletimMemo(q, form);
       if (t) resultado[q] = t.resumo;
     });
@@ -7453,6 +7489,7 @@
     Object.keys(pQ).forEach(q => {
       const form = pQ[q];
       if (!form || form._deleted) return;
+      if (q !== "_legacy" && !quarteiraoEstaConcluido(q)) return;
       const t = _obterTotaisImoveisBoletimMemo(q, form);
       if (t) resultado[q] = t.bases;
     });
@@ -7468,7 +7505,7 @@
 
     const mapa = coletarQuarteiroesAgrupados();
     Object.keys(mapa)
-      .filter(q => statusQuarteiroes[q] === "concluido" && estratoSet.has(normalizarQuarteiraoEstrato(q)))
+      .filter(q => quarteiraoEstaConcluido(q) && estratoSet.has(normalizarQuarteiraoEstrato(q)))
       .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }))
       .forEach(q => {
         const d = mapa[q] || {};
@@ -7491,6 +7528,7 @@
       if (l._deleted) return;
       const q = String(l.q || "").trim();
       if (!q) return;
+      if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
       const norm = normalizarQuarteiraoEstrato(q);
       if (norm && setAutoNorm.has(norm)) return;
       const dedupeKey = norm || q;
@@ -7574,6 +7612,7 @@
     });
 
     const setBoletins = new Set(Object.keys(resumosB));
+    const setBoletinsNorm = new Set(Object.keys(resumosB).map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
     const regLegacy = dadosFormularios.resumo || {};
     const seenLegacy = new Set();
     Object.keys(regLegacy).forEach(rowKey => {
@@ -7581,9 +7620,11 @@
       if (l._deleted) return;
       const q = String(l.q || "").trim();
       if (!q) return;
-      if (setBoletins.has(q)) return;
-      if (seenLegacy.has(q)) return;
-      seenLegacy.add(q);
+      const qNorm = normalizarChaveQuarteirao(q);
+      if (setBoletins.has(q) || (qNorm && setBoletinsNorm.has(qNorm))) return;
+      if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
+      if (seenLegacy.has(qNorm || q)) return;
+      seenLegacy.add(qNorm || q);
       const dest = obterChaveDestino(q);
       if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
       resultado[dest].R += parseInt(l.r, 10) || 0;
@@ -7724,6 +7765,7 @@
     });
 
     const setQ = new Set(quarteiroesB);
+    const setQNorm = new Set(quarteiroesB.map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
 
     const legacy = [];
     const seen = new Set();
@@ -7732,10 +7774,12 @@
       const l = reg[rowKey] || {};
       if (l._deleted) return;
       const q = String(l.q || "").trim();
+      const qNorm = normalizarChaveQuarteirao(q);
       if (!q) return;
-      if (setQ.has(q)) return;
-      if (seen.has(q)) return;
-      seen.add(q);
+      if (setQ.has(q) || (qNorm && setQNorm.has(qNorm))) return;
+      if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
+      if (seen.has(qNorm || q)) return;
+      seen.add(qNorm || q);
       legacy.push({
         q,
         R: parseInt(l.r, 10) || 0,
@@ -7757,7 +7801,7 @@
     });
 
     if (todasLinhas.length === 0) {
-      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> para que o resumo seja alimentado automaticamente.</div>`;
+      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão concluído informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> e marque o quarteirão como concluído (<b>S</b>) na aba <b>Em Andamento</b> para que ele entre no resumo automaticamente.</div>`;
       const cont = document.getElementById("contadorResumo");
       if (cont) cont.textContent = "";
       return;
@@ -7843,6 +7887,7 @@
     });
 
     const setQ = new Set(quarteiroesB);
+    const setQNorm = new Set(quarteiroesB.map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
 
     const legacy = [];
     const seen = new Set();
@@ -7851,10 +7896,12 @@
       const l = reg[rowKey] || {};
       if (l._deleted) return;
       const q = String(l.q || "").trim();
+      const qNorm = normalizarChaveQuarteirao(q);
       if (!q) return;
-      if (setQ.has(q)) return;
-      if (seen.has(q)) return;
-      seen.add(q);
+      if (setQ.has(q) || (qNorm && setQNorm.has(qNorm))) return;
+      if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
+      if (seen.has(qNorm || q)) return;
+      seen.add(qNorm || q);
       legacy.push({
         q,
         R: parseInt(l.r, 10) || 0,
@@ -7876,7 +7923,7 @@
     });
 
     if (todasLinhas.length === 0) {
-      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> para que a aba Bases seja alimentada automaticamente (somente imóveis <b>sem complemento</b>).</div>`;
+      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão concluído informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> e marque o quarteirão como concluído (<b>S</b>) na aba <b>Em Andamento</b> para que a aba Bases seja alimentada automaticamente (somente imóveis <b>sem complemento</b>).</div>`;
       const cont = document.getElementById("contadorBases");
       if (cont) cont.textContent = "";
       return;
@@ -7959,6 +8006,7 @@
     });
 
     const setQ = new Set(quarteiroesB);
+    const setQNorm = new Set(quarteiroesB.map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
 
     const legacy = [];
     const seen = new Set();
@@ -7967,10 +8015,12 @@
       const l = reg[rowKey] || {};
       if (l._deleted) return;
       const q = String(l.q || "").trim();
+      const qNorm = normalizarChaveQuarteirao(q);
       if (!q) return;
-      if (setQ.has(q)) return;
-      if (seen.has(q)) return;
-      seen.add(q);
+      if (setQ.has(q) || (qNorm && setQNorm.has(qNorm))) return;
+      if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
+      if (seen.has(qNorm || q)) return;
+      seen.add(qNorm || q);
       legacy.push({
         q,
         R: parseInt(l.r, 10) || 0,
@@ -8005,7 +8055,7 @@
     todasLinhasCacheBasesLiraa = todasLinhas;
 
     if (todasLinhas.length === 0) {
-      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> para que a aba Bases+LIRAa seja alimentada automaticamente (somente imóveis <b>sem complemento</b>).</div>`;
+      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão concluído informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> e marque o quarteirão como concluído (<b>S</b>) na aba <b>Em Andamento</b> para que a aba Bases+LIRAa seja alimentada automaticamente (somente imóveis <b>sem complemento</b>).</div>`;
       const cont = document.getElementById("contadorBasesLiraa");
       if (cont) cont.textContent = "";
       renderizarTabelaLiraaSelecionados([]);
@@ -12923,9 +12973,15 @@
         if (!_v2Meta.statusTs) _v2Meta.statusTs = {};
         _v2Meta.statusTs[quart] = agoraSyncMs();
         invalidarCacheDiario();
+        invalidarMemoBoletim(quart);
         salvarV2Meta();
-        salvarStatus(); salvar(false, { scope: "meta" });
-        marcarAbasSujas(["andamento", "concluidos", "livres", "parciais", "resumogeral", "boletins"], true);
+        salvarStatus(); salvar(false, { scope: "meta", resumo: true });
+        marcarAbasSujas(["andamento", "concluidos", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral", "boletins"], true);
+        try {
+          if (window.parent && window.parent !== window && typeof window.parent._notificarAtualizacaoResumoAndamento === "function") {
+            window.parent._notificarAtualizacaoResumoAndamento();
+          }
+        } catch (e) {}
       }
     } else {
       if (statusQuarteiroes[quart] === "concluido") {
@@ -12934,9 +12990,15 @@
           if (!_v2Meta.statusTs) _v2Meta.statusTs = {};
           _v2Meta.statusTs[quart] = agoraSyncMs();
           invalidarCacheDiario();
+          invalidarMemoBoletim(quart);
           salvarV2Meta();
-          salvarStatus(); salvar(true, { scope: "meta" });
-          marcarAbasSujas(["andamento", "concluidos", "livres", "parciais", "resumogeral", "boletins"], true);
+          salvarStatus(); salvar(true, { scope: "meta", resumo: true });
+          marcarAbasSujas(["andamento", "concluidos", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral", "boletins"], true);
+          try {
+            if (window.parent && window.parent !== window && typeof window.parent._notificarAtualizacaoResumoAndamento === "function") {
+              window.parent._notificarAtualizacaoResumoAndamento();
+            }
+          } catch (e) {}
         }
       } else { mostrarAviso(`"${quart}" permanece em andamento`); }
     }

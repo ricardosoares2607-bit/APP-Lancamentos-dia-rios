@@ -3714,14 +3714,18 @@
     });
 
     const setQ = new Set(quarteiroesB);
+    const setQNorm = new Set(quarteiroesB.map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
     const legacy = [];
     const seen = new Set();
     const reg = dadosFormularios.resumo || {};
     Object.keys(reg).forEach(rowKey => {
       const l = reg[rowKey] || {};
+      if (l._deleted) return;
       const q = String(l.q || "").trim();
-      if (!q || setQ.has(q) || seen.has(q)) return;
-      seen.add(q);
+      const qNorm = normalizarChaveQuarteirao(q);
+      if (!q || setQ.has(q) || (qNorm && setQNorm.has(qNorm)) || seen.has(qNorm || q)) return;
+      if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
+      seen.add(qNorm || q);
       legacy.push({
         q,
         R: parseInt(l.r, 10) || 0,
@@ -6960,12 +6964,45 @@
     vincularEventosCabecalhoRodape();
   }
 
+  function quarteiraoEstaConcluido(qKey) {
+    const qStr = String(qKey || "").trim();
+    if (!qStr || qStr === "_legacy") return false;
+    if (statusQuarteiroes && statusQuarteiroes[qStr] === "concluido") return true;
+    const norm = normalizarChaveQuarteirao(qStr);
+    if (!norm) return false;
+    const keys = Object.keys(statusQuarteiroes || {});
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (statusQuarteiroes[k] === "concluido" && normalizarChaveQuarteirao(k) === norm) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function quarteiraoLegacyBloqueadoPorAndamento(qKey) {
+    const qStr = String(qKey || "").trim();
+    if (!qStr || qStr === "_legacy") return false;
+    if (quarteiraoEstaConcluido(qStr)) return false;
+    const norm = normalizarChaveQuarteirao(qStr);
+    if (Object.prototype.hasOwnProperty.call(statusQuarteiroes || {}, qStr)) return true;
+    if (norm && Object.keys(statusQuarteiroes || {}).some(k => normalizarChaveQuarteirao(k) === norm)) return true;
+    const mapa = coletarQuarteiroesAgrupados();
+    if (Object.prototype.hasOwnProperty.call(mapa, qStr)) return true;
+    if (norm && Object.keys(mapa).some(k => normalizarChaveQuarteirao(k) === norm)) return true;
+    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    if (pQ[qStr] && !pQ[qStr]._deleted) return true;
+    if (norm && Object.keys(pQ).some(k => pQ[k] && !pQ[k]._deleted && normalizarChaveQuarteirao(k) === norm)) return true;
+    return false;
+  }
+
   function coletarResumosBoletins() {
     const resultado = {};
     const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
     Object.keys(pQ).forEach(q => {
       const form = pQ[q];
       if (!form || form._deleted) return;
+      if (q !== "_legacy" && !quarteiraoEstaConcluido(q)) return;
       const entry = _obterEntryMemoBoletim(q, form);
       if (entry.resumoSemComp) {
         resultado[q] = entry.resumoSemComp;
@@ -7114,6 +7151,7 @@
     });
 
     const setQ = new Set(quarteiroesB);
+    const setQNorm = new Set(quarteiroesB.map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
 
     const legacy = [];
     const seen = new Set();
@@ -7122,10 +7160,12 @@
       const l = reg[rowKey] || {};
       if (l._deleted) return;
       const q = String(l.q || "").trim();
+      const qNorm = normalizarChaveQuarteirao(q);
       if (!q) return;
-      if (setQ.has(q)) return;
-      if (seen.has(q)) return;
-      seen.add(q);
+      if (setQ.has(q) || (qNorm && setQNorm.has(qNorm))) return;
+      if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
+      if (seen.has(qNorm || q)) return;
+      seen.add(qNorm || q);
       legacy.push({
         q,
         R: parseInt(l.r, 10) || 0,
@@ -7147,7 +7187,7 @@
     });
 
     if (todasLinhas.length === 0) {
-      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> para que o resumo seja alimentado automaticamente.</div>`;
+      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão concluído informado ainda.<br>Preencha os <b>Boletins de Reconhecimento</b> e marque o quarteirão como concluído (<b>S</b>) na aba <b>Em Andamento</b> para que ele entre no resumo automaticamente.</div>`;
       const cont = document.getElementById("contadorResumo");
       if (cont) cont.textContent = "";
       return;
@@ -11818,10 +11858,12 @@
         salvarV2Meta();
         salvarStatus();
         invalidarCacheDiario();
+        invalidarMemoBoletim(quart);
         marcarAbasSujas(["andamento", "concluidos", "boletins", "resumo"]);
-        salvar(false, { scope: "meta" });
+        salvar(false, { scope: "meta", resumo: true });
         if (abaEstaVisivel("andamento")) renderizarAbaPorNome("andamento");
         if (abaEstaVisivel("concluidos")) renderizarAbaPorNome("concluidos");
+        if (abaEstaVisivel("resumo")) renderizarAbaPorNome("resumo");
         if (abaEstaVisivel("boletins")) {
           if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
           if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
@@ -11836,10 +11878,12 @@
           salvarV2Meta();
           salvarStatus();
           invalidarCacheDiario();
+          invalidarMemoBoletim(quart);
           marcarAbasSujas(["andamento", "concluidos", "boletins", "resumo"]);
-          salvar(true, { scope: "meta" });
+          salvar(true, { scope: "meta", resumo: true });
           if (abaEstaVisivel("andamento")) renderizarAbaPorNome("andamento");
           if (abaEstaVisivel("concluidos")) renderizarAbaPorNome("concluidos");
+          if (abaEstaVisivel("resumo")) renderizarAbaPorNome("resumo");
           if (abaEstaVisivel("boletins")) {
             if (typeof atualizarInfoRodapeBoletins === "function") atualizarInfoRodapeBoletins();
             if (typeof popularSelectQuarteiroes === "function") popularSelectQuarteiroes();
