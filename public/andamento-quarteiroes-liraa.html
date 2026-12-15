@@ -704,7 +704,9 @@
     background: #ffffff;
     border: 2px solid #0284c7;
     border-radius: 10px;
-    max-width: 500px;
+    max-width: 680px;
+    max-height: 92vh;
+    overflow-y: auto;
     width: 100%;
     padding: 18px 20px;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
@@ -754,13 +756,41 @@
     background: #ffffff;
     box-sizing: border-box;
     width: 100%;
+    text-align: left;
   }
   .modal-config-semana-datas {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
-  @media (max-width: 480px) {
+  .modal-config-semana-dia-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .modal-config-semana-dia-card label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  .modal-config-semana-dia-card select,
+  .modal-config-semana-dia-card input[type="text"],
+  .modal-config-semana-dia-card input[type="date"] {
+    padding: 5px 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: left;
+  }
+  @media (max-width: 560px) {
     .modal-config-semana-grid2, .modal-config-semana-datas { grid-template-columns: 1fr; }
   }
   .modal-config-semana-acoes {
@@ -771,6 +801,229 @@
     margin-top: 14px;
     padding-top: 12px;
     border-top: 1px solid #e2e8f0;
+  }
+
+  /* ===== JUSTIFICATIVA DE DIAS SEM PRODUCAO (DIARIO / SEMANAS / DIAS) ===== */
+  .semana-dias-tabela-wrap {
+    margin: 0 0 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .semana-dias-tabela-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .semana-dias-tabela-titulo {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .semana-dias-tabela-resumo-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .semana-dias-tabela-resumo-badge.tem-justificativas {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+  }
+  .semana-dias-tabela {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #fff;
+    font-size: 11.5px;
+  }
+  .semana-dias-tabela th {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 5px 6px;
+    font-size: 11px;
+    border: 1px solid #cbd5e1;
+  }
+  .semana-dias-tabela td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 6px;
+    vertical-align: top;
+    text-align: left;
+    background: #ffffff;
+  }
+  .semana-dias-tabela td.cel-sem-dia-justificada {
+    background: #fffbeb;
+  }
+  .semana-dias-tabela td.cel-sem-dia-justificada.motivo-feriado { background: #fef2f2; }
+  .semana-dias-tabela td.cel-sem-dia-justificada.motivo-pf { background: #fff7ed; }
+  .semana-dias-tabela td.cel-sem-dia-justificada.motivo-chuvas { background: #eff6ff; }
+  .semana-dias-tabela td.cel-sem-dia-justificada.motivo-paralisacao { background: #fdf2f8; }
+  .semana-dia-status {
+    font-size: 10.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .semana-dia-status.com-producao { color: #166534; }
+  .semana-dia-status.sem-lancamento { color: #64748b; }
+  .semana-dia-status.justificado { color: #b45309; }
+  .semana-dia-status.justificado.motivo-feriado { color: #991b1b; }
+  .semana-dia-status.justificado.motivo-pf { color: #9a3412; }
+  .semana-dia-status.justificado.motivo-chuvas { color: #1d4ed8; }
+  .semana-dia-status.justificado.motivo-paralisacao { color: #9d174d; }
+  .semana-dia-just-controles {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .semana-dia-just-select {
+    flex: 1;
+    min-width: 0;
+    padding: 3px 4px;
+    font-size: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #fff;
+    color: #0f172a;
+    cursor: pointer;
+  }
+  .semana-dia-just-obs {
+    width: 100%;
+    margin-top: 4px;
+    padding: 3px 5px;
+    font-size: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #fff;
+    color: #0f172a;
+    text-align: left !important;
+    box-sizing: border-box;
+  }
+  .dia-justificativa-wrap {
+    margin-bottom: 6px;
+  }
+  .dia-justificativa-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .dia-just-label {
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .select-justificativa-dia {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #fff;
+    color: #0f172a;
+    cursor: pointer;
+  }
+  .btn-limpar-justificativa {
+    border: 1px solid #fca5a5;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+  .btn-limpar-justificativa:hover {
+    background: #fecaca;
+  }
+  .dia-justificativa-obs-wrap {
+    margin-top: 4px;
+  }
+  .input-justificativa-obs {
+    width: 100%;
+    padding: 4px 6px;
+    font-size: 11.5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #fff !important;
+    color: #0f172a;
+    text-align: left !important;
+    box-sizing: border-box;
+  }
+  .dia-justificativa-banner {
+    margin-top: 4px;
+    padding: 5px 7px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid #f59e0b;
+    background: #fef3c7;
+    color: #92400e;
+    word-break: break-word;
+  }
+  .dia-justificativa-banner.motivo-feriado { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+  .dia-justificativa-banner.motivo-pf { background: #ffedd5; border-color: #f97316; color: #9a3412; }
+  .dia-justificativa-banner.motivo-chuvas { background: #dbeafe; border-color: #3b82f6; color: #1e40af; }
+  .dia-justificativa-banner.motivo-paralisacao { background: #fce7f3; border-color: #ec4899; color: #9d174d; }
+  .dia.sem-producao { border-color: #d97706; background: #fffdf5; }
+  .dia.sem-producao.motivo-feriado { border-color: #dc2626; background: #fffafa; }
+  .dia.sem-producao.motivo-pf { border-color: #ea580c; background: #fffaf5; }
+  .dia.sem-producao.motivo-chuvas { border-color: #2563eb; background: #f8fbff; }
+  .dia.sem-producao.motivo-paralisacao { border-color: #db2777; background: #fff8fc; }
+  .dia.sem-producao.sem-lancamento table { opacity: 0.72; }
+  .semana-justificativas-resumo {
+    max-width: 700px;
+    margin: 10px auto 0;
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .semana-justificativas-resumo-titulo {
+    font-size: 12px;
+    font-weight: 800;
+    color: #92400e;
+    margin-bottom: 6px;
+  }
+  .semana-justificativas-resumo table {
+    width: 100%;
+    font-size: 12px;
+    background: #fff;
+  }
+  .semana-justificativas-resumo th {
+    background: #fef3c7;
+    color: #78350f;
+    padding: 4px 6px;
+  }
+  .semana-justificativas-resumo td {
+    padding: 4px 6px;
+    text-align: left;
   }
   #painel-andamento .rodape-pagina,
   #painel-concluidos .rodape-pagina,
@@ -2649,7 +2902,7 @@
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
     body { background: #fff; margin: 0; padding: 0; font-size: 9.5px; }
-    h1, .status-nuvem-container, .abas, .barra-topo, .barra-botoes-tabelas, .barra-filtro, .contador, .aviso, .barra-selecao-quarteirao, .info-regra-bases, .dica-scroll-tabela, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .pdf-export-wrapper, .modal-divergencia-overlay, .modal-config-semana-overlay, .btn-config-semana, .painel-auditoria-boletins { display: none !important; }
+    h1, .status-nuvem-container, .abas, .barra-topo, .barra-botoes-tabelas, .barra-filtro, .contador, .aviso, .barra-selecao-quarteirao, .info-regra-bases, .dica-scroll-tabela, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .pdf-export-wrapper, .modal-divergencia-overlay, .modal-config-semana-overlay, .btn-config-semana, .painel-auditoria-boletins, .semana-dias-tabela-wrap, .dia-justificativa-ctrl, .dia-justificativa-obs-wrap, .btn-limpar-justificativa { display: none !important; }
     .tabela-boletins-imoveis tbody tr.linha-incoerencia-critica td,
     .tabela-boletins-imoveis tbody tr.linha-incoerencia-alerta td,
     .tabela-boletins-imoveis tbody tr.linha-auditoria-destaque td { background: #fff !important; box-shadow: none !important; }
@@ -3077,11 +3330,36 @@
         <button type="button" class="acao info" id="btnCfgSemPreencherDatas" onclick="preencherDatasModalConfigSemanaPorSE(true)" style="padding:5px 10px; font-size:12px;">📅 Preencher datas da SE</button>
       </div>
       <div class="modal-config-semana-datas">
-        <div class="modal-config-semana-campo"><label for="cfgSemData0">Segunda-feira</label><input type="date" id="cfgSemData0" onchange="aoAlterarSegundaModalConfigSemana()" /></div>
-        <div class="modal-config-semana-campo"><label for="cfgSemData1">Terça-feira</label><input type="date" id="cfgSemData1" /></div>
-        <div class="modal-config-semana-campo"><label for="cfgSemData2">Quarta-feira</label><input type="date" id="cfgSemData2" /></div>
-        <div class="modal-config-semana-campo"><label for="cfgSemData3">Quinta-feira</label><input type="date" id="cfgSemData3" /></div>
-        <div class="modal-config-semana-campo"><label for="cfgSemData4">Sexta-feira</label><input type="date" id="cfgSemData4" /></div>
+        <div class="modal-config-semana-dia-card">
+          <label for="cfgSemData0">Segunda-feira</label>
+          <input type="date" id="cfgSemData0" onchange="aoAlterarSegundaModalConfigSemana()" />
+          <select id="cfgSemJust0" onchange="aoAlterarJustModalConfigSemana(0)"></select>
+          <input type="text" id="cfgSemJustObs0" placeholder="Detalhe / justificativa..." maxlength="120" style="display:none;" />
+        </div>
+        <div class="modal-config-semana-dia-card">
+          <label for="cfgSemData1">Terça-feira</label>
+          <input type="date" id="cfgSemData1" />
+          <select id="cfgSemJust1" onchange="aoAlterarJustModalConfigSemana(1)"></select>
+          <input type="text" id="cfgSemJustObs1" placeholder="Detalhe / justificativa..." maxlength="120" style="display:none;" />
+        </div>
+        <div class="modal-config-semana-dia-card">
+          <label for="cfgSemData2">Quarta-feira</label>
+          <input type="date" id="cfgSemData2" />
+          <select id="cfgSemJust2" onchange="aoAlterarJustModalConfigSemana(2)"></select>
+          <input type="text" id="cfgSemJustObs2" placeholder="Detalhe / justificativa..." maxlength="120" style="display:none;" />
+        </div>
+        <div class="modal-config-semana-dia-card">
+          <label for="cfgSemData3">Quinta-feira</label>
+          <input type="date" id="cfgSemData3" />
+          <select id="cfgSemJust3" onchange="aoAlterarJustModalConfigSemana(3)"></select>
+          <input type="text" id="cfgSemJustObs3" placeholder="Detalhe / justificativa..." maxlength="120" style="display:none;" />
+        </div>
+        <div class="modal-config-semana-dia-card">
+          <label for="cfgSemData4">Sexta-feira</label>
+          <input type="date" id="cfgSemData4" />
+          <select id="cfgSemJust4" onchange="aoAlterarJustModalConfigSemana(4)"></select>
+          <input type="text" id="cfgSemJustObs4" placeholder="Detalhe / justificativa..." maxlength="120" style="display:none;" />
+        </div>
       </div>
       <div class="modal-config-semana-acoes">
         <button type="button" class="acao" id="btnCfgSemCancelar" style="background:#64748b;" onclick="fecharModalConfigSemana()">Cancelar</button>
@@ -4539,6 +4817,17 @@
           inpData.value = novaData;
         }
         const vals = dadosSemana.valores || {};
+        const selJust = document.getElementById(`just-motivo-${idSemana}-${dIdx}`);
+        const inpObs = document.getElementById(`just-obs-${idSemana}-${dIdx}`);
+        const novoMotivo = vals[`just-motivo-${idSemana}-${dIdx}`] !== undefined ? String(vals[`just-motivo-${idSemana}-${dIdx}`]) : "";
+        const novaObs = vals[`just-obs-${idSemana}-${dIdx}`] !== undefined ? String(vals[`just-obs-${idSemana}-${dIdx}`]) : "";
+        if (selJust && document.activeElement !== selJust) {
+          garantirOpcaoSelectJustificativa(selJust, novoMotivo);
+          if (selJust.value !== novoMotivo) selJust.value = novoMotivo;
+        }
+        if (inpObs && document.activeElement !== inpObs && inpObs.value !== novaObs) {
+          inpObs.value = novaObs;
+        }
         bloco.querySelectorAll("tbody input:not([data-formula])").forEach(inp => {
           if (!inp.id || document.activeElement === inp) return;
           const rawVal = vals[inp.id] !== undefined ? String(vals[inp.id]) : "";
@@ -4570,9 +4859,11 @@
             if (inp.value !== rawVal) inp.value = rawVal;
           }
         });
+        atualizarEstadoVisualJustificativaDia(bloco, divSemana);
       });
 
       verificarBloqueioSemana(divSemana);
+      atualizarTabelaDiasSemana(divSemana);
       if (!divSemana.contains(document.activeElement)) {
         divSemana.querySelectorAll(".dia").forEach(b => {
           ordenarDiaPorAgente(b, { salvar: false, syncTimestamps: false, recalcular: false, atualizarPaineis: false, preservarFoco: false });
@@ -5328,6 +5619,14 @@
         return true;
       }
     }
+    const selsJust = divSemana.querySelectorAll(".select-justificativa-dia");
+    for (const sel of selsJust) {
+      if (String(sel.value || "").trim() !== "") return true;
+    }
+    const inpsObs = divSemana.querySelectorAll(".input-justificativa-obs");
+    for (const inpO of inpsObs) {
+      if (String(inpO.value || "").trim() !== "") return true;
+    }
     return false;
   }
   function inferirAnoSemanaPorDom(divSemana) {
@@ -5570,6 +5869,306 @@
       if (el) el.value = adicionarDiasISOLocal(d0, i);
     }
   }
+  const MOTIVOS_SEM_PRODUCAO = [
+    { value: "Feriado", label: "🔴 Feriado" },
+    { value: "Ponto Facultativo", label: "🟠 Ponto Facultativo" },
+    { value: "Chuvas", label: "🌧️ Chuvas" },
+    { value: "Paralisação", label: "⛔ Paralisação" },
+    { value: "Reunião / Capacitação", label: "📋 Reunião / Capacitação" },
+    { value: "Folga / Compensação", label: "🗓️ Folga / Compensação" },
+    { value: "Outro", label: "✏️ Outro motivo..." }
+  ];
+
+  function popularSelectMotivosSemProducao(sel, incluirPadrao = true) {
+    if (!sel) return;
+    sel.innerHTML = "";
+    if (incluirPadrao) {
+      const optNormal = document.createElement("option");
+      optNormal.value = "";
+      optNormal.textContent = "— Dia normal (com produção) —";
+      sel.appendChild(optNormal);
+    }
+    MOTIVOS_SEM_PRODUCAO.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = m.value;
+      opt.textContent = m.label;
+      sel.appendChild(opt);
+    });
+  }
+
+  function garantirOpcaoSelectJustificativa(sel, val) {
+    if (!sel) return;
+    const v = String(val || "").trim();
+    if (!v) return;
+    if (!Array.from(sel.options).some(o => o.value === v)) {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      sel.appendChild(opt);
+    }
+  }
+
+  function obterClasseMotivoSemProducao(motivo) {
+    const m = String(motivo || "").trim().toLowerCase();
+    if (!m) return "";
+    if (m.includes("feriado")) return "motivo-feriado";
+    if (m.includes("ponto") || m.includes("facultativo")) return "motivo-pf";
+    if (m.includes("chuva")) return "motivo-chuvas";
+    if (m.includes("paralis")) return "motivo-paralisacao";
+    return "motivo-outro";
+  }
+
+  function obterIconeMotivoSemProducao(motivo) {
+    const m = String(motivo || "").trim().toLowerCase();
+    if (!m) return "";
+    if (m.includes("feriado")) return "🔴";
+    if (m.includes("ponto") || m.includes("facultativo")) return "🟠";
+    if (m.includes("chuva")) return "🌧️";
+    if (m.includes("paralis")) return "⛔";
+    if (m.includes("reuni") || m.includes("capacit")) return "📋";
+    if (m.includes("folga") || m.includes("compens")) return "🗓️";
+    return "📝";
+  }
+
+  function formatarTextoJustificativaDia(motivo, obs) {
+    const m = String(motivo || "").trim();
+    const o = String(obs || "").trim();
+    if (!m && !o) return "";
+    if (m === "Outro") return o || "Outro motivo";
+    if (m && o) return `${m} — ${o}`;
+    return m || o;
+  }
+
+  function obterJustificativaDiaDom(divSemana, dIdx) {
+    if (!divSemana) return { motivo: "", obs: "", texto: "" };
+    const idSemana = divSemana.dataset.semana;
+    const sel = document.getElementById(`just-motivo-${idSemana}-${dIdx}`);
+    const inp = document.getElementById(`just-obs-${idSemana}-${dIdx}`);
+    const motivo = sel ? sel.value.trim() : "";
+    const obs = inp ? inp.value.trim() : "";
+    return { motivo, obs, texto: formatarTextoJustificativaDia(motivo, obs) };
+  }
+
+  function diaTemLancamentoProducaoDom(blocoDia) {
+    if (!blocoDia) return false;
+    const rows = blocoDia.querySelector("tbody")?.rows || [];
+    for (let i = 0; i < rows.length; i++) {
+      const cells = rows[i].cells;
+      if (!cells || cells.length < 7) continue;
+      const ag = cells[0].firstElementChild?.value?.trim() || "";
+      const q = cells[1].firstElementChild?.value?.trim() || "";
+      if (ag || q) return true;
+      for (let c = 2; c <= 6; c++) {
+        const inp = cells[c].firstElementChild;
+        if (inp && inp.dataset.realVazio !== "1") {
+          const v = String(inp.value || "").trim();
+          if (v !== "" && v !== "0" && v !== "00") return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function garantirSemanaEDataDiaDefinidosParaJustificativa(divSemana, dIdx) {
+    if (!divSemana) return;
+    const idSemana = divSemana.dataset.semana;
+    const selSem = divSemana.querySelector(".select-semana");
+    const bloco = divSemana.querySelector(`.dia[data-dia-index="${dIdx}"]`);
+    const inpD = bloco ? bloco.querySelector('input[type="date"]') : null;
+    const agoraAuto = agoraSyncMs();
+    let mudou = false;
+    const infoHojeClick = obterInfoSEPorDataISO(hojeLocalISO());
+    if (selSem && selSem.value.trim() === "") {
+      selSem.value = infoHojeClick.titulo;
+      marcarCarimboDiario(idSemana, "titulo", null, agoraAuto);
+      mudou = true;
+    }
+    if (inpD && inpD.value.trim() === "") {
+      inpD.value = infoHojeClick.datas[dIdx] || hojeLocalISO();
+      marcarCarimboDiario(idSemana, "data", dIdx, agoraAuto);
+      mudou = true;
+    }
+    if (mudou) {
+      verificarBloqueioSemana(divSemana);
+    }
+  }
+
+  function atualizarEstadoVisualJustificativaDia(blocoDia, divSemanaOpt = null) {
+    if (!blocoDia) return;
+    const divSemana = divSemanaOpt || blocoDia.closest(".semana");
+    if (!divSemana) return;
+    const idSemana = divSemana.dataset.semana;
+    const dIdx = Number(blocoDia.dataset.diaIndex);
+    const { motivo, obs, texto } = obterJustificativaDiaDom(divSemana, dIdx);
+    const temJust = Boolean(texto);
+    const clsMotivo = obterClasseMotivoSemProducao(motivo);
+    const temLancamento = diaTemLancamentoProducaoDom(blocoDia);
+
+    blocoDia.classList.remove("sem-producao", "sem-lancamento", "motivo-feriado", "motivo-pf", "motivo-chuvas", "motivo-paralisacao", "motivo-outro");
+    if (temJust) {
+      blocoDia.classList.add("sem-producao");
+      if (clsMotivo) blocoDia.classList.add(clsMotivo);
+      if (!temLancamento) blocoDia.classList.add("sem-lancamento");
+    }
+
+    const obsWrap = blocoDia.querySelector(".dia-justificativa-obs-wrap");
+    if (obsWrap) obsWrap.style.display = temJust ? "block" : "none";
+    const btnLimpar = blocoDia.querySelector(".btn-limpar-justificativa");
+    if (btnLimpar) btnLimpar.style.display = temJust ? "inline-block" : "none";
+
+    const banner = blocoDia.querySelector(".dia-justificativa-banner");
+    if (banner) {
+      banner.className = "dia-justificativa-banner" + (clsMotivo ? ` ${clsMotivo}` : "");
+      if (temJust) {
+        const icone = obterIconeMotivoSemProducao(motivo);
+        banner.textContent = `${icone} Sem produção: ${texto}`;
+        banner.style.display = "block";
+      } else {
+        banner.textContent = "";
+        banner.style.display = "none";
+      }
+    }
+
+    const selSemDia = divSemana.querySelector(`.semana-dia-just-select[data-dia-index="${dIdx}"]`);
+    if (selSemDia && document.activeElement !== selSemDia) {
+      garantirOpcaoSelectJustificativa(selSemDia, motivo);
+      if (selSemDia.value !== motivo) selSemDia.value = motivo;
+    }
+    const inpSemObs = divSemana.querySelector(`.semana-dia-just-obs[data-dia-index="${dIdx}"]`);
+    if (inpSemObs) {
+      inpSemObs.style.display = temJust ? "block" : "none";
+      if (document.activeElement !== inpSemObs && inpSemObs.value !== obs) {
+        inpSemObs.value = obs;
+      }
+    }
+    const btnSemLimpar = divSemana.querySelector(`.semana-dia-just-limpar[data-dia-index="${dIdx}"]`);
+    if (btnSemLimpar) btnSemLimpar.style.display = temJust ? "inline-block" : "none";
+  }
+
+  function atualizarTabelaDiasSemana(divSemana) {
+    if (!divSemana) return;
+    const idSemana = divSemana.dataset.semana;
+    let qtdJust = 0;
+    dias.forEach((dia, dIdx) => {
+      const bloco = divSemana.querySelector(`.dia[data-dia-index="${dIdx}"]`);
+      const dataVal = bloco?.querySelector('input[type="date"]')?.value || "";
+      const dataBR = formatarDataCurtaBR(dataVal);
+      const thEl = divSemana.querySelector(`[data-sem-dia-th="${idSemana}-${dIdx}"]`);
+      if (thEl) {
+        thEl.textContent = dataBR ? `${dia.slice(0, 3)} · ${dataBR.slice(0, 5)}` : dia;
+      }
+      const { motivo, obs, texto } = obterJustificativaDiaDom(divSemana, dIdx);
+      const clsMotivo = obterClasseMotivoSemProducao(motivo);
+      const temJust = Boolean(texto);
+      if (temJust) qtdJust++;
+
+      const tdEl = divSemana.querySelector(`[data-sem-dia-td="${idSemana}-${dIdx}"]`);
+      if (tdEl) {
+        tdEl.classList.remove("cel-sem-dia-justificada", "motivo-feriado", "motivo-pf", "motivo-chuvas", "motivo-paralisacao", "motivo-outro");
+        if (temJust) {
+          tdEl.classList.add("cel-sem-dia-justificada");
+          if (clsMotivo) tdEl.classList.add(clsMotivo);
+        }
+      }
+
+      const statusEl = divSemana.querySelector(`[data-sem-dia-prod="${idSemana}-${dIdx}"]`);
+      if (statusEl) {
+        const totDia = _lerIntDiarioStr(bloco?.querySelector("[data-totaldia]")?.textContent);
+        const temLanc = diaTemLancamentoProducaoDom(bloco);
+        statusEl.className = "semana-dia-status";
+        if (temJust) {
+          statusEl.classList.add("justificado");
+          if (clsMotivo) statusEl.classList.add(clsMotivo);
+          const icone = obterIconeMotivoSemProducao(motivo);
+          statusEl.textContent = `${icone} ${texto}`;
+          statusEl.title = `Sem produção: ${texto}`;
+        } else if (temLanc || totDia > 0) {
+          statusEl.classList.add("com-producao");
+          statusEl.textContent = `🟢 Produção: ${formatarInteiro2Digitos(totDia)}`;
+          statusEl.title = `Total do dia: ${totDia} imóveis`;
+        } else {
+          statusEl.classList.add("sem-lancamento");
+          statusEl.textContent = "⚪ Sem lançamento";
+          statusEl.title = "Nenhum lançamento informado neste dia";
+        }
+      }
+
+      const selSemDia = divSemana.querySelector(`.semana-dia-just-select[data-dia-index="${dIdx}"]`);
+      if (selSemDia && document.activeElement !== selSemDia) {
+        garantirOpcaoSelectJustificativa(selSemDia, motivo);
+        if (selSemDia.value !== motivo) selSemDia.value = motivo;
+      }
+      const inpSemObs = divSemana.querySelector(`.semana-dia-just-obs[data-dia-index="${dIdx}"]`);
+      if (inpSemObs) {
+        inpSemObs.style.display = temJust ? "block" : "none";
+        if (document.activeElement !== inpSemObs && inpSemObs.value !== obs) inpSemObs.value = obs;
+      }
+      const btnSemLimpar = divSemana.querySelector(`.semana-dia-just-limpar[data-dia-index="${dIdx}"]`);
+      if (btnSemLimpar) btnSemLimpar.style.display = temJust ? "inline-block" : "none";
+    });
+
+    const badgeResumo = divSemana.querySelector(`[data-sem-just-badge="${idSemana}"]`);
+    if (badgeResumo) {
+      if (qtdJust > 0) {
+        badgeResumo.classList.add("tem-justificativas");
+        badgeResumo.textContent = `${qtdJust} dia(s) sem produção justificado(s)`;
+      } else {
+        badgeResumo.classList.remove("tem-justificativas");
+        badgeResumo.textContent = "Todos os dias com produção normal";
+      }
+    }
+  }
+
+  function definirJustificativaDiaDom(divSemana, dIdx, motivo, obs, opcoes = {}) {
+    if (!divSemana) return;
+    const idSemana = divSemana.dataset.semana;
+    const bloco = divSemana.querySelector(`.dia[data-dia-index="${dIdx}"]`);
+    const selJust = document.getElementById(`just-motivo-${idSemana}-${dIdx}`);
+    const inpObs = document.getElementById(`just-obs-${idSemana}-${dIdx}`);
+    const mVal = String(motivo || "").trim();
+    const oVal = mVal ? String(obs || "") : "";
+
+    if ((mVal || oVal) && opcoes.garantirData !== false) {
+      garantirSemanaEDataDiaDefinidosParaJustificativa(divSemana, dIdx);
+    }
+
+    if (selJust) {
+      garantirOpcaoSelectJustificativa(selJust, mVal);
+      selJust.value = mVal;
+    }
+    if (inpObs) {
+      inpObs.value = oVal;
+    }
+
+    if (opcoes.carimbar !== false) {
+      delete divSemana.dataset.autoNaoPersistida;
+      const agoraJ = Number(opcoes.ts) || agoraSyncMs();
+      marcarCarimboDiario(idSemana, "valor", `just-motivo-${idSemana}-${dIdx}`, agoraJ);
+      marcarCarimboDiario(idSemana, "valor", `just-obs-${idSemana}-${dIdx}`, agoraJ);
+    }
+
+    atualizarEstadoVisualJustificativaDia(bloco, divSemana);
+    atualizarTabelaDiasSemana(divSemana);
+
+    if (opcoes.salvar !== false) {
+      invalidarCacheDiario();
+      marcarAbasSujas(["semanal", "total"]);
+      salvarComAtraso({ scope: "meta" });
+    }
+  }
+
+  function aoAlterarJustModalConfigSemana(dIdx) {
+    const sel = document.getElementById(`cfgSemJust${dIdx}`);
+    const obsInp = document.getElementById(`cfgSemJustObs${dIdx}`);
+    if (!sel || !obsInp) return;
+    const tem = String(sel.value || "").trim() !== "";
+    obsInp.style.display = tem ? "block" : "none";
+    if (!tem) obsInp.value = "";
+    else if (sel.value === "Outro" && !obsInp.value.trim()) {
+      setTimeout(() => { try { obsInp.focus(); } catch (e) {} }, 20);
+    }
+  }
+
   function abrirModalConfigSemana(idSemanaExistente = null) {
     const modal = document.getElementById("modalConfigSemana");
     if (!modal) {
@@ -5582,6 +6181,10 @@
     const btnConf = document.getElementById("btnCfgSemConfirmar");
     const inpAno = document.getElementById("cfgSemAno");
 
+    for (let i = 0; i < 5; i++) {
+      popularSelectMotivosSemProducao(document.getElementById(`cfgSemJust${i}`), true);
+    }
+
     if (_cfgSemEdicaoId !== null) {
       const divSem = document.querySelector(`#semanas .semana[data-semana="${_cfgSemEdicaoId}"]`);
       const titAtual = divSem?.querySelector(".select-semana")?.value || "";
@@ -5592,6 +6195,15 @@
       for (let i = 0; i < 5; i++) {
         const el = document.getElementById(`cfgSemData${i}`);
         if (el) el.value = datasAtual[i] || "";
+        const justInfo = obterJustificativaDiaDom(divSem, i);
+        const selJ = document.getElementById(`cfgSemJust${i}`);
+        const inpJO = document.getElementById(`cfgSemJustObs${i}`);
+        if (selJ) {
+          garantirOpcaoSelectJustificativa(selJ, justInfo.motivo);
+          selJ.value = justInfo.motivo;
+        }
+        if (inpJO) inpJO.value = justInfo.obs;
+        aoAlterarJustModalConfigSemana(i);
       }
       if (titEl) titEl.textContent = "⚙️ Configurar Semana Manualmente";
       if (btnBlank) btnBlank.style.display = "none";
@@ -5603,6 +6215,11 @@
       for (let i = 0; i < 5; i++) {
         const el = document.getElementById(`cfgSemData${i}`);
         if (el) el.value = sug.datas[i] || "";
+        const selJ = document.getElementById(`cfgSemJust${i}`);
+        const inpJO = document.getElementById(`cfgSemJustObs${i}`);
+        if (selJ) selJ.value = "";
+        if (inpJO) inpJO.value = "";
+        aoAlterarJustModalConfigSemana(i);
       }
       if (titEl) titEl.textContent = "➕ Nova Semana";
       if (btnBlank) btnBlank.style.display = "inline-block";
@@ -5619,6 +6236,8 @@
     const agora = agoraSyncMs();
     let titulo = "";
     let datas = ["", "", "", "", ""];
+    let justs = ["", "", "", "", ""];
+    let justObs = ["", "", "", "", ""];
 
     if (!emBranco) {
       const selVal = document.getElementById("cfgSemSelect")?.value || "";
@@ -5629,6 +6248,8 @@
       }
       for (let i = 0; i < 5; i++) {
         datas[i] = (document.getElementById(`cfgSemData${i}`)?.value || "").trim();
+        justs[i] = (document.getElementById(`cfgSemJust${i}`)?.value || "").trim();
+        justObs[i] = justs[i] ? (document.getElementById(`cfgSemJustObs${i}`)?.value || "").trim() : "";
       }
     }
 
@@ -5653,25 +6274,42 @@
           inp.value = datas[idx] || "";
           marcarCarimboDiario(_cfgSemEdicaoId, "data", idx, agora);
         });
+        for (let idx = 0; idx < 5; idx++) {
+          definirJustificativaDiaDom(divSem, idx, justs[idx], justObs[idx], { garantirData: false, ts: agora, salvar: false });
+        }
         verificarBloqueioSemana(divSem);
+        atualizarTabelaDiasSemana(divSem);
+        marcarAbasSujas(["semanal", "total"]);
         salvar(true, { scope: "meta" });
         mostrarAviso(titulo ? `⚙️ ${titulo} atualizada!` : "⚙️ Semana atualizada!");
       }
     } else {
       const novoId = semanaCount + 1;
+      const valoresNovos = {};
+      const valoresTsNovos = {};
+      for (let i = 0; i < 5; i++) {
+        if (justs[i]) {
+          valoresNovos[`just-motivo-${novoId}-${i}`] = justs[i];
+          valoresTsNovos[`just-motivo-${novoId}-${i}`] = agora;
+        }
+        if (justObs[i]) {
+          valoresNovos[`just-obs-${novoId}-${i}`] = justObs[i];
+          valoresTsNovos[`just-obs-${novoId}-${i}`] = agora;
+        }
+      }
       const dados = {
         id: novoId,
         titulo,
         tituloTs: titulo ? agora : 0,
         datas,
         datasTs: datas.map(d => (d ? agora : 0)),
-        valores: {},
-        valoresTs: {},
+        valores: valoresNovos,
+        valoresTs: valoresTsNovos,
         _ts: agora
       };
       criarSemana(dados);
       const novaDiv = document.querySelector(`#semanas .semana[data-semana="${novoId}"]`);
-      if (novaDiv && !emBranco && (titulo || datas.some(Boolean))) {
+      if (novaDiv && !emBranco && (titulo || datas.some(Boolean) || justs.some(Boolean))) {
         salvar(true, { scope: "meta" });
         mostrarAviso(titulo ? `✅ ${titulo} criada!` : "✅ Nova semana criada!");
       } else {
@@ -5773,6 +6411,7 @@
         });
       }
       verificarBloqueioSemana(divSemana);
+      atualizarTabelaDiasSemana(divSemana);
       salvarComAtraso({ scope: "meta" });
     });
 
@@ -5792,6 +6431,92 @@
     header.appendChild(btnCfgSem);
 
     divSemana.appendChild(header);
+
+    // Tabela da semana (visão geral dos dias + justificativa rápida de dias sem produção)
+    const wrapTabelaDias = document.createElement("div");
+    wrapTabelaDias.className = "semana-dias-tabela-wrap no-print";
+    const topoTabelaDias = document.createElement("div");
+    topoTabelaDias.className = "semana-dias-tabela-topo";
+    topoTabelaDias.innerHTML = `<span class="semana-dias-tabela-titulo">🗓️ Tabela dos Dias da Semana (Justificar dia sem produção)</span><span class="semana-dias-tabela-resumo-badge" data-sem-just-badge="${idSemana}">Todos os dias com produção normal</span>`;
+    wrapTabelaDias.appendChild(topoTabelaDias);
+
+    const tblSemDias = document.createElement("table");
+    tblSemDias.className = "semana-dias-tabela";
+    const theadSemDias = document.createElement("thead");
+    const trHeadSemDias = document.createElement("tr");
+    dias.forEach((dia, dIdx) => {
+      const th = document.createElement("th");
+      th.dataset.semDiaTh = `${idSemana}-${dIdx}`;
+      th.textContent = dia;
+      trHeadSemDias.appendChild(th);
+    });
+    theadSemDias.appendChild(trHeadSemDias);
+    tblSemDias.appendChild(theadSemDias);
+
+    const tbodySemDias = document.createElement("tbody");
+    const trBodySemDias = document.createElement("tr");
+    dias.forEach((dia, dIdx) => {
+      const td = document.createElement("td");
+      td.dataset.semDiaTd = `${idSemana}-${dIdx}`;
+
+      const statusSpan = document.createElement("span");
+      statusSpan.className = "semana-dia-status sem-lancamento";
+      statusSpan.dataset.semDiaProd = `${idSemana}-${dIdx}`;
+      statusSpan.textContent = "⚪ Sem lançamento";
+      td.appendChild(statusSpan);
+
+      const ctrlRow = document.createElement("div");
+      ctrlRow.className = "semana-dia-just-controles";
+
+      const selSemDia = document.createElement("select");
+      selSemDia.className = "semana-dia-just-select";
+      selSemDia.dataset.semanaJust = idSemana;
+      selSemDia.dataset.diaIndex = dIdx;
+      selSemDia.title = `Justificar ausência de produção em ${dia}`;
+      popularSelectMotivosSemProducao(selSemDia, true);
+      ctrlRow.appendChild(selSemDia);
+
+      const btnSemLimpar = document.createElement("button");
+      btnSemLimpar.type = "button";
+      btnSemLimpar.className = "btn-limpar-justificativa semana-dia-just-limpar";
+      btnSemLimpar.dataset.diaIndex = dIdx;
+      btnSemLimpar.textContent = "✕";
+      btnSemLimpar.title = "Remover justificativa";
+      btnSemLimpar.style.display = "none";
+      ctrlRow.appendChild(btnSemLimpar);
+      td.appendChild(ctrlRow);
+
+      const inpSemObs = document.createElement("input");
+      inpSemObs.type = "text";
+      inpSemObs.className = "semana-dia-just-obs";
+      inpSemObs.dataset.semanaObs = idSemana;
+      inpSemObs.dataset.diaIndex = dIdx;
+      inpSemObs.placeholder = "Detalhe (ex.: Feriado, chuva...)";
+      inpSemObs.maxLength = 120;
+      inpSemObs.style.display = "none";
+      td.appendChild(inpSemObs);
+
+      selSemDia.addEventListener("change", () => {
+        const obsAtual = document.getElementById(`just-obs-${idSemana}-${dIdx}`)?.value || "";
+        definirJustificativaDiaDom(divSemana, dIdx, selSemDia.value, selSemDia.value ? obsAtual : "");
+        if (selSemDia.value === "Outro") {
+          setTimeout(() => { try { inpSemObs.focus(); } catch (e) {} }, 20);
+        }
+      });
+      inpSemObs.addEventListener("input", () => {
+        const motivoAtual = document.getElementById(`just-motivo-${idSemana}-${dIdx}`)?.value || "Outro";
+        definirJustificativaDiaDom(divSemana, dIdx, motivoAtual, inpSemObs.value);
+      });
+      btnSemLimpar.addEventListener("click", () => {
+        definirJustificativaDiaDom(divSemana, dIdx, "", "");
+      });
+
+      trBodySemDias.appendChild(td);
+    });
+    tbodySemDias.appendChild(trBodySemDias);
+    tblSemDias.appendChild(tbodySemDias);
+    wrapTabelaDias.appendChild(tblSemDias);
+    divSemana.appendChild(wrapTabelaDias);
 
     const container = document.createElement("div");
     container.className = "container";
@@ -5827,6 +6552,8 @@
           }
         }
         verificarBloqueioSemana(divSemana);
+        atualizarTabelaDiasSemana(divSemana);
+        marcarAbasSujas(["semanal"]);
         salvarComAtraso({ scope: "meta" });
       });
 
@@ -5837,6 +6564,80 @@
       avisoDia.className = "aviso-bloqueio-dia bloqueado";
       avisoDia.textContent = "🔒 Selecione a semana e a data acima";
       bloco.appendChild(avisoDia);
+
+      // Controle de justificativa no módulo do dia
+      const justWrap = document.createElement("div");
+      justWrap.className = "dia-justificativa-wrap";
+
+      const justCtrl = document.createElement("div");
+      justCtrl.className = "dia-justificativa-ctrl no-print";
+
+      const justLbl = document.createElement("span");
+      justLbl.className = "dia-just-label";
+      justLbl.textContent = "Sem produção?";
+      justCtrl.appendChild(justLbl);
+
+      const selJustDia = document.createElement("select");
+      selJustDia.id = `just-motivo-${idSemana}-${dIdx}`;
+      selJustDia.className = "select-justificativa-dia";
+      selJustDia.title = `Justificar porque não houve produção em ${dia}`;
+      popularSelectMotivosSemProducao(selJustDia, true);
+      const valJustSalvo = dadosSemana && dadosSemana.valores && dadosSemana.valores[selJustDia.id] !== undefined
+        ? String(dadosSemana.valores[selJustDia.id])
+        : "";
+      if (valJustSalvo) {
+        garantirOpcaoSelectJustificativa(selJustDia, valJustSalvo);
+        selJustDia.value = valJustSalvo;
+      }
+      justCtrl.appendChild(selJustDia);
+
+      const btnLimparJustDia = document.createElement("button");
+      btnLimparJustDia.type = "button";
+      btnLimparJustDia.className = "btn-limpar-justificativa no-print";
+      btnLimparJustDia.textContent = "✕";
+      btnLimparJustDia.title = "Remover justificativa";
+      btnLimparJustDia.style.display = "none";
+      justCtrl.appendChild(btnLimparJustDia);
+      justWrap.appendChild(justCtrl);
+
+      const obsWrap = document.createElement("div");
+      obsWrap.className = "dia-justificativa-obs-wrap no-print";
+      obsWrap.style.display = "none";
+
+      const inpObsDia = document.createElement("input");
+      inpObsDia.type = "text";
+      inpObsDia.id = `just-obs-${idSemana}-${dIdx}`;
+      inpObsDia.className = "input-justificativa-obs";
+      inpObsDia.placeholder = "Detalhe / motivo (ex.: Feriado municipal, chuva intensa...)";
+      inpObsDia.maxLength = 120;
+      const valObsSalvo = dadosSemana && dadosSemana.valores && dadosSemana.valores[inpObsDia.id] !== undefined
+        ? String(dadosSemana.valores[inpObsDia.id])
+        : "";
+      if (valObsSalvo) inpObsDia.value = valObsSalvo;
+      obsWrap.appendChild(inpObsDia);
+      justWrap.appendChild(obsWrap);
+
+      const bannerJust = document.createElement("div");
+      bannerJust.className = "dia-justificativa-banner";
+      bannerJust.style.display = "none";
+      justWrap.appendChild(bannerJust);
+
+      selJustDia.addEventListener("change", () => {
+        const obsVal = selJustDia.value ? inpObsDia.value : "";
+        definirJustificativaDiaDom(divSemana, dIdx, selJustDia.value, obsVal);
+        if (selJustDia.value === "Outro") {
+          setTimeout(() => { try { inpObsDia.focus(); } catch (e) {} }, 20);
+        }
+      });
+      inpObsDia.addEventListener("input", () => {
+        const motVal = selJustDia.value || "Outro";
+        definirJustificativaDiaDom(divSemana, dIdx, motVal, inpObsDia.value);
+      });
+      btnLimparJustDia.addEventListener("click", () => {
+        definirJustificativaDiaDom(divSemana, dIdx, "", "");
+      });
+
+      bloco.appendChild(justWrap);
 
       const table = document.createElement("table");
       const thead = document.createElement("thead");
@@ -5889,6 +6690,7 @@
       bloco.appendChild(rodape);
 
       bloco.addEventListener("click", (e) => {
+        if (e.target && e.target.closest && e.target.closest(".dia-justificativa-wrap")) return;
         const selSem = divSemana.querySelector(".select-semana");
         const inpD = bloco.querySelector('input[type="date"]');
         let semanaValida = selSem && selSem.value.trim() !== "";
@@ -5913,6 +6715,7 @@
             if (autoDefiniu) {
               delete divSemana.dataset.autoNaoPersistida;
               verificarBloqueioSemana(divSemana);
+              atualizarTabelaDiasSemana(divSemana);
               salvarComAtraso({ scope: "meta" });
               mostrarAviso(`📅 Data e semana definidas. Lançamentos liberados!`);
               let inpAlvo = (e.target && e.target.tagName === "INPUT")
@@ -5946,7 +6749,9 @@
     verificarBloqueioSemana(divSemana);
     divSemana.querySelectorAll(".dia").forEach(b => {
       ordenarDiaPorAgente(b, { salvar: false, syncTimestamps: false, recalcular: false, atualizarPaineis: false, preservarFoco: false });
+      atualizarEstadoVisualJustificativaDia(b, divSemana);
     });
+    atualizarTabelaDiasSemana(divSemana);
   }
 
   let _timerOrdenacaoDiario = null;
@@ -6323,6 +7128,8 @@
           }
           spanDia.textContent = formatarInteiro2Digitos(somaDia);
         }
+        atualizarEstadoVisualJustificativaDia(blocoDia);
+        atualizarTabelaDiasSemana(blocoDia.closest(".semana"));
         return;
       }
     }
@@ -6349,6 +7156,10 @@
       }
       const span = blocoDia.querySelector("[data-totaldia]");
       if (span) span.textContent = formatarInteiro2Digitos(somaDia);
+      atualizarEstadoVisualJustificativaDia(blocoDia);
+    });
+    document.querySelectorAll("#semanas .semana").forEach(divSem => {
+      atualizarTabelaDiasSemana(divSem);
     });
   }
 
@@ -6381,7 +7192,19 @@
       const titulo = (selSem && selSem.value) ? selSem.value : `Semana ${idSemFmt} (Não selecionada)`;
       const mapa = {};
       const diasBlocos = semana.querySelectorAll(".dia");
+      const justificativasSemana = [];
       diasBlocos.forEach((blocoDia, dIdx) => {
+        const dataVal = blocoDia.querySelector('input[type="date"]')?.value || "";
+        const justInfo = obterJustificativaDiaDom(semana, dIdx);
+        if (justInfo.texto) {
+          justificativasSemana.push({
+            dia: dias[dIdx] || `Dia ${dIdx + 1}`,
+            data: formatarDataCurtaBR(dataVal) || "-",
+            motivo: justInfo.motivo || "Outro",
+            obs: justInfo.obs || "",
+            texto: justInfo.texto
+          });
+        }
         for (let i = 0; i < linhas; i++) {
           const qEl = document.getElementById(`q-${idSemana}-${dIdx}-${i}`);
           if (!qEl) continue;
@@ -6422,7 +7245,10 @@
       if (quarteiroes.length === 0) {
         const tr = document.createElement("tr");
         const td = document.createElement("td");
-        td.colSpan = 7; td.className = "info-vazia"; td.textContent = "Nenhum lançamento nesta semana ainda.";
+        td.colSpan = 7; td.className = "info-vazia";
+        td.textContent = justificativasSemana.length > 0
+          ? "Nenhum lançamento de produção nesta semana (veja os dias justificados abaixo)."
+          : "Nenhum lançamento nesta semana ainda.";
         tr.appendChild(td); tbody.appendChild(tr);
       } else {
         quarteiroes.forEach(quart => {
@@ -6459,6 +7285,27 @@
       table.appendChild(tbody);
       divTabela.appendChild(table);
       divSemana.appendChild(divTabela);
+      if (justificativasSemana.length > 0) {
+        const divJustRes = document.createElement("div");
+        divJustRes.className = "semana-justificativas-resumo";
+        divJustRes.innerHTML = `
+          <div class="semana-justificativas-resumo-titulo">📌 Dias sem produção justificados nesta semana (${justificativasSemana.length})</div>
+          <table>
+            <thead><tr><th>Dia</th><th>Data</th><th>Motivo</th><th>Detalhe / Justificativa</th></tr></thead>
+            <tbody>
+              ${justificativasSemana.map(j => `
+                <tr>
+                  <td><b>${escapeHtmlAttr(j.dia)}</b></td>
+                  <td>${escapeHtmlAttr(j.data)}</td>
+                  <td>${escapeHtmlAttr(j.motivo)}</td>
+                  <td>${escapeHtmlAttr(j.obs || "—")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+        divSemana.appendChild(divJustRes);
+      }
       container.appendChild(divSemana);
     });
   }
@@ -11914,7 +12761,7 @@
       semana.querySelectorAll(".dia").forEach((blocoDia, dIdx) => {
         const dataInput = blocoDia.querySelector('input[type="date"]');
         datas.push(dataInput ? dataInput.value : "");
-        blocoDia.querySelectorAll("input").forEach(inp => {
+        blocoDia.querySelectorAll("tbody input").forEach(inp => {
           if (inp.id && inp.type !== "date") {
             if (inp.classList.contains("num")) {
               if (inp.dataset.realVazio === "1" && inp.value === "00") { valores[inp.id] = ""; }
@@ -11929,6 +12776,12 @@
             } else { valores[inp.id] = inp.value; }
           }
         });
+        const kMot = `just-motivo-${idSemana}-${dIdx}`;
+        const kObs = `just-obs-${idSemana}-${dIdx}`;
+        const vMot = document.getElementById(kMot)?.value?.trim() || "";
+        const vObs = document.getElementById(kObs)?.value?.trim() || "";
+        if (vMot || (sm.valoresTs && sm.valoresTs[kMot])) valores[kMot] = vMot;
+        if (vObs || (sm.valoresTs && sm.valoresTs[kObs])) valores[kObs] = vObs;
       });
       semanas.push({
         id: idSemana,
@@ -12259,7 +13112,7 @@
 
     const limparNoClone = (alvo) => {
       alvo.querySelectorAll(".bloco-quarteirao").forEach(b => b.classList.remove("oculto-por-selecao"));
-      alvo.querySelectorAll(".btn-status-mini, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline, .btn-remover-linha-inline, .titulo-bloco-quarteirao, .barra-botoes-tabelas, .barra-filtro, .aviso-sincronizacao, .barra-selecao-quarteirao, .legenda-codigos, .legenda-colagem, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .dica-scroll-tabela, .badge-auto, .badge-legado, .qd-badge-auto, .rodape-dia, .modal-divergencia-overlay, .modal-config-semana-overlay, .btn-config-semana").forEach(el => el.remove());
+      alvo.querySelectorAll(".btn-status-mini, .barra-botoes-quarteirao, .barra-insercao-rapida-boletim, .btn-inserir-linha-inline, .btn-remover-linha-inline, .titulo-bloco-quarteirao, .barra-botoes-tabelas, .barra-filtro, .aviso-sincronizacao, .barra-selecao-quarteirao, .legenda-codigos, .legenda-colagem, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .dica-scroll-tabela, .badge-auto, .badge-legado, .qd-badge-auto, .rodape-dia, .modal-divergencia-overlay, .modal-config-semana-overlay, .btn-config-semana, .semana-dias-tabela-wrap, .dia-justificativa-ctrl, .dia-justificativa-obs-wrap, .btn-limpar-justificativa").forEach(el => el.remove());
       substituirInputsPorTextoNoClone(alvo);
     };
 
@@ -12579,10 +13432,10 @@
 
   function obterInfoCelula(target) {
     if (!target) return null;
-    if (target.closest && (target.closest(".btn-inserir-linha-inline") || target.closest(".btn-remover-linha-inline"))) return null;
+    if (target.closest && (target.closest(".btn-inserir-linha-inline") || target.closest(".btn-remover-linha-inline") || target.closest(".semana-dias-tabela-wrap") || target.closest(".dia-justificativa-wrap") || target.closest(".semana-justificativas-resumo"))) return null;
     const td = target.closest ? target.closest("td") : null;
     if (!td) return null;
-    if (td.closest(".cabecalho-tabelas, .rodape-pagina")) return null;
+    if (td.closest(".cabecalho-tabelas, .rodape-pagina, .semana-dias-tabela-wrap, .semana-justificativas-resumo")) return null;
     const tr = td.parentElement;
     if (!tr) return null;
     const tbody = tr.parentElement;
@@ -14100,11 +14953,14 @@
       const selSem = semana.querySelector(".select-semana");
       const nomeSemana = (selSem && selSem.value) ? selSem.value : `Semana ${semana.dataset.semana}`;
       csv += `"${nomeSemana}"\n\n`;
-      semana.querySelectorAll(".dia").forEach(blocoDia => {
+      semana.querySelectorAll(".dia").forEach((blocoDia, dIdx) => {
         const nomeDia = blocoDia.querySelector("h3 span").textContent;
         const inputData = blocoDia.querySelector('input[type="date"]');
         const dataValor = inputData && inputData.value ? inputData.value : "";
-        csv += `"${nomeDia}","${dataValor}"\n`;
+        const justInfo = obterJustificativaDiaDom(semana, dIdx);
+        csv += justInfo.texto
+          ? `"${nomeDia}","${dataValor}","Sem produção: ${justInfo.texto.replace(/"/g, '""')}"\n`
+          : `"${nomeDia}","${dataValor}"\n`;
         csv += "Agente,Quarteirão,R,C,TB,PE,O,Total\n";
         blocoDia.querySelectorAll("tbody tr").forEach(tr => {
           const inputs = tr.querySelectorAll("input");
@@ -14123,11 +14979,20 @@
       const nomeSemana = h2 ? h2.textContent : "Semana";
       csv += `"${nomeSemana}"\n`;
       csv += "Quarteirão,R,C,TB,PE,O,Total\n";
-      semana.querySelectorAll("tbody tr").forEach(tr => {
+      semana.querySelectorAll(".tabela-semanal tbody tr").forEach(tr => {
         const tds = tr.querySelectorAll("td");
         const valores = Array.from(tds).map(td => `"${td.textContent.replace(/"/g, '""')}"`);
         csv += valores.join(",") + "\n";
       });
+      const justRows = semana.querySelectorAll(".semana-justificativas-resumo tbody tr");
+      if (justRows.length > 0) {
+        csv += "Dia,Data,Motivo,Detalhe / Justificativa\n";
+        justRows.forEach(tr => {
+          const tds = tr.querySelectorAll("td");
+          const valores = Array.from(tds).map(td => `"${td.textContent.replace(/"/g, '""')}"`);
+          csv += valores.join(",") + "\n";
+        });
+      }
       csv += "\n\n";
     });
 
