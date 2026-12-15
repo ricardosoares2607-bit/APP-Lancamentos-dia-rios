@@ -144,7 +144,13 @@
   .col-quart  { width: 60px; }
   .col-num    { width: 28px; }
   .col-total  { width: 38px; }
-  .rodape-dia { margin-top: 6px; font-size: 12px; font-weight: bold; text-align: right; color: #333; }
+  .rodape-dia { margin-top: 6px; font-size: 12px; font-weight: bold; text-align: right; color: #333; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+  .rodape-dia-total-linha { text-align: right; }
+  .rodape-dia-comparativo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; padding: 4px 6px; border-radius: 4px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 11px; font-weight: 600; color: #475569; text-align: left; }
+  .rodape-dia-comparativo.conforme { background: #ecfdf5; border-color: #86efac; color: #166534; }
+  .rodape-dia-comparativo.divergente { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+  .rodape-dia-comparativo.sem-ref { background: #f8fafc; border-color: #cbd5e1; color: #64748b; }
+  .rodape-dia-comp-badge { font-weight: 800; white-space: nowrap; }
   .aviso { text-align: center; font-size: 12px; font-weight: bold; color: #0277bd; margin: -5px 0 10px 0; min-height: 16px; transition: opacity 0.3s; }
 
   .tabela-semanal { max-width: 700px; margin: 0 auto; }
@@ -930,6 +936,12 @@
     align-items: center;
     gap: 6px;
   }
+  .semana-dias-tabela-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
   .semana-dias-tabela-resumo-badge {
     font-size: 11px;
     font-weight: 700;
@@ -942,6 +954,16 @@
     background: #fef3c7;
     color: #92400e;
     border: 1px solid #f59e0b;
+  }
+  .semana-dias-tabela-resumo-badge.comp-conforme {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+  .semana-dias-tabela-resumo-badge.comp-divergente {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
   }
   .semana-dias-tabela {
     width: 100%;
@@ -965,6 +987,19 @@
     text-align: left;
     background: #ffffff;
   }
+  .semana-dias-tabela tfoot td {
+    background: #f8fafc;
+    border-top: 2px solid #94a3b8;
+    padding: 5px 6px;
+    font-size: 10.5px;
+    line-height: 1.3;
+    color: #334155;
+  }
+  .semana-dias-tabela tfoot td.comp-conforme { background: #f0fdf4; color: #166534; }
+  .semana-dias-tabela tfoot td.comp-divergente { background: #fef2f2; color: #991b1b; }
+  .semana-dias-tabela tfoot td.comp-sem-ref { background: #f8fafc; color: #64748b; }
+  .sem-dia-comp-valores { display: block; font-weight: 700; margin-bottom: 2px; }
+  .sem-dia-comp-status { display: block; font-weight: 800; }
   .semana-dias-tabela td.cel-sem-dia-justificada {
     background: #fffbeb;
   }
@@ -4253,10 +4288,213 @@
     return parseListaQuarteiroesEstrato(obterTextoCampoEstrato("quarteiroesParciaisLista"));
   }
 
+  function lerNumComparativoLanc(v) {
+    if (v === undefined || v === null || v === "") return 0;
+    if (typeof v === "number") return isNaN(v) ? 0 : v;
+    let s = String(v).trim();
+    if (!s || s === "-" || s === "—" || s === ".") return 0;
+    if (s.includes(",") && s.includes(".")) {
+      s = s.replace(/\./g, "").replace(",", ".");
+    } else if (s.includes(",")) {
+      s = s.replace(",", ".");
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(s) || /^\d+\.\d{3}$/.test(s)) {
+      s = s.replace(/\./g, "");
+    }
+    const l = s.replace(/[^0-9.-]/g, "");
+    if (!l || l === "-" || l === ".") return 0;
+    const n = parseFloat(l);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function formatarTotalComparativo(n) {
+    const val = Number(n) || 0;
+    if (Number.isInteger(val)) {
+      return val >= 0 ? String(val).padStart(2, "0") : String(val);
+    }
+    return val.toLocaleString("pt-BR");
+  }
+
+  function lerEstadoPrincipalParaComparativo() {
+    try {
+      if (window.parent && window.parent !== window && window.parent.estado && typeof window.parent.estado === "object") {
+        return window.parent.estado;
+      }
+    } catch (e) {}
+    try {
+      const raw = localStorage.getItem(STORAGE_PRINCIPAL_ESTADO);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function construirMapaInformadosLancamentosPorData() {
+    const mapa = new Map();
+    const est = lerEstadoPrincipalParaComparativo();
+    if (!est || typeof est !== "object") return mapa;
+    const colecao = V2_ANDAMENTO_TIPO === "liraa" ? est.semanasLiraa : est.semanas;
+    if (!colecao || typeof colecao !== "object") return mapa;
+
+    Object.values(colecao).forEach(sem => {
+      if (!sem || sem._deleted) return;
+      const diasList = [
+        ...Object.values(sem.dias || {}),
+        ...Object.values(sem.diasExtras || {})
+      ];
+      diasList.forEach(diaObj => {
+        if (!diaObj || diaObj._deleted) return;
+        const dataISO = String(diaObj.data || "").trim();
+        if (!dataISO) return;
+        const ativos = (diaObj.agentes || []).filter(a => a && !a._deleted && a.ativo);
+        let infDia = 0;
+        ativos.forEach(ag => {
+          const v = (ag && ag.valores && typeof ag.valores === "object") ? ag.valores : {};
+          for (let c = 1; c <= 7; c++) {
+            const base = lerNumComparativoLanc(v[`b1-r2-c${c}`]) +
+                         lerNumComparativoLanc(v[`b1-r3-c${c}`]) +
+                         lerNumComparativoLanc(v[`b1-r4-c${c}`]) +
+                         lerNumComparativoLanc(v[`b1-r6-c${c}`]);
+            if (V2_ANDAMENTO_TIPO === "liraa") {
+              infDia += base;
+            } else {
+              infDia += base +
+                        lerNumComparativoLanc(v[`b2-r0-c${c}`]) +
+                        lerNumComparativoLanc(v[`b2-r2-c${c}`]) +
+                        lerNumComparativoLanc(v[`b2-r3-c${c}`]) -
+                        lerNumComparativoLanc(v[`b2-r1-c${c}`]);
+            }
+          }
+        });
+        const prev = mapa.get(dataISO);
+        if (prev) {
+          prev.informados += infDia;
+        } else {
+          mapa.set(dataISO, { encontrado: true, informados: infDia });
+        }
+      });
+    });
+    return mapa;
+  }
+
+  function obterComparativoDiaComLancamentos(blocoDia, mapaLancOpt = null) {
+    const mapaLanc = mapaLancOpt || construirMapaInformadosLancamentosPorData();
+    const dataISO = String(blocoDia?.querySelector('input[type="date"]')?.value || "").trim();
+    const andTotal = _lerIntDiarioStr(blocoDia?.querySelector("[data-totaldia]")?.textContent);
+    const ref = dataISO ? mapaLanc.get(dataISO) : null;
+    const encontrado = Boolean(ref && ref.encontrado);
+    const informados = encontrado ? ref.informados : 0;
+    const diff = andTotal - informados;
+
+    if (!dataISO) {
+      return {
+        dataISO: "",
+        andTotal,
+        informados: 0,
+        encontrado: false,
+        diff: 0,
+        status: "sem-ref",
+        rotuloMod: "Inf. Lanç.: —",
+        badgeTxt: "Sem data",
+        titulo: "Selecione a data do dia para comparar com Lançamentos Diários"
+      };
+    }
+    if (!encontrado) {
+      if (andTotal > 0) {
+        const diffTxt = `+${formatarTotalComparativo(andTotal)}`;
+        return {
+          dataISO,
+          andTotal,
+          informados: 0,
+          encontrado: false,
+          diff: andTotal,
+          status: "divergente",
+          rotuloMod: "Inf. Lanç.: 00",
+          badgeTxt: `⚠️ Sem reg. (${diffTxt})`,
+          titulo: `Andamento: ${andTotal} imóveis | Nenhum lançamento encontrado em Lançamentos Diários para ${dataISO}`
+        };
+      }
+      return {
+        dataISO,
+        andTotal,
+        informados: 0,
+        encontrado: false,
+        diff: 0,
+        status: "sem-ref",
+        rotuloMod: "Inf. Lanç.: —",
+        badgeTxt: "⚪ Sem reg.",
+        titulo: `Sem registro em Lançamentos Diários para ${dataISO}`
+      };
+    }
+    if (diff === 0) {
+      return {
+        dataISO,
+        andTotal,
+        informados,
+        encontrado: true,
+        diff: 0,
+        status: "conforme",
+        rotuloMod: `Inf. Lanç.: ${formatarTotalComparativo(informados)}`,
+        badgeTxt: "✅ De acordo",
+        titulo: `Totais de acordo: Andamento ${andTotal} = Informados (Lançamentos Diários) ${informados}`
+      };
+    }
+    const diffFmt = Number.isInteger(diff) ? Math.abs(diff) : Number(Math.abs(diff).toFixed(2));
+    const sinal = diff > 0 ? `+${diffFmt}` : `-${diffFmt}`;
+    return {
+      dataISO,
+      andTotal,
+      informados,
+      encontrado: true,
+      diff,
+      status: "divergente",
+      rotuloMod: `Inf. Lanç.: ${formatarTotalComparativo(informados)}`,
+      badgeTxt: `⚠️ Divergente (${sinal})`,
+      titulo: `Divergência: Andamento ${andTotal} vs Informados (Lançamentos Diários) ${informados} (${sinal})`
+    };
+  }
+
+  function atualizarComparativoDia(blocoDia, mapaLancOpt = null) {
+    if (!blocoDia) return null;
+    const divSemana = blocoDia.closest(".semana");
+    const idSemana = divSemana?.dataset.semana;
+    const dIdx = blocoDia.dataset.diaIndex;
+    const comp = obterComparativoDiaComLancamentos(blocoDia, mapaLancOpt);
+    const compEl = (idSemana !== undefined && dIdx !== undefined)
+      ? blocoDia.querySelector(`[data-comp-lanc="${idSemana}-${dIdx}"]`)
+      : blocoDia.querySelector(".rodape-dia-comparativo");
+    if (compEl) {
+      compEl.className = `rodape-dia-comparativo ${comp.status}`;
+      compEl.title = comp.titulo;
+      compEl.textContent = "";
+      const spanRef = document.createElement("span");
+      spanRef.textContent = comp.rotuloMod;
+      const spanBadge = document.createElement("span");
+      spanBadge.className = "rodape-dia-comp-badge";
+      spanBadge.textContent = comp.badgeTxt;
+      compEl.appendChild(spanRef);
+      compEl.appendChild(spanBadge);
+    }
+    return comp;
+  }
+
+  window.atualizarComparativosLancamentosDiarios = function() {
+    try {
+      const mapaLanc = construirMapaInformadosLancamentosPorData();
+      document.querySelectorAll("#semanas .semana").forEach(divSem => {
+        atualizarTabelaDiasSemana(divSem, mapaLanc);
+      });
+    } catch (e) {}
+  };
+
   window.atualizarDestaquesParciaisEstrato = function() {
     try {
       if (typeof marcarAbasSujas === "function") {
         marcarAbasSujas(["resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"], true);
+      }
+      if (typeof window.atualizarComparativosLancamentosDiarios === "function") {
+        window.atualizarComparativosLancamentosDiarios();
       }
     } catch (e) {}
   };
@@ -4266,6 +4504,16 @@
       if (typeof window.atualizarDestaquesParciaisEstrato === "function") {
         window.atualizarDestaquesParciaisEstrato();
       }
+    }
+  });
+  window.addEventListener("focus", function() {
+    if (typeof window.atualizarComparativosLancamentosDiarios === "function") {
+      window.atualizarComparativosLancamentosDiarios();
+    }
+  });
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden && typeof window.atualizarComparativosLancamentosDiarios === "function") {
+      window.atualizarComparativosLancamentosDiarios();
     }
   });
 
@@ -6475,10 +6723,13 @@
     if (btnSemLimpar) btnSemLimpar.style.display = temJust ? "inline-block" : "none";
   }
 
-  function atualizarTabelaDiasSemana(divSemana) {
+  function atualizarTabelaDiasSemana(divSemana, mapaLancOpt = null) {
     if (!divSemana) return;
     const idSemana = divSemana.dataset.semana;
+    const mapaLanc = mapaLancOpt || construirMapaInformadosLancamentosPorData();
     let qtdJust = 0;
+    let qtdCompConformes = 0;
+    let qtdCompDivergentes = 0;
     dias.forEach((dia, dIdx) => {
       const bloco = divSemana.querySelector(`.dia[data-dia-index="${dIdx}"]`);
       const dataVal = bloco?.querySelector('input[type="date"]')?.value || "";
@@ -6523,6 +6774,27 @@
         }
       }
 
+      const comp = atualizarComparativoDia(bloco, mapaLanc);
+      if (comp) {
+        if (comp.status === "conforme") qtdCompConformes++;
+        else if (comp.status === "divergente") qtdCompDivergentes++;
+      }
+      const tdCompEl = divSemana.querySelector(`[data-sem-dia-comp="${idSemana}-${dIdx}"]`);
+      if (tdCompEl && comp) {
+        tdCompEl.className = `comp-${comp.status}`;
+        tdCompEl.title = comp.titulo;
+        tdCompEl.textContent = "";
+        const spanVal = document.createElement("span");
+        spanVal.className = "sem-dia-comp-valores";
+        const infStr = comp.encontrado ? formatarTotalComparativo(comp.informados) : (comp.andTotal > 0 ? "00" : "—");
+        spanVal.textContent = `And.: ${formatarTotalComparativo(comp.andTotal)} | Inf.: ${infStr}`;
+        const spanSt = document.createElement("span");
+        spanSt.className = "sem-dia-comp-status";
+        spanSt.textContent = comp.badgeTxt;
+        tdCompEl.appendChild(spanVal);
+        tdCompEl.appendChild(spanSt);
+      }
+
       const selSemDia = divSemana.querySelector(`.semana-dia-just-select[data-dia-index="${dIdx}"]`);
       if (selSemDia && document.activeElement !== selSemDia) {
         garantirOpcaoSelectJustificativa(selSemDia, motivo);
@@ -6545,6 +6817,20 @@
       } else {
         badgeResumo.classList.remove("tem-justificativas");
         badgeResumo.textContent = "Todos os dias com produção normal";
+      }
+    }
+
+    const badgeComp = divSemana.querySelector(`[data-sem-comp-badge="${idSemana}"]`);
+    if (badgeComp) {
+      badgeComp.classList.remove("comp-conforme", "comp-divergente");
+      if (qtdCompDivergentes > 0) {
+        badgeComp.classList.add("comp-divergente");
+        badgeComp.textContent = `⚠️ ${qtdCompDivergentes} dia(s) divergente(s) vs Lanç. Diários`;
+      } else if (qtdCompConformes > 0) {
+        badgeComp.classList.add("comp-conforme");
+        badgeComp.textContent = "✅ Totais de acordo com Lanç. Diários";
+      } else {
+        badgeComp.textContent = "Comparativo Lanç. Diários: sem registros";
       }
     }
   }
@@ -6867,7 +7153,7 @@
     wrapTabelaDias.className = "semana-dias-tabela-wrap no-print";
     const topoTabelaDias = document.createElement("div");
     topoTabelaDias.className = "semana-dias-tabela-topo";
-    topoTabelaDias.innerHTML = `<span class="semana-dias-tabela-titulo">🗓️ Tabela dos Dias da Semana (Justificar dia sem produção)</span><span class="semana-dias-tabela-resumo-badge" data-sem-just-badge="${idSemana}">Todos os dias com produção normal</span>`;
+    topoTabelaDias.innerHTML = `<span class="semana-dias-tabela-titulo">🗓️ Tabela dos Dias da Semana (Justificar dia sem produção)</span><span class="semana-dias-tabela-badges"><span class="semana-dias-tabela-resumo-badge" data-sem-comp-badge="${idSemana}">Comparativo Lanç. Diários: sem registros</span><span class="semana-dias-tabela-resumo-badge" data-sem-just-badge="${idSemana}">Todos os dias com produção normal</span></span>`;
     wrapTabelaDias.appendChild(topoTabelaDias);
 
     const tblSemDias = document.createElement("table");
@@ -6945,6 +7231,26 @@
     });
     tbodySemDias.appendChild(trBodySemDias);
     tblSemDias.appendChild(tbodySemDias);
+
+    const tfootSemDias = document.createElement("tfoot");
+    const trFootSemDias = document.createElement("tr");
+    dias.forEach((dia, dIdx) => {
+      const tdFoot = document.createElement("td");
+      tdFoot.className = "comp-sem-ref";
+      tdFoot.dataset.semDiaComp = `${idSemana}-${dIdx}`;
+      const spanVal = document.createElement("span");
+      spanVal.className = "sem-dia-comp-valores";
+      spanVal.textContent = "And.: 00 | Inf.: —";
+      const spanSt = document.createElement("span");
+      spanSt.className = "sem-dia-comp-status";
+      spanSt.textContent = "Sem data";
+      tdFoot.appendChild(spanVal);
+      tdFoot.appendChild(spanSt);
+      trFootSemDias.appendChild(tdFoot);
+    });
+    tfootSemDias.appendChild(trFootSemDias);
+    tblSemDias.appendChild(tfootSemDias);
+
     wrapTabelaDias.appendChild(tblSemDias);
     divSemana.appendChild(wrapTabelaDias);
 
@@ -7116,7 +7422,7 @@
 
       const rodape = document.createElement("div");
       rodape.className = "rodape-dia";
-      rodape.innerHTML = `Total do dia: <span data-totaldia="${idSemana}-${dIdx}">00</span>`;
+      rodape.innerHTML = `<div class="rodape-dia-total-linha">Total do dia: <span data-totaldia="${idSemana}-${dIdx}">00</span></div><div class="rodape-dia-comparativo sem-ref" data-comp-lanc="${idSemana}-${dIdx}"><span>Inf. Lanç.: —</span><span class="rodape-dia-comp-badge">Sem data</span></div>`;
       bloco.appendChild(rodape);
 
       bloco.addEventListener("click", (e) => {
@@ -7591,8 +7897,9 @@
       if (span) span.textContent = formatarInteiro2Digitos(somaDia);
       atualizarEstadoVisualJustificativaDia(blocoDia);
     });
+    const mapaLancFull = construirMapaInformadosLancamentosPorData();
     document.querySelectorAll("#semanas .semana").forEach(divSem => {
-      atualizarTabelaDiasSemana(divSem);
+      atualizarTabelaDiasSemana(divSem, mapaLancFull);
     });
   }
 
