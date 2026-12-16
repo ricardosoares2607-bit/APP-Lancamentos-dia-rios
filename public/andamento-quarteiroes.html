@@ -4297,7 +4297,7 @@
 
   function normalizarQuarteiraoEstrato(q) {
     if (q === undefined || q === null) return "";
-    const t = String(q).trim().replace(/[()]/g, "").trim();
+    const t = String(q).trim().replace(/^quarteir[aã]o\s*/i, "").replace(/[*()]/g, "").trim();
     if (!t) return "";
     if (/^\d+$/.test(t)) return String(parseInt(t, 10));
     return t.toUpperCase();
@@ -8826,14 +8826,62 @@
     const resultado = {};
     if (!estratoSet || estratoSet.size === 0) return resultado;
 
+    const parciaisSet = tipo === "livres" ? obterSetQuarteiroesParciaisEstrato() : null;
+    const chavePorNorm = {};
+    const porNorm = {};
+    const pertenceAoTipo = (norm) => {
+      if (!norm || !estratoSet.has(norm)) return false;
+      if (tipo === "livres" && parciaisSet && parciaisSet.has(norm)) return false;
+      return true;
+    };
+
     const mapa = coletarQuarteiroesAgrupados();
     Object.keys(mapa)
-      .filter(q => quarteiraoEstaConcluido(q) && estratoSet.has(normalizarQuarteiraoEstrato(q)))
+      .filter(q => quarteiraoEstaConcluido(q) && pertenceAoTipo(normalizarQuarteiraoEstrato(q)))
       .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }))
       .forEach(q => {
+        const norm = normalizarQuarteiraoEstrato(q);
+        const qLimpo = String(q).replace(/\*/g, "").trim() || q;
+        if (!chavePorNorm[norm]) chavePorNorm[norm] = qLimpo;
+        if (!porNorm[norm]) porNorm[norm] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
         const d = mapa[q] || {};
-        const R = d.R || 0, C = d.C || 0, TB = d.TB || 0, PE = d.PE || 0, O = d.O || 0;
-        resultado[q] = { R, C, TB, PE, O, total: R + C + TB + PE + O };
+        porNorm[norm].R += parseInt(d.R, 10) || 0;
+        porNorm[norm].C += parseInt(d.C, 10) || 0;
+        porNorm[norm].TB += parseInt(d.TB, 10) || 0;
+        porNorm[norm].PE += parseInt(d.PE, 10) || 0;
+        porNorm[norm].O += parseInt(d.O, 10) || 0;
+        porNorm[norm].total = porNorm[norm].R + porNorm[norm].C + porNorm[norm].TB + porNorm[norm].PE + porNorm[norm].O;
+      });
+
+    // Fallback para quarteirões concluídos preenchidos apenas nos Boletins de Reconhecimento
+    const resumosB = coletarResumosBoletins();
+    Object.keys(resumosB)
+      .filter(q => q !== "_legacy" && pertenceAoTipo(normalizarQuarteiraoEstrato(q)))
+      .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }))
+      .forEach(q => {
+        const norm = normalizarQuarteiraoEstrato(q);
+        const b = resumosB[q] || {};
+        const totB = (parseInt(b.R, 10) || 0) + (parseInt(b.C, 10) || 0) + (parseInt(b.TB, 10) || 0) + (parseInt(b.PE, 10) || 0) + (parseInt(b.O, 10) || 0);
+        if (totB <= 0) return;
+        const existente = porNorm[norm];
+        if (!existente || existente.total === 0) {
+          const qLimpo = String(q).replace(/\*/g, "").trim() || q;
+          if (!chavePorNorm[norm]) chavePorNorm[norm] = qLimpo;
+          porNorm[norm] = {
+            R: parseInt(b.R, 10) || 0,
+            C: parseInt(b.C, 10) || 0,
+            TB: parseInt(b.TB, 10) || 0,
+            PE: parseInt(b.PE, 10) || 0,
+            O: parseInt(b.O, 10) || 0,
+            total: totB
+          };
+        }
+      });
+
+    Object.keys(porNorm)
+      .sort((a, b) => chavePorNorm[a].localeCompare(chavePorNorm[b], "pt-BR", { numeric: true }))
+      .forEach(norm => {
+        resultado[chavePorNorm[norm]] = porNorm[norm];
       });
     return resultado;
   }
@@ -8883,59 +8931,61 @@
     const obterChaveDestino = (qRaw) => {
       const q = String(qRaw || "").trim();
       if (!q) return "";
-      const norm = normalizarQuarteiraoEstrato(q);
+      const qLimpo = q === "_legacy" ? "_legacy" : (q.replace(/\*/g, "").trim() || q);
+      const norm = normalizarQuarteiraoEstrato(qLimpo);
       if (norm && chavePorNorm[norm]) return chavePorNorm[norm];
-      if (norm) chavePorNorm[norm] = q;
-      return q;
+      if (norm) chavePorNorm[norm] = qLimpo;
+      return qLimpo;
+    };
+    const somarEmDestino = (qRaw, d) => {
+      const dest = obterChaveDestino(qRaw);
+      if (!dest) return;
+      if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+      resultado[dest].R += parseInt(d.R, 10) || 0;
+      resultado[dest].C += parseInt(d.C, 10) || 0;
+      resultado[dest].TB += parseInt(d.TB, 10) || 0;
+      resultado[dest].PE += parseInt(d.PE, 10) || 0;
+      resultado[dest].O += parseInt(d.O, 10) || 0;
     };
 
-    const resumosB = coletarResumosBoletins();
-    Object.keys(resumosB).forEach(q => {
-      const d = resumosB[q];
-      const dest = obterChaveDestino(q);
-      if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
-      resultado[dest].R += d.R || 0;
-      resultado[dest].C += d.C || 0;
-      resultado[dest].TB += d.TB || 0;
-      resultado[dest].PE += d.PE || 0;
-      resultado[dest].O += d.O || 0;
-    });
-
-    const adicionadosEstratoNorm = new Set();
+    // 1. Imóveis livres para trabalho: Quarteirões Livres e Parcialmente Conflagrados (sem duplicar com Boletins)
+    const adicionadosAreaLivreNorm = new Set();
+    let adicionouLegacyLivre = false;
     ["livres", "parciais"].forEach(sec => {
       const { todasLinhas } = coletarLinhasSecaoEstratoConcluidos(sec);
       todasLinhas.forEach(item => {
         const q = String(item.q || "").trim();
         if (!q) return;
         const norm = normalizarQuarteiraoEstrato(q);
-        if (norm && adicionadosEstratoNorm.has(norm)) return;
-        if (norm) adicionadosEstratoNorm.add(norm);
-        const dest = obterChaveDestino(q);
-        if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
-        resultado[dest].R += item.R || 0;
-        resultado[dest].C += item.C || 0;
-        resultado[dest].TB += item.TB || 0;
-        resultado[dest].PE += item.PE || 0;
-        resultado[dest].O += item.O || 0;
+        if (norm && adicionadosAreaLivreNorm.has(norm)) return;
+        if (norm) adicionadosAreaLivreNorm.add(norm);
+        somarEmDestino(q, item);
       });
     });
 
-    const regCoflagrados = (dadosFormularios && dadosFormularios.coflagrados) || {};
-    Object.keys(regCoflagrados).forEach(k => {
-      const l = regCoflagrados[k] || {};
-      const q = String(l.q || "").trim();
-      if (!q) return;
-      const dest = obterChaveDestino(q);
-      if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
-      resultado[dest].R += parseInt(l.r, 10) || 0;
-      resultado[dest].C += parseInt(l.c, 10) || 0;
-      resultado[dest].TB += parseInt(l.tb, 10) || 0;
-      resultado[dest].PE += parseInt(l.pe, 10) || 0;
-      resultado[dest].O += parseInt(l.o, 10) || 0;
-    });
-
+    // 2. Quarteirões concluídos nos Boletins que não entraram via Livres/Parciais (evita duplicidade e perda de dados)
+    const resumosB = coletarResumosBoletins();
     const setBoletins = new Set(Object.keys(resumosB));
     const setBoletinsNorm = new Set(Object.keys(resumosB).map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
+    Object.keys(resumosB).forEach(q => {
+      const d = resumosB[q];
+      if (!d) return;
+      const totB = (parseInt(d.R, 10) || 0) + (parseInt(d.C, 10) || 0) + (parseInt(d.TB, 10) || 0) + (parseInt(d.PE, 10) || 0) + (parseInt(d.O, 10) || 0);
+      if (q === "_legacy") {
+        if (totB > 0 && !adicionouLegacyLivre) {
+          adicionouLegacyLivre = true;
+          somarEmDestino(q, d);
+        }
+        return;
+      }
+      const norm = normalizarQuarteiraoEstrato(q);
+      if (norm && adicionadosAreaLivreNorm.has(norm)) return;
+      if (totB <= 0) return;
+      if (norm) adicionadosAreaLivreNorm.add(norm);
+      somarEmDestino(q, d);
+    });
+
+    // 3. Resumo legado apenas para quarteirões ainda não contabilizados nos passos anteriores
     const regLegacy = dadosFormularios.resumo || {};
     const seenLegacy = new Set();
     Object.keys(regLegacy).forEach(rowKey => {
@@ -8944,17 +8994,36 @@
       const q = String(l.q || "").trim();
       if (!q) return;
       const qNorm = normalizarChaveQuarteirao(q);
+      const qEstratoNorm = normalizarQuarteiraoEstrato(q);
       if (setBoletins.has(q) || (qNorm && setBoletinsNorm.has(qNorm))) return;
+      if (qEstratoNorm && adicionadosAreaLivreNorm.has(qEstratoNorm)) return;
       if (quarteiraoLegacyBloqueadoPorAndamento(q)) return;
       if (seenLegacy.has(qNorm || q)) return;
       seenLegacy.add(qNorm || q);
-      const dest = obterChaveDestino(q);
-      if (!resultado[dest]) resultado[dest] = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
-      resultado[dest].R += parseInt(l.r, 10) || 0;
-      resultado[dest].C += parseInt(l.c, 10) || 0;
-      resultado[dest].TB += parseInt(l.tb, 10) || 0;
-      resultado[dest].PE += parseInt(l.pe, 10) || 0;
-      resultado[dest].O += parseInt(l.o, 10) || 0;
+      if (qEstratoNorm) adicionadosAreaLivreNorm.add(qEstratoNorm);
+      somarEmDestino(q, {
+        R: parseInt(l.r, 10) || 0,
+        C: parseInt(l.c, 10) || 0,
+        TB: parseInt(l.tb, 10) || 0,
+        PE: parseInt(l.pe, 10) || 0,
+        O: parseInt(l.o, 10) || 0
+      });
+    });
+
+    // 4. Imóveis em área conflagrada (soma ao mesmo quarteirão quando parcial, ex.: 354 = 38 livres + 85 conflagrados = 123)
+    const regCoflagrados = (dadosFormularios && dadosFormularios.coflagrados) || {};
+    Object.keys(regCoflagrados).forEach(k => {
+      const l = regCoflagrados[k] || {};
+      if (l._deleted) return;
+      const q = String(l.q || "").trim();
+      if (!q) return;
+      somarEmDestino(q, {
+        R: parseInt(String(l.r || "").replace(/\D/g, ""), 10) || 0,
+        C: parseInt(String(l.c || "").replace(/\D/g, ""), 10) || 0,
+        TB: parseInt(String(l.tb || "").replace(/\D/g, ""), 10) || 0,
+        PE: parseInt(String(l.pe || "").replace(/\D/g, ""), 10) || 0,
+        O: parseInt(String(l.o || "").replace(/\D/g, ""), 10) || 0
+      });
     });
 
     Object.keys(resultado).forEach(q => {
@@ -9948,7 +10017,8 @@
             const inputs = tr.querySelectorAll(`input[data-tipo="${tipo}"]`);
             if (inputs.length === 0) return;
             const rowKey = inputs[0].dataset.key;
-            const dadosLinha = (dadosFormularios[tipo] && dadosFormularios[tipo][rowKey]) || {};
+            const rawLinha = (dadosFormularios[tipo] && dadosFormularios[tipo][rowKey]) || {};
+            const dadosLinha = rawLinha._deleted ? {} : rawLinha;
             inputs.forEach(inp => {
               const campo = inp.dataset.campo;
               const raw = dadosLinha[campo] || "";
@@ -9977,7 +10047,7 @@
               return parseInt(String(s).replace(/\D/g, ""), 10) || 0;
             };
             const rNum = valCampo("r", 1), cNum = valCampo("c", 2), tbNum = valCampo("tb", 3), peNum = valCampo("pe", 4), oNum = valCampo("o", 5);
-            const totalLinha = rNum + cNum + tbNum + oNum;
+            const totalLinha = rNum + cNum + tbNum + peNum + oNum;
             geral.R += rNum; geral.C += cNum; geral.TB += tbNum; geral.PE += peNum; geral.O += oNum;
             const tdTot = tr.querySelector(".col-t.calculado");
             if (tdTot) tdTot.textContent = formatarInteiro2Digitos(totalLinha);
@@ -9998,7 +10068,7 @@
               cells[4].textContent = formatarInteiro2Digitos(geral.TB);
               cells[5].textContent = formatarInteiro2Digitos(geral.PE);
               cells[6].textContent = formatarInteiro2Digitos(geral.O);
-              cells[7].textContent = formatarInteiro2Digitos(geral.R + geral.C + geral.TB + geral.O);
+              cells[7].textContent = formatarInteiro2Digitos(geral.R + geral.C + geral.TB + geral.PE + geral.O);
             }
           }
         });
@@ -10470,7 +10540,7 @@
     if (val === null || val === undefined) return "";
     let s = String(val).trim();
     if (s === "_legacy") return "_legacy";
-    s = s.replace(/^quarteir[aã]o\s*/i, "").trim();
+    s = s.replace(/^quarteir[aã]o\s*/i, "").replace(/[*()]/g, "").trim();
     if (/^\d+$/.test(s)) {
       const n = parseInt(s, 10);
       return isNaN(n) ? s : String(n);
@@ -13880,6 +13950,7 @@
 
     const scrollY = window.scrollY;
     renderizarSecaoManualQuarteiroes(tipoSec);
+    marcarAbasSujas(["resumogeral"]);
     window.scrollTo(0, scrollY);
 
     let msg = `✅ Colado em ${cfg.labelAviso}: ${linhasPreenchidas} linha(s), ${celulasPreenchidas} célula(s)`;
@@ -14143,19 +14214,20 @@
       const tr = document.createElement("tr");
       const numeroLinha = String(numInicial + i).padStart(2, "0");
       const rowKey = `${paginaIdx}_${tabelaNum}_${i}`;
-      const dadosLinha = (dadosFormularios[tipo] && dadosFormularios[tipo][rowKey]) || {};
+      const rawLinha = (dadosFormularios[tipo] && dadosFormularios[tipo][rowKey]) || {};
+      const dadosLinha = rawLinha._deleted ? {} : rawLinha;
       const qVal = dadosLinha.q || "";
       const rVal = dadosLinha.r || "";
       const cVal = dadosLinha.c || "";
       const tbVal = dadosLinha.tb || "";
       const peVal = dadosLinha.pe || "";
       const oVal = dadosLinha.o || "";
-      const rNum = parseInt(rVal, 10) || 0;
-      const cNum = parseInt(cVal, 10) || 0;
-      const tbNum = parseInt(tbVal, 10) || 0;
-      const peNum = parseInt(peVal, 10) || 0;
-      const oNum = parseInt(oVal, 10) || 0;
-      const totalLinha = rNum + cNum + tbNum + oNum;
+      const rNum = parseInt(String(rVal).replace(/\D/g, ""), 10) || 0;
+      const cNum = parseInt(String(cVal).replace(/\D/g, ""), 10) || 0;
+      const tbNum = parseInt(String(tbVal).replace(/\D/g, ""), 10) || 0;
+      const peNum = parseInt(String(peVal).replace(/\D/g, ""), 10) || 0;
+      const oNum = parseInt(String(oVal).replace(/\D/g, ""), 10) || 0;
+      const totalLinha = rNum + cNum + tbNum + peNum + oNum;
       if (qVal.trim() !== "") contagem++;
       geral.R += rNum; geral.C += cNum; geral.TB += tbNum; geral.PE += peNum; geral.O += oNum;
       tr.innerHTML = `
@@ -14170,7 +14242,7 @@
       `;
       tbody.appendChild(tr);
     }
-    const totalGeral = geral.R + geral.C + geral.TB + geral.O;
+    const totalGeral = geral.R + geral.C + geral.TB + geral.PE + geral.O;
     const trTotal = document.createElement("tr");
     trTotal.className = "linha-total";
     trTotal.innerHTML = `
@@ -15810,6 +15882,7 @@
       salvarV2Meta();
       salvarFormularios();
       secoesManuaisAlteradas.forEach(sec => renderizarSecaoManualQuarteiroes(sec));
+      marcarAbasSujas(["resumogeral"]);
       if (alterouResumo) renderizarResumoIntegrado();
     }
 
@@ -15959,6 +16032,7 @@
       salvarV2Meta();
       salvarFormularios();
       secoesManuaisPreenchidas.forEach(sec => renderizarSecaoManualQuarteiroes(sec));
+      marcarAbasSujas(["resumogeral"]);
       salvarComAtraso({ scope: "meta" });
     }
 
@@ -17022,11 +17096,18 @@
     {
       const reg = dadosFormularios.coflagrados || {};
       const chaves = Object.keys(reg).sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
-      csv += "Chave,Quarteirão,R,C,TB,PE,O\n";
+      csv += "Chave,Quarteirão,R,C,TB,PE,O,Total\n";
       chaves.forEach(k => {
         const l = reg[k] || {};
+        if (l._deleted) return;
         if (l.q || l.r || l.c || l.tb || l.pe || l.o) {
-          csv += `"${k}","${l.q || ""}","${l.r || ""}","${l.c || ""}","${l.tb || ""}","${l.pe || ""}","${l.o || ""}"\n`;
+          const r = parseInt(String(l.r || "").replace(/\D/g, ""), 10) || 0;
+          const c = parseInt(String(l.c || "").replace(/\D/g, ""), 10) || 0;
+          const tb = parseInt(String(l.tb || "").replace(/\D/g, ""), 10) || 0;
+          const pe = parseInt(String(l.pe || "").replace(/\D/g, ""), 10) || 0;
+          const o = parseInt(String(l.o || "").replace(/\D/g, ""), 10) || 0;
+          const tot = r + c + tb + pe + o;
+          csv += `"${k}","${l.q || ""}",${r},${c},${tb},${pe},${o},${tot}\n`;
         }
       });
     }
