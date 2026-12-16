@@ -44,7 +44,7 @@
           for (let reg of regs) { reg.update(); }
         });
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js?v=51').then((reg) => {
+          navigator.serviceWorker.register('./sw.js?v=52').then((reg) => {
             reg.update();
             reg.addEventListener('updatefound', () => {
               const novoWorker = reg.installing;
