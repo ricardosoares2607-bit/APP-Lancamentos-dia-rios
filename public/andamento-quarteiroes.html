@@ -1452,6 +1452,20 @@
   .tabela-boletins-resumo tr.linha-total input { color: #fff; font-weight: bold; }
   .tabela-boletins-resumo tr.linha-total input[readonly] { background: transparent; color: #fff; }
 
+  /* ===== Resumo de imóveis por tipo (modelo Boletins) nas abas de resumo/bases/estrato/geral ===== */
+  .titulo-resumo-imoveis { margin-top: 12px !important; margin-bottom: 4px !important; font-size: 13px !important; text-align: center !important; font-weight: bold !important; color: #222 !important; }
+  .painel .dupla-resumo-imoveis { margin-top: 2px; margin-bottom: 8px; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid #333; background: #fff; font-size: 12px; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo th,
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td { border: 1px solid #777; padding: 6px 8px; height: 32px; font-size: 13px; color: #000; position: static; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo thead th { background: #e0e0e0 !important; color: #000 !important; font-size: 12px; font-weight: bold; text-align: center; height: 32px; padding: 6px 8px; position: static; border: 1px solid #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo tbody tr:nth-child(even):not(.linha-total) td { background: transparent; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td.col-desc { text-align: left !important; width: 65%; background: #f5f5f5 !important; font-weight: bold; padding: 6px 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td.col-qtd { width: 35%; text-align: center; background: #fff !important; padding: 0 4px; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td input[readonly] { background: #fff !important; color: #000 !important; font-weight: bold; font-size: 13px; text-align: center; height: 100%; border: none; outline: none; cursor: default; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo tr.linha-total td { background: #333 !important; color: #fff !important; font-weight: bold; border: 1px solid #333; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo tr.linha-total input[readonly] { background: transparent !important; color: #fff !important; }
+
   /* ===== Blocos por quarteirão ===== */
   .bloco-quarteirao { border: 3px solid #0277bd; border-radius: 8px; padding: 12px; margin-bottom: 20px; background: #f5fbff; }
   .bloco-quarteirao.oculto-por-selecao { display: none !important; }
@@ -2369,9 +2383,10 @@
       min-width: 530px;
       width: 100%;
     }
-    #painel-boletins .tabela-boletins-resumo {
-      min-width: 260px;
-      width: 100%;
+    #painel-boletins .tabela-boletins-resumo,
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo {
+      min-width: 260px !important;
+      width: 100% !important;
     }
 
     /* Reduzir o padding da página A4 no mobile para não desperdiçar espaço lateral */
@@ -2447,6 +2462,21 @@
       font-size: 12px !important;
       height: 28px !important;
       padding: 2px 3px !important;
+    }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo th {
+      height: 28px !important;
+      padding: 4px 6px !important;
+      font-size: 11.5px !important;
+    }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td {
+      height: 28px !important;
+      padding: 4px 6px !important;
+      font-size: 12px !important;
+    }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td input[readonly] {
+      font-size: 12px !important;
+      height: 24px !important;
+      padding: 0 !important;
     }
 
     .barra-insercao-rapida-campos {
@@ -3144,6 +3174,18 @@
   .pdf-export-wrapper .tabela-boletins-resumo td input[readonly] { background: #fff !important; }
   .pdf-export-wrapper .tabela-boletins-resumo tr.linha-total input[readonly],
   .pdf-export-wrapper .tabela-boletins-resumo tr.linha-total .pdf-text-mirror { background: transparent !important; color: #fff !important; }
+  .pdf-export-wrapper .titulo-resumo-imoveis { margin-top: 6px !important; margin-bottom: 3px !important; font-size: 11px !important; }
+  .pdf-export-wrapper .dupla-resumo-imoveis { margin-top: 2px !important; margin-bottom: 4px !important; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo { border: 1px solid #333 !important; width: 100% !important; min-width: 0 !important; table-layout: fixed !important; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo th,
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td { height: 22px !important; font-size: 9.5px !important; padding: 2.5px 5px !important; border: 1px solid #555 !important; color: #000 !important; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo thead th { background: #e0e0e0 !important; color: #000 !important; font-size: 9px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo tbody tr:nth-child(even):not(.linha-total) td { background: transparent !important; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td.col-desc { background: #f5f5f5 !important; color: #000 !important; text-align: left !important; width: 65% !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td.col-qtd { background: #fff !important; color: #000 !important; width: 35% !important; text-align: center !important; padding: 0 4px !important; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td .pdf-text-mirror { font-size: 9.5px !important; font-weight: bold !important; color: #000 !important; background: transparent !important; text-align: center !important; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo tr.linha-total td { background: #333 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-export-wrapper.pdf-modelo-liraa .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo tr.linha-total .pdf-text-mirror { background: transparent !important; color: #fff !important; }
 
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
@@ -3255,6 +3297,15 @@
     .tabela-boletins-resumo td input { font-size: 9px !important; }
     .tabela-boletins-resumo td input[readonly] { background: #fff; }
     .tabela-boletins-resumo tr.linha-total input[readonly] { background: transparent; color: #fff; }
+    .titulo-resumo-imoveis { margin-top: 4px !important; margin-bottom: 2px !important; font-size: 10px !important; }
+    .painel .dupla-resumo-imoveis { margin-bottom: 3px !important; }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo thead th { background: #e0e0e0 !important; color: #000 !important; font-size: 8.5px !important; height: 20px !important; padding: 2px 4px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td { height: 20px !important; font-size: 9px !important; padding: 2px 4px !important; }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td.col-desc { background: #f5f5f5 !important; text-align: left !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td.col-qtd { background: #fff !important; }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo td input[readonly] { background: #fff !important; color: #000 !important; font-size: 9px !important; }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo tr.linha-total td { background: #333 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo tr.linha-total input[readonly] { background: transparent !important; color: #fff !important; }
 
     .rodape-pagina { margin-top: 5px !important; padding-top: 4px !important; }
     .rodape-pagina.rodape-boletim { gap: 4px !important; margin-top: 4px !important; padding-top: 3px !important; }
@@ -8444,6 +8495,104 @@
     return divRod;
   }
 
+  function calcularTotaisImoveisLinhas(linhas) {
+    const totais = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+    (linhas || []).forEach(l => {
+      if (!l) return;
+      totais.R += parseInt(l.R, 10) || 0;
+      totais.C += parseInt(l.C, 10) || 0;
+      totais.TB += parseInt(l.TB, 10) || 0;
+      totais.PE += parseInt(l.PE, 10) || 0;
+      totais.O += parseInt(l.O, 10) || 0;
+    });
+    totais.total = totais.R + totais.C + totais.TB + totais.PE + totais.O;
+    return totais;
+  }
+
+  function criarBlocoResumoImoveisPadrao(totais, tipoSecao = "") {
+    const frag = document.createDocumentFragment();
+    const hResumo = document.createElement("div");
+    hResumo.className = "titulo-principal titulo-resumo-imoveis";
+    hResumo.textContent = "Resumo";
+    frag.appendChild(hResumo);
+
+    const divResumo = document.createElement("div");
+    divResumo.className = "dupla-tabelas dupla-resumo-imoveis";
+    if (tipoSecao) divResumo.dataset.resumoImoveisSecao = tipoSecao;
+
+    const valores = {
+      residencia: formatarInteiro2Digitos(totais && totais.R),
+      comercio: formatarInteiro2Digitos(totais && totais.C),
+      terreno: formatarInteiro2Digitos(totais && totais.TB),
+      ponto: formatarInteiro2Digitos(totais && totais.PE),
+      outros: formatarInteiro2Digitos(totais && totais.O),
+      total: formatarInteiro2Digitos(totais && totais.total)
+    };
+
+    const montarTabela = (campos) => {
+      const div = document.createElement("div");
+      div.className = "tabela-dupla tabela-dupla-resumo-imoveis";
+      const table = document.createElement("table");
+      table.className = "tabela-boletins-resumo";
+      const thead = document.createElement("thead");
+      thead.innerHTML = `<tr><th>Tipo</th><th class="col-qtd">Qtd</th></tr>`;
+      table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      campos.forEach(c => {
+        const tr = document.createElement("tr");
+        if (c.total) tr.className = "linha-total";
+        const tdDesc = document.createElement("td");
+        tdDesc.className = "col-desc";
+        tdDesc.textContent = c.label;
+        const tdQtd = document.createElement("td");
+        tdQtd.className = "col-qtd";
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.readOnly = true;
+        inp.dataset.resumoImoveisCampo = c.id;
+        if (tipoSecao) inp.dataset.resumoImoveisTipo = tipoSecao;
+        inp.value = valores[c.id] || "00";
+        tdQtd.appendChild(inp);
+        tr.appendChild(tdDesc);
+        tr.appendChild(tdQtd);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      div.appendChild(table);
+      return div;
+    };
+
+    divResumo.appendChild(montarTabela([
+      { id: "residencia", label: "Residência" },
+      { id: "comercio",   label: "Comércio" },
+      { id: "terreno",    label: "Terreno Baldio" }
+    ]));
+    divResumo.appendChild(montarTabela([
+      { id: "ponto",   label: "Ponto Estratégico" },
+      { id: "outros",  label: "Outros" },
+      { id: "total",   label: "Total", total: true }
+    ]));
+
+    frag.appendChild(divResumo);
+    return frag;
+  }
+
+  function atualizarBlocoResumoImoveisPadrao(paginaEl, totais) {
+    if (!paginaEl || !totais) return;
+    const mapa = {
+      residencia: formatarInteiro2Digitos(totais.R),
+      comercio: formatarInteiro2Digitos(totais.C),
+      terreno: formatarInteiro2Digitos(totais.TB),
+      ponto: formatarInteiro2Digitos(totais.PE),
+      outros: formatarInteiro2Digitos(totais.O),
+      total: formatarInteiro2Digitos(totais.total)
+    };
+    Object.keys(mapa).forEach(campo => {
+      const inp = paginaEl.querySelector(`input[data-resumo-imoveis-campo="${campo}"]`);
+      if (inp && inp.value !== mapa[campo]) inp.value = mapa[campo];
+    });
+  }
+
   const _reconstrucoesPendentesPorContainer = new Map();
 
   function sincronizarCabecalhosRodapesEmLugar(scopeEl, tipo) {
@@ -8970,6 +9119,7 @@
     if (cont) {
       cont.textContent = `${todasLinhas.length} quarteirão(ões) | ${numPaginas} página(s) | ${quarteiroesB.length} auto + ${legacy.length} legado(s)`;
     }
+    const totaisResumoGlobal = calcularTotaisImoveisLinhas(todasLinhas);
 
     for (let p = 0; p < numPaginas; p++) {
       const divPagina = document.createElement("div");
@@ -9012,6 +9162,10 @@
       const totalQ = (parseInt(t1.dataset.contagem) || 0) + (parseInt(t2.dataset.contagem) || 0);
       const spanTotal = cabecalho.querySelector(`[data-total-quarteiroes="resumo-${p}"]`);
       if (spanTotal) spanTotal.textContent = totalQ;
+
+      if (p === 0) {
+        divPagina.appendChild(criarBlocoResumoImoveisPadrao(totaisResumoGlobal, "resumo"));
+      }
 
       const rodape = criarRodape("resumo", p);
       divPagina.appendChild(rodape);
@@ -9092,6 +9246,7 @@
     if (cont) {
       cont.textContent = `${todasLinhas.length} quarteirão(ões) | ${numPaginas} página(s) | ${quarteiroesB.length} auto (sem comp.) + ${legacy.length} legado(s)`;
     }
+    const totaisBasesGlobal = calcularTotaisImoveisLinhas(todasLinhas);
 
     for (let p = 0; p < numPaginas; p++) {
       const divPagina = document.createElement("div");
@@ -9134,6 +9289,10 @@
       const totalQ = (parseInt(t1.dataset.contagem) || 0) + (parseInt(t2.dataset.contagem) || 0);
       const spanTotal = cabecalho.querySelector(`[data-total-quarteiroes="bases-${p}"]`);
       if (spanTotal) spanTotal.textContent = totalQ;
+
+      if (p === 0) {
+        divPagina.appendChild(criarBlocoResumoImoveisPadrao(totaisBasesGlobal, "bases"));
+      }
 
       const rodape = criarRodape("bases", p);
       divPagina.appendChild(rodape);
@@ -9226,6 +9385,7 @@
     if (cont) {
       cont.textContent = `${todasLinhas.length} quarteirão(ões) | ${somaTotalLiraaGeral} imóvel(is) no LIRAa | ${numPaginas} página(s)`;
     }
+    const totaisBasesLiraaGlobal = calcularTotaisImoveisLinhas(todasLinhas);
 
     for (let p = 0; p < numPaginas; p++) {
       if (!cabecalhos.basesliraa) cabecalhos.basesliraa = {};
@@ -9277,6 +9437,10 @@
       const totalQ = (parseInt(t1.dataset.contagem) || 0) + (parseInt(t2.dataset.contagem) || 0);
       const spanTotal = cabecalho.querySelector(`[data-total-quarteiroes="basesliraa-${p}"]`);
       if (spanTotal) spanTotal.textContent = totalQ;
+
+      if (p === 0) {
+        divPagina.appendChild(criarBlocoResumoImoveisPadrao(totaisBasesLiraaGlobal, "basesliraa"));
+      }
 
       const rodape = criarRodape("basesliraa", p);
       divPagina.appendChild(rodape);
@@ -9510,6 +9674,10 @@
       wrapperTabela.appendChild(table);
       divPagina.appendChild(wrapperTabela);
 
+      if (p === 0) {
+        divPagina.appendChild(criarBlocoResumoImoveisPadrao(somaGeral, "basesliraa-selecionados"));
+      }
+
       const rodape = criarRodape("basesliraa", p);
       divPagina.appendChild(rodape);
 
@@ -9552,6 +9720,7 @@
       const d = resumosGerais[q];
       return { q, tipo: "auto", R: d.R, C: d.C, TB: d.TB, PE: d.PE, O: d.O, total: d.total };
     });
+    const totaisResumoGeralGlobal = calcularTotaisImoveisLinhas(todasLinhas);
 
     for (let p = 0; p < numPaginas; p++) {
       const divPagina = document.createElement("div");
@@ -9594,6 +9763,10 @@
       const totalQ = (parseInt(t1.dataset.contagem) || 0) + (parseInt(t2.dataset.contagem) || 0);
       const spanTotal = cabecalho.querySelector(`[data-total-quarteiroes="resumogeral-${p}"]`);
       if (spanTotal) spanTotal.textContent = totalQ;
+
+      if (p === 0) {
+        divPagina.appendChild(criarBlocoResumoImoveisPadrao(totaisResumoGeralGlobal, "resumogeral"));
+      }
 
       const rodape = criarRodape("resumogeral", p);
       divPagina.appendChild(rodape);
@@ -9642,6 +9815,7 @@
         ? `${todasLinhas.length} quarteirão(ões) | ${numPaginas} página(s) | ${autoCount} concluído(s) + ${legacyCount} legado(s)`
         : `${todasLinhas.length} quarteirão(ões) concluído(s) | ${numPaginas} página(s)`;
     }
+    const totaisEstratoGlobal = calcularTotaisImoveisLinhas(todasLinhas);
 
     for (let p = 0; p < numPaginas; p++) {
       const divPagina = document.createElement("div");
@@ -9685,6 +9859,10 @@
       const spanTotal = cabecalho.querySelector(`[data-total-quarteiroes="${tipo}-${p}"]`);
       if (spanTotal) spanTotal.textContent = totalQ;
 
+      if (p === 0) {
+        divPagina.appendChild(criarBlocoResumoImoveisPadrao(totaisEstratoGlobal, tipo));
+      }
+
       const rodape = criarRodape(tipo, p);
       divPagina.appendChild(rodape);
 
@@ -9720,6 +9898,7 @@
 
     if (paginasExistentes.length === numPaginas) {
       let totalQuarteiroesGlobais = 0;
+      const totaisGlobaisManual = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
       for (let p = 0; p < numPaginas; p++) {
         const divPagina = paginasExistentes[p];
         const dadosCab = (cabecalhos[tipo] && cabecalhos[tipo][p]) || {};
@@ -9740,7 +9919,7 @@
         });
 
         let totalPaginaQ = 0;
-        const tabelas = divPagina.querySelectorAll(".tabela-dupla table");
+        const tabelas = divPagina.querySelectorAll(".tabela-dupla:not(.tabela-dupla-resumo-imoveis) table");
         tabelas.forEach(table => {
           const geral = { R: 0, C: 0, TB: 0, PE: 0, O: 0 };
           let contagem = 0;
@@ -9783,6 +9962,11 @@
             const tdTot = tr.querySelector(".col-t.calculado");
             if (tdTot) tdTot.textContent = formatarInteiro2Digitos(totalLinha);
           });
+          totaisGlobaisManual.R += geral.R;
+          totaisGlobaisManual.C += geral.C;
+          totaisGlobaisManual.TB += geral.TB;
+          totaisGlobaisManual.PE += geral.PE;
+          totaisGlobaisManual.O += geral.O;
           table.dataset.contagem = contagem;
           totalPaginaQ += contagem;
           const trTotal = table.querySelector("tbody tr.linha-total");
@@ -9801,6 +9985,17 @@
         totalQuarteiroesGlobais += totalPaginaQ;
         const spanTotal = divPagina.querySelector(`[data-total-quarteiroes="${tipo}-${p}"]`);
         if (spanTotal) spanTotal.textContent = totalPaginaQ;
+      }
+      totaisGlobaisManual.total = totaisGlobaisManual.R + totaisGlobaisManual.C + totaisGlobaisManual.TB + totaisGlobaisManual.PE + totaisGlobaisManual.O;
+      if (paginasExistentes[0]) {
+        if (!paginasExistentes[0].querySelector(".dupla-resumo-imoveis")) {
+          const rod0 = paginasExistentes[0].querySelector(".rodape-pagina");
+          const frag0 = criarBlocoResumoImoveisPadrao(totaisGlobaisManual, tipo);
+          if (rod0) paginasExistentes[0].insertBefore(frag0, rod0);
+          else paginasExistentes[0].appendChild(frag0);
+        } else {
+          atualizarBlocoResumoImoveisPadrao(paginasExistentes[0], totaisGlobaisManual);
+        }
       }
       const contadorEl = document.getElementById(cfg.contadorId);
       if (contadorEl) contadorEl.textContent = `${totalQuarteiroesGlobais} quarteirão(ões) preenchido(s)`;
@@ -9825,6 +10020,22 @@
     _reconstrucaoManualPendente[tipo] = false;
     container.innerHTML = "";
     let totalQuarteiroesGlobais = 0;
+    const totaisGlobaisManual = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+    for (let pgIdx = 0; pgIdx < numPaginas; pgIdx++) {
+      for (let tNum = 1; tNum <= 2; tNum++) {
+        for (let rIdx = 0; rIdx < LINHAS_DUPLA; rIdx++) {
+          const rk = `${pgIdx}_${tNum}_${rIdx}`;
+          const dl = (dadosFormularios[tipo] && dadosFormularios[tipo][rk]) || {};
+          if (dl._deleted) continue;
+          totaisGlobaisManual.R += parseInt(String(dl.r || "").replace(/\D/g, ""), 10) || 0;
+          totaisGlobaisManual.C += parseInt(String(dl.c || "").replace(/\D/g, ""), 10) || 0;
+          totaisGlobaisManual.TB += parseInt(String(dl.tb || "").replace(/\D/g, ""), 10) || 0;
+          totaisGlobaisManual.PE += parseInt(String(dl.pe || "").replace(/\D/g, ""), 10) || 0;
+          totaisGlobaisManual.O += parseInt(String(dl.o || "").replace(/\D/g, ""), 10) || 0;
+        }
+      }
+    }
+    totaisGlobaisManual.total = totaisGlobaisManual.R + totaisGlobaisManual.C + totaisGlobaisManual.TB + totaisGlobaisManual.PE + totaisGlobaisManual.O;
 
     for (let p = 0; p < numPaginas; p++) {
       const divPagina = document.createElement("div");
@@ -9871,6 +10082,10 @@
 
       const spanTotal = cabecalho.querySelector(`[data-total-quarteiroes="${tipo}-${p}"]`);
       if (spanTotal) spanTotal.textContent = totalPaginaQ;
+
+      if (p === 0) {
+        divPagina.appendChild(criarBlocoResumoImoveisPadrao(totaisGlobaisManual, tipo));
+      }
 
       const rodape = criarRodape(tipo, p);
       divPagina.appendChild(rodape);
