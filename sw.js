@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pmcd-sugarbo-v156';
+const CACHE_NAME = 'pmcd-sugarbo-v157';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -13,6 +13,9 @@ const ARQUIVOS = [
   './assets/aistudio/backup_lancamentos_campo_2026-11-19__2__ad7d204c.json',
   './assets/aistudio/backup_lancamentos_campo_LIRAA_2026-11-20_88b92b6c.json',
   './assets/aistudio/backup_andamento_quarteiroes_2026-11-19_43bee3f0.json',
+  './assets/aistudio/pwa-192x192_f781630d.png',
+  './assets/aistudio/pwa-512x512_c836d024.png',
+  './assets/aistudio/pwa-maskable-512x512_c836d024.png',
   './firebase-applet-config.json',
   './manifest.json',
   './icon-192.png',
