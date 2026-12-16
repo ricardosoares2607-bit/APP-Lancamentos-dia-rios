@@ -3021,13 +3021,16 @@
     min-height: 0 !important;
     box-sizing: border-box !important;
     overflow: visible !important;
-    padding: 8px 10px !important;
+    padding: 12px 14px !important;
     margin: 0 !important;
     border: none !important;
     box-shadow: none !important;
     background: #fff !important;
     display: flex !important;
     flex-direction: column !important;
+  }
+  .pdf-export-wrapper.portrait .pagina-a4 {
+    min-height: 1052px !important;
   }
 
   .pdf-export-wrapper .titulo-principal { font-size: 13px !important; margin: 1px 0 2px 0 !important; text-align: center !important; }
@@ -3120,8 +3123,9 @@
   .pdf-export-wrapper .tabela-semanal th, .pdf-export-wrapper .tabela-semanal td,
   .pdf-export-wrapper .tabela-total th, .pdf-export-wrapper .tabela-total td,
   .pdf-export-wrapper .tabela-informados th, .pdf-export-wrapper .tabela-informados td {
-    padding: 3px 2px !important;
-    font-size: 9px !important;
+    padding: 5px 4px !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
     word-break: break-word !important;
   }
 
@@ -3155,14 +3159,30 @@
   .pdf-export-wrapper .tabela-boletins-resumo td input,
   .pdf-export-wrapper .tabela-boletins-resumo td .pdf-text-mirror { font-size: 10px !important; font-weight: bold !important; }
 
-  .pdf-export-wrapper .rodape-pagina { margin-top: 8px !important; padding-top: 5px !important; width: 100% !important; box-sizing: border-box !important; }
+  .pdf-export-wrapper .rodape-pagina { margin-top: auto !important; padding-top: 8px !important; width: 100% !important; box-sizing: border-box !important; }
   .pdf-export-wrapper .rodape-pagina .campo-rodape { font-size: 10px !important; min-width: 0 !important; }
   .pdf-export-wrapper .rodape-pagina .campo-rodape input,
   .pdf-export-wrapper .rodape-pagina .campo-rodape .pdf-text-mirror { font-size: 10px !important; border-bottom: 1px solid #0f172a !important; padding: 2px 4px !important; flex: 1 1 0 !important; white-space: normal !important; word-break: break-word !important; }
-  .pdf-export-wrapper .rodape-pagina.rodape-boletim { gap: 5px !important; }
-  .pdf-export-wrapper .rodape-info-quarteirao { gap: 4px 12px !important; padding: 4px 8px !important; background: #f8fafc !important; border: 1px solid #64748b !important; border-radius: 3px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-export-wrapper .rodape-pagina.rodape-boletim { gap: 6px !important; }
+  .pdf-export-wrapper .rodape-info-quarteirao { gap: 4px 12px !important; padding: 5px 10px !important; background: #f8fafc !important; border: 1px solid #64748b !important; border-radius: 3px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pdf-export-wrapper .campo-rodape-info { font-size: 9.5px !important; }
   .pdf-export-wrapper .rodape-assinaturas { gap: 14px !important; }
+  .pdf-export-wrapper.pdf-sem-resumo-imoveis .tabela-dupla th { height: 28px !important; font-size: 10px !important; }
+  .pdf-export-wrapper.pdf-sem-resumo-imoveis .tabela-dupla td { height: 24px !important; padding: 3px 2px !important; font-size: 10.5px !important; }
+  .pdf-export-wrapper.pdf-sem-resumo-imoveis .tabela-dupla td .pdf-text-mirror { font-size: 10.5px !important; }
+  .pdf-export-wrapper.pdf-sem-resumo-imoveis .tabela-dupla tr.linha-total td { height: 25px !important; }
+  .pdf-export-wrapper.pdf-com-resumo-imoveis .tabela-dupla th { height: 25px !important; font-size: 9.5px !important; }
+  .pdf-export-wrapper.pdf-com-resumo-imoveis .tabela-dupla td { height: 20.5px !important; font-size: 10px !important; }
+  .pdf-export-wrapper.pdf-com-resumo-imoveis .tabela-dupla tr.linha-total td { height: 22px !important; }
+  .pdf-export-wrapper.pdf-com-resumo-imoveis .tabela-boletins-resumo th,
+  .pdf-export-wrapper.pdf-com-resumo-imoveis .tabela-boletins-resumo td { height: 23px !important; font-size: 10px !important; padding: 3px 6px !important; }
+  .pdf-export-wrapper.pdf-pagina-boletim .titulo-principal { font-size: 14px !important; }
+  .pdf-export-wrapper.pdf-pagina-boletim .subtitulo { font-size: 11.5px !important; margin-bottom: 7px !important; }
+  .pdf-export-wrapper.pdf-pagina-boletim .totais-quarteirao { padding: 5px 10px !important; margin-bottom: 7px !important; font-size: 10.5px !important; }
+  .pdf-export-wrapper.pdf-pagina-boletim .tabela-boletins-imoveis thead th { height: 25px !important; font-size: 9px !important; }
+  .pdf-export-wrapper.pdf-pagina-boletim .tabela-boletins-imoveis td { min-height: 24.5px !important; height: 24.5px !important; font-size: 10px !important; padding: 2.5px 2px !important; }
+  .pdf-export-wrapper.pdf-pagina-boletim .tabela-boletins-resumo th,
+  .pdf-export-wrapper.pdf-pagina-boletim .tabela-boletins-resumo td { height: 25px !important; font-size: 10.5px !important; }
   .pdf-export-wrapper .modal-divergencia-overlay,
   .pdf-export-wrapper .painel-auditoria-boletins { display: none !important; }
 
@@ -14738,6 +14758,31 @@
     return new Ctor({ unit: "mm", format: "a4", orientation: orientacao, compress: true });
   }
 
+  function formatarDataGeracaoPDF() {
+    const d = new Date();
+    return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+  }
+
+  function adicionarRodapeDataGeracaoPDF(pdf, opcoes = {}) {
+    if (!pdf || typeof pdf.getNumberOfPages !== "function") return;
+    const totalPages = pdf.getNumberOfPages();
+    const marginX = typeof opcoes.marginX === "number" ? opcoes.marginX : 6;
+    const dataStr = formatarDataGeracaoPDF();
+    for (let p = 1; p <= totalPages; p++) {
+      pdf.setPage(p);
+      const pw = pdf.internal.pageSize.getWidth();
+      const ph = pdf.internal.pageSize.getHeight();
+      pdf.setDrawColor(203, 213, 225);
+      pdf.setLineWidth(0.2);
+      pdf.line(marginX, ph - 7.2, pw - marginX, ph - 7.2);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(71, 85, 105);
+      pdf.text(`Página ${p} de ${totalPages}`, marginX, ph - 4.0, { align: "left" });
+      pdf.text(`Gerado em: ${dataStr}`, pw - marginX, ph - 4.0, { align: "right" });
+    }
+  }
+
   async function exportarParaPDF(origemEl, nomeArquivo, orientacao = "portrait", usarModeloLiraa = false) {
     if (!origemEl || (!origemEl.children.length && !origemEl.innerHTML.trim())) {
       alert("Não há dados para gerar o PDF.");
@@ -14766,9 +14811,10 @@
       const pw = pdf.internal.pageSize.getWidth();
       const ph = pdf.internal.pageSize.getHeight();
       const marginX = 6;
-      const marginY = 6;
+      const marginTop = 5.5;
+      const marginBottom = 9.5;
       const maxW = pw - (marginX * 2);
-      const maxH = ph - (marginY * 2);
+      const maxH = ph - marginTop - marginBottom;
 
       const cloneRaiz = origemEl.cloneNode(true);
       sincronizarInputsNoClone(origemEl, cloneRaiz);
@@ -14783,7 +14829,12 @@
         let paginaPdfIdx = 0;
         for (let i = 0; i < paginasA4.length; i++) {
           const singleWrapper = document.createElement("div");
-          singleWrapper.className = "pdf-export-wrapper " + orientacao + (usarModeloLiraa ? " pdf-modelo-liraa" : "");
+          const ehBoletim = Boolean(paginasA4[i].querySelector(".tabela-boletins-imoveis"));
+          const temResumoImoveis = Boolean(paginasA4[i].querySelector(".dupla-resumo-imoveis"));
+          const classeDensidade = ehBoletim
+            ? " pdf-pagina-boletim"
+            : (temResumoImoveis ? " pdf-com-resumo-imoveis" : " pdf-sem-resumo-imoveis");
+          singleWrapper.className = "pdf-export-wrapper " + orientacao + (usarModeloLiraa ? " pdf-modelo-liraa" : "") + classeDensidade;
           singleWrapper.appendChild(paginasA4[i]);
           host.innerHTML = "";
           host.appendChild(singleWrapper);
@@ -14795,7 +14846,7 @@
           const drawW = canvas.width * fitScale;
           const drawH = canvas.height * fitScale;
           const drawX = (pw - drawW) / 2;
-          const drawY = marginY;
+          const drawY = marginTop;
 
           if (paginaPdfIdx > 0) pdf.addPage();
           const imgData = canvas.toDataURL("image/jpeg", 0.96);
@@ -14830,7 +14881,7 @@
         const totalPdfH = canvas.height * pdfScale;
 
         if (totalPdfH <= maxH) {
-          pdf.addImage(canvas.toDataURL("image/jpeg", 0.96), "JPEG", marginX, marginY, maxW, totalPdfH, undefined, "FAST");
+          pdf.addImage(canvas.toDataURL("image/jpeg", 0.96), "JPEG", marginX, marginTop, maxW, totalPdfH, undefined, "FAST");
         } else {
           const maxSlicePx = Math.floor(maxH / pdfScale);
           let sourceY = 0;
@@ -14855,13 +14906,14 @@
             sctx.fillStyle = "#ffffff";
             sctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
             sctx.drawImage(canvas, 0, sourceY, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
-            pdf.addImage(sliceCanvas.toDataURL("image/jpeg", 0.96), "JPEG", marginX, marginY, maxW, sliceH * pdfScale, undefined, "FAST");
+            pdf.addImage(sliceCanvas.toDataURL("image/jpeg", 0.96), "JPEG", marginX, marginTop, maxW, sliceH * pdfScale, undefined, "FAST");
             sourceY = targetEnd;
             pageIdx++;
           }
         }
       }
 
+      adicionarRodapeDataGeracaoPDF(pdf, { marginX });
       pdf.save(nomeArquivo);
       mostrarAviso("✅ PDF gerado e baixado com sucesso!");
     } catch (err) {
