@@ -17742,10 +17742,8 @@
         };
         const selSup = col.querySelector(".sup-sim-nao");
         if (selSup) {
-          const semSup = !v["supSimNao"];
-          selSup.classList.toggle("sup-obrigatorio-pendente", semSup);
-          const supTitle = semSup ? "Campo obrigatório: selecione Sim ou Não" : "";
-          if (selSup.title !== supTitle) selSup.title = supTitle;
+          selSup.classList.remove("sup-obrigatorio-pendente");
+          if (selSup.title) selSup.title = "";
         }
         const controlesCorpo = col.querySelectorAll('.corpo-tabelas-agente input:not(.nome-agente), .corpo-tabelas-agente select');
         if (!c) {
@@ -18234,13 +18232,8 @@
             const totSup = trId.querySelector(".sup-total");
             if (selSup && document.activeElement !== selSup) selSup.value = v["supSimNao"] || "";
             if (selSup) {
-              if (!selSup.value) {
-                selSup.classList.add("sup-obrigatorio-pendente");
-                selSup.title = "Campo obrigatório: selecione Sim ou Não";
-              } else {
-                selSup.classList.remove("sup-obrigatorio-pendente");
-                selSup.title = "";
-              }
+              selSup.classList.remove("sup-obrigatorio-pendente");
+              selSup.title = "";
               if (detSup) detSup.style.display = (selSup.value === "Sim") ? "flex" : "none";
             }
             if (inpD && document.activeElement !== inpD) inpD.value = (selSup?.value === "Sim") ? (v["supDireta"] || "") : "";
@@ -19272,7 +19265,7 @@
       function criarBlocoQuarteirao(ag) {
         const w = document.createElement("div"); w.className = "bloco-tabela"; const v = valoresDoDia(ag); if (!ag._valoresTs) ag._valoresTs = {}; const t = document.createElement("table"); aplicarColgroupBloco(t);
         const dA = diaAtual(); const dS = dA ? dA.data : hojeISO(); const th = document.createElement("thead"); const trId = document.createElement("tr"); trId.className = "linha-identificacao";
-        trId.innerHTML = `<th colspan="2">📅 ${formatarDataBR(dS)}</th><th colspan="2">🗓 ${nomeDiaExibido(dS, estado.diaAtivo)}</th><th colspan="2" class="th-nome-agente" title="Agente do lançamento"><div class="wrap-nome-agente"><span class="icone-lancando-agente">✍️</span><input type="text" class="nome-agente" value="${ag.nome}" /></div></th><th colspan="3" style="padding:2px 3px;"><div class="sup-cab"><span class="sup-rotulo">👁️ Supervisão? <strong style="color:#dc2626;" title="Obrigatório">*</strong></span><select class="sup-sim-nao" required aria-required="true"><option value="">Selecione...</option><option value="Sim">Sim</option><option value="Não">Não</option></select><div class="sup-detalhes" style="display:none;"><label>D:</label><input type="text" inputmode="numeric" class="sup-input sup-direta" placeholder="0" /><label>I:</label><input type="text" inputmode="numeric" class="sup-input sup-indireta" placeholder="0" /><span class="sup-total-wrap"><strong>T:</strong> <span class="sup-total">0</span></span></div></div></th>`;
+        trId.innerHTML = `<th colspan="2">📅 ${formatarDataBR(dS)}</th><th colspan="2">🗓 ${nomeDiaExibido(dS, estado.diaAtivo)}</th><th colspan="2" class="th-nome-agente" title="Agente do lançamento"><div class="wrap-nome-agente"><span class="icone-lancando-agente">✍️</span><input type="text" class="nome-agente" value="${ag.nome}" /></div></th><th colspan="3" style="padding:2px 3px;"><div class="sup-cab"><span class="sup-rotulo">👁️ Supervisão?</span><select class="sup-sim-nao"><option value="">Selecione...</option><option value="Sim">Sim</option><option value="Não">Não</option></select><div class="sup-detalhes" style="display:none;"><label>D:</label><input type="text" inputmode="numeric" class="sup-input sup-direta" placeholder="0" /><label>I:</label><input type="text" inputmode="numeric" class="sup-input sup-indireta" placeholder="0" /><span class="sup-total-wrap"><strong>T:</strong> <span class="sup-total">0</span></span></div></div></th>`;
         th.appendChild(trId);
         const inpNomeAg = trId.querySelector("input.nome-agente");
         inpNomeAg.addEventListener("input", e => { const agV = resolverAgenteVivo(ag); const agora = agoraSyncMs(); agV.nome = e.target.value; agV._ts = agora; if (estado.configEquipe?.agentes) { const c = estado.configEquipe.agentes.find(a => a.id === agV.id); if (c) { c.nome = agV.nome; c.atualizadoEm = agora; } } const s = semana(); if (s?.cabecalho && !s._cabAgentesManual) { s.cabecalho.agentesEquipe = obterAgentesQueTrabalharamNaSemana(s).join(", "); if (!s._cabTs) s._cabTs = {}; s._cabTs.agentesEquipe = agora; const eq = document.querySelector('[data-cab="agentesEquipe"]'); if (eq) eq.value = s.cabecalho.agentesEquipe; } salvar("tudo", { adiar: true }); const h = document.querySelector(`.coluna-agente[data-agente-id="${agV.id}"] .cabecalho-agente h3`); if (h) h.textContent = agV.nome || "Agente"; agendarAtualizacaoPesadaLancamentos(); });
@@ -19288,13 +19281,8 @@
           inpD.value = v["supDireta"] || "";
           inpI.value = v["supIndireta"] || "";
           const atualizarEstiloObrigatorio = () => {
-            if (!sel.value) {
-              sel.classList.add("sup-obrigatorio-pendente");
-              sel.title = "Campo obrigatório: selecione Sim ou Não";
-            } else {
-              sel.classList.remove("sup-obrigatorio-pendente");
-              sel.title = "";
-            }
+            sel.classList.remove("sup-obrigatorio-pendente");
+            sel.title = "";
           };
           const calc = (carimbo = false) => {
             const agV = resolverAgenteVivo(ag);
@@ -27660,11 +27648,6 @@
               alert(`⚠️ A semana ${pad2(chaveAtiva)} tem produção lançada sem 👥 Prog. nos dias: ${dias.join(", ")}. Preencha antes de gerar o PDF.`);
               return;
             }
-            const pendSup = obterPendenciasSupervisaoSemana(sAtiva);
-            if (pendSup.length > 0) {
-              alert(`⚠️ O campo 'Supervisão?' é obrigatório e está pendente para:\n- ${pendSup.slice(0, 5).join("\n- ")}${pendSup.length > 5 ? `\n... e mais ${pendSup.length - 5}` : ""}\n\nPreencha com 'Sim' ou 'Não' na aba Lançamentos Diários antes de gerar o PDF.`);
-              return;
-            }
             gerarPDF("areaImpressao", `PMCD_Resumo_Semana_${pad2(chaveAtiva)}_${hojeISO()}.pdf`).catch(e => alert("❌ " + (e?.message || e)));
           });
           const bP2 = document.getElementById("btnImprimirPDFCiclo");
@@ -27703,11 +27686,6 @@
           if (bPPI) bPPI.addEventListener("click", () => {
             const sAtiva = semana();
             if (sAtiva && semanaTemProgPendente(sAtiva)) { alert("⚠️ Preencha o campo 👥 Prog. antes de gerar o PDF desta semana."); return; }
-            const pendSup = obterPendenciasSupervisaoSemana(sAtiva);
-            if (pendSup.length > 0) {
-              alert(`⚠️ O campo 'Supervisão?' é obrigatório e está pendente para:\n- ${pendSup.slice(0, 5).join("\n- ")}${pendSup.length > 5 ? `\n... e mais ${pendSup.length - 5}` : ""}\n\nPreencha com 'Sim' ou 'Não' na aba Lançamentos Diários antes de gerar o PDF.`);
-              return;
-            }
             gerarPDF("areaProducaoIndividual", `PMCD_Producao_Individual_SE${pad2(estado.semanaAtiva)}_${hojeISO()}.pdf`).catch(e => alert("❌ " + (e?.message || e)));
           });
           const bQdPdf = document.getElementById("btnImprimirPDFQuarteiroes"); if (bQdPdf) bQdPdf.addEventListener("click", () => gerarPDF("areaQuarteiroesDesignados", `PMCD_Quarteiroes_Designados_${hojeISO()}.pdf`, { orientacao: "portrait" }).catch(e => alert("❌ " + (e?.message || e))));
