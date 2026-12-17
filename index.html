@@ -325,6 +325,10 @@
       .ocorrencias-pe-qtd-input { width: 82px; min-height: 32px; padding: 4px 8px; border: 1.5px solid #16a34a; border-radius: 5px; background: #ffffff; font-size: 0.84rem; font-weight: 800; color: #14532d; text-align: center; outline: none; }
       .ocorrencias-pe-qtd-input:focus { border-color: #15803d; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); background: #fefce8; }
       .ocorrencias-pe-qtd-unidade { font-size: 0.74rem; font-weight: 600; color: #475569; }
+      .ocorrencias-outros-box { display: none; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 6px; border: 1.5px solid #86efac; background: #f0fdf4; }
+      .ocorrencias-outros-box.visivel { display: flex; }
+      .ocorrencias-outros-input { flex: 1; min-width: 180px; min-height: 32px; padding: 4px 8px; border: 1.5px solid #16a34a; border-radius: 5px; background: #ffffff; font-size: 0.82rem; font-weight: 600; color: #14532d; outline: none; }
+      .ocorrencias-outros-input:focus { border-color: #15803d; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); background: #fefce8; }
       #prodIndWrapper .resumo-tabela th { white-space: normal; overflow: visible; text-overflow: initial; line-height: 1.2; padding: 6px 4px; vertical-align: middle; }
       .prod-th-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
       .prod-td-dia { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 2px 4px; }
@@ -8566,7 +8570,7 @@
       const DIAS_SEMANA_PT = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
       const NOMES_MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
       const CAMPOS_SUPERVISAO = new Set(["supSimNao","supDireta","supIndireta","supTotal"]);
-      const CAMPOS_NAO_PRODUCAO_DIA = new Set(["ocorrenciasDia","peOcorrenciaQtd"]);
+      const CAMPOS_NAO_PRODUCAO_DIA = new Set(["ocorrenciasDia","peOcorrenciaQtd","outrosOcorrenciaDesc"]);
       const TABELA_BTI_GRAMAS = [
         0.5,1,1.5,1.5,2,2.5,3,3.5,3.5,4,4.5,5,5.5,6,6,6.5,7,7.5,7.5,8,
         8.5,9,9.5,9.5,10,10.5,11,11.5,11.5,12,12.5,13,13.5,14,14,14.5,15,15.5,15.5,16,
@@ -18408,6 +18412,7 @@
         { nome: "Branco", icone: "⚪" }
       ];
       const OCORRENCIA_PE_LABEL = "Ponto Estratégico (PE)";
+      const OCORRENCIA_OUTROS_LABEL = "Outros";
       const OCORRENCIAS_DIA_OPCOES = [
         "Chuva",
         "Feriado",
@@ -18423,7 +18428,8 @@
         "Paralisação",
         "Greve de Ônibus",
         "Equipamento Indisponível",
-        OCORRENCIA_PE_LABEL
+        OCORRENCIA_PE_LABEL,
+        OCORRENCIA_OUTROS_LABEL
       ];
       function obterOpcoesOcorrenciasDia(at = null) {
         const ativ = at || (estado && estado.atividadeAtiva) || "ciclo";
@@ -18479,6 +18485,12 @@
         if (!raw) return 0;
         const n = Math.trunc(Number(raw));
         return (!isNaN(n) && n > 0) ? n : 0;
+      }
+      function lerDescOutrosOcorrenciaAgenteDia(ag) {
+        if (!ag || ag._deleted || !ag.valores) return "";
+        const ocorr = lerOcorrenciasAgenteDia(ag);
+        if (!ocorr.some(o => o.toLowerCase() === OCORRENCIA_OUTROS_LABEL.toLowerCase())) return "";
+        return String(ag.valores.outrosOcorrenciaDesc ?? "").trim();
       }
       function obterQtdOcorrenciaPEDia(dia) {
         if (!dia || !Array.isArray(dia.agentes)) return 0;
@@ -18564,6 +18576,11 @@
           ag.valores.peOcorrenciaQtd = "";
           ag._valoresTs.peOcorrenciaQtd = agora;
         }
+        const temOutros = norm.some(o => o.toLowerCase() === OCORRENCIA_OUTROS_LABEL.toLowerCase());
+        if (!temOutros && ag.valores.outrosOcorrenciaDesc) {
+          ag.valores.outrosOcorrenciaDesc = "";
+          ag._valoresTs.outrosOcorrenciaDesc = agora;
+        }
         ag._ts = agora;
         atualizarObservacaoSupervisaoSemana();
         salvar("semana");
@@ -18590,6 +18607,21 @@
         salvar("semana");
         renderizarCabecalhoResumo();
         renderizarRodape();
+        if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) {
+          try { renderizarProducaoIndividual(); } catch (e) {}
+        }
+        return valFinal;
+      }
+      function salvarDescOutrosOcorrenciaAgenteDia(ag, rawDesc) {
+        if (!ag) return "";
+        if (!ag.valores) ag.valores = {};
+        if (!ag._valoresTs) ag._valoresTs = {};
+        const valFinal = String(rawDesc ?? "").trim();
+        const agora = agoraSyncMs();
+        ag.valores.outrosOcorrenciaDesc = valFinal;
+        ag._valoresTs.outrosOcorrenciaDesc = agora;
+        ag._ts = agora;
+        salvar("semana");
         if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) {
           try { renderizarProducaoIndividual(); } catch (e) {}
         }
@@ -18728,6 +18760,9 @@
               if (qtdPE > 0) {
                 descFinal = `${desc} — ${qtdPE} ${qtdPE === 1 ? "PE" : "PE's"}`;
               }
+            } else if (chLower === OCORRENCIA_OUTROS_LABEL.toLowerCase()) {
+              const descOutros = lerDescOutrosOcorrenciaAgenteDia(aD);
+              if (descOutros) descFinal = `${desc} — ${descOutros}`;
             }
             const chaveUnica = `${dk}::${dataISO}::${chLower}`;
             if (chavesVistas.has(chaveUnica)) return;
@@ -18814,6 +18849,27 @@
         peBox.appendChild(peLabel);
         peBox.appendChild(inpPEQtd);
         peBox.appendChild(peUnidade);
+
+        const outrosBox = document.createElement("div");
+        outrosBox.className = "ocorrencias-outros-box";
+        const outrosTitulo = document.createElement("span");
+        outrosTitulo.className = "ocorrencias-pe-qtd-titulo";
+        outrosTitulo.textContent = "📝 Outros:";
+        const outrosInputId = `outros-desc-${ag.id || "ag"}-${estado?.diaAtivo || "dia"}`;
+        const outrosLabel = document.createElement("label");
+        outrosLabel.className = "ocorrencias-pe-qtd-label";
+        outrosLabel.setAttribute("for", outrosInputId);
+        outrosLabel.textContent = "Especificar:";
+        const inpOutrosDesc = document.createElement("input");
+        inpOutrosDesc.type = "text";
+        inpOutrosDesc.id = outrosInputId;
+        inpOutrosDesc.className = "ocorrencias-outros-input";
+        inpOutrosDesc.placeholder = "Descreva a ocorrência (opcional)...";
+        inpOutrosDesc.value = lerDescOutrosOcorrenciaAgenteDia(ag);
+        if (estaModoLeitura()) inpOutrosDesc.readOnly = true;
+        outrosBox.appendChild(outrosTitulo);
+        outrosBox.appendChild(outrosLabel);
+        outrosBox.appendChild(inpOutrosDesc);
 
         const licBox = document.createElement("div");
         licBox.className = "ocorrencias-licenca-box";
@@ -18955,6 +19011,10 @@
           peBox.classList.toggle("visivel", temPE && ehCicloAt);
           if (!temPE && document.activeElement !== inpPEQtd) inpPEQtd.value = "";
           const qtdPE = temPE ? lerQtdOcorrenciaPEAgenteDia(agV) : 0;
+          const temOutros = lista.some(o => o.toLowerCase() === OCORRENCIA_OUTROS_LABEL.toLowerCase());
+          outrosBox.classList.toggle("visivel", temOutros);
+          if (!temOutros && document.activeElement !== inpOutrosDesc) inpOutrosDesc.value = "";
+          const descOutros = temOutros ? lerDescOutrosOcorrenciaAgenteDia(agV) : "";
           box.classList.toggle("tem-selecao", qtd > 0);
           if (qtd > 0) {
             badge.className = "ocorrencias-dia-badge";
@@ -18963,6 +19023,9 @@
               const ol = o.toLowerCase();
               if (ol === OCORRENCIA_PE_LABEL.toLowerCase() && qtdPE > 0) {
                 return `${o} (${qtdPE} ${qtdPE === 1 ? "PE" : "PE's"})`;
+              }
+              if (ol === OCORRENCIA_OUTROS_LABEL.toLowerCase() && descOutros) {
+                return `${o} (${descOutros})`;
               }
               if (ol === "licença médica") {
                 const iniV = inpLicIni.value;
@@ -19062,6 +19125,8 @@
             atualizarResumoVisual(selecionadas);
             if (opcao === OCORRENCIA_PE_LABEL && cb.checked) {
               setTimeout(() => inpPEQtd.focus(), 20);
+            } else if (opcao === OCORRENCIA_OUTROS_LABEL && cb.checked) {
+              setTimeout(() => inpOutrosDesc.focus(), 20);
             } else if (opcao === "Licença Médica" && cb.checked) {
               setTimeout(() => inpLicIni.focus(), 20);
             }
@@ -19094,6 +19159,23 @@
           atualizarResumoVisual(selecionadas);
         });
 
+        inpOutrosDesc.addEventListener("input", () => {
+          const agV = resolverAgenteVivo(ag);
+          if (estaModoLeitura()) {
+            inpOutrosDesc.value = lerDescOutrosOcorrenciaAgenteDia(agV);
+            return;
+          }
+          salvarDescOutrosOcorrenciaAgenteDia(agV, inpOutrosDesc.value);
+          atualizarResumoVisual(selecionadas);
+        });
+        inpOutrosDesc.addEventListener("blur", () => {
+          if (estaModoLeitura()) return;
+          const agV = resolverAgenteVivo(ag);
+          const salvo = salvarDescOutrosOcorrenciaAgenteDia(agV, inpOutrosDesc.value);
+          inpOutrosDesc.value = salvo;
+          atualizarResumoVisual(selecionadas);
+        });
+
         btnLimpar.addEventListener("click", () => {
           if (estaModoLeitura()) return;
           const agV = resolverAgenteVivo(ag);
@@ -19117,6 +19199,7 @@
             x.lbl.classList.remove("selecionado");
           });
           inpPEQtd.value = "";
+          inpOutrosDesc.value = "";
           selecionadas = salvarOcorrenciasAgenteDia(agV, []);
           atualizarResumoVisual(selecionadas);
         });
@@ -19133,6 +19216,7 @@
         painel.appendChild(avisoCalendario);
         painel.appendChild(grid);
         painel.appendChild(peBox);
+        painel.appendChild(outrosBox);
         painel.appendChild(licBox);
         painel.appendChild(footer);
         box.appendChild(painel);
@@ -23388,6 +23472,9 @@
               if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
                 const qtdPE = lerQtdOcorrenciaPEAgenteDia(aD);
                 if (qtdPE > 0) descFinal = `${desc} — ${qtdPE} ${qtdPE === 1 ? "PE" : "PE's"}`;
+              } else if (chLower === OCORRENCIA_OUTROS_LABEL.toLowerCase()) {
+                const descOutros = lerDescOutrosOcorrenciaAgenteDia(aD);
+                if (descOutros) descFinal = `${desc} — ${descOutros}`;
               }
               const chAg = `${ag.id}::${chLower}`;
               if (chavesVistas.has(chAg)) return;
