@@ -852,13 +852,16 @@
       .cal-epi-grade-cab { text-align: center; font-size: 0.63rem; font-weight: 800; color: #64748b; text-transform: uppercase; padding-bottom: 2px; }
       .cal-epi-grade-cab .cab-se { color: #0369a1; }
       .cal-epi-grade-cab .cab-dom { color: #b91c1c; font-weight: 800; }
+      .cal-epi-grade-cab .cab-sab { color: #4338ca; font-weight: 800; }
       .cal-epi-se-cell { display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 4px; font-variant-numeric: tabular-nums; min-height: 31px; }
       .cal-epi-se-cell.se-outro-ano { background: #f1f5f9; border-color: #cbd5e1; border-style: dashed; color: #475569; }
       .cal-epi-se-cell.se-inativa { background: #fef2f2; border-color: #fecaca; color: #991b1b; text-decoration: line-through; }
       .cal-epi-dia { min-height: 31px; border: 1px solid #e2e8f0; border-radius: 4px; background: #ffffff; color: #0f172a; padding: 2px 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; font-variant-numeric: tabular-nums; transition: background-color 0.12s ease, border-color 0.12s ease; }
       .cal-epi-dia:hover:not(.vazio) { border-color: #64748b; background: #f8fafc; }
       .cal-epi-dia.vazio { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
-      .cal-epi-dia.dia-sabado { background: #f8fafc; border-color: #e2e8f0; color: #64748b; }
+      .cal-epi-dia.dia-sabado { background: #4f46e5; border-color: #3730a3; color: #ffffff; }
+      .cal-epi-dia.dia-sabado:hover:not(.vazio) { background: #4338ca; border-color: #312e81; }
+      .cal-epi-dia.dia-sabado .cal-epi-dia-num { font-weight: 800; }
       .cal-epi-dia.dia-domingo { background: #dc2626; border-color: #991b1b; color: #ffffff; }
       .cal-epi-dia.dia-domingo:hover:not(.vazio) { background: #b91c1c; border-color: #7f1d1d; }
       .cal-epi-dia.dia-domingo .cal-epi-dia-num { font-weight: 800; }
@@ -871,20 +874,25 @@
       .cal-epi-dia.dia-domingo.dia-pf,
       .cal-epi-dia.dia-domingo.dia-pf-oficial-ref { background: #b91c1c; border-color: #fbbf24; color: #ffffff; }
       .cal-epi-dia.dia-hoje { box-shadow: inset 0 0 0 1.5px #0284c7; font-weight: 800; }
+      .cal-epi-dia.dia-sabado.dia-hoje,
       .cal-epi-dia.dia-domingo.dia-hoje { box-shadow: inset 0 0 0 1.5px #ffffff, 0 0 0 1.5px #0284c7; }
       .cal-epi-dia.dia-marcado { border-bottom: 3px solid #0284c7; }
       .cal-epi-dia.dia-marcado.marc-importante { border-bottom-color: #dc2626; }
+      .cal-epi-dia.dia-sabado.dia-marcado.marc-importante,
       .cal-epi-dia.dia-domingo.dia-marcado.marc-importante { border-bottom-color: #fef08a; }
       .cal-epi-dia.dia-marcado.marc-evento { border-bottom-color: #7c3aed; }
       .cal-epi-dia.dia-marcado.marc-alerta { border-bottom-color: #d97706; }
       .cal-epi-dia.dia-selecionado { outline: 2px solid #0284c7; outline-offset: 0px; z-index: 2; background: #e0f2fe; color: #0f172a; }
+      .cal-epi-dia.dia-sabado.dia-selecionado { background: #e0f2fe; color: #3730a3; border-color: #4f46e5; }
       .cal-epi-dia.dia-domingo.dia-selecionado { background: #e0f2fe; color: #b91c1c; border-color: #dc2626; }
       .cal-epi-dia.dia-atenuado { opacity: 0.28; }
       .cal-epi-dia-num { font-size: 0.74rem; font-weight: 700; line-height: 1.05; }
       .cal-epi-dia-sub { font-size: 0.52rem; font-weight: 800; line-height: 1; text-transform: uppercase; letter-spacing: 0.15px; margin-top: 1px; }
       .cal-epi-dia-ponto-obs { position: absolute; top: 2px; right: 2px; width: 6px; height: 6px; border-radius: 50%; background: #0284c7; }
+      .cal-epi-dia.dia-sabado:not(.dia-selecionado) .cal-epi-dia-ponto-obs,
       .cal-epi-dia.dia-domingo:not(.dia-selecionado) .cal-epi-dia-ponto-obs { background: #ffffff; }
       .cal-epi-dia.marc-importante .cal-epi-dia-ponto-obs { background: #dc2626; }
+      .cal-epi-dia.dia-sabado.marc-importante:not(.dia-selecionado) .cal-epi-dia-ponto-obs,
       .cal-epi-dia.dia-domingo.marc-importante:not(.dia-selecionado) .cal-epi-dia-ponto-obs { background: #fef08a; }
       .cal-epi-dia.marc-evento .cal-epi-dia-ponto-obs { background: #7c3aed; }
       .cal-epi-dia.marc-alerta .cal-epi-dia-ponto-obs { background: #d97706; }
@@ -4815,7 +4823,7 @@
             <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#fff1f2; border-color:#fda4af; border-style:dashed;"></span>Feriado Oficial (ref.)</span>
             <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#ffffff; border-color:#cbd5e1; border-bottom:3px solid #0284c7;"></span>Dia marcado c/ observação</span>
             <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#dc2626; border-color:#991b1b;"></span>Domingo</span>
-            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#f8fafc; border-color:#cbd5e1;"></span>Sábado</span>
+            <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#4f46e5; border-color:#3730a3;"></span>Sábado</span>
           </div>
 
           <div class="cal-epi-workspace">
@@ -10484,7 +10492,7 @@
                 <span class="cal-epi-mes-meta">${escaparHtmlSegura(seFaixa)}${extrasMeta.length ? ` · ${escaparHtmlSegura(extrasMeta.join(" · "))}` : ""}</span>
               </div>
               <div class="cal-epi-grade-cab">
-                <span class="cab-se">SE</span><span class="cab-dom">Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                <span class="cab-se">SE</span><span class="cab-dom">Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span class="cab-sab">Sáb</span>
               </div>
               ${rowsHtml}
               ${feriadosMesHtml}
@@ -23496,36 +23504,6 @@
                 <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">Em andamento</span><span class="qd-total-valor" style="color:#b45309">${fmtIntCell(st.emAndamento)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-restantes"><span class="qd-total-label">Restam</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(st.restantes)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-progresso"><span class="qd-total-label">Progresso</span><span class="qd-total-valor">${pct.toFixed(1).replace(".", ",")}%</span></div>`;
-          const modeloPrazoQd = !ehLiraaQd ? dashCalcularModeloInformadosPrazo(ctx.ano, ctx.ciclo, agg, estAtivo) : null;
-          const resumoPrazoQd = modeloPrazoQd ? dashFormatarResumoInformadosPrazo(modeloPrazoQd) : null;
-          const blocoPrazoCicloQd = resumoPrazoQd ? `
-              <!-- Análise Imóveis Informados por Semana & Prazo do Ciclo -->
-              <div class="qd-total-card qd-total-card-prazo" data-qd-bloco="informados-prazo">
-                <div class="qd-total-card-prazo-topo">
-                  <span class="qd-total-card-prazo-titulo">📈 Imóveis Informados por Semana &amp; Prazo do Ciclo (${formatarCicloTexto(ctx.ciclo)})</span>
-                  <span class="dash-prazo-veredito ${resumoPrazoQd.statusClasse}" data-qd-campo="prazo-veredito">${resumoPrazoQd.iconeStatus} ${resumoPrazoQd.statusTexto}</span>
-                </div>
-                <div class="qd-total-item" data-qd-campo="prazo-saldo-imoveis">
-                  <span class="qd-total-label">Saldo de Imóveis Informados</span>
-                  <span class="qd-total-valor">${resumoPrazoQd.txtRestam}</span>
-                  <span class="qd-total-sub">${resumoPrazoQd.detMeta}</span>
-                </div>
-                <div class="qd-total-item" data-qd-campo="prazo-restante-ciclo">
-                  <span class="qd-total-label">Prazo Restante do Ciclo</span>
-                  <span class="qd-total-valor">${resumoPrazoQd.txtPrazo}</span>
-                  <span class="qd-total-sub">${resumoPrazoQd.detPrazo}</span>
-                </div>
-                <div class="qd-total-item" data-qd-campo="prazo-ritmo">
-                  <span class="qd-total-label">Ritmo Atual vs Necessário</span>
-                  <span class="qd-total-valor">${resumoPrazoQd.txtRitmo}</span>
-                  <span class="qd-total-sub">${resumoPrazoQd.detRitmo}</span>
-                </div>
-                <div class="qd-total-item" data-qd-campo="prazo-conclusao-tempo">
-                  <span class="qd-total-label">Dará para Concluir a Tempo?</span>
-                  <span class="qd-total-valor ${resumoPrazoQd.clsPrev}">${resumoPrazoQd.txtPrev}</span>
-                  <span class="qd-total-sub">${resumoPrazoQd.detPrev}</span>
-                </div>
-              </div>` : "";
           cardsEl.innerHTML = `
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
               <!-- Resumo dos Quarteirões -->
@@ -23558,7 +23536,7 @@
                   <span class="qd-total-label">Restam</span>
                   <span class="qd-total-valor" style="color:#d97706">${restamImoveis != null ? formatarNumeroMilhar(restamImoveis) : "—"}</span>
                 </div>
-              </div>${blocoFocosLiraaQd || blocoPrazoCicloQd}
+              </div>${blocoFocosLiraaQd}
             </div>
           `;
         }
