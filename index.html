@@ -325,10 +325,12 @@
       .ocorrencias-pe-qtd-input { width: 82px; min-height: 32px; padding: 4px 8px; border: 1.5px solid #16a34a; border-radius: 5px; background: #ffffff; font-size: 0.84rem; font-weight: 800; color: #14532d; text-align: center; outline: none; }
       .ocorrencias-pe-qtd-input:focus { border-color: #15803d; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); background: #fefce8; }
       .ocorrencias-pe-qtd-unidade { font-size: 0.74rem; font-weight: 600; color: #475569; }
-      #prodIndWrapper .resumo-tabela th { white-space: normal; overflow: visible; text-overflow: initial; line-height: 1.2; padding: 5px 3px; vertical-align: middle; }
+      #prodIndWrapper .resumo-tabela th { white-space: normal; overflow: visible; text-overflow: initial; line-height: 1.2; padding: 6px 4px; vertical-align: middle; }
       .prod-th-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-      .prod-th-dia-nome { font-weight: 800; font-size: 0.74rem; color: #14532d; }
+      .prod-td-dia { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 2px 4px; }
+      .prod-th-dia-nome { font-weight: 800; font-size: 0.76rem; color: #14532d; }
       .prod-th-dia-data { font-weight: 700; font-size: 0.68rem; color: #166534; }
+      .prod-td-dia-extra-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; color: #ffffff; background: #1e40af; padding: 1px 5px; border-radius: 3px; letter-spacing: 0.2px; }
       #prodIndWrapper .resumo-tabela td.td-prod-obs { white-space: normal !important; overflow: visible !important; text-overflow: initial !important; text-align: left !important; vertical-align: middle; padding: 5px 7px !important; }
       .prod-obs-ocorrencias { display: flex; flex-direction: column; gap: 3px; margin-bottom: 4px; }
       .prod-obs-ocorrencia-item { font-size: 0.75rem; line-height: 1.32; color: #14532d; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 6px; word-break: break-word; }
@@ -23323,58 +23325,110 @@
           const dISO = dObj?.data || adicionarDiasISO(pSem.inicioISO, idxDia);
           colunasDias.push({ key: dk, diaObj: dObj, dataISO: dISO, rotulo: rotulosDiasCurto[dk] || dk, isExtra: false });
         });
-        const LP = ["160px", ...colunasDias.map(() => "78px"), "64px", "320px"];
-        const MP = `${160 + colunasDias.length * 78 + 64 + 320}px`;
-        const acg = (t) => { const c = document.createElement("colgroup"); LP.forEach(x => { const cc = document.createElement("col"); cc.style.width = x; c.appendChild(cc); }); t.appendChild(c); };
+        const LP = ["140px", ...ags.map(() => "86px"), "70px", "300px"];
+        const MP = `${140 + ags.length * 86 + 70 + 300}px`;
+        const acg = (t, widths = LP) => { const c = document.createElement("colgroup"); widths.forEach(x => { const cc = document.createElement("col"); cc.style.width = x; c.appendChild(cc); }); t.appendChild(c); };
+        const criarCelulaDiaRotulo = (colDia) => {
+          const tdDia = document.createElement("td");
+          tdDia.className = "celula-rotulo-dia";
+          if (colDia.isExtra) tdDia.style.background = "#eff6ff";
+          const dBR = formatarDataBR(colDia.dataISO);
+          const boxDia = document.createElement("div");
+          boxDia.className = "prod-td-dia";
+          const spNome = document.createElement("span");
+          spNome.className = "prod-th-dia-nome";
+          spNome.textContent = colDia.rotulo;
+          if (colDia.isExtra) spNome.style.color = "#1e40af";
+          boxDia.appendChild(spNome);
+          if (dBR) {
+            const spData = document.createElement("span");
+            spData.className = "prod-th-dia-data";
+            spData.textContent = dBR;
+            if (colDia.isExtra) spData.style.color = "#1d4ed8";
+            boxDia.appendChild(spData);
+          }
+          if (colDia.isExtra) {
+            const spExtra = document.createElement("span");
+            spExtra.className = "prod-td-dia-extra-tag";
+            spExtra.textContent = "Pós-LIRAa";
+            boxDia.appendChild(spExtra);
+          }
+          tdDia.appendChild(boxDia);
+          return tdDia;
+        };
+        const obterOcorrenciasDoDiaParaProdInd = (colDia) => {
+          const registros = [];
+          const chavesVistas = new Set();
+          const d = colDia.diaObj;
+          const dataISO = colDia.dataISO || d?.data || "";
+          const ocorrCalendario = obterOcorrenciaCalendarioDia(d);
+          if (ocorrCalendario) {
+            registros.push({ prefixo: "Calendário", descricao: ocorrCalendario, tipo: "calendario" });
+          }
+          ags.forEach(ag => {
+            const licDia = obterLicencaMedicaAgenteNaData(ag, dataISO);
+            if (licDia) {
+              const diasLic = licDia.diasTotais || calcularDiasPeriodoInclusivoISO(licDia.dataInicio, licDia.dataFim);
+              const iniBR = formatarDataBR(licDia.dataInicio);
+              const fimBR = formatarDataBR(licDia.dataFim);
+              const diasTxt = diasLic > 0 ? ` (${diasLic} ${diasLic === 1 ? "dia" : "dias"})` : "";
+              const descLic = `Licença Médica — ${iniBR} a ${fimBR}${diasTxt}`;
+              const chLic = `${ag.id}::licenca`;
+              if (!chavesVistas.has(chLic)) {
+                chavesVistas.add(chLic);
+                registros.push({ prefixo: ag.nome, descricao: descLic, tipo: "licenca" });
+              }
+            }
+            const aD = encontrarAgenteNoDia(d, ag);
+            if (!aD) return;
+            lerOcorrenciasAgenteDia(aD).forEach(desc => {
+              const chLower = desc.toLowerCase();
+              if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCalendario && chLower === ocorrCalendario.toLowerCase()) return;
+              let descFinal = desc;
+              if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
+                const qtdPE = lerQtdOcorrenciaPEAgenteDia(aD);
+                if (qtdPE > 0) descFinal = `${desc} — ${qtdPE} ${qtdPE === 1 ? "PE" : "PE's"}`;
+              }
+              const chAg = `${ag.id}::${chLower}`;
+              if (chavesVistas.has(chAg)) return;
+              chavesVistas.add(chAg);
+              registros.push({ prefixo: ag.nome, descricao: descFinal, tipo: "agente" });
+            });
+          });
+          return registros;
+        };
         const criarTheadProd = () => {
           const thEl = document.createElement("thead");
           const trEl = document.createElement("tr");
-          const thAg = document.createElement("th"); thAg.className = "cabecalho-titulo"; thAg.textContent = "Agente"; trEl.appendChild(thAg);
-          colunasDias.forEach((colDia) => {
-            const thDia = document.createElement("th");
-            thDia.className = "cabecalho-titulo" + (colDia.isExtra ? " th-dia-extra" : "");
-            if (colDia.isExtra) thDia.style.background = "#1e40af";
-            const dBR = formatarDataBR(colDia.dataISO);
-            const boxDia = document.createElement("div");
-            boxDia.className = "prod-th-dia";
-            const spNome = document.createElement("span");
-            spNome.className = "prod-th-dia-nome";
-            spNome.textContent = colDia.rotulo;
-            boxDia.appendChild(spNome);
-            if (dBR) {
-              const spData = document.createElement("span");
-              spData.className = "prod-th-dia-data";
-              spData.textContent = dBR;
-              boxDia.appendChild(spData);
-            }
-            if (colDia.isExtra) {
-              const spExtra = document.createElement("span");
-              spExtra.className = "prod-th-dia-extra-tag";
-              spExtra.textContent = "Pós-LIRAa";
-              boxDia.appendChild(spExtra);
-            }
-            thDia.appendChild(boxDia);
-            trEl.appendChild(thDia);
+          const thDia = document.createElement("th"); thDia.className = "cabecalho-titulo"; thDia.textContent = "Dia da Semana"; trEl.appendChild(thDia);
+          ags.forEach(ag => {
+            const thAg = document.createElement("th");
+            thAg.className = "cabecalho-titulo";
+            thAg.textContent = ag.nome;
+            trEl.appendChild(thAg);
           });
           const thTot = document.createElement("th"); thTot.className = "cabecalho-destaque"; thTot.textContent = "Total"; trEl.appendChild(thTot);
           const thObs = document.createElement("th"); thObs.className = "cabecalho-titulo"; thObs.textContent = "Observação"; trEl.appendChild(thObs);
           thEl.appendChild(trEl);
           return thEl;
         };
-        const t = document.createElement("table"); t.className = "resumo-tabela"; t.style.minWidth = MP; t.style.width = "100%"; t.style.tableLayout = "fixed"; acg(t);
+        const t = document.createElement("table"); t.className = "resumo-tabela"; t.style.minWidth = MP; t.style.width = "100%"; t.style.tableLayout = "fixed"; acg(t, LP);
         t.appendChild(criarTheadProd());
-        const tb = document.createElement("tbody"); const tD = {}; colunasDias.forEach(c => { tD[c.key] = 0; }); let tg = 0;
-        ags.forEach(ag => {
-          const tr = document.createElement("tr"); const tN = document.createElement("td"); tN.style.textAlign = "left"; tN.style.paddingLeft = "10px"; tN.style.fontWeight = "700"; tN.style.color = "#14532d"; tN.textContent = ag.nome; tr.appendChild(tN);
-          let tA = 0;
-          colunasDias.forEach(colDia => {
-            const d = colDia.diaObj;
+        const tb = document.createElement("tbody");
+        const tA = {}; ags.forEach(ag => { tA[ag.id] = 0; });
+        let tg = 0;
+        colunasDias.forEach(colDia => {
+          const tr = document.createElement("tr");
+          tr.appendChild(criarCelulaDiaRotulo(colDia));
+          const d = colDia.diaObj;
+          const ocorrCalDia = obterOcorrenciaCalendarioDia(d);
+          let diaTotal = 0;
+          ags.forEach(ag => {
             const aD = encontrarAgenteNoDia(d, ag);
             const p = aD ? calcularProducaoAgenteDia(aD) : 0;
-            const ocorrCalDia = obterOcorrenciaCalendarioDia(d);
             const licDia = obterLicencaMedicaAgenteNaData(ag, colDia.dataISO);
-            tD[colDia.key] += p;
-            tA += p;
+            tA[ag.id] += p;
+            diaTotal += p;
             const td = document.createElement("td");
             td.style.textAlign = "center";
             if (p > 0) {
@@ -23397,77 +23451,152 @@
             }
             tr.appendChild(td);
           });
-          const tT = document.createElement("td"); tT.className = "col-total"; tT.style.fontWeight = "800"; tT.textContent = fmtIntCell(tA); tr.appendChild(tT); tg += tA;
+          const tT = document.createElement("td"); tT.className = "col-total"; tT.style.fontWeight = "800"; tT.textContent = fmtIntCell(diaTotal); tr.appendChild(tT);
+          tg += diaTotal;
           const tO = document.createElement("td"); tO.className = "td-prod-obs";
-          const ocorrSem = obterOcorrenciasSemanaAgente(s, ag);
-          if (ocorrSem.length > 0) {
+          if (colDia.isExtra) tO.style.background = "#eff6ff";
+          const ocorrDiaLista = obterOcorrenciasDoDiaParaProdInd(colDia);
+          if (ocorrDiaLista.length > 0) {
             const listaEl = document.createElement("div");
             listaEl.className = "prod-obs-ocorrencias";
-            ocorrSem.forEach(reg => {
+            ocorrDiaLista.forEach(reg => {
               const itemEl = document.createElement("div");
               const extraCls = reg.tipo === "calendario" ? " calendario" : (reg.tipo === "licenca" ? " licenca" : "");
               itemEl.className = "prod-obs-ocorrencia-item" + extraCls;
-              const spData = document.createElement("span");
-              spData.className = "prod-obs-data";
-              spData.textContent = reg.dataExibida || reg.dataBR;
+              const spPref = document.createElement("span");
+              spPref.className = "prod-obs-data";
+              spPref.textContent = reg.prefixo;
               const spDesc = document.createElement("span");
               spDesc.className = "prod-obs-desc";
               spDesc.textContent = reg.descricao;
-              itemEl.appendChild(spData);
+              itemEl.appendChild(spPref);
               itemEl.appendChild(document.createTextNode(" — "));
               itemEl.appendChild(spDesc);
               listaEl.appendChild(itemEl);
             });
             tO.appendChild(listaEl);
           }
-          const inp = document.createElement("input"); inp.type = "text"; inp.className = "prod-obs-input"; inp.placeholder = ocorrSem.length > 0 ? "Observação adicional..." : "Observação..."; const ok = `prod-obs-${ag.id}`; inp.value = getResumoValor(ok, ""); inp.addEventListener("input", () => setResumoValor(ok, inp.value)); inp.addEventListener("focus", () => { inp.style.background = "#fef9c3"; }); inp.addEventListener("blur", () => { inp.style.background = "transparent"; }); tO.appendChild(inp); tr.appendChild(tO);
+          const inp = document.createElement("input"); inp.type = "text"; inp.className = "prod-obs-input"; inp.placeholder = ocorrDiaLista.length > 0 ? "Observação adicional..." : "Observação..."; const ok = `prod-obs-dia-${colDia.key}`; inp.value = getResumoValor(ok, ""); inp.addEventListener("input", () => setResumoValor(ok, inp.value)); inp.addEventListener("focus", () => { inp.style.background = "#fef9c3"; }); inp.addEventListener("blur", () => { inp.style.background = "transparent"; }); tO.appendChild(inp); tr.appendChild(tO);
           tb.appendChild(tr);
         });
-        const trT = document.createElement("tr"); trT.className = "linha-total-resumo"; const tl = document.createElement("td"); tl.className = "celula-rotulo-dia"; tl.textContent = "TOTAL DA EQUIPE"; trT.appendChild(tl); colunasDias.forEach(colDia => { const td = document.createElement("td"); td.textContent = fmtIntCell(tD[colDia.key]); td.style.fontWeight = "800"; trT.appendChild(td); }); const ttd = document.createElement("td"); ttd.className = "col-total"; ttd.style.fontWeight = "800"; ttd.textContent = fmtIntCell(tg); trT.appendChild(ttd); trT.appendChild(document.createElement("td")); tb.appendChild(trT);
+        const trT = document.createElement("tr"); trT.className = "linha-total-resumo";
+        const tl = document.createElement("td"); tl.className = "celula-rotulo-dia"; tl.textContent = "TOTAL"; trT.appendChild(tl);
+        ags.forEach(ag => {
+          const td = document.createElement("td");
+          td.textContent = fmtIntCell(tA[ag.id]);
+          td.style.fontWeight = "800";
+          trT.appendChild(td);
+        });
+        const ttd = document.createElement("td"); ttd.className = "col-total"; ttd.style.fontWeight = "800"; ttd.textContent = fmtIntCell(tg); trT.appendChild(ttd);
+        const tdObsTotal = document.createElement("td"); tdObsTotal.className = "td-prod-obs";
+        const notasLegadasAg = ags.map(ag => ({ nome: ag.nome, txt: String(getResumoValor(`prod-obs-${ag.id}`, "") || "").trim() })).filter(x => x.txt !== "");
+        if (notasLegadasAg.length > 0) {
+          const listaLeg = document.createElement("div");
+          listaLeg.className = "prod-obs-ocorrencias";
+          notasLegadasAg.forEach(n => {
+            const itemEl = document.createElement("div");
+            itemEl.className = "prod-obs-ocorrencia-item";
+            const spN = document.createElement("span"); spN.className = "prod-obs-data"; spN.textContent = n.nome;
+            const spD = document.createElement("span"); spD.className = "prod-obs-desc"; spD.textContent = n.txt;
+            itemEl.appendChild(spN); itemEl.appendChild(document.createTextNode(" — ")); itemEl.appendChild(spD);
+            listaLeg.appendChild(itemEl);
+          });
+          tdObsTotal.appendChild(listaLeg);
+        }
+        const inpObsSem = document.createElement("input"); inpObsSem.type = "text"; inpObsSem.className = "prod-obs-input"; inpObsSem.placeholder = "Observação geral da semana..."; inpObsSem.value = getResumoValor("prod-obs-semana", ""); inpObsSem.addEventListener("input", () => setResumoValor("prod-obs-semana", inpObsSem.value)); inpObsSem.addEventListener("focus", () => { inpObsSem.style.background = "#fef9c3"; }); inpObsSem.addEventListener("blur", () => { inpObsSem.style.background = "transparent"; });
+        tdObsTotal.appendChild(inpObsSem);
+        trT.appendChild(tdObsTotal);
+        tb.appendChild(trT);
         t.appendChild(tb); w.appendChild(t);
-        const tA = document.createElement("table"); tA.className = "resumo-tabela"; tA.style.minWidth = MP; tA.style.width = "100%"; tA.style.tableLayout = "fixed"; tA.style.marginTop = "20px"; acg(tA);
-        tA.appendChild(criarTheadProd());
+
+        const funcoesAux = [
+          { key: "prod-supervisor", rotulo: "Supervisor", p: "Nome do supervisor..." },
+          { key: "prod-responsavel", rotulo: "Responsável", p: "Nome do responsável..." }
+        ];
+        const tA_El = document.createElement("table");
+        tA_El.className = "resumo-tabela";
+        tA_El.style.minWidth = "640px";
+        tA_El.style.width = "100%";
+        tA_El.style.tableLayout = "fixed";
+        tA_El.style.marginTop = "20px";
+        acg(tA_El, ["18%", "41%", "41%"]);
+        const theadAux = document.createElement("thead");
+        const trHeadAux = document.createElement("tr");
+        const thAuxDia = document.createElement("th"); thAuxDia.className = "cabecalho-titulo"; thAuxDia.textContent = "Dia da Semana"; trHeadAux.appendChild(thAuxDia);
+        funcoesAux.forEach(f => {
+          const thF = document.createElement("th");
+          thF.className = "cabecalho-titulo";
+          thF.textContent = f.rotulo;
+          trHeadAux.appendChild(thF);
+        });
+        theadAux.appendChild(trHeadAux);
+        tA_El.appendChild(theadAux);
+
         const tbA = document.createElement("tbody");
-        [{ key: "prod-supervisor", p: "Nome do supervisor..." }, { key: "prod-responsavel", p: "Nome do responsável..." }].forEach(({ key, p }) => {
-          const tr = document.createElement("tr");
-          const tdNome = document.createElement("td"); tdNome.style.padding = "0"; tdNome.style.textAlign = "left";
+        const trNomeAux = document.createElement("tr");
+        const tdRotNome = document.createElement("td"); tdRotNome.className = "celula-rotulo-dia"; tdRotNome.textContent = "Nome"; trNomeAux.appendChild(tdRotNome);
+        const celulasTotaisAux = {};
+        funcoesAux.forEach(({ key, p }) => {
+          const tdNome = document.createElement("td"); tdNome.style.padding = "0"; tdNome.style.textAlign = "center";
           const inpNome = document.createElement("input"); inpNome.type = "text"; inpNome.placeholder = p;
-          inpNome.style.cssText = "width:100%; border:none; background:transparent; padding:10px; font-size:0.82rem; font-weight:700; color:#14532d; outline:none; text-align:left;";
+          inpNome.style.cssText = "width:100%; border:none; background:transparent; padding:9px 8px; font-size:0.82rem; font-weight:700; color:#14532d; outline:none; text-align:center;";
           inpNome.value = getResumoValor(key, "");
           inpNome.addEventListener("input", () => setResumoValor(key, inpNome.value));
           inpNome.addEventListener("focus", () => { inpNome.style.background = "#fef9c3"; });
           inpNome.addEventListener("blur", () => { inpNome.style.background = "transparent"; });
-          tdNome.appendChild(inpNome); tr.appendChild(tdNome);
-          let celulaTotal = null;
-          colunasDias.forEach(colDia => {
-            const dk = colDia.key;
+          tdNome.appendChild(inpNome); trNomeAux.appendChild(tdNome);
+        });
+        tbA.appendChild(trNomeAux);
+
+        colunasDias.forEach(colDia => {
+          const trAuxDia = document.createElement("tr");
+          trAuxDia.appendChild(criarCelulaDiaRotulo(colDia));
+          const dk = colDia.key;
+          funcoesAux.forEach(({ key }) => {
             const td = document.createElement("td"); td.style.padding = "0";
             if (colDia.isExtra) td.style.background = "#eff6ff";
             const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric";
-            inp.style.cssText = "width:100%; border:none; background:transparent; padding:10px 2px; font-size:0.8rem; outline:none; text-align:center; font-weight:700; color:#14532d;";
+            inp.style.cssText = "width:100%; border:none; background:transparent; padding:9px 4px; font-size:0.82rem; outline:none; text-align:center; font-weight:700; color:#14532d;";
             const ch = `${key}-${dk}`;
             inp.value = getResumoValor(ch, "");
-            const recalcularTotal = () => { let soma = 0; colunasDias.forEach(cd => { soma += num(getResumoValor(`${key}-${cd.key}`, "")); }); if (celulaTotal) celulaTotal.textContent = fmtIntCell(soma); setResumoValor(`${key}-total`, String(soma)); };
+            const recalcularTotal = () => {
+              let soma = 0;
+              colunasDias.forEach(cd => { soma += num(getResumoValor(`${key}-${cd.key}`, "")); });
+              if (celulasTotaisAux[key]) celulasTotaisAux[key].textContent = fmtIntCell(soma);
+              setResumoValor(`${key}-total`, String(soma));
+            };
             inp.addEventListener("input", () => { setResumoValor(ch, inp.value); recalcularTotal(); });
             inp.addEventListener("blur", () => { const v = getResumoValor(ch, ""); if (v !== "" && v !== undefined) { const f = fmtIntCell(v); setResumoValor(ch, f); inp.value = f; } recalcularTotal(); inp.style.background = "transparent"; });
             inp.addEventListener("focus", () => { inp.style.background = "#fef9c3"; });
-            td.appendChild(inp); tr.appendChild(td);
+            td.appendChild(inp); trAuxDia.appendChild(td);
           });
-          const tdTot = document.createElement("td"); tdTot.className = "col-total"; tdTot.style.padding = "10px 2px"; tdTot.style.textAlign = "center"; tdTot.style.fontWeight = "800"; tdTot.style.color = "#92400e"; tdTot.style.fontSize = "0.82rem";
+          tbA.appendChild(trAuxDia);
+        });
+
+        const trTotAux = document.createElement("tr"); trTotAux.className = "linha-total-resumo";
+        const tdRotTotAux = document.createElement("td"); tdRotTotAux.className = "celula-rotulo-dia"; tdRotTotAux.textContent = "TOTAL"; trTotAux.appendChild(tdRotTotAux);
+        funcoesAux.forEach(({ key }) => {
+          const tdTot = document.createElement("td"); tdTot.className = "col-total"; tdTot.style.padding = "9px 4px"; tdTot.style.textAlign = "center"; tdTot.style.fontWeight = "800"; tdTot.style.color = "#92400e"; tdTot.style.fontSize = "0.84rem";
           tdTot.textContent = fmtIntCell(num(getResumoValor(`${key}-total`, "")));
-          celulaTotal = tdTot; tr.appendChild(tdTot);
-          const tdObs = document.createElement("td"); tdObs.style.padding = "0";
-          const inpObs = document.createElement("input"); inpObs.type = "text"; inpObs.placeholder = "Observação...";
-          inpObs.style.cssText = "width:100%; border:none; background:transparent; padding:10px 8px; font-size:0.78rem; outline:none; text-align:left;";
+          celulasTotaisAux[key] = tdTot; trTotAux.appendChild(tdTot);
+        });
+        tbA.appendChild(trTotAux);
+
+        const trObsAux = document.createElement("tr");
+        const tdRotObsAux = document.createElement("td"); tdRotObsAux.className = "celula-rotulo-dia"; tdRotObsAux.textContent = "Observação"; trObsAux.appendChild(tdRotObsAux);
+        funcoesAux.forEach(({ key }) => {
+          const tdObs = document.createElement("td"); tdObs.className = "td-prod-obs"; tdObs.style.padding = "0";
+          const inpObs = document.createElement("input"); inpObs.type = "text"; inpObs.className = "prod-obs-input"; inpObs.placeholder = "Observação...";
+          inpObs.style.cssText = "width:100%; border:none; background:transparent; padding:9px 8px; font-size:0.78rem; outline:none; text-align:left;";
           const chObs = `${key}-obs`;
           inpObs.value = getResumoValor(chObs, "");
           inpObs.addEventListener("input", () => setResumoValor(chObs, inpObs.value));
           inpObs.addEventListener("focus", () => { inpObs.style.background = "#fef9c3"; });
           inpObs.addEventListener("blur", () => { inpObs.style.background = "transparent"; });
-          tdObs.appendChild(inpObs); tr.appendChild(tdObs);
-          tbA.appendChild(tr);
+          tdObs.appendChild(inpObs); trObsAux.appendChild(tdObs);
         });
-        tA.appendChild(tbA); w.appendChild(tA);
+        tbA.appendChild(trObsAux);
+        tA_El.appendChild(tbA); w.appendChild(tA_El);
       }
       function obterContextoCicloVigente() {
         const s = semana(); if (!s) return { ano: new Date().getFullYear(), ciclo: "1", atividade: estado.atividadeAtiva };
