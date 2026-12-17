@@ -363,7 +363,9 @@
       .ocorrencias-licenca-erro { font-size: 0.74rem; font-weight: 700; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 4px; padding: 4px 8px; display: none; }
       .ocorrencias-licenca-erro.visivel { display: block; }
       .ocorrencias-licenca-vinculo { font-size: 0.74rem; color: #1e40af; font-weight: 600; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-      .prod-celula-calendario { background: #fffbeb !important; color: #92400e !important; font-weight: 700; font-size: 0.7rem !important; white-space: normal !important; line-height: 1.15; }
+      .prod-celula-calendario { background: #fffbeb !important; color: #92400e !important; font-weight: 700; font-size: 0.7rem !important; white-space: normal !important; word-break: break-word; line-height: 1.15; padding: 4px 3px !important; }
+      .prod-celula-ocorrencia { background: #f0fdf4 !important; color: #166534 !important; font-weight: 700; font-size: 0.68rem !important; white-space: normal !important; word-break: break-word; line-height: 1.18; padding: 4px 3px !important; }
+      .prod-celula-subocorr { display: block; margin-top: 2px; font-size: 0.62rem; font-weight: 700; color: #166534; background: #dcfce7; border: 1px solid #86efac; border-radius: 3px; padding: 1px 3px; white-space: normal; word-break: break-word; line-height: 1.15; }
       .prod-obs-ocorrencia-item.calendario { background: #fffbeb; border-color: #fde68a; color: #92400e; }
       .prod-obs-ocorrencia-item.calendario .prod-obs-data { color: #b45309; }
       .prod-obs-ocorrencia-item.licenca { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
@@ -23514,24 +23516,66 @@
             const aD = encontrarAgenteNoDia(d, ag);
             const p = aD ? calcularProducaoAgenteDia(aD) : 0;
             const licDia = obterLicencaMedicaAgenteNaData(ag, colDia.dataISO);
+            const ocorrsAgente = [];
+            if (aD) {
+              lerOcorrenciasAgenteDia(aD).forEach(desc => {
+                const chLower = desc.toLowerCase();
+                if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCalDia && chLower === ocorrCalDia.toLowerCase()) return;
+                if (chLower === "licença médica" && licDia) return;
+                let descCel = desc;
+                if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
+                  const qtdPE = lerQtdOcorrenciaPEAgenteDia(aD);
+                  descCel = qtdPE > 0 ? `PE (${qtdPE})` : "PE";
+                } else if (chLower === OCORRENCIA_OUTROS_LABEL.toLowerCase()) {
+                  const descOutros = lerDescOutrosOcorrenciaAgenteDia(aD);
+                  descCel = descOutros ? `Outros: ${descOutros}` : OCORRENCIA_OUTROS_LABEL;
+                }
+                if (!ocorrsAgente.includes(descCel)) ocorrsAgente.push(descCel);
+              });
+            }
             tA[ag.id] += p;
             diaTotal += p;
             const td = document.createElement("td");
             td.style.textAlign = "center";
+            const partesTitle = [];
+            if (ocorrCalDia) partesTitle.push(`${ocorrCalDia} (${formatarDataBR(colDia.dataISO)})`);
+            if (licDia) partesTitle.push(`Licença Médica (${formatarDataBR(licDia.dataInicio)} a ${formatarDataBR(licDia.dataFim)})`);
+            if (ocorrsAgente.length > 0) partesTitle.push(ocorrsAgente.join(" · "));
+            if (partesTitle.length > 0) td.title = partesTitle.join(" | ");
+
             if (p > 0) {
-              td.textContent = fmtIntCell(p);
               if (colDia.isExtra) td.style.background = "#eff6ff";
+              if (ocorrsAgente.length > 0 || licDia || ocorrCalDia) {
+                const spNum = document.createElement("span");
+                spNum.textContent = fmtIntCell(p);
+                td.appendChild(spNum);
+                const extrasTxt = [];
+                if (ocorrCalDia) extrasTxt.push(ocorrCalDia === "Ponto Facultativo" ? "Ponto Fac." : ocorrCalDia);
+                if (licDia) extrasTxt.push("Lic. Méd.");
+                ocorrsAgente.forEach(txt => extrasTxt.push(txt));
+                const spOcorr = document.createElement("span");
+                spOcorr.className = "prod-celula-subocorr";
+                spOcorr.textContent = extrasTxt.join(" · ");
+                td.appendChild(spOcorr);
+              } else {
+                td.textContent = fmtIntCell(p);
+              }
             } else if (ocorrCalDia) {
-              td.textContent = ocorrCalDia === "Ponto Facultativo" ? "Ponto Fac." : ocorrCalDia;
               td.classList.add("prod-celula-calendario");
-              td.title = `${ocorrCalDia} (${formatarDataBR(colDia.dataISO)})`;
+              const baseCal = ocorrCalDia === "Ponto Facultativo" ? "Ponto Fac." : ocorrCalDia;
+              td.textContent = ocorrsAgente.length > 0 ? `${baseCal} · ${ocorrsAgente.join(" · ")}` : baseCal;
             } else if (licDia) {
-              td.textContent = "Lic. Méd.";
               td.style.background = "#eff6ff";
               td.style.color = "#1d4ed8";
               td.style.fontWeight = "700";
               td.style.fontSize = "0.7rem";
-              td.title = `Licença Médica (${formatarDataBR(licDia.dataInicio)} a ${formatarDataBR(licDia.dataFim)})`;
+              td.style.whiteSpace = "normal";
+              td.style.wordBreak = "break-word";
+              td.style.lineHeight = "1.15";
+              td.textContent = ocorrsAgente.length > 0 ? `Lic. Méd. · ${ocorrsAgente.join(" · ")}` : "Lic. Méd.";
+            } else if (ocorrsAgente.length > 0) {
+              td.classList.add("prod-celula-ocorrencia");
+              td.textContent = ocorrsAgente.join(" · ");
             } else {
               td.textContent = "—";
               if (colDia.isExtra) td.style.background = "#eff6ff";
