@@ -544,16 +544,24 @@
       out._fieldTs = { ...(out._fieldTs || {}) };
       ['data', 'programados', 'programadosAgentes', 'trabalhadosAgentes', '_dataConfirmada', 'origem', 'ocorrenciaDiaGeral'].forEach((fk) => {
         if (dL[fk] === undefined) return;
-        const tL = toMs(dL._fieldTs?.[fk], dLBase);
+        const tL = effectiveFieldTs(dL[fk], dL._fieldTs?.[fk], dLBase);
         const hasR = out[fk] !== undefined || out._fieldTs?.[fk] !== undefined;
-        const tR = hasR ? toMs(out._fieldTs?.[fk], dRBase) : 0;
+        const tR = hasR ? effectiveFieldTs(out[fk], out._fieldTs?.[fk], dRBase) : 0;
         const temL = hasNonEmptyValue(dL[fk]) || dL[fk] === true;
         const temR = hasNonEmptyValue(out[fk]) || out[fk] === true;
         if (tL > tR || (tL === tR && temL && !temR)) {
           out[fk] = cloneDeep(dL[fk]);
-          out._fieldTs[fk] = tL;
+          if (tL > 0) out._fieldTs[fk] = tL;
+        } else if (tR > 0 && !toMs(out._fieldTs?.[fk], 0)) {
+          out._fieldTs[fk] = tR;
         }
       });
+      if (Array.isArray(out.programadosAgentes) && out.programadosAgentes.length === 0 && !toMs(out._fieldTs?.programadosAgentes, 0) && hasNonEmptyValue(out.programados)) {
+        delete out.programadosAgentes;
+      }
+      if (Array.isArray(out.trabalhadosAgentes) && out.trabalhadosAgentes.length === 0 && !toMs(out._fieldTs?.trabalhadosAgentes, 0)) {
+        delete out.trabalhadosAgentes;
+      }
 
       // Agentes no dia: merge por ID/nome + timestamp por célula
       const agsR = Array.isArray(out.agentes) ? out.agentes : [];

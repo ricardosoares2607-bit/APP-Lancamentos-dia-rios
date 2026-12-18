@@ -12168,7 +12168,7 @@
         const agora = agoraSyncMs();
         if (!rd[ns]) rd[ns] = criarSemana(nd, ns, na, nc);
         const sd = rd[ns];
-        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", programadosAgentes: [], trabalhadosAgentes: [], ocorrenciaDiaGeral: "", agentes: [] }; if (so?.dias?.[d]) { sd.dias[d].programados = so.dias[d].programados; if (Array.isArray(so.dias[d].programadosAgentes)) sd.dias[d].programadosAgentes = so.dias[d].programadosAgentes.slice(); if (Array.isArray(so.dias[d].trabalhadosAgentes)) sd.dias[d].trabalhadosAgentes = so.dias[d].trabalhadosAgentes.slice(); if (so.dias[d].ocorrenciaDiaGeral !== undefined) sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaCalendarioDia(so.dias[d].ocorrenciaDiaGeral); sd.dias[d].agentes = JSON.parse(JSON.stringify(so.dias[d].agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = { ...(sd.dias[d]._fieldTs || {}), data: agora, programados: agora, programadosAgentes: agora, trabalhadosAgentes: agora, ocorrenciaDiaGeral: agora }; });
+        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", ocorrenciaDiaGeral: "", agentes: [] }; const fTs = { ...(sd.dias[d]._fieldTs || {}), data: agora }; if (so?.dias?.[d]) { const orig = so.dias[d]; sd.dias[d].programados = orig.programados; if (orig.programados !== undefined && String(orig.programados ?? "").trim() !== "") fTs.programados = agora; if (Array.isArray(orig.programadosAgentes)) { sd.dias[d].programadosAgentes = orig.programadosAgentes.slice(); if (orig.programadosAgentes.length > 0 || Number(orig._fieldTs?.programadosAgentes) > 0) fTs.programadosAgentes = agora; } if (Array.isArray(orig.trabalhadosAgentes)) { sd.dias[d].trabalhadosAgentes = orig.trabalhadosAgentes.slice(); if (orig.trabalhadosAgentes.length > 0 || Number(orig._fieldTs?.trabalhadosAgentes) > 0) fTs.trabalhadosAgentes = agora; } if (orig.ocorrenciaDiaGeral !== undefined) { sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaCalendarioDia(orig.ocorrenciaDiaGeral); if (sd.dias[d].ocorrenciaDiaGeral || Number(orig._fieldTs?.ocorrenciaDiaGeral) > 0) fTs.ocorrenciaDiaGeral = agora; } sd.dias[d].agentes = JSON.parse(JSON.stringify(orig.agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = fTs; });
         if (so?.diasExtras && typeof so.diasExtras === "object" && Object.keys(so.diasExtras).length > 0) {
           if (!sd.diasExtras) sd.diasExtras = {};
           Object.keys(so.diasExtras).forEach(ek => {
@@ -15873,13 +15873,29 @@
         if (agenteTemDadosNoDia(ag)) return true;
         return obterIdsTrabalhadosDia(dia).includes(String(ag.id || ""));
       }
+      function temProgramadosLegadoNumerico(dia) {
+        if (!dia) return false;
+        const v = String(dia.programados ?? "").trim();
+        if (v === "" || isNaN(Number(v)) || Number(v) <= 0) return false;
+        if (!Array.isArray(dia.programadosAgentes)) return true;
+        if (dia.programadosAgentes.length === 0) {
+          const tsArr = Number(dia._fieldTs?.programadosAgentes) || 0;
+          const tsNum = Number(dia._fieldTs?.programados) || 0;
+          return tsArr === 0 || tsNum > tsArr;
+        }
+        return false;
+      }
       function progDiaPreenchido(dia) {
         if (!dia) return false;
-        if (Array.isArray(dia.programadosAgentes)) {
-          return obterIdsProgramadosDia(dia).length > 0;
+        if (Array.isArray(dia.programadosAgentes) && obterIdsProgramadosDia(dia).length > 0) {
+          return true;
         }
-        const v = String(dia.programados ?? "").trim();
-        return v !== "" && !isNaN(Number(v)) && Number(v) >= 0;
+        if (temProgramadosLegadoNumerico(dia)) return true;
+        if (!Array.isArray(dia.programadosAgentes)) {
+          const v = String(dia.programados ?? "").trim();
+          return v !== "" && !isNaN(Number(v)) && Number(v) >= 0;
+        }
+        return false;
       }
       function normalizarOcorrenciaCalendarioDia(v) {
         const t = String(v || "").trim().toLowerCase();
@@ -16050,7 +16066,7 @@
         const lancSet = new Set(ativos.filter(a => agenteTemDadosNoDia(a)).map(a => String(a.id || "")).filter(Boolean));
         const leitura = estaModoLeitura();
         const dataConf = diaEstaConfirmado();
-        const temLegadoProg = !Array.isArray(d.programadosAgentes) && String(d.programados ?? "").trim() !== "";
+        const temLegadoProg = temProgramadosLegadoNumerico(d);
 
         if (cntProg) cntProg.textContent = progIds.length > 0 ? String(progIds.length) : (temLegadoProg ? String(d.programados) : "0");
         if (acProg) {
@@ -25161,36 +25177,74 @@
             if (!d) return;
             if (!Array.isArray(d.agentes)) d.agentes = [];
             const dataDiaISO = String(d.data || "").trim();
+            let mudouDia = false;
+            const remapearIdLista = (arr, oldId, newId) => {
+              if (!Array.isArray(arr) || !oldId || !newId || oldId === newId) return false;
+              let alterou = false;
+              for (let i = 0; i < arr.length; i++) {
+                if (String(arr[i] || "") === String(oldId)) {
+                  arr[i] = newId;
+                  alterou = true;
+                }
+              }
+              return alterou;
+            };
             if (incluirAdicoes) {
               ativosCfg.forEach(a => {
                 const ex = d.agentes.find(x => x && (x.id === a.id || (x.nome && a.nome && x.nome.trim().toLowerCase() === a.nome.trim().toLowerCase())));
                 const ativoNaData = agenteEstaAtivoNaData(a, dataDiaISO);
                 if (ex) {
-                  ex.id = a.id; ex.nome = a.nome;
-                  const temLanc = agentePossuiLancamentoRegistradoNoDia(ex, atSem);
-                  if (temLanc) {
-                    ex.ativo = true;
-                  } else if (atualizarStatusPorData) {
-                    ex.ativo = ativoNaData;
+                  const idAntigo = ex.id;
+                  let mudouAg = false;
+                  if (ex.id !== a.id) {
+                    ex.id = a.id;
+                    mudouAg = true;
+                    const remP = remapearIdLista(d.programadosAgentes, idAntigo, a.id);
+                    const remT = remapearIdLista(d.trabalhadosAgentes, idAntigo, a.id);
+                    if (remP || remT) {
+                      if (!d._fieldTs) d._fieldTs = {};
+                      if (remP) d._fieldTs.programadosAgentes = agora;
+                      if (remT) d._fieldTs.trabalhadosAgentes = agora;
+                      mudouDia = true;
+                    }
                   }
-                  if (ex._deleted) { ex._deleted = false; delete ex._deletedAtMs; }
-                  ex._ts = agora;
+                  if (ex.nome !== a.nome) { ex.nome = a.nome; mudouAg = true; }
+                  const temLanc = agentePossuiLancamentoRegistradoNoDia(ex, atSem);
+                  const novoAtivo = temLanc ? true : (atualizarStatusPorData ? ativoNaData : ex.ativo);
+                  if (ex.ativo !== novoAtivo) { ex.ativo = novoAtivo; mudouAg = true; }
+                  if (ex._deleted) { ex._deleted = false; delete ex._deletedAtMs; mudouAg = true; }
+                  if (mudouAg) { ex._ts = agora; mudouDia = true; }
                 } else {
                   d.agentes.push({ id: a.id, nome: a.nome, ativo: ativoNaData, valores: {}, _valoresTs: {}, _ts: agora });
+                  mudouDia = true;
                 }
               });
             } else if (atualizarStatusPorData) {
               ativosCfg.forEach(a => {
                 const ex = d.agentes.find(x => x && !x._deleted && (x.id === a.id || (x.nome && a.nome && x.nome.trim().toLowerCase() === a.nome.trim().toLowerCase())));
                 if (!ex) return;
+                if (ex.id !== a.id) {
+                  const idAntigo = ex.id;
+                  ex.id = a.id;
+                  ex._ts = agora;
+                  const remP = remapearIdLista(d.programadosAgentes, idAntigo, a.id);
+                  const remT = remapearIdLista(d.trabalhadosAgentes, idAntigo, a.id);
+                  if (remP || remT) {
+                    if (!d._fieldTs) d._fieldTs = {};
+                    if (remP) d._fieldTs.programadosAgentes = agora;
+                    if (remT) d._fieldTs.trabalhadosAgentes = agora;
+                  }
+                  mudouDia = true;
+                }
                 const temLanc = agentePossuiLancamentoRegistradoNoDia(ex, atSem);
                 if (temLanc) {
-                  ex.ativo = true;
+                  if (ex.ativo !== true) { ex.ativo = true; ex._ts = agora; mudouDia = true; }
                 } else {
                   const ativoNaData = agenteEstaAtivoNaData(a, dataDiaISO);
                   if (ex.ativo !== ativoNaData) {
                     ex.ativo = ativoNaData;
                     ex._ts = agora;
+                    mudouDia = true;
                   }
                 }
               });
@@ -25202,9 +25256,10 @@
                 a._deleted = true;
                 a._deletedAtMs = agora;
                 a._ts = agora;
+                mudouDia = true;
               }
             });
-            d._ts = agora;
+            if (mudouDia) d._ts = agora;
           });
           if (semObj.cabecalho && !semObj._cabAgentesManual) {
             semObj.cabecalho.agentesEquipe = obterAgentesQueTrabalharamNaSemana(semObj).join(", ");
