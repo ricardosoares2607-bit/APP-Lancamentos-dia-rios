@@ -18718,10 +18718,15 @@
               tagSubSup.remove();
             }
           }
-          const bt = col.querySelector(".cabecalho-agente .acoes button");
-          if (bt) {
-            bt.className = ag.ativo ? "btn-cinza" : "btn-verde";
-            bt.textContent = ag.ativo ? "Inativar" : "Reativar";
+          const acoesCab = col.querySelector(".cabecalho-agente .acoes");
+          if (acoesCab) {
+            acoesCab.querySelectorAll('button:not(.btn-toggle-ocorr-retraida):not([data-acao="toggle-agente"])').forEach(dup => dup.remove());
+            const bt = acoesCab.querySelector('button[data-acao="toggle-agente"]') || acoesCab.querySelector("button:not(.btn-toggle-ocorr-retraida)");
+            if (bt) {
+              bt.dataset.acao = "toggle-agente";
+              bt.className = ag.ativo ? "btn-cinza" : "btn-verde";
+              bt.textContent = ag.ativo ? "Inativar" : "Reativar";
+            }
           }
           const trId = col.querySelector(".linha-identificacao");
           if (trId) {
@@ -19666,7 +19671,7 @@
         }
         cab.appendChild(info);
         const ac = document.createElement("div"); ac.className = "acoes";
-        const bt = document.createElement("button"); bt.className = ag.ativo ? "btn-cinza" : "btn-verde"; bt.textContent = ag.ativo ? "Inativar" : "Reativar"; bt.addEventListener("click", () => toggleAgente(ag.id));
+        const bt = document.createElement("button"); bt.type = "button"; bt.dataset.acao = "toggle-agente"; bt.className = ag.ativo ? "btn-cinza" : "btn-verde"; bt.textContent = ag.ativo ? "Inativar" : "Reativar"; bt.addEventListener("click", () => toggleAgente(ag.id));
         ac.appendChild(bt); cab.appendChild(ac); col.appendChild(cab);
         const corpo = document.createElement("div"); corpo.className = "corpo-tabelas-agente";
         const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
