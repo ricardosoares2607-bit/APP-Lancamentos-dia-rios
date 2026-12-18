@@ -15809,11 +15809,23 @@
 
       function agenteTemDadosNoDia(ag) {
         if (!ag || !ag.valores) return false;
-        return Object.keys(ag.valores).some(k => {
-          if (CAMPOS_SUPERVISAO.has(k) || CAMPOS_NAO_PRODUCAO_DIA.has(k)) return false;
-          const v = ag.valores[k];
-          return v !== undefined && v !== null && String(v).trim() !== "";
-        });
+        const v = ag.valores;
+        for (let c = 1; c <= 7; c++) {
+          if (String(v[`b1-r0-c${c}`] || "").trim() !== "") return true;
+          if (String(v[`b1-r1-c${c}`] || "").trim() !== "") return true;
+          if (num(v[`b1-r2-c${c}`]) > 0 || num(v[`b1-r3-c${c}`]) > 0 || num(v[`b1-r4-c${c}`]) > 0 || num(v[`b1-r5-c${c}`]) > 0 || num(v[`b1-r6-c${c}`]) > 0) return true;
+          if (num(v[`b2-r0-c${c}`]) > 0 || num(v[`b2-r1-c${c}`]) > 0 || num(v[`b2-r2-c${c}`]) > 0 || num(v[`b2-r3-c${c}`]) > 0) return true;
+          if (num(v[`bFocados-r0-c${c}`]) > 0) return true;
+          if (num(v[`bTratados-r0-c${c}`]) > 0) return true;
+          if (num(v[`b4-r0-c${c}`]) > 0) return true;
+        }
+        for (let r = 0; r < TIPOS_DEPOSITOS.length; r++) {
+          for (let c = 0; c < COLUNAS_DEPOSITOS.length; c++) {
+            if (c === COL_INSP) continue;
+            if (obterValorDepositoAgente(v, r, c) > 0) return true;
+          }
+        }
+        return false;
       }
       function obterAgentesAtivosDoDia(dia) {
         if (!dia || !Array.isArray(dia.agentes)) return [];
@@ -15832,27 +15844,33 @@
       function obterIdsTrabalhadosDia(dia) {
         if (!dia) return [];
         const ativos = obterAgentesAtivosDoDia(dia);
+        const ativosSet = new Set(ativos.map(a => String(a.id || "")));
+        const unicos = [];
         if (Array.isArray(dia.programadosAgentes)) {
           const progSet = new Set(obterIdsProgramadosDia(dia));
-          if (!Array.isArray(dia.trabalhadosAgentes)) return [];
-          const unicos = [];
+          if (Array.isArray(dia.trabalhadosAgentes)) {
+            dia.trabalhadosAgentes.forEach(rawId => {
+              const id = String(rawId || "").trim();
+              if (id && progSet.has(id) && !unicos.includes(id)) unicos.push(id);
+            });
+          }
+        } else if (Array.isArray(dia.trabalhadosAgentes)) {
           dia.trabalhadosAgentes.forEach(rawId => {
             const id = String(rawId || "").trim();
-            if (id && progSet.has(id) && !unicos.includes(id)) unicos.push(id);
+            if (id && ativosSet.has(id) && !unicos.includes(id)) unicos.push(id);
           });
-          return unicos;
         }
-        if (Array.isArray(dia.trabalhadosAgentes)) {
-          const ativosSet = new Set(ativos.map(a => String(a.id || "")));
-          return Array.from(new Set(dia.trabalhadosAgentes.map(x => String(x || "").trim()).filter(id => id && ativosSet.has(id))));
-        }
-        if (temDadosProducaoReais(dia)) {
-          return ativos.filter(a => agenteTemDadosNoDia(a)).map(a => String(a.id || "")).filter(Boolean);
-        }
-        return [];
+        ativos.forEach(a => {
+          const id = String(a.id || "").trim();
+          if (id && !unicos.includes(id) && agenteTemDadosNoDia(a)) {
+            unicos.push(id);
+          }
+        });
+        return unicos;
       }
       function agenteEstaEstendidoNoDia(dia, ag) {
         if (!dia || !ag || ag._deleted || ag.ativo === false) return false;
+        if (agenteTemDadosNoDia(ag)) return true;
         return obterIdsTrabalhadosDia(dia).includes(String(ag.id || ""));
       }
       function progDiaPreenchido(dia) {
@@ -15952,14 +15970,23 @@
           abrirModalConfirmacaoData();
           return;
         }
-        const ativosSet = new Set(obterAgentesAtivosDoDia(d).map(a => String(a.id || "")));
+        const ativos = obterAgentesAtivosDoDia(d);
+        const ativosSet = new Set(ativos.map(a => String(a.id || "")));
         const unicos = [];
         (Array.isArray(ids) ? ids : []).forEach(rawId => {
           const id = String(rawId || "").trim();
           if (id && ativosSet.has(id) && !unicos.includes(id)) unicos.push(id);
         });
         const progSet = new Set(unicos);
-        const trabAtual = obterIdsTrabalhadosDia(d).filter(id => progSet.has(id));
+        const idsComLanc = ativos.filter(a => agenteTemDadosNoDia(a)).map(a => String(a.id || "")).filter(Boolean);
+        const comLancSet = new Set(idsComLanc);
+        const trabAtual = [];
+        obterIdsTrabalhadosDia(d).forEach(id => {
+          if ((progSet.has(id) || comLancSet.has(id)) && !trabAtual.includes(id)) trabAtual.push(id);
+        });
+        idsComLanc.forEach(id => {
+          if (!trabAtual.includes(id)) trabAtual.push(id);
+        });
         const agora = agoraSyncMs();
         d.programadosAgentes = unicos;
         d.trabalhadosAgentes = trabAtual;
@@ -15972,18 +15999,24 @@
         atualizarEstadoCampoProg();
         renderizarSeletoresProgTrabDia();
         aplicarEstadoRetraidoAgentesNoDom();
-        atualizarTotais();
+        atualizarTotais({ origemEscala: true });
         salvar("semana");
       }
       function definirAgentesTrabalhadosDia(ids) {
         if (estaModoLeitura()) return;
         const d = diaAtual();
         if (!d) return;
+        const ativos = obterAgentesAtivosDoDia(d);
+        const idsComLanc = ativos.filter(a => agenteTemDadosNoDia(a)).map(a => String(a.id || "")).filter(Boolean);
+        const comLancSet = new Set(idsComLanc);
         const progSet = new Set(obterIdsProgramadosDia(d));
         const unicos = [];
         (Array.isArray(ids) ? ids : []).forEach(rawId => {
           const id = String(rawId || "").trim();
-          if (id && progSet.has(id) && !unicos.includes(id)) unicos.push(id);
+          if (id && (progSet.has(id) || comLancSet.has(id)) && !unicos.includes(id)) unicos.push(id);
+        });
+        idsComLanc.forEach(id => {
+          if (!unicos.includes(id)) unicos.push(id);
         });
         const agora = agoraSyncMs();
         d.trabalhadosAgentes = unicos;
@@ -15992,7 +16025,7 @@
         d._ts = agora;
         renderizarSeletoresProgTrabDia();
         aplicarEstadoRetraidoAgentesNoDom();
-        atualizarTotais();
+        atualizarTotais({ origemEscala: true });
         salvar("semana");
       }
       function fecharPopoversProgTrab() {}
@@ -16014,6 +16047,7 @@
         const trabIds = obterIdsTrabalhadosDia(d);
         const progSet = new Set(progIds);
         const trabSet = new Set(trabIds);
+        const lancSet = new Set(ativos.filter(a => agenteTemDadosNoDia(a)).map(a => String(a.id || "")).filter(Boolean));
         const leitura = estaModoLeitura();
         const dataConf = diaEstaConfirmado();
         const temLegadoProg = !Array.isArray(d.programadosAgentes) && String(d.programados ?? "").trim() !== "";
@@ -16076,14 +16110,15 @@
         }
 
         const agentesProg = ativos.filter(a => progSet.has(String(a.id || "")));
-        const nomesTrabCount = agentesProg.filter(a => trabSet.has(String(a.id || ""))).length;
-        if (cntTrab) cntTrab.textContent = `${nomesTrabCount}/${agentesProg.length}`;
+        const agentesTrabLista = ativos.filter(a => progSet.has(String(a.id || "")) || lancSet.has(String(a.id || "")));
+        const nomesTrabCount = agentesTrabLista.filter(a => trabSet.has(String(a.id || "")) || lancSet.has(String(a.id || ""))).length;
+        if (cntTrab) cntTrab.textContent = `${nomesTrabCount}/${agentesTrabLista.length}`;
         gTrab.classList.toggle("trabalhados-ativo", nomesTrabCount > 0);
         if (acTrab) {
           acTrab.innerHTML = "";
           if (!leitura && agentesProg.length > 0 && dataConf) {
             const bTodosT = document.createElement("button"); bTodosT.type = "button"; bTodosT.className = "escala-dia-btn"; bTodosT.textContent = "Todos";
-            bTodosT.addEventListener("click", () => definirAgentesTrabalhadosDia(agentesProg.map(a => String(a.id || ""))));
+            bTodosT.addEventListener("click", () => definirAgentesTrabalhadosDia(agentesTrabLista.map(a => String(a.id || ""))));
             const bLimparT = document.createElement("button"); bLimparT.type = "button"; bLimparT.className = "escala-dia-btn"; bLimparT.textContent = "Limpar";
             bLimparT.addEventListener("click", () => definirAgentesTrabalhadosDia([]));
             acTrab.appendChild(bTodosT); acTrab.appendChild(bLimparT);
@@ -16091,24 +16126,28 @@
         }
 
         listaT.innerHTML = "";
-        if (!dataConf) {
+        if (!dataConf && agentesTrabLista.length === 0) {
           const vzT = document.createElement("div"); vzT.className = "seletor-agentes-vazio";
           vzT.textContent = "Confirme a data antes de selecionar os agentes.";
           listaT.appendChild(vzT);
-        } else if (agentesProg.length === 0) {
+        } else if (agentesTrabLista.length === 0) {
           const vzT = document.createElement("div"); vzT.className = "seletor-agentes-vazio";
           vzT.textContent = "Selecione os agentes em Programados ao lado para listar aqui.";
           listaT.appendChild(vzT);
         } else {
-          agentesProg.forEach(ag => {
+          agentesTrabLista.forEach(ag => {
             const id = String(ag.id || "");
-            const marc = trabSet.has(id);
+            const temLanc = lancSet.has(id);
+            const marc = trabSet.has(id) || temLanc;
             const item = document.createElement("label");
             item.className = "seletor-agente-item" + (marc ? " selecionado" : "");
+            if (temLanc) {
+              item.title = "Agente já possui lançamentos neste dia — tabela permanece estendida";
+            }
             const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = marc;
-            cb.disabled = leitura;
+            cb.disabled = leitura || temLanc;
             cb.addEventListener("change", () => {
-              if (leitura) return;
+              if (leitura || temLanc) return;
               const prox = new Set(obterIdsTrabalhadosDia(diaAtual()));
               if (cb.checked) prox.add(id); else prox.delete(id);
               definirAgentesTrabalhadosDia(Array.from(prox));
@@ -16123,7 +16162,8 @@
         if (!col || !ag) return;
         const ehInativo = ag.ativo === false;
         const id = String(ag.id || "");
-        const estaTrabalhando = !ehInativo && trabSet.has(id);
+        const temLanc = !ehInativo && agenteTemDadosNoDia(ag);
+        const estaTrabalhando = !ehInativo && (trabSet.has(id) || temLanc);
         const estaProgramado = !ehInativo && progSet.has(id);
         const retraida = !ehInativo && !estaTrabalhando;
         col.classList.toggle("retraida", retraida);
@@ -16141,7 +16181,7 @@
             if (estaTrabalhando) {
               tagEsc.className = "tag-status-escala trabalhado";
               tagEsc.textContent = "✅ Trabalhando";
-              tagEsc.title = "Agente selecionado em Trabalhados — tabela estendida";
+              tagEsc.title = temLanc ? "Agente com lançamentos neste dia — tabela estendida" : "Agente selecionado em Trabalhados — tabela estendida";
             } else if (estaProgramado) {
               tagEsc.className = "tag-status-escala programado";
               tagEsc.textContent = "📋 Programado · Retraída";
@@ -16236,14 +16276,7 @@
       }
       function temDadosProducaoReais(dia) {
         if (!dia || !Array.isArray(dia.agentes)) return false;
-        return dia.agentes.some(a => {
-          if (!a || a._deleted || a.ativo === false || !a.valores) return false;
-          return Object.keys(a.valores).some(k => {
-            if (CAMPOS_SUPERVISAO.has(k) || CAMPOS_NAO_PRODUCAO_DIA.has(k)) return false;
-            const v = a.valores[k];
-            return v !== undefined && v !== null && String(v).trim() !== "";
-          });
-        });
+        return dia.agentes.some(a => a && !a._deleted && a.ativo !== false && agenteTemDadosNoDia(a));
       }
       function semanaTemProgPendente(s) {
         if (!s || !s.dias) return false;
@@ -18643,7 +18676,7 @@
           const v = valoresDoDia(ag);
           const emLanc = col.classList.contains("em-lancamento") || col.contains(document.activeElement);
           const mostrarOcorrRet = col.classList.contains("mostrar-ocorrencias");
-          const ehRetraida = ag.ativo !== false && !trabSet.has(String(ag.id || ""));
+          const ehRetraida = ag.ativo !== false && !trabSet.has(String(ag.id || "")) && !agenteTemDadosNoDia(ag);
           col.className = `coluna-agente tema-${idx % 5}` + (ag.ativo ? "" : " inativo") + (ehRetraida ? " retraida" : "") + (ehRetraida && mostrarOcorrRet ? " mostrar-ocorrencias" : "") + (emLanc ? " em-lancamento" : "");
           const cabInfo = col.querySelector(".cabecalho-agente > div:first-child");
           if (cabInfo) {
@@ -19612,7 +19645,7 @@
         const dA = diaAtual();
         const progSet = new Set(obterIdsProgramadosDia(dA));
         const trabSet = new Set(obterIdsTrabalhadosDia(dA));
-        const ehRetraida = ag.ativo !== false && !trabSet.has(String(ag.id || ""));
+        const ehRetraida = ag.ativo !== false && !trabSet.has(String(ag.id || "")) && !agenteTemDadosNoDia(ag);
         const col = document.createElement("div"); col.className = `coluna-agente tema-${t}` + (ag.ativo ? "" : " inativo") + (ehRetraida ? " retraida" : ""); col.dataset.agenteId = ag.id;
         const cab = document.createElement("div"); cab.className = "cabecalho-agente";
         const tm = TEMAS_CORES_AGENTES[t];
@@ -21400,6 +21433,10 @@
         } else {
           atualizarObservacaoSupervisaoSemana();
           if (abaEstaAtiva("resumo")) renderizarCabecalhoResumo();
+          if (!opcoes?.origemEscala && abaEstaAtiva("lancamentos")) {
+            renderizarSeletoresProgTrabDia();
+            aplicarEstadoRetraidoAgentesNoDom();
+          }
         }
         if (_popoverTipoCtx) {
           if (!_popoverTipoCtx.td || !document.body.contains(_popoverTipoCtx.td)) {
