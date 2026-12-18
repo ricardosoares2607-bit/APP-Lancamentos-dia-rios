@@ -101,13 +101,23 @@
   button.perigo:hover { background: #d32f2f; }
 
   .semana { background: #fff; border: 3px solid #333; border-radius: 8px; padding: 12px; margin-bottom: 25px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .semana-header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; padding: 10px; background: #333; color: #fff; border-radius: 5px; flex-wrap: wrap; }
+  .semana-header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; padding: 10px; background: #333; color: #fff; border-radius: 5px; flex-wrap: wrap; cursor: pointer; transition: background-color 0.2s ease; }
   .semana-header label { font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
   .select-semana { padding: 6px 12px; font-size: 14px; font-weight: bold; border-radius: 4px; border: 2px solid #fff; background: #fff; color: #333; cursor: pointer; outline: none; transition: border-color 0.2s, background-color 0.2s; }
   .select-semana.invalido { border-color: #ff5252; background: #ffebee; }
   .status-semana { font-size: 12px; padding: 4px 10px; border-radius: 12px; font-weight: bold; }
   .status-pendente { background: #ffd54f; color: #333; }
   .status-ok { background: #4caf50; color: #fff; }
+  .semana.semana-corrente { border-color: #1d4ed8; }
+  .semana.semana-corrente > .semana-header { background: #1e3a8a; }
+  .semana.recolhida { padding: 8px 12px; margin-bottom: 10px; }
+  .semana.recolhida .semana-header { margin-bottom: 0; }
+  .semana.recolhida .semana-dias-tabela-wrap,
+  .semana.recolhida .container { display: none !important; }
+  .badge-semana-corrente { font-size: 11px; padding: 3px 9px; border-radius: 12px; font-weight: bold; background: #22c55e; color: #fff; letter-spacing: 0.2px; }
+  .semana-periodo-resumo { font-size: 12px; font-weight: bold; color: #e2e8f0; padding: 3px 8px; border-radius: 4px; background: rgba(0,0,0,0.22); }
+  .btn-toggle-semana { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.45); border-radius: 4px; padding: 5px 10px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease; }
+  .btn-toggle-semana:hover { background: rgba(255,255,255,0.28); }
 
   .container { display: flex; gap: 15px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
   .dia { background: #fafafa; border: 2px solid #666; border-radius: 6px; padding: 8px; min-width: 340px; flex-shrink: 0; transition: background-color 0.2s ease, border-color 0.2s ease; position: relative; }
@@ -2999,7 +3009,10 @@
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
     body { background: #fff; margin: 0; padding: 0; font-size: 9.5px; }
-    h1, .status-nuvem-container, .abas, .barra-topo, .barra-botoes-tabelas, .barra-filtro, .contador, .aviso, .barra-selecao-quarteirao, .info-regra-bases, .dica-scroll-tabela, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .pdf-export-wrapper, .modal-divergencia-overlay, .modal-config-semana-overlay, .btn-config-semana, .painel-auditoria-boletins, .semana-dias-tabela-wrap, .dia-justificativa-ctrl, .dia-justificativa-obs-wrap, .btn-limpar-justificativa { display: none !important; }
+    h1, .status-nuvem-container, .abas, .barra-topo, .barra-botoes-tabelas, .barra-filtro, .contador, .aviso, .barra-selecao-quarteirao, .info-regra-bases, .dica-scroll-tabela, .seletor-visualizacao-liraa, .card-resumo-liraa, .titulo-secao-liraa, .pdf-export-wrapper, .modal-divergencia-overlay, .modal-config-semana-overlay, .btn-config-semana, .btn-toggle-semana, .badge-semana-corrente, .semana-periodo-resumo, .painel-auditoria-boletins, .semana-dias-tabela-wrap, .dia-justificativa-ctrl, .dia-justificativa-obs-wrap, .btn-limpar-justificativa { display: none !important; }
+    .semana.recolhida { padding: 12px !important; margin-bottom: 12px !important; }
+    .semana.recolhida .semana-header { margin-bottom: 8px !important; }
+    .semana.recolhida .container { display: flex !important; }
     .tabela-boletins-imoveis tbody tr.linha-incoerencia-critica td,
     .tabela-boletins-imoveis tbody tr.linha-incoerencia-alerta td,
     .tabela-boletins-imoveis tbody tr.linha-auditoria-destaque td { background: #fff !important; box-shadow: none !important; }
@@ -5110,6 +5123,7 @@
       semanaCount = 0;
       if (lista.length > 0) lista.forEach(s => criarSemana(s));
       else criarSemana();
+      aplicarEstadoRecolhidoTodasSemanas();
       return;
     }
 
@@ -5195,6 +5209,7 @@
         });
       }
     });
+    aplicarEstadoRecolhidoTodasSemanas();
   }
 
   function aplicarMetaDocV2(docData) {
@@ -5983,6 +5998,66 @@
     }
     return false;
   }
+  const _estadoManualRecolhidoSemanas = new Map();
+  function obterResumoPeriodoSemanaDom(divSemana) {
+    if (!divSemana) return "";
+    const datas = Array.from(divSemana.querySelectorAll('.dia input[type="date"]'))
+      .map(i => (i.value || "").trim())
+      .filter(Boolean)
+      .sort();
+    if (datas.length === 0) return "";
+    const ini = formatarDataCurtaBR(datas[0]);
+    const fim = formatarDataCurtaBR(datas[datas.length - 1]);
+    return ini === fim ? ini : `${ini} a ${fim}`;
+  }
+  function atualizarBotaoToggleSemanaDom(divSemana, recolhida) {
+    if (!divSemana) return;
+    const btn = divSemana.querySelector(".btn-toggle-semana");
+    if (!btn) return;
+    btn.textContent = recolhida ? "▸ Expandir" : "▾ Recolher";
+    btn.title = recolhida ? "Expandir esta semana" : "Recolher esta semana";
+    btn.setAttribute("aria-expanded", recolhida ? "false" : "true");
+  }
+  function alternarRecolhidoSemana(idSemana, forcarRecolhido = null) {
+    const idStr = String(idSemana);
+    const divSemana = document.querySelector(`#semanas .semana[data-semana="${idStr}"]`);
+    if (!divSemana) return;
+    const recolhidaAtual = divSemana.classList.contains("recolhida");
+    const novoRecolhido = typeof forcarRecolhido === "boolean" ? forcarRecolhido : !recolhidaAtual;
+    _estadoManualRecolhidoSemanas.set(idStr, novoRecolhido);
+    divSemana.classList.toggle("recolhida", novoRecolhido);
+    atualizarBotaoToggleSemanaDom(divSemana, novoRecolhido);
+  }
+  function atualizarEstadoRecolhidoSemana(divSemana, infoHojeOpt = null) {
+    if (!divSemana) return;
+    const infoHoje = infoHojeOpt || obterInfoSEPorDataISO(hojeLocalISO());
+    const idStr = String(divSemana.dataset.semana || "");
+    const ehCorrente = semanaRepresentaPeriodoSE(divSemana, infoHoje);
+    divSemana.classList.toggle("semana-corrente", ehCorrente);
+
+    const badgeAtual = divSemana.querySelector(".badge-semana-corrente");
+    if (badgeAtual) {
+      badgeAtual.style.display = ehCorrente ? "inline-block" : "none";
+    }
+    const resumoPeriodo = divSemana.querySelector(".semana-periodo-resumo");
+    if (resumoPeriodo) {
+      const txtPeriodo = obterResumoPeriodoSemanaDom(divSemana);
+      resumoPeriodo.textContent = txtPeriodo;
+      resumoPeriodo.style.display = txtPeriodo ? "inline-block" : "none";
+    }
+
+    const recolhida = _estadoManualRecolhidoSemanas.has(idStr)
+      ? Boolean(_estadoManualRecolhidoSemanas.get(idStr))
+      : !ehCorrente;
+    divSemana.classList.toggle("recolhida", recolhida);
+    atualizarBotaoToggleSemanaDom(divSemana, recolhida);
+  }
+  function aplicarEstadoRecolhidoTodasSemanas() {
+    const infoHoje = obterInfoSEPorDataISO(hojeLocalISO());
+    document.querySelectorAll("#semanas .semana").forEach(div => {
+      atualizarEstadoRecolhidoSemana(div, infoHoje);
+    });
+  }
   function sugerirProximaSemanaConfig() {
     const infoHoje = obterInfoSEPorDataISO(hojeLocalISO());
     const divs = Array.from(document.querySelectorAll("#semanas .semana"));
@@ -6113,6 +6188,7 @@
     if (!opcoes.silencioso) {
       mostrarAviso(`📅 ${infoHoje.titulo} (${formatarDataCurtaBR(infoHoje.datas[0])} a ${formatarDataCurtaBR(infoHoje.datas[4])}) criada automaticamente!`);
     }
+    aplicarEstadoRecolhidoTodasSemanas();
     return true;
   }
 
@@ -6535,6 +6611,7 @@
   function abrirModalConfigSemana(idSemanaExistente = null) {
     const modal = document.getElementById("modalConfigSemana");
     if (!modal) {
+      _estadoManualRecolhidoSemanas.set(String(semanaCount + 1), false);
       criarSemana();
       return;
     }
@@ -6640,6 +6717,7 @@
         for (let idx = 0; idx < 5; idx++) {
           definirJustificativaDiaDom(divSem, idx, justs[idx], justObs[idx], { garantirData: false, ts: agora, salvar: false });
         }
+        _estadoManualRecolhidoSemanas.set(String(_cfgSemEdicaoId), false);
         verificarBloqueioSemana(divSem);
         atualizarTabelaDiasSemana(divSem);
         marcarAbasSujas(["semanal", "total"]);
@@ -6670,6 +6748,7 @@
         valoresTs: valoresTsNovos,
         _ts: agora
       };
+      _estadoManualRecolhidoSemanas.set(String(novoId), false);
       criarSemana(dados);
       const novaDiv = document.querySelector(`#semanas .semana[data-semana="${novoId}"]`);
       if (novaDiv && !emBranco && (titulo || datas.some(Boolean) || justs.some(Boolean))) {
@@ -6785,13 +6864,44 @@
     statusSemana.textContent = "⚠️ Seleção Pendente";
     header.appendChild(statusSemana);
 
+    const badgeAtual = document.createElement("span");
+    badgeAtual.className = "badge-semana-corrente no-print";
+    badgeAtual.textContent = "Semana Atual";
+    badgeAtual.style.display = "none";
+    header.appendChild(badgeAtual);
+
+    const spanPeriodoResumo = document.createElement("span");
+    spanPeriodoResumo.className = "semana-periodo-resumo no-print";
+    spanPeriodoResumo.style.display = "none";
+    header.appendChild(spanPeriodoResumo);
+
     const btnCfgSem = document.createElement("button");
     btnCfgSem.type = "button";
     btnCfgSem.className = "btn-config-semana no-print";
     btnCfgSem.textContent = "⚙️ Configurar";
     btnCfgSem.title = "Configurar semana e datas manualmente";
-    btnCfgSem.addEventListener("click", () => abrirModalConfigSemana(idSemana));
+    btnCfgSem.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      abrirModalConfigSemana(idSemana);
+    });
     header.appendChild(btnCfgSem);
+
+    const btnToggleSem = document.createElement("button");
+    btnToggleSem.type = "button";
+    btnToggleSem.className = "btn-toggle-semana no-print";
+    btnToggleSem.textContent = "▾ Recolher";
+    btnToggleSem.title = "Recolher esta semana";
+    btnToggleSem.setAttribute("aria-expanded", "true");
+    btnToggleSem.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      alternarRecolhidoSemana(idSemana);
+    });
+    header.appendChild(btnToggleSem);
+
+    header.addEventListener("click", (ev) => {
+      if (ev.target && ev.target.closest("button, select, input, label, option, a")) return;
+      alternarRecolhidoSemana(idSemana);
+    });
 
     divSemana.appendChild(header);
 
@@ -7374,6 +7484,7 @@
       }
       bloco.querySelectorAll("tbody input").forEach(inp => { inp.disabled = !liberado; });
     });
+    atualizarEstadoRecolhidoSemana(divSemana);
   }
 
   let _diarioIndiceCache = null;
