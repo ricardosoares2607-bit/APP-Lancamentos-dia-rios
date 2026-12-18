@@ -72,6 +72,7 @@
 
   function hasNonEmptyValue(v) {
     if (v === undefined || v === null) return false;
+    if (Array.isArray(v)) return v.length > 0;
     if (typeof v === 'object') return false;
     return String(v).trim() !== '';
   }
@@ -541,7 +542,7 @@
         delete out._deletedAtMs;
       }
       out._fieldTs = { ...(out._fieldTs || {}) };
-      ['data', 'programados', '_dataConfirmada', 'origem', 'ocorrenciaDiaGeral'].forEach((fk) => {
+      ['data', 'programados', 'programadosAgentes', 'trabalhadosAgentes', '_dataConfirmada', 'origem', 'ocorrenciaDiaGeral'].forEach((fk) => {
         if (dL[fk] === undefined) return;
         const tL = toMs(dL._fieldTs?.[fk], dLBase);
         const hasR = out[fk] !== undefined || out._fieldTs?.[fk] !== undefined;
@@ -549,7 +550,7 @@
         const temL = hasNonEmptyValue(dL[fk]) || dL[fk] === true;
         const temR = hasNonEmptyValue(out[fk]) || out[fk] === true;
         if (tL > tR || (tL === tR && temL && !temR)) {
-          out[fk] = dL[fk];
+          out[fk] = cloneDeep(dL[fk]);
           out._fieldTs[fk] = tL;
         }
       });

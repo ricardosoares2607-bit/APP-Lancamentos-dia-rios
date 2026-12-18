@@ -297,6 +297,19 @@
       .coluna-agente.inativo { background: #f8fafc; border: 1px dashed #cbd5e1; opacity: 0.95; padding: 8px 12px; }
       .coluna-agente.inativo .cabecalho-agente { border-bottom: none; padding-bottom: 0; }
       .coluna-agente.inativo .corpo-tabelas-agente, .coluna-agente.inativo .bloco-tabela, .coluna-agente.inativo .separador-bloco, .coluna-agente.inativo .ocorrencias-dia-box { display: none !important; }
+      .coluna-agente.retraida { background: #f8fafc; border-style: dashed; opacity: 0.95; padding: 8px 12px; }
+      .coluna-agente.retraida .cabecalho-agente { border-bottom: none; padding-bottom: 0; }
+      .coluna-agente.retraida .corpo-tabelas-agente, .coluna-agente.retraida .bloco-tabela, .coluna-agente.retraida .separador-bloco { display: none !important; }
+      .coluna-agente.retraida:not(.mostrar-ocorrencias) .ocorrencias-dia-box { display: none !important; }
+      .coluna-agente.retraida.mostrar-ocorrencias .ocorrencias-dia-box { margin-top: 8px; }
+      .tag-status-escala { font-size: 0.68rem; padding: 2px 7px; border-radius: 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; border: 1px solid transparent; }
+      .tag-status-escala.trabalhado { background: #dcfce7; color: #166534; border-color: #86efac; }
+      .tag-status-escala.programado { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+      .tag-status-escala.nao-programado { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+      .cabecalho-agente .acoes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .btn-toggle-ocorr-retraida { background: #f0fdf4 !important; color: #166534 !important; border: 1px solid #86efac !important; }
+      .btn-toggle-ocorr-retraida:hover { background: #dcfce7 !important; }
+      .btn-toggle-ocorr-retraida.tem-ocorr { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: 800 !important; }
       .ocorrencias-dia-box { margin-top: 4px; border: 1.5px solid #cbd5e1; border-radius: 7px; background: #f8fafc; overflow: hidden; transition: border-color 0.15s ease, background-color 0.15s ease; }
       .ocorrencias-dia-box.tem-selecao { border-color: #86efac; background: #f0fdf4; }
       .ocorrencias-dia-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: transparent; border: none; cursor: pointer; text-align: left; font-family: inherit; color: #14532d; }
@@ -1193,11 +1206,37 @@
       .sup-input:focus { background: #fef9c3; border-color: #16a34a; }
       .sup-total-wrap { background: #dcfce7; padding: 2px 5px; border-radius: 3px; font-size: 0.72rem; color: #14532d; white-space: nowrap; }
       .sup-total-wrap strong { color: #14532d; }
-      .grupo-data.campo-obrigatorio { background: #fef2f2; border: 1.5px solid #fca5a5; }
-      .grupo-data.campo-obrigatorio label { color: #991b1b; }
-      .grupo-data.campo-obrigatorio label::after { content: " *"; color: #dc2626; font-weight: 900; }
-      #programadosDia.campo-invalido { border-color: #dc2626 !important; box-shadow: 0 0 0 2px rgba(220,38,38,.25); background: #fff; }
-      #programadosDia.campo-preenchido { border-color: #16a34a !important; background: #f0fdf4; }
+      .painel-escala-dia { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-bottom: 12px; }
+      .escala-dia-card { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 9px 11px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.15s ease, background-color 0.15s ease; }
+      .escala-dia-card.campo-obrigatorio { background: #fef2f2; border-color: #fca5a5; }
+      .escala-dia-card.campo-invalido { border-color: #dc2626 !important; box-shadow: 0 0 0 2px rgba(220,38,38,.18); background: #fff5f5; }
+      .escala-dia-card.campo-preenchido { border-color: #16a34a !important; background: #f0fdf4; }
+      .escala-dia-card.trabalhados-ativo { border-color: #0284c7 !important; background: #f0f9ff; }
+      .escala-dia-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid rgba(148, 163, 184, 0.35); padding-bottom: 6px; }
+      .escala-dia-titulo-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .escala-dia-titulo { font-size: 0.82rem; font-weight: 800; color: #14532d; }
+      .escala-dia-card.campo-invalido .escala-dia-titulo { color: #991b1b; }
+      .escala-dia-card.campo-obrigatorio .escala-dia-titulo::after { content: " *"; color: #dc2626; font-weight: 900; }
+      .escala-dia-card.trabalhados-card .escala-dia-titulo { color: #0369a1; }
+      .escala-dia-count { font-size: 0.7rem; font-weight: 800; padding: 1px 7px; border-radius: 10px; background: #dcfce7; color: #166534; border: 1px solid #86efac; font-variant-numeric: tabular-nums; }
+      .escala-dia-card.campo-invalido .escala-dia-count { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+      .escala-dia-card.trabalhados-card .escala-dia-count { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+      .escala-dia-acoes { display: flex; align-items: center; gap: 5px; }
+      .escala-dia-btn { border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 5px; padding: 3px 8px; font-size: 0.71rem; font-weight: 700; cursor: pointer; }
+      .escala-dia-btn:hover:not(:disabled) { background: #e2e8f0; }
+      .escala-dia-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .escala-dia-lista { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+      .seletor-agente-item { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 6px; border: 1.5px solid #cbd5e1; background: #ffffff; font-size: 0.78rem; font-weight: 600; color: #1e293b; cursor: pointer; user-select: none; min-height: 32px; transition: background 0.15s ease, border-color 0.15s ease; }
+      .seletor-agente-item:hover { background: #f1f5f9; border-color: #94a3b8; }
+      .seletor-agente-item.selecionado { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+      #grupoTrabalhadosDia .seletor-agente-item.selecionado { background: #dbeafe; border-color: #0284c7; color: #1e3a8a; }
+      .seletor-agente-item.inativo { opacity: 0.65; cursor: not-allowed; background: #f1f5f9; }
+      .seletor-agente-item input[type="checkbox"] { width: 15px; height: 15px; accent-color: #166534; cursor: pointer; flex-shrink: 0; margin: 0; }
+      #grupoTrabalhadosDia .seletor-agente-item input[type="checkbox"] { accent-color: #0284c7; }
+      .seletor-agente-item-nome { white-space: nowrap; }
+      .seletor-agente-item-tag { font-size: 0.64rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #fee2e2; color: #991b1b; flex-shrink: 0; }
+      .seletor-agentes-vazio { width: 100%; padding: 8px 6px; font-size: 0.76rem; color: #64748b; font-weight: 600; }
+      .seletor-agentes-legado-nota { width: 100%; padding: 5px 8px; border-radius: 5px; background: #fffbeb; border: 1px solid #fde68a; font-size: 0.71rem; color: #92400e; font-weight: 600; line-height: 1.3; }
       .aviso-prog-obrigatorio { display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 6px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
       .aviso-prog-obrigatorio.ativo { display: block; }
       .dash-container { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
@@ -3986,10 +4025,12 @@
         .barra-lancamento-dia .grupo-data {
           flex: 1 1 100%;
         }
-        #programadosDia {
-          width: 90px !important;
+        .painel-escala-dia {
+          grid-template-columns: 1fr;
+        }
+        .seletor-agente-item {
+          font-size: 13px;
           min-height: 36px;
-          font-size: 14px;
         }
         #ocorrenciaCalendarioDia {
           flex: 1;
@@ -5143,16 +5184,34 @@
                 <option value="Ponto Facultativo">Ponto Facultativo</option>
               </select>
             </div>
-            <div class="grupo-data campo-obrigatorio" id="grupoProgramadosDia">
-              <label for="programadosDia">👥 Prog.:</label>
-              <input type="number" id="programadosDia" min="0" placeholder="0" style="width: 65px;" required />
-            </div>
           </div>
           <button id="btnAdicionarAgente" class="btn btn-verde">+ Adicionar agente</button>
         </div>
+        <div class="painel-escala-dia" id="painelEscalaDia">
+          <div class="escala-dia-card campo-obrigatorio" id="grupoProgramadosDia">
+            <div class="escala-dia-topo">
+              <div class="escala-dia-titulo-wrap">
+                <span class="escala-dia-titulo">👥 Programados</span>
+                <span class="escala-dia-count" id="countProgramadosDia">0</span>
+              </div>
+              <div class="escala-dia-acoes" id="acoesProgramadosDia"></div>
+            </div>
+            <div class="escala-dia-lista" id="listaProgramadosDia"></div>
+          </div>
+          <div class="escala-dia-card trabalhados-card" id="grupoTrabalhadosDia">
+            <div class="escala-dia-topo">
+              <div class="escala-dia-titulo-wrap">
+                <span class="escala-dia-titulo">👷 Trabalhados</span>
+                <span class="escala-dia-count" id="countTrabalhadosDia">0/0</span>
+              </div>
+              <div class="escala-dia-acoes" id="acoesTrabalhadosDia"></div>
+            </div>
+            <div class="escala-dia-lista" id="listaTrabalhadosDia"></div>
+          </div>
+        </div>
         <div class="banner-calendario-dia" id="bannerCalendarioDia"></div>
         <div class="aviso-prog-obrigatorio" id="avisoProgObrigatorio">
-          ⚠️ Confirme a <strong>📅 Data</strong> no banner acima antes de preencher o campo 👥 Prog. e realizar os lançamentos desta semana.
+          ⚠️ Confirme a <strong>📅 Data</strong> no banner acima antes de selecionar os agentes em 👥 Programados e realizar os lançamentos desta semana.
         </div>
         <div class="area-tabelas" id="areaTabelas"></div>
       </section>
@@ -12109,7 +12168,7 @@
         const agora = agoraSyncMs();
         if (!rd[ns]) rd[ns] = criarSemana(nd, ns, na, nc);
         const sd = rd[ns];
-        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", ocorrenciaDiaGeral: "", agentes: [] }; if (so?.dias?.[d]) { sd.dias[d].programados = so.dias[d].programados; if (so.dias[d].ocorrenciaDiaGeral !== undefined) sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaCalendarioDia(so.dias[d].ocorrenciaDiaGeral); sd.dias[d].agentes = JSON.parse(JSON.stringify(so.dias[d].agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = { ...(sd.dias[d]._fieldTs || {}), data: agora, programados: agora, ocorrenciaDiaGeral: agora }; });
+        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", programadosAgentes: [], trabalhadosAgentes: [], ocorrenciaDiaGeral: "", agentes: [] }; if (so?.dias?.[d]) { sd.dias[d].programados = so.dias[d].programados; if (Array.isArray(so.dias[d].programadosAgentes)) sd.dias[d].programadosAgentes = so.dias[d].programadosAgentes.slice(); if (Array.isArray(so.dias[d].trabalhadosAgentes)) sd.dias[d].trabalhadosAgentes = so.dias[d].trabalhadosAgentes.slice(); if (so.dias[d].ocorrenciaDiaGeral !== undefined) sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaCalendarioDia(so.dias[d].ocorrenciaDiaGeral); sd.dias[d].agentes = JSON.parse(JSON.stringify(so.dias[d].agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = { ...(sd.dias[d]._fieldTs || {}), data: agora, programados: agora, programadosAgentes: agora, trabalhadosAgentes: agora, ocorrenciaDiaGeral: agora }; });
         if (so?.diasExtras && typeof so.diasExtras === "object" && Object.keys(so.diasExtras).length > 0) {
           if (!sd.diasExtras) sd.diasExtras = {};
           Object.keys(so.diasExtras).forEach(ek => {
@@ -15748,8 +15807,59 @@
       function setResumoValor(ch, v) { const s = semana(); const agora = agoraSyncMs(); if (!s.resumo) s.resumo = { valores: {} }; if (!s.resumo.valores) s.resumo.valores = {}; if (!s.resumo._valoresTs) s.resumo._valoresTs = {}; s.resumo.valores[ch] = v; s.resumo._valoresTs[ch] = agora; s.resumo._ts = agora; salvar("semana"); }
       function diaEstaConfirmado() { const d = diaAtual(); if (!d || !d.data) return false; return d._dataConfirmada === d.data; }
 
+      function agenteTemDadosNoDia(ag) {
+        if (!ag || !ag.valores) return false;
+        return Object.keys(ag.valores).some(k => {
+          if (CAMPOS_SUPERVISAO.has(k) || CAMPOS_NAO_PRODUCAO_DIA.has(k)) return false;
+          const v = ag.valores[k];
+          return v !== undefined && v !== null && String(v).trim() !== "";
+        });
+      }
+      function obterAgentesAtivosDoDia(dia) {
+        if (!dia || !Array.isArray(dia.agentes)) return [];
+        return dia.agentes.filter(a => a && !a._deleted && a.ativo !== false);
+      }
+      function obterIdsProgramadosDia(dia) {
+        if (!dia || !Array.isArray(dia.programadosAgentes)) return [];
+        const ativosSet = new Set(obterAgentesAtivosDoDia(dia).map(a => String(a.id || "")));
+        const unicos = [];
+        dia.programadosAgentes.forEach(rawId => {
+          const id = String(rawId || "").trim();
+          if (id && ativosSet.has(id) && !unicos.includes(id)) unicos.push(id);
+        });
+        return unicos;
+      }
+      function obterIdsTrabalhadosDia(dia) {
+        if (!dia) return [];
+        const ativos = obterAgentesAtivosDoDia(dia);
+        if (Array.isArray(dia.programadosAgentes)) {
+          const progSet = new Set(obterIdsProgramadosDia(dia));
+          if (!Array.isArray(dia.trabalhadosAgentes)) return [];
+          const unicos = [];
+          dia.trabalhadosAgentes.forEach(rawId => {
+            const id = String(rawId || "").trim();
+            if (id && progSet.has(id) && !unicos.includes(id)) unicos.push(id);
+          });
+          return unicos;
+        }
+        if (Array.isArray(dia.trabalhadosAgentes)) {
+          const ativosSet = new Set(ativos.map(a => String(a.id || "")));
+          return Array.from(new Set(dia.trabalhadosAgentes.map(x => String(x || "").trim()).filter(id => id && ativosSet.has(id))));
+        }
+        if (temDadosProducaoReais(dia)) {
+          return ativos.filter(a => agenteTemDadosNoDia(a)).map(a => String(a.id || "")).filter(Boolean);
+        }
+        return [];
+      }
+      function agenteEstaEstendidoNoDia(dia, ag) {
+        if (!dia || !ag || ag._deleted || ag.ativo === false) return false;
+        return obterIdsTrabalhadosDia(dia).includes(String(ag.id || ""));
+      }
       function progDiaPreenchido(dia) {
         if (!dia) return false;
+        if (Array.isArray(dia.programadosAgentes)) {
+          return obterIdsProgramadosDia(dia).length > 0;
+        }
         const v = String(dia.programados ?? "").trim();
         return v !== "" && !isNaN(Number(v)) && Number(v) >= 0;
       }
@@ -15834,42 +15944,293 @@
       function diaTemOcorrenciaSemExpediente(dia) {
         return Boolean(obterOcorrenciaCalendarioDia(dia));
       }
+      function definirAgentesProgramadosDia(ids) {
+        if (estaModoLeitura()) return;
+        const d = diaAtual();
+        if (!d) return;
+        if (!diaEstaConfirmado()) {
+          abrirModalConfirmacaoData();
+          return;
+        }
+        const ativosSet = new Set(obterAgentesAtivosDoDia(d).map(a => String(a.id || "")));
+        const unicos = [];
+        (Array.isArray(ids) ? ids : []).forEach(rawId => {
+          const id = String(rawId || "").trim();
+          if (id && ativosSet.has(id) && !unicos.includes(id)) unicos.push(id);
+        });
+        const progSet = new Set(unicos);
+        const trabAtual = obterIdsTrabalhadosDia(d).filter(id => progSet.has(id));
+        const agora = agoraSyncMs();
+        d.programadosAgentes = unicos;
+        d.trabalhadosAgentes = trabAtual;
+        d.programados = unicos.length > 0 ? String(unicos.length) : "";
+        if (!d._fieldTs) d._fieldTs = {};
+        d._fieldTs.programadosAgentes = agora;
+        d._fieldTs.trabalhadosAgentes = agora;
+        d._fieldTs.programados = agora;
+        d._ts = agora;
+        atualizarEstadoCampoProg();
+        renderizarSeletoresProgTrabDia();
+        aplicarEstadoRetraidoAgentesNoDom();
+        atualizarTotais();
+        salvar("semana");
+      }
+      function definirAgentesTrabalhadosDia(ids) {
+        if (estaModoLeitura()) return;
+        const d = diaAtual();
+        if (!d) return;
+        const progSet = new Set(obterIdsProgramadosDia(d));
+        const unicos = [];
+        (Array.isArray(ids) ? ids : []).forEach(rawId => {
+          const id = String(rawId || "").trim();
+          if (id && progSet.has(id) && !unicos.includes(id)) unicos.push(id);
+        });
+        const agora = agoraSyncMs();
+        d.trabalhadosAgentes = unicos;
+        if (!d._fieldTs) d._fieldTs = {};
+        d._fieldTs.trabalhadosAgentes = agora;
+        d._ts = agora;
+        renderizarSeletoresProgTrabDia();
+        aplicarEstadoRetraidoAgentesNoDom();
+        atualizarTotais();
+        salvar("semana");
+      }
+      function fecharPopoversProgTrab() {}
+      function renderizarSeletoresProgTrabDia() {
+        const d = diaAtual();
+        const gProg = document.getElementById("grupoProgramadosDia");
+        const cntProg = document.getElementById("countProgramadosDia");
+        const acProg = document.getElementById("acoesProgramadosDia");
+        const listaP = document.getElementById("listaProgramadosDia");
+        const gTrab = document.getElementById("grupoTrabalhadosDia");
+        const cntTrab = document.getElementById("countTrabalhadosDia");
+        const acTrab = document.getElementById("acoesTrabalhadosDia");
+        const listaT = document.getElementById("listaTrabalhadosDia");
+        if (!gProg || !listaP || !gTrab || !listaT || !d) return;
+
+        const todosNaoDel = (d.agentes || []).filter(a => a && !a._deleted);
+        const ativos = todosNaoDel.filter(a => a.ativo !== false);
+        const progIds = obterIdsProgramadosDia(d);
+        const trabIds = obterIdsTrabalhadosDia(d);
+        const progSet = new Set(progIds);
+        const trabSet = new Set(trabIds);
+        const leitura = estaModoLeitura();
+        const dataConf = diaEstaConfirmado();
+        const temLegadoProg = !Array.isArray(d.programadosAgentes) && String(d.programados ?? "").trim() !== "";
+
+        if (cntProg) cntProg.textContent = progIds.length > 0 ? String(progIds.length) : (temLegadoProg ? String(d.programados) : "0");
+        if (acProg) {
+          acProg.innerHTML = "";
+          if (!leitura && ativos.length > 0) {
+            const bTodosP = document.createElement("button"); bTodosP.type = "button"; bTodosP.className = "escala-dia-btn"; bTodosP.textContent = "Todos";
+            bTodosP.addEventListener("click", () => definirAgentesProgramadosDia(ativos.map(a => String(a.id || ""))));
+            const bLimparP = document.createElement("button"); bLimparP.type = "button"; bLimparP.className = "escala-dia-btn"; bLimparP.textContent = "Limpar";
+            bLimparP.addEventListener("click", () => definirAgentesProgramadosDia([]));
+            acProg.appendChild(bTodosP); acProg.appendChild(bLimparP);
+          }
+        }
+
+        listaP.innerHTML = "";
+        if (todosNaoDel.length === 0) {
+          const vz = document.createElement("div"); vz.className = "seletor-agentes-vazio"; vz.textContent = "Nenhum agente cadastrado.";
+          listaP.appendChild(vz);
+        } else {
+          todosNaoDel.forEach(ag => {
+            const id = String(ag.id || "");
+            const inat = ag.ativo === false;
+            const marc = !inat && progSet.has(id);
+            const item = document.createElement("label");
+            item.className = "seletor-agente-item" + (marc ? " selecionado" : "") + (inat ? " inativo" : "");
+            const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = marc;
+            cb.disabled = leitura || inat;
+            cb.addEventListener("click", (e) => {
+              if (!diaEstaConfirmado()) {
+                e.preventDefault();
+                abrirModalConfirmacaoData();
+              }
+            });
+            cb.addEventListener("change", () => {
+              if (leitura || inat) return;
+              if (!diaEstaConfirmado()) {
+                cb.checked = !cb.checked;
+                abrirModalConfirmacaoData();
+                return;
+              }
+              const prox = new Set(obterIdsProgramadosDia(diaAtual()));
+              if (cb.checked) prox.add(id); else prox.delete(id);
+              definirAgentesProgramadosDia(Array.from(prox));
+            });
+            const spNm = document.createElement("span"); spNm.className = "seletor-agente-item-nome"; spNm.textContent = ag.nome || "Agente";
+            item.appendChild(cb); item.appendChild(spNm);
+            if (inat) {
+              const tg = document.createElement("span"); tg.className = "seletor-agente-item-tag"; tg.textContent = "Inativo";
+              item.appendChild(tg);
+            }
+            listaP.appendChild(item);
+          });
+        }
+        if (temLegadoProg) {
+          const notaLeg = document.createElement("div"); notaLeg.className = "seletor-agentes-legado-nota";
+          notaLeg.textContent = `Registro anterior com ${d.programados} programados numéricos. Selecione os nomes acima para atualizar.`;
+          listaP.appendChild(notaLeg);
+        }
+
+        const agentesProg = ativos.filter(a => progSet.has(String(a.id || "")));
+        const nomesTrabCount = agentesProg.filter(a => trabSet.has(String(a.id || ""))).length;
+        if (cntTrab) cntTrab.textContent = `${nomesTrabCount}/${agentesProg.length}`;
+        gTrab.classList.toggle("trabalhados-ativo", nomesTrabCount > 0);
+        if (acTrab) {
+          acTrab.innerHTML = "";
+          if (!leitura && agentesProg.length > 0 && dataConf) {
+            const bTodosT = document.createElement("button"); bTodosT.type = "button"; bTodosT.className = "escala-dia-btn"; bTodosT.textContent = "Todos";
+            bTodosT.addEventListener("click", () => definirAgentesTrabalhadosDia(agentesProg.map(a => String(a.id || ""))));
+            const bLimparT = document.createElement("button"); bLimparT.type = "button"; bLimparT.className = "escala-dia-btn"; bLimparT.textContent = "Limpar";
+            bLimparT.addEventListener("click", () => definirAgentesTrabalhadosDia([]));
+            acTrab.appendChild(bTodosT); acTrab.appendChild(bLimparT);
+          }
+        }
+
+        listaT.innerHTML = "";
+        if (!dataConf) {
+          const vzT = document.createElement("div"); vzT.className = "seletor-agentes-vazio";
+          vzT.textContent = "Confirme a data antes de selecionar os agentes.";
+          listaT.appendChild(vzT);
+        } else if (agentesProg.length === 0) {
+          const vzT = document.createElement("div"); vzT.className = "seletor-agentes-vazio";
+          vzT.textContent = "Selecione os agentes em Programados ao lado para listar aqui.";
+          listaT.appendChild(vzT);
+        } else {
+          agentesProg.forEach(ag => {
+            const id = String(ag.id || "");
+            const marc = trabSet.has(id);
+            const item = document.createElement("label");
+            item.className = "seletor-agente-item" + (marc ? " selecionado" : "");
+            const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = marc;
+            cb.disabled = leitura;
+            cb.addEventListener("change", () => {
+              if (leitura) return;
+              const prox = new Set(obterIdsTrabalhadosDia(diaAtual()));
+              if (cb.checked) prox.add(id); else prox.delete(id);
+              definirAgentesTrabalhadosDia(Array.from(prox));
+            });
+            const spNm = document.createElement("span"); spNm.className = "seletor-agente-item-nome"; spNm.textContent = ag.nome || "Agente";
+            item.appendChild(cb); item.appendChild(spNm);
+            listaT.appendChild(item);
+          });
+        }
+      }
+      function atualizarCabecalhoEstadoRetraidoColuna(col, ag, dA, progSet, trabSet) {
+        if (!col || !ag) return;
+        const ehInativo = ag.ativo === false;
+        const id = String(ag.id || "");
+        const estaTrabalhando = !ehInativo && trabSet.has(id);
+        const estaProgramado = !ehInativo && progSet.has(id);
+        const retraida = !ehInativo && !estaTrabalhando;
+        col.classList.toggle("retraida", retraida);
+        if (!retraida) col.classList.remove("mostrar-ocorrencias");
+        const cabInfo = col.querySelector(".cabecalho-agente > div:first-child");
+        if (cabInfo) {
+          let tagEsc = cabInfo.querySelector(".tag-status-escala");
+          if (ehInativo) {
+            if (tagEsc) tagEsc.remove();
+          } else {
+            if (!tagEsc) {
+              tagEsc = document.createElement("span");
+              cabInfo.appendChild(tagEsc);
+            }
+            if (estaTrabalhando) {
+              tagEsc.className = "tag-status-escala trabalhado";
+              tagEsc.textContent = "✅ Trabalhando";
+              tagEsc.title = "Agente selecionado em Trabalhados — tabela estendida";
+            } else if (estaProgramado) {
+              tagEsc.className = "tag-status-escala programado";
+              tagEsc.textContent = "📋 Programado · Retraída";
+              tagEsc.title = "Programado para hoje — selecione em Trabalhados para estender a tabela";
+            } else {
+              tagEsc.className = "tag-status-escala nao-programado";
+              tagEsc.textContent = "⏸️ Retraída";
+              tagEsc.title = "Não selecionado em Trabalhados — tabela retraída";
+            }
+          }
+        }
+        const acoes = col.querySelector(".cabecalho-agente .acoes");
+        if (acoes) {
+          let btOcorr = acoes.querySelector(".btn-toggle-ocorr-retraida");
+          if (retraida) {
+            const qtdOcorr = lerOcorrenciasAgenteDia(ag).length + (typeof obterLicencaMedicaAgenteNaData === "function" && obterLicencaMedicaAgenteNaData(ag, dA?.data || "") ? 1 : 0);
+            if (!btOcorr) {
+              btOcorr = document.createElement("button");
+              btOcorr.type = "button";
+              btOcorr.className = "btn-toggle-ocorr-retraida";
+              btOcorr.addEventListener("click", () => {
+                col.classList.toggle("mostrar-ocorrencias");
+                const boxOc = col.querySelector(".ocorrencias-dia-box");
+                if (col.classList.contains("mostrar-ocorrencias") && boxOc && !boxOc.classList.contains("aberto")) {
+                  boxOc.classList.add("aberto");
+                }
+              });
+              acoes.insertBefore(btOcorr, acoes.firstChild);
+            }
+            btOcorr.textContent = qtdOcorr > 0 ? `📌 Ocorrências (${qtdOcorr})` : "📌 Ocorrência";
+            btOcorr.classList.toggle("tem-ocorr", qtdOcorr > 0);
+            btOcorr.title = "Mostrar ou ocultar ocorrências do dia para este agente";
+          } else if (btOcorr) {
+            btOcorr.remove();
+          }
+        }
+        if (!ehInativo && typeof atualizarProtecaoInputsAgente === "function") {
+          atualizarProtecaoInputsAgente(col, resolverAgenteVivo(ag), dA);
+        }
+      }
+      function aplicarEstadoRetraidoAgentesNoDom() {
+        const dA = diaAtual();
+        const ar = document.getElementById("areaTabelas");
+        if (!dA || !ar) return;
+        const progSet = new Set(obterIdsProgramadosDia(dA));
+        const trabSet = new Set(obterIdsTrabalhadosDia(dA));
+        const agsAtivos = (dA.agentes || []).filter(a => a && !a._deleted);
+        ar.querySelectorAll(":scope > .coluna-agente[data-agente-id]").forEach(col => {
+          const ag = agsAtivos.find(a => String(a.id || "") === String(col.dataset.agenteId || ""));
+          if (!ag) return;
+          atualizarCabecalhoEstadoRetraidoColuna(col, ag, dA, progSet, trabSet);
+        });
+      }
       function atualizarEstadoCampoProg() {
         const d = diaAtual();
-        const inp = document.getElementById("programadosDia");
+        const grp = document.getElementById("grupoProgramadosDia");
         const aviso = document.getElementById("avisoProgObrigatorio");
-        if (!inp || !d) return;
+        if (!grp || !d) return;
         const dataConf = diaEstaConfirmado();
         const ok = progDiaPreenchido(d);
         const ocurrSemExp = obterOcorrenciaCalendarioDia(d);
         const semExp = !ok && !temDadosProducaoReais(d) && Boolean(ocurrSemExp);
         if (semExp) {
-          inp.classList.remove("campo-preenchido", "campo-invalido");
-          inp.title = `Dia marcado como ${ocurrSemExp} (sem expediente)`;
+          grp.classList.remove("campo-preenchido", "campo-invalido");
+          grp.title = `Dia marcado como ${ocurrSemExp} (sem expediente)`;
           if (aviso) {
-            aviso.innerHTML = `ℹ️ Dia marcado como <strong>${escaparHtmlSegura(ocurrSemExp)}</strong> (sem expediente). Não é obrigatório preencher 👥 Prog. quando não há produção.`;
+            aviso.innerHTML = `ℹ️ Dia marcado como <strong>${escaparHtmlSegura(ocurrSemExp)}</strong> (sem expediente). Não é obrigatório selecionar agentes em 👥 Programados quando não há produção.`;
             aviso.classList.add("ativo");
           }
         } else if (!dataConf) {
-          inp.classList.remove("campo-preenchido");
-          inp.classList.add("campo-invalido");
-          inp.title = "Confirme a data antes de preencher o campo 👥 Prog.";
+          grp.classList.remove("campo-preenchido");
+          grp.classList.add("campo-invalido");
+          grp.title = "Confirme a data antes de selecionar os agentes em 👥 Programados";
           if (aviso) {
-            aviso.innerHTML = "⚠️ Confirme a <strong>📅 Data</strong> no banner acima antes de preencher o campo 👥 Prog. e realizar os lançamentos desta semana.";
+            aviso.innerHTML = "⚠️ Confirme a <strong>📅 Data</strong> no banner acima antes de selecionar os agentes em 👥 Programados e realizar os lançamentos desta semana.";
             aviso.classList.add("ativo");
           }
         } else if (!ok) {
-          inp.classList.remove("campo-preenchido");
-          inp.classList.add("campo-invalido");
-          inp.title = "Preencha o campo 👥 Prog.";
+          grp.classList.remove("campo-preenchido");
+          grp.classList.add("campo-invalido");
+          grp.title = "Selecione os agentes programados no campo 👥 Programados";
           if (aviso) {
-            aviso.innerHTML = "⚠️ Data confirmada! Agora preencha o campo <strong>👥 Prog. (programados)</strong> antes de realizar os lançamentos ou gerar relatórios desta semana.";
+            aviso.innerHTML = "⚠️ Data confirmada! Agora selecione os agentes em <strong>👥 Programados</strong> e depois em <strong>👷 Trabalhados</strong> para estender as tabelas.";
             aviso.classList.add("ativo");
           }
         } else {
-          inp.classList.add("campo-preenchido");
-          inp.classList.remove("campo-invalido");
-          inp.title = "";
+          grp.classList.add("campo-preenchido");
+          grp.classList.remove("campo-invalido");
+          grp.title = "";
           if (aviso) aviso.classList.remove("ativo");
         }
       }
@@ -15944,7 +16305,7 @@
         renderizar();
         atualizarTotais();
         setTimeout(() => {
-          document.getElementById("programadosDia")?.focus();
+          document.getElementById("grupoProgramadosDia")?.querySelector("input[type='checkbox']")?.focus();
         }, 150);
       }
 
@@ -17857,7 +18218,7 @@
           return;
         }
         if (!progDiaPreenchido(dia)) {
-          controlesCorpo.forEach(i => setInputDis(i, true, "Preencha 👥 Prog. antes de lançar"));
+          controlesCorpo.forEach(i => setInputDis(i, true, "Selecione os agentes em 👥 Programados antes de lançar"));
           return;
         }
         const prodDisPorCol = {};
@@ -18222,9 +18583,9 @@
         const bRmEx = document.getElementById("btnRemoverDiaExtra"); if (bRmEx) bRmEx.style.display = ehExtraAtivo ? "" : "none";
         const dA = diaAtual(); const inp = document.getElementById("dataDia"); if (inp && dA && document.activeElement !== inp) inp.value = dA.data || hojeISO();
         const pv = document.getElementById("diaSemanaPreview"); if (pv && dA) pv.textContent = nomeDiaExibido(dA.data, estado.diaAtivo) || "—";
-        const pr = document.getElementById("programadosDia"); if (pr && dA && document.activeElement !== pr) pr.value = dA.programados || "";
         atualizarBannerCalendarioDia();
         atualizarEstadoCampoProg();
+        renderizarSeletoresProgTrabDia();
         const ar = document.getElementById("areaTabelas");
         if (ar) {
           if (!ar.dataset.boundCellClick) {
@@ -18273,12 +18634,17 @@
         const colsAtuais = Array.from(ar.querySelectorAll(":scope > .coluna-agente:not(.total)"));
         const dataBR = formatarDataBR(dS);
         const diaNome = nomeDiaExibido(dS, estado.diaAtivo);
+        const dA = diaAtual();
+        const progSet = new Set(obterIdsProgramadosDia(dA));
+        const trabSet = new Set(obterIdsTrabalhadosDia(dA));
         colsAtuais.forEach((col, idx) => {
           const ag = agsAtivos[idx];
           if (!ag) return;
           const v = valoresDoDia(ag);
           const emLanc = col.classList.contains("em-lancamento") || col.contains(document.activeElement);
-          col.className = `coluna-agente tema-${idx % 5}` + (ag.ativo ? "" : " inativo") + (emLanc ? " em-lancamento" : "");
+          const mostrarOcorrRet = col.classList.contains("mostrar-ocorrencias");
+          const ehRetraida = ag.ativo !== false && !trabSet.has(String(ag.id || ""));
+          col.className = `coluna-agente tema-${idx % 5}` + (ag.ativo ? "" : " inativo") + (ehRetraida ? " retraida" : "") + (ehRetraida && mostrarOcorrRet ? " mostrar-ocorrencias" : "") + (emLanc ? " em-lancamento" : "");
           const cabInfo = col.querySelector(".cabecalho-agente > div:first-child");
           if (cabInfo) {
             const h3 = cabInfo.querySelector("h3");
@@ -18364,6 +18730,7 @@
           if (ocorrBox && !ocorrBox.contains(document.activeElement)) {
             ocorrBox.replaceWith(criarBlocoOcorrenciasDia(ag));
           }
+          atualizarCabecalhoEstadoRetraidoColuna(col, ag, dA, progSet, trabSet);
         });
         const colTot = ar.querySelector(":scope > .coluna-agente.total");
         if (colTot) {
@@ -19242,7 +19609,11 @@
       }
       function criarColunaAgente(ag, idx = 0) {
         const t = idx % 5;
-        const col = document.createElement("div"); col.className = `coluna-agente tema-${t}` + (ag.ativo ? "" : " inativo"); col.dataset.agenteId = ag.id;
+        const dA = diaAtual();
+        const progSet = new Set(obterIdsProgramadosDia(dA));
+        const trabSet = new Set(obterIdsTrabalhadosDia(dA));
+        const ehRetraida = ag.ativo !== false && !trabSet.has(String(ag.id || ""));
+        const col = document.createElement("div"); col.className = `coluna-agente tema-${t}` + (ag.ativo ? "" : " inativo") + (ehRetraida ? " retraida" : ""); col.dataset.agenteId = ag.id;
         const cab = document.createElement("div"); cab.className = "cabecalho-agente";
         const tm = TEMAS_CORES_AGENTES[t];
         const info = document.createElement("div"); info.style.display = "flex"; info.style.alignItems = "center"; info.style.gap = "8px"; info.style.flexWrap = "wrap";
@@ -19254,7 +19625,7 @@
           const labelInat = motTxt ? `🔒 INATIVO · ${motTxt}` : "🔒 INATIVO";
           info.innerHTML += `<span class="tag-inativo" title="${escaparHtmlSegura(motTxt ? `Motivo: ${motTxt}` : "Agente inativo")}">${escaparHtmlSegura(labelInat)}</span>`;
         } else if (typeof obterSubstituicaoAtivaDoAgenteNaData === "function") {
-          const dDiaAt = diaAtual()?.data || hojeISO();
+          const dDiaAt = dA?.data || hojeISO();
           const subSupAg = obterSubstituicaoAtivaDoAgenteNaData(ag, dDiaAt);
           if (subSupAg) {
             info.innerHTML += `<span class="tag-sub-sup" title="${escaparHtmlSegura(`Substituindo a supervisão neste período (${subSupAg.motivo || "Férias"}) com produção de campo liberada.`)}">👔 Na supervisão · Campo ativo</span>`;
@@ -19277,6 +19648,7 @@
         corpo.appendChild(criarBlocoDepositos(ag));
         col.appendChild(corpo);
         col.appendChild(criarBlocoOcorrenciasDia(ag));
+        atualizarCabecalhoEstadoRetraidoColuna(col, ag, dA, progSet, trabSet);
         corpo.addEventListener("focusin", (e) => {
           const alvo = e.target;
           if (!alvo || alvo.closest(".bloco-depositos")) return;
@@ -27804,59 +28176,7 @@
           const eSF2 = document.getElementById("semanaDataTermino"); if (eSF2) eSF2.addEventListener("change", e => { const s = semana(); if (s?.cabecalho) { const agora = agoraSyncMs(); s.cabecalho.semanaTermino = formatarDataBR(e.target.value); if (!s._cabTs) s._cabTs = {}; s._cabTs.semanaTermino = agora; s._ts = agora; } salvar("semana"); renderizarCabecalhoResumo(); });
           const eDD = document.getElementById("dataDia"); if (eDD) eDD.addEventListener("change", e => { const d = diaAtual(); if (!d) return; const s = semana(); const novaData = String(e.target.value || "").trim(); if (ehChaveDiaExtra(estado.diaAtivo)) { const v = validarDataDiaExtraNaSemana(s, novaData, estado.diaAtivo); if (!v.ok) { alert("⚠️ " + v.msg); e.target.value = d.data || ""; return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; sincronizarCalendarioNaSemanaObj(s); atualizarObservacaoSupervisaoSemana(); salvar("semana"); renderizar(); atualizarTotais(); return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; sincronizarCalendarioNaSemanaObj(s); atualizarObservacaoSupervisaoSemana(); if (!autoDetectarProgramacaoPorData(novaData, true)) { salvar("semana"); renderizar(); atualizarTotais(); } });
           const sOC = document.getElementById("ocorrenciaCalendarioDia"); if (sOC) sOC.addEventListener("change", e => { if (estaModoLeitura()) { e.target.value = obterOcorrenciaCalendarioDia(diaAtual()); return; } definirOcorrenciaCalendarioDia(e.target.value); });
-          const ePD = document.getElementById("programadosDia");
-          if (ePD) {
-            ePD.addEventListener("click", () => {
-              if (!diaEstaConfirmado()) {
-                abrirModalConfirmacaoData();
-              }
-            });
-            ePD.addEventListener("keydown", (e) => {
-              if (!diaEstaConfirmado() && e.key !== "Tab" && e.key !== "Escape") {
-                e.preventDefault();
-                alert("⚠️ Confirme primeiro a data no banner antes de preencher o campo 👥 Prog. (programados).");
-                abrirModalConfirmacaoData();
-              }
-            });
-            ePD.addEventListener("input", e => {
-              if (!diaEstaConfirmado()) {
-                e.target.value = "";
-                abrirModalConfirmacaoData();
-                return;
-              }
-              const d = diaAtual();
-              if (d) {
-                const agora = agoraSyncMs();
-                d.programados = e.target.value;
-                if (!d._fieldTs) d._fieldTs = {};
-                d._fieldTs.programados = agora;
-                d._ts = agora;
-                atualizarEstadoCampoProg();
-                atualizarTotais({ modoDigitacao: true });
-                salvar("semana", { adiar: true });
-              }
-            });
-            ePD.addEventListener("blur", () => {
-              const d = diaAtual();
-              if (d) {
-                const agora = agoraSyncMs();
-                const v = ePD.value.trim();
-                if (v === "") {
-                  ePD.value = "";
-                } else {
-                  const n = Math.max(0, Math.trunc(Number(v) || 0));
-                  ePD.value = String(n);
-                  d.programados = String(n);
-                }
-                if (!d._fieldTs) d._fieldTs = {};
-                d._fieldTs.programados = agora;
-                d._ts = agora;
-                atualizarEstadoCampoProg();
-                atualizarTotais();
-                salvar("semana");
-              }
-            });
-          }
+
           const bAD = document.getElementById("btnAutoPreencherSemana"); if (bAD) bAD.addEventListener("click", autoPreencherDatasSemana);
           const bAA = document.getElementById("btnAdicionarAgente"); if (bAA) bAA.addEventListener("click", adicionarAgente);
           document.querySelectorAll("[data-cab]").forEach(inp => {
@@ -28006,7 +28326,7 @@
             if (haInformadosExcedidosSemana(sAtiva)) { alert("⚠️ Corrija 'Informados' > 19 antes do PDF."); return; }
             if (sAtiva && semanaTemProgPendente(sAtiva)) {
               const dias = obterTodosDiasSemanaOrdenados(sAtiva).filter(({ dia: dd }) => dd && temDadosProducaoReais(dd) && !progDiaPreenchido(dd)).map(({ key: d, dia: dd }) => obterRotuloDiaSimples(dd, d));
-              alert(`⚠️ A semana ${pad2(chaveAtiva)} tem produção lançada sem 👥 Prog. nos dias: ${dias.join(", ")}. Preencha antes de gerar o PDF.`);
+              alert(`⚠️ A semana ${pad2(chaveAtiva)} tem produção lançada sem 👥 Programados nos dias: ${dias.join(", ")}. Selecione os agentes antes de gerar o PDF.`);
               return;
             }
             gerarPDF("areaImpressao", `PMCD_Resumo_Semana_${pad2(chaveAtiva)}_${hojeISO()}.pdf`).catch(e => alert("❌ " + (e?.message || e)));
@@ -28021,7 +28341,7 @@
             const pend = semanasComProgPendente(repo, semanasDoCiclo);
             if (pend.length > 0) {
               const detalhes = pend.map(k => { const s = repo[k]; const dias = obterTodosDiasSemanaOrdenados(s).filter(({ dia: dd }) => dd && temDadosProducaoReais(dd) && !progDiaPreenchido(dd)).map(({ key: d, dia: dd }) => obterRotuloDiaSimples(dd, d)); return `SE ${pad2(k)} (${dias.join(", ")})`; });
-              alert("⚠️ Semanas com 👥 Prog. pendente:\n" + detalhes.join("\n") + "\n\nPreencha antes de gerar o PDF.");
+              alert("⚠️ Semanas com 👥 Programados pendente:\n" + detalhes.join("\n") + "\n\nSelecione os agentes antes de gerar o PDF.");
               return;
             }
             const prefix = at === "liraa" ? "PMCD_Resumo_LIRAa" : "PMCD_Resumo_Ciclo";
