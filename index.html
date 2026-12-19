@@ -214,6 +214,7 @@
       .btn-aba-nav[data-aba="dashboard"] { --tab-bg: #1d4ed8; --tab-accent: #93c5fd; --tab-text-active: #1e40af; --tab-active-bg: #eff6ff; }
       .btn-aba-nav[data-aba="calendario"] { --tab-bg: #0284c7; --tab-accent: #7dd3fc; --tab-text-active: #0369a1; --tab-active-bg: #f0f9ff; }
       .btn-aba-nav[data-aba="sugarbo"] { --tab-bg: #a21caf; --tab-accent: #f0abfc; --tab-text-active: #86198f; --tab-active-bg: #fdf4ff; }
+      .btn-aba-nav[data-aba="configuracao"] { --tab-bg: #475569; --tab-accent: #cbd5e1; --tab-text-active: #334155; --tab-active-bg: #f1f5f9; }
       .btn-aba-nav[data-aba="config-equipe"] { --tab-bg: #475569; --tab-accent: #cbd5e1; --tab-text-active: #334155; --tab-active-bg: #f1f5f9; }
       .btn-aba-nav[data-aba="config-estrato"] { --tab-bg: #b45309; --tab-accent: #fcd34d; --tab-text-active: #92400e; --tab-active-bg: #fffbeb; }
       .btn-aba-nav[data-aba="quarteiroes-liraa"] { --tab-bg: #4338ca; --tab-accent: #a5b4fc; --tab-text-active: #3730a3; --tab-active-bg: #eef2ff; }
@@ -763,6 +764,21 @@
       #aba-sugarbo .sugarbo-ciclos-lista,
       #aba-calendario .sugarbo-ciclos-lista { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
       .cal-epi-view-nav { margin-bottom: 12px; }
+      .config-subnav { margin-bottom: 14px; }
+      .config-subpanel { display: none; }
+      .config-subpanel.ativo { display: block; }
+      #aba-configuracao > .config-subpanel > h2 { display: none; }
+      .ciclo-subnav { margin-bottom: 12px; }
+      .ciclo-subpanel { display: none; }
+      .ciclo-subpanel.ativo { display: block; }
+      @media print {
+        #aba-configuracao .config-subnav,
+        #aba-configuracao .config-subpanel:not(.ativo),
+        #aba-configuracao > h2,
+        #aba-ciclo .ciclo-subnav,
+        #aba-ciclo .ciclo-subpanel:not(.ativo),
+        #aba-ciclo > h2 { display: none !important; }
+      }
       .cal-epi-prog-strip { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; display: flex; flex-direction: column; gap: 7px; }
       .cal-epi-prog-strip-topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
       .cal-epi-prog-strip-titulo { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; font-weight: 800; color: #0f172a; }
@@ -1148,7 +1164,7 @@
         body.autenticacao-pendente *, body.atividade-pendente * { display: none !important; }
         main { padding: 0 !important; }
         .conteudo-aba { display: none !important; }
-        #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-producao-individual.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo, #aba-calendario.ativo { display: block !important; }
+        #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-producao-individual.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-configuracao.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo, #aba-calendario.ativo { display: block !important; }
         #aba-calendario.ativo { margin: 0 !important; padding: 0 !important; }
         #aba-calendario.ativo > h2,
         #aba-calendario.ativo .cal-epi-toolbar,
@@ -4912,17 +4928,14 @@
         <button type="button" class="btn-aba-nav ativa" data-aba="dashboard" data-atividades="ciclo,liraa"><span class="aba-icone">📈</span><span class="aba-rotulo" id="rotuloAbaDashboard">Dashboard</span></button>
         <button type="button" class="btn-aba-nav" data-aba="calendario" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📅</span><span class="aba-rotulo" id="rotuloAbaCalendario">Calendário</span></button>
         <button type="button" class="btn-aba-nav" data-aba="sugarbo" data-atividades="ciclo,liraa" data-integrado-calendario="true" style="display:none;"><span class="aba-icone">🍬</span><span class="aba-rotulo" id="rotuloAbaSugarbo">SUGARBO</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="config-equipe" data-atividades="ciclo,liraa"><span class="aba-icone">⚙️</span><span class="aba-rotulo">Configuração da Equipe</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="config-estrato" data-atividades="ciclo,liraa"><span class="aba-icone">🗺️</span><span class="aba-rotulo">Configuração do Estrato</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="configuracao" data-atividades="ciclo,liraa"><span class="aba-icone">⚙️</span><span class="aba-rotulo">Configuração</span></button>
         <button type="button" class="btn-aba-nav" data-aba="quarteiroes-liraa" data-atividades="liraa" style="display:none;"><span class="aba-icone">🏘️</span><span class="aba-rotulo">Quarteirões para o LIRAa</span></button>
         <button type="button" class="btn-aba-nav" data-aba="lancamentos" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📝</span><span class="aba-rotulo">Lançamentos Diários</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="resumo" data-atividades="ciclo,liraa"><span class="aba-icone">📊</span><span class="aba-rotulo">Resumo da Semana</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="ciclo" data-atividades="ciclo,liraa"><span class="aba-icone" id="iconeAbaCiclo">🔄</span><span class="aba-rotulo" id="rotuloAbaCiclo">Resumo do Ciclo</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="indices-liraa" data-atividades="liraa" style="display:none;"><span class="aba-icone">🔬</span><span class="aba-rotulo">Índices LIRAa</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="indices-ciclo" data-atividades="ciclo"><span class="aba-icone">📋</span><span class="aba-rotulo">Índices do Ciclo</span></button>
         <button type="button" class="btn-aba-nav" data-aba="producao-individual" data-atividades="ciclo,liraa"><span class="aba-icone">👤</span><span class="aba-rotulo">Produção Individual</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="resumo" data-atividades="ciclo,liraa"><span class="aba-icone">📊</span><span class="aba-rotulo">Resumo da Semana</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="ciclo" data-atividades="ciclo,liraa"><span class="aba-icone" id="iconeAbaCiclo">🔄</span><span class="aba-rotulo" id="rotuloAbaCiclo">Ciclo</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="indices-liraa" data-atividades="liraa" style="display:none;"><span class="aba-icone">🔬</span><span class="aba-rotulo">Índices LIRAa</span></button>
         <button type="button" class="btn-aba-nav" data-aba="quarteiroes-designados" data-atividades="ciclo,liraa"><span class="aba-icone">🧱</span><span class="aba-rotulo">Quarteirões Designados</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="resumo-reconhecimento" data-atividades="ciclo"><span class="aba-icone">🗺️</span><span class="aba-rotulo">Resumo de reconhecimento</span></button>
         <button type="button" class="btn-aba-nav" data-aba="andamento-quarteiroes" data-atividades="ciclo,liraa"><span class="aba-icone" id="iconeAbaAndamento">🏘️</span><span class="aba-rotulo" id="rotuloAbaAndamento">Andamento dos Quarteirões</span></button>
         <button type="button" class="btn-aba-nav" data-aba="relatorio-campo" data-atividades="bloqueio"><span class="aba-icone">📄</span><span class="aba-rotulo">Relatório de Campo</span></button>
       </div>
@@ -5413,7 +5426,12 @@
         </div>
       </section>
       <section id="aba-ciclo" class="conteudo-aba">
-        <h2 id="tituloAbaCiclo">Resumo do Ciclo</h2>
+        <h2 id="tituloAbaCiclo">🔄 Ciclo</h2>
+        <nav class="sugarbo-subnav ciclo-subnav" id="cicloViewNav" role="tablist" aria-label="Seções do Ciclo">
+          <button type="button" class="sugarbo-subtab ativo" role="tab" aria-selected="true" aria-controls="cicloPainelResumo" data-ciclo-tab="resumo">Resumo do ciclo</button>
+          <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="aba-indices-ciclo" data-ciclo-tab="indices">Índices do ciclo</button>
+        </nav>
+        <div id="cicloPainelResumo" class="ciclo-subpanel ativo" role="tabpanel">
         <div class="barra-semanas">
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span id="labelFiltroCiclo" style="font-weight: 700; color: #166534;">🔄 Ciclo:</span>
@@ -5461,313 +5479,8 @@
             <div class="campo-rodape"><label>Data:</label><span class="data-geracao"></span></div>
           </div>
         </div>
-      </section>
-      <section id="aba-indices-liraa" class="conteudo-aba">
-        <!-- CONTEÚDO -->
-        <div class="main-content">
-          <div class="barra-semanas" style="justify-content: flex-end; margin: 4px 4px 8px;">
-            <button type="button" class="btn btn-pdf" id="btnImprimirPDFIndicesLiraa">🖨️ Baixar PDF</button>
-          </div>
-          <div id="aba-lancamento" class="aba ativa">
-            <div class="max-w-7xl mx-auto px-3 py-3">
-
-              <!-- FORMULÁRIO DIÁRIO -->
-              <div class="relatorio-container" id="formularioDiario">
-                <div class="titulo-principal">RESUMO SEMANAL DO SERVIÇO ANTIVETORIAL</div>
-                <div class="subtitulo-producao">Resumo da semana do LIRAa</div>
-
-                <!-- CABEÇALHO DE IDENTIFICAÇÃO (todos editáveis) -->
-                <div class="cabecalho-identificacao" id="cabecalhoIdentificacao">
-                  <div class="campo-cab">
-                    <span class="label-cab">MUNICÍPIO:</span>
-                    <input type="text" id="cabMunicipio" placeholder="Município">
-                  </div>
-                  <div class="campo-cab">
-                    <span class="label-cab">BAIRRO:</span>
-                    <input type="text" id="cabBairro" placeholder="Bairro">
-                  </div>
-                  <div class="campo-cab">
-                    <span class="label-cab">ESTRATO:</span>
-                    <input type="text" id="cabEstrato" placeholder="Estrato">
-                  </div>
-                  <div class="campo-cab">
-                    <span class="label-cab">EQUIPE:</span>
-                    <input type="text" id="cabEquipe" placeholder="Equipe">
-                  </div>
-
-                  <div class="campo-cab campo-duplo">
-                    <span class="label-cab">AGENTES:</span>
-                    <input type="text" id="cabAgentes" placeholder="Nome(s) do(s) agente(s)">
-                  </div>
-                  <div class="campo-cab campo-duplo">
-                    <span class="label-cab">SUPERVISOR:</span>
-                    <input type="text" id="cabSupervisor" placeholder="Supervisor(a)">
-                  </div>
-
-                  <div class="campo-cab">
-                    <span class="label-cab">ATIVIDADE:</span>
-                    <input type="text" id="cabAtividade" placeholder="Atividade">
-                  </div>
-                  <div class="campo-cab">
-                    <span class="label-cab">CICLO:</span>
-                    <input type="text" id="cabCiclo" placeholder="Ciclo">
-                  </div>
-                  <div class="campo-cab">
-                    <span class="label-cab">MÊS:</span>
-                    <input type="text" id="cabMes" placeholder="Mês">
-                  </div>
-                  <div class="campo-cab">
-                    <span class="label-cab">SEMANA EPIDEMIOLÓGICA:</span>
-                    <input type="text" id="cabSemanaEpi" placeholder="SE">
-                  </div>
-
-                  <div class="campo-cab">
-                    <span class="label-cab">INÍCIO:</span>
-                    <input type="date" id="cabInicio">
-                  </div>
-                  <div class="campo-cab">
-                    <span class="label-cab">TÉRMINO:</span>
-                    <input type="date" id="cabTermino">
-                  </div>
-                  <div class="campo-cab campo-duplo" id="cabConcluidoWrap">
-                    <span class="label-cab">CONCLUÍDO?</span>
-                    <select id="cabConcluido" onchange="atualizarConcluido()">
-                      <option value="NAO" selected>Não</option>
-                      <option value="SIM">Sim</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- QUARTEIRÕES -->
-                <div class="quarteiroes-container" id="quarteiroesContainerDiario">
-                  <div style="font-weight:bold; color:#1e5a3a; font-size:13.5px; margin-bottom:5px;">QUARTEIRÕES</div>
-                  <div class="quarteiroes-concluidos-painel" style="margin-top: 2px;">
-                    <div class="titulo">📋 Quarteirões Concluídos</div>
-                    <div id="quarteiroesConcluidosPainel" class="itens">
-                      <span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão concluído</span>
-                    </div>
-                    <div class="total">Total: <span id="totalQuarteiroesConcluidos">00</span></div>
-                  </div>
-                </div>
-
-                <!-- SUPERVISÃO -->
-                <div class="supervisao-container">
-                  <span class="label-supervisao">SUPERVISÃO?</span>
-                  <select id="campoSupervisaoSimNao" onchange="toggleSupervisaoDiario()">
-                    <option value="NAO">NÃO</option>
-                    <option value="SIM">SIM</option>
-                  </select>
-                  <div class="campos-supervisao" id="camposSupervisaoDiario" style="display:none;">
-                    <div class="campo-supervisao-item">
-                      <span class="label">DIRETA:</span>
-                      <input type="number" id="campoSupervisaoDireta" value="0" min="0" oninput="calcularTotalSupervisaoDiario()">
-                    </div>
-                    <div class="campo-supervisao-item">
-                      <span class="label">INDIRETA:</span>
-                      <input type="number" id="campoSupervisaoIndireta" value="0" min="0" oninput="calcularTotalSupervisaoDiario()">
-                    </div>
-                    <div class="campo-supervisao-item">
-                      <span class="label">TOTAL:</span>
-                      <span class="valor-total" id="campoSupervisaoTotal">00</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- IMÓVEIS (apenas INSPECIONADOS) -->
-                <table class="tabela-imoveis">
-                  <tr><th class="titulo-imoveis" colspan="7" style="width:100%;">IMÓVEIS</th></tr>
-                  <tr>
-                    <th class="sub-titulo" colspan="7" style="background-color:#1e5a3a;">INSPECIONADOS</th>
-                  </tr>
-                  <tr>
-                    <th class="coluna-tipo">TIPO</th>
-                    <th class="coluna-r">R</th><th class="coluna-c">C</th><th class="coluna-tb">TB</th>
-                    <th class="coluna-pe">PE</th><th class="coluna-o">O</th>
-                    <th class="coluna-total">TOTAL</th>
-                  </tr>
-                  <tr>
-                    <td class="label-linha">QUANTIDADE</td>
-                    <td><input type="number" class="input-numero" id="campoR" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoC" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoTB" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoPE" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoO" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero total" id="campoTotalImoveis" value="00" readonly></td>
-                  </tr>
-                  <tr>
-                    <td class="label-linha">TRATADOS</td>
-                    <td><input type="number" class="input-numero" id="campoR_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoC_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoTB_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoPE_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoO_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero total" id="campoTotalTrat" value="00" readonly></td>
-                  </tr>
-                  <tr>
-                    <td class="label-linha">FOCADOS</td>
-                    <td><input type="number" class="input-numero" id="campoR_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoC_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoTB_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoPE_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero" id="campoO_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
-                    <td><input type="number" class="input-numero total" id="campoTotalFoc" value="00" readonly></td>
-                  </tr>
-                </table>
-
-                <!-- RESUMO: INSPECIONADOS / TRATADOS / FOCADOS -->
-                <div class="resumo-tabela-container">
-                  <div class="resumo-tabela-item">
-                    <span class="label label-positivo">IMÓVEIS INSPECIONADOS</span>
-                    <span class="valor" id="campoInspecionados">00</span>
-                  </div>
-                  <div class="resumo-tabela-item">
-                    <span class="label label-azul">IMÓVEIS TRATADOS</span>
-                    <span class="valor" id="campoTratadosResumo">00</span>
-                  </div>
-                  <div class="resumo-tabela-item">
-                    <span class="label label-laranja">IMÓVEIS FOCADOS</span>
-                    <span class="valor" id="campoFocadosResumo">00</span>
-                  </div>
-                </div>
-
-                <!-- DEPÓSITOS -->
-                <table class="tabela-depositos">
-                  <tr><th class="titulo-depositos" colspan="6" style="width:100%;">DEPÓSITOS</th></tr>
-                  <tr>
-                    <th style="width:18%;">TIPO</th>
-                    <th style="width:16%;">ENCONTRADOS</th>
-                    <th style="width:18%;">NÃO INSPECIONADOS</th>
-                    <th style="width:18%;">INSPECIONADOS</th>
-                    <th style="width:15%;">TRATADOS</th>
-                    <th style="width:15%;">FOCADOS</th>
-                  </tr>
-                  <tr class="linha-par">
-                    <td class="label-negrito">A1</td>
-                    <td><input type="number" class="input-numero-dep" id="campoA1_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('A1')" oninput="calcularInspecionadosDiario('A1')"></td>
-                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoA1_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('A1')" oninput="calcularInspecionadosDiario('A1')"></td>
-                    <td><input type="number" class="input-numero-dep-inspec" id="campoA1_Inspecionados" value="00" readonly></td>
-                    <td><input type="number" class="input-numero-dep" id="campoA1_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'A1', 'Tratados')" oninput="validarDepositosDiario(this, 'A1', 'Tratados')"></td>
-                    <td><input type="number" class="input-numero-dep" id="campoA1_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
-                  </tr>
-                  <tr class="linha-impar">
-                    <td class="label-negrito">A2</td>
-                    <td><input type="number" class="input-numero-dep" id="campoA2_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('A2')" oninput="calcularInspecionadosDiario('A2')"></td>
-                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoA2_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('A2')" oninput="calcularInspecionadosDiario('A2')"></td>
-                    <td><input type="number" class="input-numero-dep-inspec" id="campoA2_Inspecionados" value="00" readonly></td>
-                    <td><input type="number" class="input-numero-dep" id="campoA2_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'A2', 'Tratados')" oninput="validarDepositosDiario(this, 'A2', 'Tratados')"></td>
-                    <td><input type="number" class="input-numero-dep" id="campoA2_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
-                  </tr>
-                  <tr class="linha-par">
-                    <td class="label-negrito">B</td>
-                    <td><input type="number" class="input-numero-dep" id="campoB_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('B')" oninput="calcularInspecionadosDiario('B')"></td>
-                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoB_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('B')" oninput="calcularInspecionadosDiario('B')"></td>
-                    <td><input type="number" class="input-numero-dep-inspec" id="campoB_Inspecionados" value="00" readonly></td>
-                    <td><input type="number" class="input-numero-dep" id="campoB_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'B', 'Tratados')" oninput="validarDepositosDiario(this, 'B', 'Tratados')"></td>
-                    <td><input type="number" class="input-numero-dep" id="campoB_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
-                  </tr>
-                  <tr class="linha-impar">
-                    <td class="label-negrito">C</td>
-                    <td><input type="number" class="input-numero-dep" id="campoC_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('C')" oninput="calcularInspecionadosDiario('C')"></td>
-                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoC_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('C')" oninput="calcularInspecionadosDiario('C')"></td>
-                    <td><input type="number" class="input-numero-dep-inspec" id="campoC_Inspecionados" value="00" readonly></td>
-                    <td><input type="number" class="input-numero-dep" id="campoC_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'C', 'Tratados')" oninput="validarDepositosDiario(this, 'C', 'Tratados')"></td>
-                    <td><input type="number" class="input-numero-dep" id="campoC_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
-                  </tr>
-                  <tr class="linha-par">
-                    <td class="label-negrito">D1</td>
-                    <td><input type="number" class="input-numero-dep" id="campoD1_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('D1')" oninput="calcularInspecionadosDiario('D1')"></td>
-                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoD1_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('D1')" oninput="calcularInspecionadosDiario('D1')"></td>
-                    <td><input type="number" class="input-numero-dep-inspec" id="campoD1_Inspecionados" value="00" readonly></td>
-                    <td><input type="number" class="input-numero-dep" id="campoD1_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'D1', 'Tratados')" oninput="validarDepositosDiario(this, 'D1', 'Tratados')"></td>
-                    <td><input type="number" class="input-numero-dep" id="campoD1_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
-                  </tr>
-                  <tr class="linha-impar">
-                    <td class="label-negrito">D2</td>
-                    <td><input type="number" class="input-numero-dep" id="campoD2_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('D2')" oninput="calcularInspecionadosDiario('D2')"></td>
-                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoD2_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('D2')" oninput="calcularInspecionadosDiario('D2')"></td>
-                    <td><input type="number" class="input-numero-dep-inspec" id="campoD2_Inspecionados" value="00" readonly></td>
-                    <td><input type="number" class="input-numero-dep" id="campoD2_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'D2', 'Tratados')" oninput="validarDepositosDiario(this, 'D2', 'Tratados')"></td>
-                    <td><input type="number" class="input-numero-dep" id="campoD2_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
-                  </tr>
-                  <tr class="linha-par">
-                    <td class="label-negrito">E</td>
-                    <td><input type="number" class="input-numero-dep" id="campoE_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('E')" oninput="calcularInspecionadosDiario('E')"></td>
-                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoE_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('E')" oninput="calcularInspecionadosDiario('E')"></td>
-                    <td><input type="number" class="input-numero-dep-inspec" id="campoE_Inspecionados" value="00" readonly></td>
-                    <td><input type="number" class="input-numero-dep" id="campoE_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'E', 'Tratados')" oninput="validarDepositosDiario(this, 'E', 'Tratados')"></td>
-                    <td><input type="number" class="input-numero-dep" id="campoE_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
-                  </tr>
-                  <tr class="linha-impar total-row">
-                    <td class="label-negrito total-row">TOTAL</td>
-                    <td class="total-row"><span id="campoTotalEncontradosDepositos">00</span></td>
-                    <td class="total-row"><span id="campoTotalNaoInspecionadosDepositos">00</span></td>
-                    <td class="total-row"><span id="campoTotalInspecionadosDepositos">00</span></td>
-                    <td class="total-row"><span id="campoTotalTratadosDepositos">00</span></td>
-                    <td class="total-row"><span id="campoTotalFocoDepositos">00</span></td>
-                  </tr>
-                </table>
-
-                <!-- LINHA RESUMO COM 5 ITENS -->
-                <div class="linha-resumo-depositos">
-                  <div class="item">
-                    <span class="label">DEPÓSITOS ELIMINADOS</span>
-                    <input type="number" class="input-pequeno" id="campoDepositosEliminados" value="00" min="0" max="999999" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()">
-                  </div>
-                  <div class="item">
-                    <span class="label">LITROS TRATADOS</span>
-                    <input type="number" class="input-pequeno" id="campoLitrosTratados" value="00" min="0" max="999999" onchange="calcularLarvicidaDiario(); calcularTotaisDiario();" oninput="calcularLarvicidaDiario(); calcularTotaisDiario();" disabled>
-                  </div>
-                  <div class="item">
-                    <span class="label">LARVICIDA VectoBac® WG (GRAMAS)</span>
-                    <input type="number" class="input-pequeno larvicida" id="campoGramasLarvicida" value="0.0" min="0" step="0.1" style="background-color:#dbeafe; font-weight:bold;" readonly>
-                  </div>
-                  <div class="item">
-                    <span class="label">AMOSTRAS COLETADAS</span>
-                    <input type="number" class="input-pequeno" id="campoAmostrasColetadas" value="00" min="0" max="999999" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()">
-                  </div>
-                  <div class="item item-indice">
-                    <span class="label">ÍNDICE DE INFESTAÇÃO PREDIAL</span>
-                    <span class="valor-indice" id="campoIndiceInfestacao">0.0%</span>
-                  </div>
-                </div>
-
-                <div class="titulo-secundario">OCORRÊNCIAS DA SEMANA</div>
-                <div class="ocorrencias" id="campoOcorrencias">
-                  <div class="ocorrencias-item"><input type="checkbox" value="Chuva"> Chuva</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Feriado"> Feriado</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Ponto Facultativo"> Ponto Facultativo</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Assembleia da Categoria"> Assembleia da Categoria</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Mutirão"> Mutirão</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Ação Educativa"> Ação Educativa</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Bloqueio de Transmissão"> Bloqueio de Transmissão</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Capacitação da Equipe"> Capacitação da Equipe</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Reunião Administrativa"> Reunião Administrativa</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Paralisação"> Paralisação</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Greve de Ônibus"> Greve de Ônibus</div>
-                  <div class="ocorrencias-item"><input type="checkbox" value="Equipamento Indisponível"> Equipamento Indisponível</div>
-                </div>
-
-                <div class="titulo-secundario">DETALHAMENTO (OPCIONAL)</div>
-                <div class="detalhamento" id="campoDetalhamento" contenteditable="true" style="min-height:60px; outline:none;">&nbsp;</div>
-
-                <!-- RODAPÉ DO FORMULÁRIO -->
-                <div class="rodape-formulario" id="rodapeFormulario">
-                  <div class="campo-rodape">
-                    <span class="label-rodape">RESPONSÁVEL:</span>
-                    <input type="text" id="rodapeResponsavel" placeholder="Nome do responsável">
-                  </div>
-                  <div class="campo-rodape">
-                    <span class="label-rodape">DATA:</span>
-                    <input type="date" id="rodapeData">
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
         </div>
-      </section>
-      <section id="aba-indices-ciclo" class="conteudo-aba">
+        <div id="aba-indices-ciclo" class="ciclo-subpanel" role="tabpanel">
         <!-- CONTEÚDO -->
         <div class="main-content">
           <div class="barra-semanas" style="margin: 4px 4px 8px;">
@@ -6114,6 +5827,312 @@
             </div>
           </div>
         </div>
+        </div>
+      </section>
+      <section id="aba-indices-liraa" class="conteudo-aba">
+        <!-- CONTEÚDO -->
+        <div class="main-content">
+          <div class="barra-semanas" style="justify-content: flex-end; margin: 4px 4px 8px;">
+            <button type="button" class="btn btn-pdf" id="btnImprimirPDFIndicesLiraa">🖨️ Baixar PDF</button>
+          </div>
+          <div id="aba-lancamento" class="aba ativa">
+            <div class="max-w-7xl mx-auto px-3 py-3">
+
+              <!-- FORMULÁRIO DIÁRIO -->
+              <div class="relatorio-container" id="formularioDiario">
+                <div class="titulo-principal">RESUMO SEMANAL DO SERVIÇO ANTIVETORIAL</div>
+                <div class="subtitulo-producao">Resumo da semana do LIRAa</div>
+
+                <!-- CABEÇALHO DE IDENTIFICAÇÃO (todos editáveis) -->
+                <div class="cabecalho-identificacao" id="cabecalhoIdentificacao">
+                  <div class="campo-cab">
+                    <span class="label-cab">MUNICÍPIO:</span>
+                    <input type="text" id="cabMunicipio" placeholder="Município">
+                  </div>
+                  <div class="campo-cab">
+                    <span class="label-cab">BAIRRO:</span>
+                    <input type="text" id="cabBairro" placeholder="Bairro">
+                  </div>
+                  <div class="campo-cab">
+                    <span class="label-cab">ESTRATO:</span>
+                    <input type="text" id="cabEstrato" placeholder="Estrato">
+                  </div>
+                  <div class="campo-cab">
+                    <span class="label-cab">EQUIPE:</span>
+                    <input type="text" id="cabEquipe" placeholder="Equipe">
+                  </div>
+
+                  <div class="campo-cab campo-duplo">
+                    <span class="label-cab">AGENTES:</span>
+                    <input type="text" id="cabAgentes" placeholder="Nome(s) do(s) agente(s)">
+                  </div>
+                  <div class="campo-cab campo-duplo">
+                    <span class="label-cab">SUPERVISOR:</span>
+                    <input type="text" id="cabSupervisor" placeholder="Supervisor(a)">
+                  </div>
+
+                  <div class="campo-cab">
+                    <span class="label-cab">ATIVIDADE:</span>
+                    <input type="text" id="cabAtividade" placeholder="Atividade">
+                  </div>
+                  <div class="campo-cab">
+                    <span class="label-cab">CICLO:</span>
+                    <input type="text" id="cabCiclo" placeholder="Ciclo">
+                  </div>
+                  <div class="campo-cab">
+                    <span class="label-cab">MÊS:</span>
+                    <input type="text" id="cabMes" placeholder="Mês">
+                  </div>
+                  <div class="campo-cab">
+                    <span class="label-cab">SEMANA EPIDEMIOLÓGICA:</span>
+                    <input type="text" id="cabSemanaEpi" placeholder="SE">
+                  </div>
+
+                  <div class="campo-cab">
+                    <span class="label-cab">INÍCIO:</span>
+                    <input type="date" id="cabInicio">
+                  </div>
+                  <div class="campo-cab">
+                    <span class="label-cab">TÉRMINO:</span>
+                    <input type="date" id="cabTermino">
+                  </div>
+                  <div class="campo-cab campo-duplo" id="cabConcluidoWrap">
+                    <span class="label-cab">CONCLUÍDO?</span>
+                    <select id="cabConcluido" onchange="atualizarConcluido()">
+                      <option value="NAO" selected>Não</option>
+                      <option value="SIM">Sim</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- QUARTEIRÕES -->
+                <div class="quarteiroes-container" id="quarteiroesContainerDiario">
+                  <div style="font-weight:bold; color:#1e5a3a; font-size:13.5px; margin-bottom:5px;">QUARTEIRÕES</div>
+                  <div class="quarteiroes-concluidos-painel" style="margin-top: 2px;">
+                    <div class="titulo">📋 Quarteirões Concluídos</div>
+                    <div id="quarteiroesConcluidosPainel" class="itens">
+                      <span style="color: #6b7280; font-size: 12.5px;">Nenhum quarteirão concluído</span>
+                    </div>
+                    <div class="total">Total: <span id="totalQuarteiroesConcluidos">00</span></div>
+                  </div>
+                </div>
+
+                <!-- SUPERVISÃO -->
+                <div class="supervisao-container">
+                  <span class="label-supervisao">SUPERVISÃO?</span>
+                  <select id="campoSupervisaoSimNao" onchange="toggleSupervisaoDiario()">
+                    <option value="NAO">NÃO</option>
+                    <option value="SIM">SIM</option>
+                  </select>
+                  <div class="campos-supervisao" id="camposSupervisaoDiario" style="display:none;">
+                    <div class="campo-supervisao-item">
+                      <span class="label">DIRETA:</span>
+                      <input type="number" id="campoSupervisaoDireta" value="0" min="0" oninput="calcularTotalSupervisaoDiario()">
+                    </div>
+                    <div class="campo-supervisao-item">
+                      <span class="label">INDIRETA:</span>
+                      <input type="number" id="campoSupervisaoIndireta" value="0" min="0" oninput="calcularTotalSupervisaoDiario()">
+                    </div>
+                    <div class="campo-supervisao-item">
+                      <span class="label">TOTAL:</span>
+                      <span class="valor-total" id="campoSupervisaoTotal">00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- IMÓVEIS (apenas INSPECIONADOS) -->
+                <table class="tabela-imoveis">
+                  <tr><th class="titulo-imoveis" colspan="7" style="width:100%;">IMÓVEIS</th></tr>
+                  <tr>
+                    <th class="sub-titulo" colspan="7" style="background-color:#1e5a3a;">INSPECIONADOS</th>
+                  </tr>
+                  <tr>
+                    <th class="coluna-tipo">TIPO</th>
+                    <th class="coluna-r">R</th><th class="coluna-c">C</th><th class="coluna-tb">TB</th>
+                    <th class="coluna-pe">PE</th><th class="coluna-o">O</th>
+                    <th class="coluna-total">TOTAL</th>
+                  </tr>
+                  <tr>
+                    <td class="label-linha">QUANTIDADE</td>
+                    <td><input type="number" class="input-numero" id="campoR" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoC" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoTB" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoPE" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoO" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero total" id="campoTotalImoveis" value="00" readonly></td>
+                  </tr>
+                  <tr>
+                    <td class="label-linha">TRATADOS</td>
+                    <td><input type="number" class="input-numero" id="campoR_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoC_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoTB_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoPE_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoO_Trat" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero total" id="campoTotalTrat" value="00" readonly></td>
+                  </tr>
+                  <tr>
+                    <td class="label-linha">FOCADOS</td>
+                    <td><input type="number" class="input-numero" id="campoR_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoC_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoTB_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoPE_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero" id="campoO_Foc" value="00" min="0" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()"></td>
+                    <td><input type="number" class="input-numero total" id="campoTotalFoc" value="00" readonly></td>
+                  </tr>
+                </table>
+
+                <!-- RESUMO: INSPECIONADOS / TRATADOS / FOCADOS -->
+                <div class="resumo-tabela-container">
+                  <div class="resumo-tabela-item">
+                    <span class="label label-positivo">IMÓVEIS INSPECIONADOS</span>
+                    <span class="valor" id="campoInspecionados">00</span>
+                  </div>
+                  <div class="resumo-tabela-item">
+                    <span class="label label-azul">IMÓVEIS TRATADOS</span>
+                    <span class="valor" id="campoTratadosResumo">00</span>
+                  </div>
+                  <div class="resumo-tabela-item">
+                    <span class="label label-laranja">IMÓVEIS FOCADOS</span>
+                    <span class="valor" id="campoFocadosResumo">00</span>
+                  </div>
+                </div>
+
+                <!-- DEPÓSITOS -->
+                <table class="tabela-depositos">
+                  <tr><th class="titulo-depositos" colspan="6" style="width:100%;">DEPÓSITOS</th></tr>
+                  <tr>
+                    <th style="width:18%;">TIPO</th>
+                    <th style="width:16%;">ENCONTRADOS</th>
+                    <th style="width:18%;">NÃO INSPECIONADOS</th>
+                    <th style="width:18%;">INSPECIONADOS</th>
+                    <th style="width:15%;">TRATADOS</th>
+                    <th style="width:15%;">FOCADOS</th>
+                  </tr>
+                  <tr class="linha-par">
+                    <td class="label-negrito">A1</td>
+                    <td><input type="number" class="input-numero-dep" id="campoA1_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('A1')" oninput="calcularInspecionadosDiario('A1')"></td>
+                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoA1_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('A1')" oninput="calcularInspecionadosDiario('A1')"></td>
+                    <td><input type="number" class="input-numero-dep-inspec" id="campoA1_Inspecionados" value="00" readonly></td>
+                    <td><input type="number" class="input-numero-dep" id="campoA1_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'A1', 'Tratados')" oninput="validarDepositosDiario(this, 'A1', 'Tratados')"></td>
+                    <td><input type="number" class="input-numero-dep" id="campoA1_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
+                  </tr>
+                  <tr class="linha-impar">
+                    <td class="label-negrito">A2</td>
+                    <td><input type="number" class="input-numero-dep" id="campoA2_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('A2')" oninput="calcularInspecionadosDiario('A2')"></td>
+                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoA2_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('A2')" oninput="calcularInspecionadosDiario('A2')"></td>
+                    <td><input type="number" class="input-numero-dep-inspec" id="campoA2_Inspecionados" value="00" readonly></td>
+                    <td><input type="number" class="input-numero-dep" id="campoA2_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'A2', 'Tratados')" oninput="validarDepositosDiario(this, 'A2', 'Tratados')"></td>
+                    <td><input type="number" class="input-numero-dep" id="campoA2_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
+                  </tr>
+                  <tr class="linha-par">
+                    <td class="label-negrito">B</td>
+                    <td><input type="number" class="input-numero-dep" id="campoB_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('B')" oninput="calcularInspecionadosDiario('B')"></td>
+                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoB_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('B')" oninput="calcularInspecionadosDiario('B')"></td>
+                    <td><input type="number" class="input-numero-dep-inspec" id="campoB_Inspecionados" value="00" readonly></td>
+                    <td><input type="number" class="input-numero-dep" id="campoB_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'B', 'Tratados')" oninput="validarDepositosDiario(this, 'B', 'Tratados')"></td>
+                    <td><input type="number" class="input-numero-dep" id="campoB_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
+                  </tr>
+                  <tr class="linha-impar">
+                    <td class="label-negrito">C</td>
+                    <td><input type="number" class="input-numero-dep" id="campoC_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('C')" oninput="calcularInspecionadosDiario('C')"></td>
+                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoC_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('C')" oninput="calcularInspecionadosDiario('C')"></td>
+                    <td><input type="number" class="input-numero-dep-inspec" id="campoC_Inspecionados" value="00" readonly></td>
+                    <td><input type="number" class="input-numero-dep" id="campoC_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'C', 'Tratados')" oninput="validarDepositosDiario(this, 'C', 'Tratados')"></td>
+                    <td><input type="number" class="input-numero-dep" id="campoC_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
+                  </tr>
+                  <tr class="linha-par">
+                    <td class="label-negrito">D1</td>
+                    <td><input type="number" class="input-numero-dep" id="campoD1_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('D1')" oninput="calcularInspecionadosDiario('D1')"></td>
+                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoD1_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('D1')" oninput="calcularInspecionadosDiario('D1')"></td>
+                    <td><input type="number" class="input-numero-dep-inspec" id="campoD1_Inspecionados" value="00" readonly></td>
+                    <td><input type="number" class="input-numero-dep" id="campoD1_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'D1', 'Tratados')" oninput="validarDepositosDiario(this, 'D1', 'Tratados')"></td>
+                    <td><input type="number" class="input-numero-dep" id="campoD1_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
+                  </tr>
+                  <tr class="linha-impar">
+                    <td class="label-negrito">D2</td>
+                    <td><input type="number" class="input-numero-dep" id="campoD2_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('D2')" oninput="calcularInspecionadosDiario('D2')"></td>
+                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoD2_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('D2')" oninput="calcularInspecionadosDiario('D2')"></td>
+                    <td><input type="number" class="input-numero-dep-inspec" id="campoD2_Inspecionados" value="00" readonly></td>
+                    <td><input type="number" class="input-numero-dep" id="campoD2_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'D2', 'Tratados')" oninput="validarDepositosDiario(this, 'D2', 'Tratados')"></td>
+                    <td><input type="number" class="input-numero-dep" id="campoD2_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
+                  </tr>
+                  <tr class="linha-par">
+                    <td class="label-negrito">E</td>
+                    <td><input type="number" class="input-numero-dep" id="campoE_Encontrados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('E')" oninput="calcularInspecionadosDiario('E')"></td>
+                    <td><input type="number" class="input-numero-dep-nao-inspec" id="campoE_NaoInspecionados" value="00" min="0" max="999999" onchange="calcularInspecionadosDiario('E')" oninput="calcularInspecionadosDiario('E')"></td>
+                    <td><input type="number" class="input-numero-dep-inspec" id="campoE_Inspecionados" value="00" readonly></td>
+                    <td><input type="number" class="input-numero-dep" id="campoE_Tratados" value="00" min="0" max="999999" onchange="validarDepositosDiario(this, 'E', 'Tratados')" oninput="validarDepositosDiario(this, 'E', 'Tratados')"></td>
+                    <td><input type="number" class="input-numero-dep" id="campoE_Foco" value="00" min="0" max="999999" onchange="calcularTotaisDiario()"></td>
+                  </tr>
+                  <tr class="linha-impar total-row">
+                    <td class="label-negrito total-row">TOTAL</td>
+                    <td class="total-row"><span id="campoTotalEncontradosDepositos">00</span></td>
+                    <td class="total-row"><span id="campoTotalNaoInspecionadosDepositos">00</span></td>
+                    <td class="total-row"><span id="campoTotalInspecionadosDepositos">00</span></td>
+                    <td class="total-row"><span id="campoTotalTratadosDepositos">00</span></td>
+                    <td class="total-row"><span id="campoTotalFocoDepositos">00</span></td>
+                  </tr>
+                </table>
+
+                <!-- LINHA RESUMO COM 5 ITENS -->
+                <div class="linha-resumo-depositos">
+                  <div class="item">
+                    <span class="label">DEPÓSITOS ELIMINADOS</span>
+                    <input type="number" class="input-pequeno" id="campoDepositosEliminados" value="00" min="0" max="999999" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()">
+                  </div>
+                  <div class="item">
+                    <span class="label">LITROS TRATADOS</span>
+                    <input type="number" class="input-pequeno" id="campoLitrosTratados" value="00" min="0" max="999999" onchange="calcularLarvicidaDiario(); calcularTotaisDiario();" oninput="calcularLarvicidaDiario(); calcularTotaisDiario();" disabled>
+                  </div>
+                  <div class="item">
+                    <span class="label">LARVICIDA VectoBac® WG (GRAMAS)</span>
+                    <input type="number" class="input-pequeno larvicida" id="campoGramasLarvicida" value="0.0" min="0" step="0.1" style="background-color:#dbeafe; font-weight:bold;" readonly>
+                  </div>
+                  <div class="item">
+                    <span class="label">AMOSTRAS COLETADAS</span>
+                    <input type="number" class="input-pequeno" id="campoAmostrasColetadas" value="00" min="0" max="999999" onchange="calcularTotaisDiario()" oninput="calcularTotaisDiario()">
+                  </div>
+                  <div class="item item-indice">
+                    <span class="label">ÍNDICE DE INFESTAÇÃO PREDIAL</span>
+                    <span class="valor-indice" id="campoIndiceInfestacao">0.0%</span>
+                  </div>
+                </div>
+
+                <div class="titulo-secundario">OCORRÊNCIAS DA SEMANA</div>
+                <div class="ocorrencias" id="campoOcorrencias">
+                  <div class="ocorrencias-item"><input type="checkbox" value="Chuva"> Chuva</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Feriado"> Feriado</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Ponto Facultativo"> Ponto Facultativo</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Assembleia da Categoria"> Assembleia da Categoria</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Mutirão"> Mutirão</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Ação Educativa"> Ação Educativa</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Bloqueio de Transmissão"> Bloqueio de Transmissão</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Capacitação da Equipe"> Capacitação da Equipe</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Reunião Administrativa"> Reunião Administrativa</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Paralisação"> Paralisação</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Greve de Ônibus"> Greve de Ônibus</div>
+                  <div class="ocorrencias-item"><input type="checkbox" value="Equipamento Indisponível"> Equipamento Indisponível</div>
+                </div>
+
+                <div class="titulo-secundario">DETALHAMENTO (OPCIONAL)</div>
+                <div class="detalhamento" id="campoDetalhamento" contenteditable="true" style="min-height:60px; outline:none;">&nbsp;</div>
+
+                <!-- RODAPÉ DO FORMULÁRIO -->
+                <div class="rodape-formulario" id="rodapeFormulario">
+                  <div class="campo-rodape">
+                    <span class="label-rodape">RESPONSÁVEL:</span>
+                    <input type="text" id="rodapeResponsavel" placeholder="Nome do responsável">
+                  </div>
+                  <div class="campo-rodape">
+                    <span class="label-rodape">DATA:</span>
+                    <input type="date" id="rodapeData">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
       </section>
       <section id="aba-producao-individual" class="conteudo-aba">
         <h2>👤 Produção Individual</h2>
@@ -6321,7 +6340,13 @@
           </div>
         </div>
       </section>
-      <section id="aba-config-equipe" class="conteudo-aba">
+      <section id="aba-configuracao" class="conteudo-aba">
+        <h2 id="tituloAbaConfiguracao">⚙️ Configuração</h2>
+        <nav class="sugarbo-subnav config-subnav" id="configViewNav" role="tablist" aria-label="Seções de Configuração">
+          <button type="button" class="sugarbo-subtab ativo" role="tab" aria-selected="true" aria-controls="aba-config-equipe" data-config-tab="equipe">Da Equipe</button>
+          <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="aba-config-estrato" data-config-tab="estrato">Do Estrato</button>
+        </nav>
+        <div id="aba-config-equipe" class="config-subpanel ativo" role="tabpanel">
         <h2>⚙️ Configuração da Equipe</h2>
         <div class="config-equipe-container">
           <div class="config-card">
@@ -6417,8 +6442,8 @@
             </div>
           </div>
         </div>
-      </section>
-      <section id="aba-config-estrato" class="conteudo-aba">
+        </div>
+        <div id="aba-config-estrato" class="config-subpanel" role="tabpanel">
         <h2 id="tituloAbaConfigEstrato">🗺️ Configuração do Estrato</h2>
         <div class="estrato-container">
           <div class="barra-semanas" style="margin-bottom: 0;">
@@ -6588,6 +6613,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </section>
       <section id="aba-quarteiroes-liraa" class="conteudo-aba">
@@ -8121,8 +8147,19 @@
         setTxt("tituloPainelSemanasSugarbo", ehLiraa ? "🗓️ Controle de Semanas do LIRAa (Inativar / Reativar)" : "🗓️ Controle de Semanas da Atividade (Inativar / Reativar)");
         setTxt("labelCicloLancamento", ehLiraa ? "2. LIRAa:" : (ehBloqueio ? "2. Bloqueio:" : "2. Ciclo:"));
         setTxt("iconeAbaCiclo", ehLiraa ? "🔬" : "🔄");
-        setTxt("rotuloAbaCiclo", ehLiraa ? "Resumo do LIRAa" : "Resumo do Ciclo");
-        setTxt("tituloAbaCiclo", ehLiraa ? "Resumo do LIRAa" : "Resumo do Ciclo");
+        setTxt("rotuloAbaCiclo", ehLiraa ? "Resumo do LIRAa" : "Ciclo");
+        setTxt("tituloAbaCiclo", ehLiraa ? "Resumo do LIRAa" : "🔄 Ciclo");
+        const navCicloEl = document.getElementById("cicloViewNav");
+        if (navCicloEl) navCicloEl.style.display = ehLiraa ? "none" : "";
+        if (ehLiraa) {
+          document.getElementById("cicloPainelResumo")?.classList.add("ativo");
+          document.getElementById("aba-indices-ciclo")?.classList.remove("ativo");
+          navCicloEl?.querySelectorAll(".sugarbo-subtab").forEach(btn => {
+            const ehRes = btn.dataset.cicloTab === "resumo";
+            btn.classList.toggle("ativo", ehRes);
+            btn.setAttribute("aria-selected", ehRes ? "true" : "false");
+          });
+        }
         setTxt("labelFiltroCiclo", ehLiraa ? "🔬 LIRAa:" : "🔄 Ciclo:");
         setTxt("subtituloResumoCiclo", ehLiraa ? "RESUMO DOS TRABALHOS DE CAMPO - CONSOLIDAÇÃO DO LIRAa" : "RESUMO DOS TRABALHOS DE CAMPO - CONSOLIDAÇÃO DO CICLO");
         setTxt("labelCabConsolidadoCiclo", ehLiraa ? "LIRAa:" : "Ciclo:");
@@ -9804,7 +9841,7 @@
         try { if (abaEstaAtiva("quarteiroes-designados")) renderizarQuarteiroesDesignados(); } catch(e) {}
         try { if (document.getElementById("aba-dashboard")?.classList.contains("ativo")) renderizarDashboard(); } catch(e) {}
         try { if (document.getElementById("aba-indices-liraa")?.classList.contains("ativo")) renderizarIndicesLiraa(); } catch(e) {}
-        try { if (document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch(e) {}
+        try { if (abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch(e) {}
         return true;
       }
       function alternarSemanaInativa(se, ano, at = null) {
@@ -12991,6 +13028,25 @@
         aplicarExclusoesPermanentesSistema(estado);
       }
       function abaEstaAtiva(abaId) {
+        if (abaId === "config-equipe" || abaId === "config-estrato") {
+          return Boolean(
+            document.getElementById("aba-configuracao")?.classList.contains("ativo") &&
+            document.getElementById("aba-" + abaId)?.classList.contains("ativo")
+          );
+        }
+        if (abaId === "ciclo") {
+          const pRes = document.getElementById("cicloPainelResumo");
+          return Boolean(
+            document.getElementById("aba-ciclo")?.classList.contains("ativo") &&
+            (!pRes || pRes.classList.contains("ativo"))
+          );
+        }
+        if (abaId === "indices-ciclo") {
+          return Boolean(
+            document.getElementById("aba-ciclo")?.classList.contains("ativo") &&
+            document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")
+          );
+        }
         return Boolean(document.getElementById("aba-" + abaId)?.classList.contains("ativo"));
       }
       function aplicarEstadoNaInterface() {
@@ -16974,7 +17030,7 @@
         if (abaEstaAtiva("dashboard")) renderizarDashboard();
         try { if (document.getElementById("aba-ciclo")?.classList.contains("ativo")) renderizarCiclo(); } catch (e) {}
         try { if (document.getElementById("aba-resumo")?.classList.contains("ativo")) renderizarResumo(); } catch (e) {}
-        try { if (document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch (e) {}
+        try { if (abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch (e) {}
       }
       function regularizarQuarteiraoConcluido(q) {
         if (!estado.quarteiroesConcluidos) estado.quarteiroesConcluidos = {};
@@ -17007,7 +17063,7 @@
         if (abaEstaAtiva("dashboard")) renderizarDashboard();
         try { if (document.getElementById("aba-ciclo")?.classList.contains("ativo")) renderizarCiclo(); } catch (e) {}
         try { if (document.getElementById("aba-resumo")?.classList.contains("ativo")) renderizarResumo(); } catch (e) {}
-        try { if (document.getElementById("aba-indices-ciclo")?.classList.contains("ativo")) renderizarIndicesCiclo(); } catch (e) {}
+        try { if (abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch (e) {}
       }
       let _quarteiraoParaRegularizar = null;
       function abrirModalRegularizarQuarteirao(detalhe) {
@@ -28255,7 +28311,72 @@
           aplicarFonte(fS);
           const selF = document.getElementById("selectFonte"); if (selF) selF.addEventListener("change", e => aplicarFonte(e.target.value));
           const inPA = document.getElementById("progAno"); if (inPA && !inPA.value) inPA.value = new Date().getFullYear();
-          const MAPA = { "dashboard": { icone: "📈", titulo: "Dashboard" }, "calendario": { icone: "📅", titulo: "Calendário" }, "sugarbo": { icone: "🍬", titulo: "SUGARBO" }, "config-equipe": { icone: "⚙️", titulo: "Configuração da Equipe" }, "config-estrato": { icone: "🗺️", titulo: "Configuração do Estrato" }, "quarteiroes-liraa": { icone: "🏘️", titulo: "Quarteirões para o LIRAa" }, "lancamentos": { icone: "📝", titulo: "Lançamentos Diários" }, "resumo": { icone: "📊", titulo: "Resumo da Semana" }, "ciclo": { icone: "🔄", titulo: "Resumo do Ciclo" }, "indices-liraa": { icone: "🔬", titulo: "Índices LIRAa" }, "indices-ciclo": { icone: "📋", titulo: "Índices do Ciclo" }, "producao-individual": { icone: "👤", titulo: "Produção Individual" }, "quarteiroes-designados": { icone: "🧱", titulo: "Quarteirões Designados" }, "resumo-reconhecimento": { icone: "🗺️", titulo: "Resumo de reconhecimento" }, "andamento-quarteiroes": { icone: "🏘️", titulo: "Andamento dos Quarteirões" }, "relatorio-campo": { icone: "📄", titulo: "Relatório de Campo" } };
+          const MAPA = { "dashboard": { icone: "📈", titulo: "Dashboard" }, "calendario": { icone: "📅", titulo: "Calendário" }, "sugarbo": { icone: "🍬", titulo: "SUGARBO" }, "configuracao": { icone: "⚙️", titulo: "Configuração" }, "config-equipe": { icone: "⚙️", titulo: "Configuração da Equipe" }, "config-estrato": { icone: "🗺️", titulo: "Configuração do Estrato" }, "quarteiroes-liraa": { icone: "🏘️", titulo: "Quarteirões para o LIRAa" }, "lancamentos": { icone: "📝", titulo: "Lançamentos Diários" }, "resumo": { icone: "📊", titulo: "Resumo da Semana" }, "ciclo": { icone: "🔄", titulo: "Ciclo" }, "indices-liraa": { icone: "🔬", titulo: "Índices LIRAa" }, "indices-ciclo": { icone: "📋", titulo: "Índices do Ciclo" }, "producao-individual": { icone: "👤", titulo: "Produção Individual" }, "quarteiroes-designados": { icone: "🧱", titulo: "Quarteirões Designados" }, "andamento-quarteiroes": { icone: "🏘️", titulo: "Andamento dos Quarteirões" }, "relatorio-campo": { icone: "📄", titulo: "Relatório de Campo" } };
+          let _cicloSubabaAtiva = "resumo";
+          function ativarSubabaCiclo(chave) {
+            const atAtual = normalizarAtividade();
+            const alvo = (atAtual === "liraa" || chave !== "indices") ? "resumo" : "indices";
+            _cicloSubabaAtiva = alvo;
+            const navEl = document.getElementById("cicloViewNav");
+            if (navEl) {
+              navEl.style.display = atAtual === "liraa" ? "none" : "";
+              navEl.querySelectorAll(".sugarbo-subtab").forEach(btn => {
+                const ativa = btn.dataset.cicloTab === alvo;
+                btn.classList.toggle("ativo", ativa);
+                btn.setAttribute("aria-selected", ativa ? "true" : "false");
+              });
+            }
+            document.getElementById("cicloPainelResumo")?.classList.toggle("ativo", alvo === "resumo");
+            document.getElementById("aba-indices-ciclo")?.classList.toggle("ativo", alvo === "indices");
+            definirFiltroConsolidadoAtivo(identificarCicloAtivo());
+            sincronizarPeriodosSemanasCiclo();
+            const fonteAtual = document.getElementById("selectFonte")?.value || "";
+            if (alvo === "resumo") {
+              const sigCic = `${_estadoMutacaoSeq}|${atAtual}|${obterFiltroConsolidadoAtivo()}|${estado.semanaAtiva}|${fonteAtual}`;
+              if (_tabRenderSig.ciclo !== sigCic) {
+                renderizarCiclo(); sincronizarFontesAssinatura(); atualizarTextoGeracao();
+                _tabRenderSig.ciclo = sigCic;
+              }
+            } else {
+              const sigIC = `${_estadoMutacaoSeq}|${atAtual}|${obterFiltroConsolidadoAtivo()}|${estado.semanaAtiva}`;
+              if (_tabRenderSig["indices-ciclo"] !== sigIC) {
+                renderizarIndicesCiclo();
+                _tabRenderSig["indices-ciclo"] = sigIC;
+              }
+            }
+          }
+          let _configSubabaAtiva = "equipe";
+          function ativarSubabaConfig(chave) {
+            const mapaCfg = {
+              equipe: "aba-config-equipe",
+              estrato: "aba-config-estrato"
+            };
+            const alvo = mapaCfg[chave] ? chave : "equipe";
+            _configSubabaAtiva = alvo;
+            document.querySelectorAll("#configViewNav .sugarbo-subtab").forEach(btn => {
+              const ativa = btn.dataset.configTab === alvo;
+              btn.classList.toggle("ativo", ativa);
+              btn.setAttribute("aria-selected", ativa ? "true" : "false");
+            });
+            Object.keys(mapaCfg).forEach(k => {
+              const painel = document.getElementById(mapaCfg[k]);
+              if (painel) painel.classList.toggle("ativo", k === alvo);
+            });
+            const atAtual = normalizarAtividade();
+            if (alvo === "equipe") {
+              const sigCEq = `${_estadoMutacaoSeq}|${atAtual}`;
+              if (_tabRenderSig["config-equipe"] !== sigCEq) {
+                renderizarConfigEquipe();
+                _tabRenderSig["config-equipe"] = sigCEq;
+              }
+            } else if (alvo === "estrato" && typeof renderizarConfigEstrato === "function") {
+              const sigCEs = `${_estadoMutacaoSeq}|${atAtual}`;
+              if (_tabRenderSig["config-estrato"] !== sigCEs) {
+                renderizarConfigEstrato();
+                _tabRenderSig["config-estrato"] = sigCEs;
+              }
+            }
+          }
           function atualizarOrientacaoImpressaoIndex(abaId) {
             let alvoId = abaId;
             if (!alvoId) {
@@ -28307,6 +28428,22 @@
               else {
                 id = "calendario";
                 opcoes = { ...opcoes, subabaSugarbo: opcoes.subabaSugarbo || (_sugarboSubabaAtiva && _sugarboSubabaAtiva !== "anual" ? _sugarboSubabaAtiva : "ciclos") };
+              }
+            }
+            if (id === "config-equipe" || id === "config-estrato") {
+              if (atAtual === "bloqueio") id = abaFallback;
+              else {
+                const subReq = id === "config-estrato" ? "estrato" : "equipe";
+                id = "configuracao";
+                opcoes = { ...opcoes, subabaConfig: opcoes.subabaConfig || subReq };
+              }
+            }
+            if (id === "indices-ciclo") {
+              if (atAtual === "bloqueio") id = abaFallback;
+              else if (atAtual === "liraa") id = "indices-liraa";
+              else {
+                id = "ciclo";
+                opcoes = { ...opcoes, subabaCiclo: opcoes.subabaCiclo || "indices" };
               }
             }
             if (!MAPA[id]) id = abaFallback;
@@ -28369,28 +28506,16 @@
               }
             }
             if (id === "ciclo") {
-              definirFiltroConsolidadoAtivo(identificarCicloAtivo());
-              sincronizarPeriodosSemanasCiclo();
-              const sigCic = `${_estadoMutacaoSeq}|${atAtual}|${obterFiltroConsolidadoAtivo()}|${estado.semanaAtiva}|${fonteAtual}`;
-              if (_tabRenderSig.ciclo !== sigCic) {
-                renderizarCiclo(); sincronizarFontesAssinatura(); atualizarTextoGeracao();
-                _tabRenderSig.ciclo = sigCic;
-              }
+              const subCic = atAtual === "liraa"
+                ? "resumo"
+                : (opcoes && opcoes.subabaCiclo ? opcoes.subabaCiclo : (_cicloSubabaAtiva || "resumo"));
+              ativarSubabaCiclo(subCic);
             }
             if (id === "indices-liraa") {
               const sigIL = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}`;
               if (_tabRenderSig["indices-liraa"] !== sigIL) {
                 renderizarIndicesLiraa();
                 _tabRenderSig["indices-liraa"] = sigIL;
-              }
-            }
-            if (id === "indices-ciclo") {
-              definirFiltroConsolidadoAtivo(identificarCicloAtivo());
-              sincronizarPeriodosSemanasCiclo();
-              const sigIC = `${_estadoMutacaoSeq}|${atAtual}|${obterFiltroConsolidadoAtivo()}|${estado.semanaAtiva}`;
-              if (_tabRenderSig["indices-ciclo"] !== sigIC) {
-                renderizarIndicesCiclo();
-                _tabRenderSig["indices-ciclo"] = sigIC;
               }
             }
             if (id === "calendario") {
@@ -28444,19 +28569,9 @@
                 renderizar();
               }
             }
-            if (id === "config-equipe") {
-              const sigCEq = `${_estadoMutacaoSeq}|${atAtual}`;
-              if (_tabRenderSig["config-equipe"] !== sigCEq) {
-                renderizarConfigEquipe();
-                _tabRenderSig["config-equipe"] = sigCEq;
-              }
-            }
-            if (id === "config-estrato") {
-              const sigCEs = `${_estadoMutacaoSeq}|${atAtual}`;
-              if (_tabRenderSig["config-estrato"] !== sigCEs) {
-                renderizarConfigEstrato();
-                _tabRenderSig["config-estrato"] = sigCEs;
-              }
+            if (id === "configuracao") {
+              const subCfg = opcoes && opcoes.subabaConfig ? opcoes.subabaConfig : (_configSubabaAtiva || "equipe");
+              ativarSubabaConfig(subCfg);
             }
             if (id === "quarteiroes-liraa" && typeof window._sincronizarQuarteiroesLiraaComBoletins === "function") {
               const sigQL = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}`;
@@ -28551,6 +28666,12 @@
           const iPa = document.getElementById("progAtividade"); if (iPa) iPa.addEventListener("change", () => preencherDadosCicloNoModalProg(inPA ? inPA.value : new Date().getFullYear(), iPc ? iPc.value : "1"));
           document.querySelectorAll("#calEpiViewNav .sugarbo-subtab").forEach(btn => {
             btn.addEventListener("click", () => ativarSubabaSugarbo(btn.dataset.calView || btn.dataset.sugarboTab));
+          });
+          document.querySelectorAll("#configViewNav .sugarbo-subtab").forEach(btn => {
+            btn.addEventListener("click", () => ativarSubabaConfig(btn.dataset.configTab));
+          });
+          document.querySelectorAll("#cicloViewNav .sugarbo-subtab").forEach(btn => {
+            btn.addEventListener("click", () => ativarSubabaCiclo(btn.dataset.cicloTab));
           });
           const bTogForm = document.getElementById("btnSugarboToggleForm");
           if (bTogForm) bTogForm.addEventListener("click", () => {
