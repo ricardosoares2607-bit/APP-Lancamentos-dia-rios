@@ -737,8 +737,39 @@
       .chip-semana-ciclo:hover { filter: brightness(0.96); transform: translateY(-1px); }
       .chip-semana-ciclo.inativa { background: #fee2e2; color: #991b1b; border-color: #fca5a5; text-decoration: line-through; opacity: 0.88; }
       .sugarbo-se-meta { font-weight: 600; opacity: 0.86; font-size: 0.68rem; }
-      .sugarbo-ciclos-toolbar { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .sugarbo-ciclos-toolbar { margin-top: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
       .sugarbo-ciclos-toolbar-acoes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .sugarbo-subnav { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; max-width: 100%; box-sizing: border-box; }
+      .sugarbo-subtab { min-height: 36px; padding: 6px 14px; border: none; border-radius: 6px; background: transparent; color: #475569; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
+      .sugarbo-subtab:hover { color: #0f172a; background: rgba(255, 255, 255, 0.7); }
+      .sugarbo-subtab.ativo { background: #ffffff; color: #14532d; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+      .sugarbo-subtab:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
+      .sugarbo-subpanel { display: none; }
+      .sugarbo-subpanel.ativo { display: block; }
+      .sugarbo-subpanel > .sugarbo-cal-painel,
+      .sugarbo-subpanel > .painel-semanas-inativas,
+      .sugarbo-subpanel > .sugarbo-arq-painel { margin-top: 0; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; }
+      .sugarbo-form-wrap { display: none; margin: 12px 0 14px; }
+      .sugarbo-form-wrap.aberto { display: block; }
+      .sugarbo-form-wrap .secao-box { margin-bottom: 0; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; }
+      .sugarbo-form-wrap .secao-titulo { margin-bottom: 10px; font-size: 0.86rem; color: #14532d; }
+      .sugarbo-form-wrap .grid-prog-ciclo { gap: 8px 10px; }
+      .sugarbo-form-wrap .form-prog-linha input,
+      .sugarbo-form-wrap .form-prog-linha select { min-height: 36px; padding: 6px 8px; background: #ffffff; }
+      .sugarbo-btn-novo { min-height: 36px; padding: 6px 14px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+      .sugarbo-toolbar-meta { font-size: 0.74rem; color: #64748b; margin-top: 2px; }
+      #aba-sugarbo .area-impressao > .cabecalho-resumo { display: none; }
+      #aba-sugarbo .sugarbo-ciclos-lista { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+      @media (max-width: 720px) {
+        .sugarbo-subnav { display: flex; width: 100%; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+        .sugarbo-subtab { flex: 0 0 auto; min-height: 40px; padding: 6px 12px; }
+      }
+      @media print {
+        #aba-sugarbo .area-impressao > .cabecalho-resumo { display: block !important; }
+        #aba-sugarbo .sugarbo-subnav,
+        #aba-sugarbo #btnSugarboToggleForm,
+        #aba-sugarbo .sugarbo-form-wrap { display: none !important; }
+      }
       .sugarbo-ciclos-lista { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
       .sugarbo-ciclo-bloco { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
       .sugarbo-ciclo-bloco.ciclo-atual { border-color: #86efac; }
@@ -1588,6 +1619,7 @@
       body.modo-leitura-ativo #btnConfirmarDataDia,
       body.modo-leitura-ativo #btnSalvarProg,
       body.modo-leitura-ativo #btnCancelarEdicaoProg,
+      body.modo-leitura-ativo #btnSugarboToggleForm,
       body.modo-leitura-ativo #btnAdicionarAgente,
       body.modo-leitura-ativo #btnImportarJSON,
       body.modo-leitura-ativo #btnDiagnosticoRecuperacao,
@@ -5011,137 +5043,157 @@
         </div>
       </section>
       <section id="aba-sugarbo" class="conteudo-aba">
-        <h2 id="tituloSugarboSecao">🍬 SUGARBO - Programação Anual</h2>
+        <h2 id="tituloSugarboSecao">🍬 SUGARBO — Programação Anual</h2>
         <div class="area-impressao">
           <div class="cabecalho-resumo">
             <div class="titulo-doc">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div>
             <div class="subtitulo-doc" id="subtituloSugarboDoc">PROGRAMAÇÃO ANUAL CONFIGURÁVEL</div>
-            <p style="font-size: 0.8rem; color: #475569; margin-top:6px;">Cadastre o período com suas datas e semanas de início e término.</p>
+            <p style="font-size: 0.8rem; color: #475569; margin-top:6px;">Períodos, datas e semanas epidemiológicas de início e término.</p>
           </div>
-          <form id="formNovaProgramacao" class="form-prog-linha" onsubmit="return false;">
-            <input type="hidden" id="progEditId" value="" />
-            <div class="secao-box">
-              <div class="secao-titulo" id="tituloConfigProgSugarbo">🔄 Configuração do Ciclo (1º a 6º)</div>
-              <div class="grid-prog-ciclo">
-                <div><label>Ano:</label><input type="number" id="progAno" min="2020" max="2035" required /></div>
-                <div><label>Atividade:</label><select id="progAtividade"><option value="ciclo">Ciclo de Visita</option><option value="liraa">LIRAa</option><option value="bloqueio">Bloqueio</option></select></div>
-                <div><label id="labelProgCicloEdicao">Ciclo:</label><select id="progCiclo"><option value="1">01º Ciclo</option><option value="2">02º Ciclo</option><option value="3">03º Ciclo</option><option value="4">04º Ciclo</option><option value="5">05º Ciclo</option><option value="6">06º Ciclo</option></select></div>
-                <div><label>Semana de início:</label><input type="number" id="progCicloSemanaInicio" min="1" max="53" /></div>
-                <div><label>Data de início:</label><input type="date" id="progCicloDataInicio" required /></div>
-                <div><label>Semana de término:</label><input type="number" id="progCicloSemanaTermino" min="1" max="53" /></div>
-                <div><label>Data de término:</label><input type="date" id="progCicloDataTermino" required /></div>
-              </div>
-              <div id="previewPeriodoCiclo" style="margin-top:12px; background:#f0fdf4; border:1.5px dashed #86efac; border-radius:8px; padding:10px 12px; display:none;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-                  <div style="font-weight:700; color:#14532d; font-size:0.9rem;">📅 Período Programado:</div>
-                  <span style="font-size:0.72rem; color:#475569;">Clique em qualquer dia útil abaixo para classificar como Feriado, Ponto Facultativo ou Normal</span>
-                </div>
-                <div id="textoPeriodoCiclo" style="font-size:0.85rem; color:#334155; line-height:1.5; font-variant-numeric:tabular-nums;"></div>
-                <div id="listaDiasCiclo" style="margin-top:8px; display:flex; flex-wrap:wrap; gap:5px;"></div>
-              </div>
-              <div style="margin-top:12px; display:flex; gap:8px;">
-                <button type="button" class="btn btn-verde" id="btnSalvarProg" style="flex:1; padding:12px; font-weight:700;">+ Salvar Programação</button>
-                <button type="button" class="btn btn-cinza" id="btnCancelarEdicaoProg" style="display:none; padding:12px;">X Cancelar</button>
-              </div>
-            </div>
-          </form>
-          <div class="sugarbo-ciclos-toolbar">
-            <div>
-              <span style="font-size:0.82rem; font-weight:800; color:#1e293b;" id="tituloTabelaProgramacoes">📋 Programações Cadastradas por Ciclo</span>
-              <span style="font-size:0.74rem; color:#64748b; margin-left:6px;">Clique no ciclo para expandir ou recolher · clique na SE para inativar/reativar</span>
-            </div>
-            <div class="sugarbo-ciclos-toolbar-acoes">
-              <span style="font-size:0.73rem; color:#64748b; margin-right:4px;">✅ Ativa · 🚫 Inativa</span>
-              <button type="button" class="btn btn-cinza" id="btnSugarboExpandirTodos" style="padding:4px 9px; font-size:0.73rem;">▾ Expandir todos</button>
-              <button type="button" class="btn btn-cinza" id="btnSugarboRecolherTodos" style="padding:4px 9px; font-size:0.73rem;">▸ Recolher todos</button>
-            </div>
-          </div>
-          <div id="listaCiclosProgramados" class="sugarbo-ciclos-lista"></div>
-          <div class="sugarbo-cal-painel" id="painelCalendarioSugarbo">
-            <div class="sugarbo-cal-header">
+          <nav class="sugarbo-subnav" role="tablist" aria-label="Seções do SUGARBO">
+            <button type="button" class="sugarbo-subtab ativo" role="tab" aria-selected="true" aria-controls="sugarboPainelCiclos" data-sugarbo-tab="ciclos">Ciclos</button>
+            <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="sugarboPainelFeriados" data-sugarbo-tab="feriados">Feriados e Dias Úteis</button>
+            <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="sugarboPainelSemanas" data-sugarbo-tab="semanas">Semanas</button>
+            <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="sugarboPainelArquivo" data-sugarbo-tab="arquivo">Arquivo Anual</button>
+          </nav>
+
+          <div id="sugarboPainelCiclos" class="sugarbo-subpanel ativo" role="tabpanel">
+            <div class="sugarbo-ciclos-toolbar">
               <div>
-                <strong style="color:#1e293b; font-size:0.84rem;">📆 Feriados e Pontos Facultativos</strong>
-                <div style="font-size:0.71rem; color:#64748b; margin-top:1px;">Válido para Ciclo, LIRAa e Bloqueio · lançamentos existentes são preservados.</div>
+                <div style="font-size:0.9rem; font-weight:800; color:#0f172a;" id="tituloTabelaProgramacoes">Programações cadastradas</div>
+                <div class="sugarbo-toolbar-meta">Clique em um ciclo para abrir seus meses, semanas e feriados · clique na SE para inativar ou reativar</div>
               </div>
-              <div class="sugarbo-cal-toolbar">
-                <button type="button" class="btn btn-cinza" id="btnSugarboMesAnt" title="Mês anterior" style="min-height:30px; padding:4px 8px; font-size:0.74rem;">◀</button>
-                <select id="sugarboCalMes" aria-label="Mês do calendário">
-                  <option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
-                  <option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
-                  <option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option>
-                  <option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
-                </select>
-                <input type="number" id="sugarboCalAno" min="2020" max="2035" style="width:68px;" aria-label="Ano do calendário" />
-                <button type="button" class="btn btn-cinza" id="btnSugarboMesProx" title="Próximo mês" style="min-height:30px; padding:4px 8px; font-size:0.74rem;">▶</button>
-                <button type="button" class="btn btn-cinza" id="btnAbrirImportarFeriados" style="min-height:30px; padding:4px 10px; font-size:0.74rem;">📥 Importar Feriados</button>
+              <div class="sugarbo-ciclos-toolbar-acoes">
+                <button type="button" class="btn btn-cinza" id="btnSugarboExpandirTodos" style="min-height:36px; padding:5px 10px; font-size:0.74rem;">▾ Expandir todos</button>
+                <button type="button" class="btn btn-cinza" id="btnSugarboRecolherTodos" style="min-height:36px; padding:5px 10px; font-size:0.74rem;">▸ Recolher todos</button>
+                <button type="button" class="btn btn-verde sugarbo-btn-novo" id="btnSugarboToggleForm" aria-expanded="false" aria-controls="sugarboFormWrap">+ Novo ciclo</button>
               </div>
             </div>
-            <div class="sugarbo-cal-resumo-strip" id="sugarboCalResumoStrip"></div>
-            <div class="sugarbo-cal-layout">
-              <div class="sugarbo-cal-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
-                  <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:6px;">
-                    <strong id="sugarboCalTituloMes" style="font-size:0.8rem; color:#0f172a;">—</strong>
-                    <span id="sugarboCalSeFaixa" class="sugarbo-cal-se-meta"></span>
+            <div id="sugarboFormWrap" class="sugarbo-form-wrap">
+              <form id="formNovaProgramacao" class="form-prog-linha" onsubmit="return false;">
+                <input type="hidden" id="progEditId" value="" />
+                <div class="secao-box">
+                  <div class="secao-titulo" id="tituloConfigProgSugarbo">Configuração do Ciclo (1º a 6º)</div>
+                  <div class="grid-prog-ciclo">
+                    <div><label for="progAno">Ano</label><input type="number" id="progAno" min="2020" max="2035" required /></div>
+                    <div><label for="progAtividade">Atividade</label><select id="progAtividade"><option value="ciclo">Ciclo de Visita</option><option value="liraa">LIRAa</option><option value="bloqueio">Bloqueio</option></select></div>
+                    <div><label id="labelProgCicloEdicao" for="progCiclo">Ciclo</label><select id="progCiclo"><option value="1">01º Ciclo</option><option value="2">02º Ciclo</option><option value="3">03º Ciclo</option><option value="4">04º Ciclo</option><option value="5">05º Ciclo</option><option value="6">06º Ciclo</option></select></div>
+                    <div><label for="progCicloSemanaInicio">SE início</label><input type="number" id="progCicloSemanaInicio" min="1" max="53" /></div>
+                    <div><label for="progCicloDataInicio">Data de início</label><input type="date" id="progCicloDataInicio" required /></div>
+                    <div><label for="progCicloSemanaTermino">SE término</label><input type="number" id="progCicloSemanaTermino" min="1" max="53" /></div>
+                    <div><label for="progCicloDataTermino">Data de término</label><input type="date" id="progCicloDataTermino" required /></div>
                   </div>
-                  <span style="font-size:0.68rem; color:#64748b;">Clique no dia</span>
-                </div>
-                <div class="sugarbo-cal-weekdays">
-                  <span class="cab-se">SE</span><span class="cab-dom">Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span class="cab-sab">Sáb</span>
-                </div>
-                <div class="sugarbo-cal-grid" id="sugarboCalGrid"></div>
-                <div class="sugarbo-cal-legenda">
-                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f0f9ff; border-color:#bae6fd;"></span>SE (Dom–Sáb)</span>
-                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f1f5f9; border-color:#cbd5e1; border-style:dashed;"></span>SE outro ano</span>
-                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fef2f2; border-color:#fecaca;"></span>SE inativa</span>
-                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#ffffff; border-color:#cbd5e1;"></span>Útil</span>
-                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fef2f2; border-color:#fca5a5;"></span>FER (Feriado)</span>
-                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fffbeb; border-color:#fcd34d;"></span>PF (Ponto Fac.)</span>
-                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f8fafc; border-color:#e2e8f0;"></span>Dom/Sáb</span>
-                  <span class="sugarbo-cal-leg-item"><span style="width:6px; height:6px; border-radius:50%; background:#0284c7; display:inline-block;"></span>Com produção</span>
-                </div>
-              </div>
-              <div class="sugarbo-cal-card">
-                <div id="sugarboCalEditor"></div>
-                <div style="border-top:1px solid #f1f5f9; padding-top:8px; margin-top:2px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                    <strong style="font-size:0.74rem; color:#475569;">Exceções no ano (<span id="sugarboCalContExcecoes">0</span>)</strong>
+                  <div id="previewPeriodoCiclo" style="margin-top:12px; background:#f0fdf4; border:1px dashed #86efac; border-radius:6px; padding:10px 12px; display:none;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                      <div style="font-weight:700; color:#14532d; font-size:0.86rem;">Período programado</div>
+                      <span style="font-size:0.72rem; color:#475569;">Clique em um dia útil abaixo para classificar como Feriado, Ponto Facultativo ou Normal</span>
+                    </div>
+                    <div id="textoPeriodoCiclo" style="font-size:0.82rem; color:#334155; line-height:1.5; font-variant-numeric:tabular-nums;"></div>
+                    <div id="listaDiasCiclo" style="margin-top:8px; display:flex; flex-wrap:wrap; gap:5px;"></div>
                   </div>
-                  <div class="sugarbo-excecoes-lista" id="sugarboCalListaExcecoes"></div>
+                  <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-cinza" id="btnCancelarEdicaoProg" style="display:none; min-height:38px; padding:8px 16px;">Cancelar</button>
+                    <button type="button" class="btn btn-verde" id="btnSalvarProg" style="min-height:38px; padding:8px 20px; font-weight:700;">+ Salvar programação</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div id="listaCiclosProgramados" class="sugarbo-ciclos-lista"></div>
+          </div>
+
+          <div id="sugarboPainelFeriados" class="sugarbo-subpanel" role="tabpanel">
+            <div class="sugarbo-cal-painel" id="painelCalendarioSugarbo">
+              <div class="sugarbo-cal-header">
+                <div>
+                  <strong style="color:#0f172a; font-size:0.9rem;">Feriados e Pontos Facultativos</strong>
+                  <div class="sugarbo-toolbar-meta">Válido para Ciclo, LIRAa e Bloqueio · lançamentos existentes são preservados.</div>
+                </div>
+                <div class="sugarbo-cal-toolbar">
+                  <button type="button" class="btn btn-cinza" id="btnSugarboMesAnt" title="Mês anterior" style="min-height:32px; padding:4px 9px; font-size:0.74rem;">◀</button>
+                  <select id="sugarboCalMes" aria-label="Mês do calendário">
+                    <option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
+                    <option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
+                    <option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option>
+                    <option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
+                  </select>
+                  <input type="number" id="sugarboCalAno" min="2020" max="2035" style="width:72px;" aria-label="Ano do calendário" />
+                  <button type="button" class="btn btn-cinza" id="btnSugarboMesProx" title="Próximo mês" style="min-height:32px; padding:4px 9px; font-size:0.74rem;">▶</button>
+                  <button type="button" class="btn btn-cinza" id="btnAbrirImportarFeriados" style="min-height:32px; padding:4px 10px; font-size:0.74rem;">Importar feriados</button>
                 </div>
               </div>
-            </div>
-            <div class="sugarbo-sem-dist-wrap" id="sugarboDistribuicaoSemanasWrap"></div>
-          </div>
-          <div class="painel-semanas-inativas" id="painelSemanasSugarbo">
-            <div class="painel-semanas-inativas-header">
-              <div>
-                <strong style="color:#14532d; font-size:0.88rem;" id="tituloPainelSemanasSugarbo">🗓️ Controle de Semanas da Atividade (Inativar / Reativar)</strong>
-                <div style="font-size:0.75rem; color:#475569; margin-top:2px;">Semanas inativadas não aparecem na navegação semanal, no Resumo nem nos cálculos do Dashboard (seus dados salvos permanecem preservados).</div>
+              <div class="sugarbo-cal-resumo-strip" id="sugarboCalResumoStrip"></div>
+              <div class="sugarbo-cal-layout">
+                <div class="sugarbo-cal-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+                    <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:6px;">
+                      <strong id="sugarboCalTituloMes" style="font-size:0.82rem; color:#0f172a;">—</strong>
+                      <span id="sugarboCalSeFaixa" class="sugarbo-cal-se-meta"></span>
+                    </div>
+                    <span style="font-size:0.68rem; color:#64748b;">Clique no dia</span>
+                  </div>
+                  <div class="sugarbo-cal-weekdays">
+                    <span class="cab-se">SE</span><span class="cab-dom">Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span class="cab-sab">Sáb</span>
+                  </div>
+                  <div class="sugarbo-cal-grid" id="sugarboCalGrid"></div>
+                  <div class="sugarbo-cal-legenda">
+                    <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f0f9ff; border-color:#bae6fd;"></span>SE (Dom–Sáb)</span>
+                    <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f1f5f9; border-color:#cbd5e1; border-style:dashed;"></span>SE outro ano</span>
+                    <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fef2f2; border-color:#fecaca;"></span>SE inativa</span>
+                    <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#ffffff; border-color:#cbd5e1;"></span>Útil</span>
+                    <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fef2f2; border-color:#fca5a5;"></span>FER</span>
+                    <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fffbeb; border-color:#fcd34d;"></span>PF</span>
+                    <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f8fafc; border-color:#e2e8f0;"></span>Dom/Sáb</span>
+                    <span class="sugarbo-cal-leg-item"><span style="width:6px; height:6px; border-radius:50%; background:#0284c7; display:inline-block;"></span>Com produção</span>
+                  </div>
+                </div>
+                <div class="sugarbo-cal-card">
+                  <div id="sugarboCalEditor"></div>
+                  <div style="border-top:1px solid #f1f5f9; padding-top:8px; margin-top:2px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                      <strong style="font-size:0.74rem; color:#475569;">Exceções no ano (<span id="sugarboCalContExcecoes">0</span>)</strong>
+                    </div>
+                    <div class="sugarbo-excecoes-lista" id="sugarboCalListaExcecoes"></div>
+                  </div>
+                </div>
               </div>
-              <span id="badgeResumoSemanasInativas" class="badge-aviso-atividade ciclo">✅ Todas ativas</span>
+              <div class="sugarbo-sem-dist-wrap" id="sugarboDistribuicaoSemanasWrap"></div>
             </div>
-            <div id="boxInativarSemanaManualSugarbo" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 10px; background:#fff; border:1px solid #e2e8f0; border-radius:6px; margin-bottom:10px;">
-              <label for="inativarManualAno" style="font-size:0.76rem; font-weight:700; color:#334155;">Ano:</label>
-              <input type="number" id="inativarManualAno" min="2020" max="2035" style="width:72px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.8rem;" />
-              <label for="inativarManualSE" style="font-size:0.76rem; font-weight:700; color:#334155;">SE:</label>
-              <input type="number" id="inativarManualSE" min="1" max="53" placeholder="Ex: 12" style="width:68px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.8rem;" />
-              <button type="button" class="btn btn-cinza" id="btnInativarManualSE" style="padding:5px 10px; font-size:0.76rem; background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;">🚫 Inativar SE</button>
-              <button type="button" class="btn btn-verde" id="btnReativarManualSE" style="padding:5px 10px; font-size:0.76rem;">✅ Reativar SE</button>
-            </div>
-            <div id="listaSemanasInativasSugarbo" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
           </div>
-          <div class="sugarbo-arq-painel" id="painelArquivamentoSugarbo">
-            <div class="sugarbo-arq-painel-header">
-              <div>
-                <strong style="color:#0f172a; font-size:0.88rem;">📦 Arquivamento Anual e Base Ativa</strong>
-                <div style="font-size:0.75rem; color:#475569; margin-top:2px;">Salve o histórico completo do ano na nuvem para consulta futura e gerencie quando quiser os dados da Base Ativa.</div>
-                <div id="avisoSugarboModoArquivo" style="display:none; font-size:0.74rem; color:#92400e; font-weight:700; margin-top:4px;">📁 Você está consultando um ano arquivado. Volte à Base Ativa no seletor do topo para arquivar ou remover dados ativos.</div>
+
+          <div id="sugarboPainelSemanas" class="sugarbo-subpanel" role="tabpanel">
+            <div class="painel-semanas-inativas" id="painelSemanasSugarbo">
+              <div class="painel-semanas-inativas-header">
+                <div>
+                  <strong style="color:#0f172a; font-size:0.9rem;" id="tituloPainelSemanasSugarbo">Controle de Semanas da Atividade</strong>
+                  <div class="sugarbo-toolbar-meta">Semanas inativadas não aparecem na navegação semanal, no Resumo nem no Dashboard. Os dados salvos permanecem preservados.</div>
+                </div>
+                <span id="badgeResumoSemanasInativas" class="badge-aviso-atividade ciclo">✅ Todas ativas</span>
               </div>
-              <div class="sugarbo-arq-acoes">
-                <span id="badgeResumoArquivosSugarbo" style="font-size:0.74rem; font-weight:700; color:#475569; font-variant-numeric:tabular-nums;"></span>
-                <button type="button" class="btn btn-verde" id="btnAbrirArquivarAno" style="padding:6px 12px; font-size:0.78rem; font-weight:700;">📦 Arquivar Ano</button>
-                <button type="button" class="btn btn-cinza" id="btnAbrirLimparBaseAtiva" style="padding:6px 12px; font-size:0.78rem; font-weight:700;">🧹 Gerenciar Base Ativa</button>
+              <div id="boxInativarSemanaManualSugarbo" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; margin-bottom:12px;">
+                <label for="inativarManualAno" style="font-size:0.76rem; font-weight:700; color:#334155;">Ano:</label>
+                <input type="number" id="inativarManualAno" min="2020" max="2035" style="width:78px; min-height:36px; padding:4px 8px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.82rem; background:#fff;" />
+                <label for="inativarManualSE" style="font-size:0.76rem; font-weight:700; color:#334155;">SE:</label>
+                <input type="number" id="inativarManualSE" min="1" max="53" placeholder="Ex: 12" style="width:74px; min-height:36px; padding:4px 8px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.82rem; background:#fff;" />
+                <button type="button" class="btn btn-cinza" id="btnInativarManualSE" style="min-height:36px; padding:6px 12px; font-size:0.76rem; background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;">Inativar SE</button>
+                <button type="button" class="btn btn-verde" id="btnReativarManualSE" style="min-height:36px; padding:6px 12px; font-size:0.76rem;">Reativar SE</button>
+              </div>
+              <div id="listaSemanasInativasSugarbo" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+            </div>
+          </div>
+
+          <div id="sugarboPainelArquivo" class="sugarbo-subpanel" role="tabpanel">
+            <div class="sugarbo-arq-painel" id="painelArquivamentoSugarbo">
+              <div class="sugarbo-arq-painel-header">
+                <div>
+                  <strong style="color:#0f172a; font-size:0.9rem;">Arquivamento Anual e Base Ativa</strong>
+                  <div class="sugarbo-toolbar-meta">Salve o histórico completo do ano na nuvem para consulta futura e gerencie os dados da Base Ativa.</div>
+                  <div id="avisoSugarboModoArquivo" style="display:none; font-size:0.74rem; color:#92400e; font-weight:700; margin-top:4px;">Você está consultando um ano arquivado. Volte à Base Ativa no seletor do topo para arquivar ou remover dados ativos.</div>
+                </div>
+                <div class="sugarbo-arq-acoes">
+                  <span id="badgeResumoArquivosSugarbo" style="font-size:0.74rem; font-weight:700; color:#475569; font-variant-numeric:tabular-nums;"></span>
+                  <button type="button" class="btn btn-verde" id="btnAbrirArquivarAno" style="min-height:36px; padding:6px 14px; font-size:0.78rem; font-weight:700;">Arquivar ano</button>
+                  <button type="button" class="btn btn-cinza" id="btnAbrirLimparBaseAtiva" style="min-height:36px; padding:6px 14px; font-size:0.78rem; font-weight:700;">Gerenciar Base Ativa</button>
+                </div>
               </div>
             </div>
           </div>
@@ -11586,16 +11638,53 @@
           lst.appendChild(btn);
         });
       }
+      let _sugarboSubabaAtiva = "ciclos";
+      function definirFormularioSugarboAberto(aberto) {
+        const wrap = document.getElementById("sugarboFormWrap");
+        const btn = document.getElementById("btnSugarboToggleForm");
+        const ehAberto = Boolean(aberto);
+        if (wrap) wrap.classList.toggle("aberto", ehAberto);
+        if (btn) {
+          btn.setAttribute("aria-expanded", ehAberto ? "true" : "false");
+          btn.textContent = ehAberto ? "Fechar formulário" : "+ Novo ciclo";
+          btn.className = ehAberto ? "btn btn-cinza sugarbo-btn-novo" : "btn btn-verde sugarbo-btn-novo";
+        }
+      }
+      function ativarSubabaSugarbo(chave) {
+        const mapa = {
+          ciclos: "sugarboPainelCiclos",
+          feriados: "sugarboPainelFeriados",
+          semanas: "sugarboPainelSemanas",
+          arquivo: "sugarboPainelArquivo"
+        };
+        const alvo = mapa[chave] ? chave : "ciclos";
+        _sugarboSubabaAtiva = alvo;
+        document.querySelectorAll("#aba-sugarbo .sugarbo-subtab").forEach(btn => {
+          const ativa = btn.dataset.sugarboTab === alvo;
+          btn.classList.toggle("ativo", ativa);
+          btn.setAttribute("aria-selected", ativa ? "true" : "false");
+        });
+        Object.keys(mapa).forEach(k => {
+          const painel = document.getElementById(mapa[k]);
+          if (painel) painel.classList.toggle("ativo", k === alvo);
+        });
+        try {
+          if (alvo === "feriados") renderizarCalendarioSugarbo();
+          else if (alvo === "semanas") renderizarPainelSemanasInativas();
+        } catch (e) {}
+      }
       function resetarFormularioProg() {
         const e = document.getElementById("progEditId"); if (e) e.value = "";
-        const b1 = document.getElementById("btnSalvarProg"); if (b1) b1.textContent = "+ Salvar Programação";
+        const b1 = document.getElementById("btnSalvarProg"); if (b1) b1.textContent = "+ Salvar programação";
         const b2 = document.getElementById("btnCancelarEdicaoProg"); if (b2) b2.style.display = "none";
         const sAt = document.getElementById("progAtividade"); if (sAt) sAt.value = estado.atividadeAtiva || "ciclo";
         ["progCicloSemanaInicio","progCicloSemanaTermino","progCicloDataInicio","progCicloDataTermino"].forEach(id => { const el = document.getElementById(id); if (el) { el.value = ""; el.dataset.auto = "true"; } });
         const p = document.getElementById("previewPeriodoCiclo"); if (p) p.style.display = "none";
+        definirFormularioSugarboAberto(false);
       }
       function editarProgramacao(id) {
         const p = (estado.programacao || []).find(x => x && x.id === id); if (!p) return;
+        ativarSubabaSugarbo("ciclos");
         document.getElementById("progEditId").value = p.id;
         document.getElementById("progAno").value = p.ano || new Date().getFullYear();
         atualizarLimitesSemanas(p.ano);
@@ -11607,9 +11696,12 @@
         if (inSF) { inSF.value = p.cicloSemanaTermino || ""; inSF.dataset.auto = "false"; }
         document.getElementById("progCicloDataInicio").value = p.cicloDataInicio || p.dataInicio || "";
         document.getElementById("progCicloDataTermino").value = p.cicloDataTermino || p.dataTermino || "";
-        document.getElementById("btnSalvarProg").textContent = "💾 Atualizar Programação";
+        document.getElementById("btnSalvarProg").textContent = "Atualizar programação";
         document.getElementById("btnCancelarEdicaoProg").style.display = "inline-block";
+        definirFormularioSugarboAberto(true);
         atualizarPreviewPeriodoCiclo();
+        const wrap = document.getElementById("sugarboFormWrap");
+        if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
       let idProgramacaoParaExcluir = null;
       function solicitarExclusaoProgramacao(id) { idProgramacaoParaExcluir = id; const p = (estado.programacao || []).find(x => x && x.id === id); const d = document.getElementById("detalhesExclusaoProg"); if (d) { if (p) { const pAt = normalizarAtividade(p.atividade); d.innerHTML = `<strong>Ano:</strong> ${p.ano || "—"}<br><strong>Atividade:</strong> ${obterAtividadeLabel(pAt)}<br><strong>${pAt === "liraa" ? "Edição" : "Ciclo"}:</strong> ${formatarCicloTexto(p.ciclo, pAt)}<br><strong>Período:</strong> ${formatarDataBR(p.cicloDataInicio || p.dataInicio)} a ${formatarDataBR(p.cicloDataTermino || p.dataTermino)}<br><strong>Semanas:</strong> SE ${pad2(p.cicloSemanaInicio || p.semana)} a SE ${pad2(p.cicloSemanaTermino || p.semana)}`; } else d.textContent = "—"; } document.getElementById("modalConfirmarExclusaoProg").classList.add("ativo"); }
@@ -12012,7 +12104,7 @@
         if (btnExpAll) btnExpAll.style.display = listaAt.length > 1 ? "" : "none";
         if (btnRecAll) btnRecAll.style.display = listaAt.length > 1 ? "" : "none";
         if (listaAt.length === 0) {
-          c.innerHTML = `<div style="padding: 14px; color: #64748b; background:#fff; border:1px dashed #cbd5e1; border-radius:8px; text-align:center; font-size:0.82rem;">Nenhuma programação de ${obterAtividadeLabel(at)} cadastrada.</div>`;
+          c.innerHTML = `<div style="padding: 18px 14px; color: #64748b; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; text-align:center; font-size:0.82rem;">Nenhuma programação de ${obterAtividadeLabel(at)} cadastrada. Clique em <strong>+ Novo ciclo</strong> para começar.</div>`;
           renderizarCalendarioSugarbo();
           renderizarPainelSemanasInativas();
           return;
@@ -28199,6 +28291,23 @@
           if (inPA) inPA.addEventListener("change", e => { atualizarLimitesSemanas(e.target.value); const c = document.getElementById("progCiclo"); preencherDadosCicloNoModalProg(e.target.value, c ? c.value : "1"); });
           const iPc = document.getElementById("progCiclo"); if (iPc) iPc.addEventListener("change", e => preencherDadosCicloNoModalProg(inPA ? inPA.value : new Date().getFullYear(), e.target.value));
           const iPa = document.getElementById("progAtividade"); if (iPa) iPa.addEventListener("change", () => preencherDadosCicloNoModalProg(inPA ? inPA.value : new Date().getFullYear(), iPc ? iPc.value : "1"));
+          document.querySelectorAll("#aba-sugarbo .sugarbo-subtab").forEach(btn => {
+            btn.addEventListener("click", () => ativarSubabaSugarbo(btn.dataset.sugarboTab));
+          });
+          const bTogForm = document.getElementById("btnSugarboToggleForm");
+          if (bTogForm) bTogForm.addEventListener("click", () => {
+            const wrap = document.getElementById("sugarboFormWrap");
+            const abrir = !(wrap && wrap.classList.contains("aberto"));
+            if (abrir) {
+              definirFormularioSugarboAberto(true);
+              const b2 = document.getElementById("btnCancelarEdicaoProg");
+              if (b2) b2.style.display = "inline-block";
+              const di = document.getElementById("progCicloDataInicio");
+              if (di) setTimeout(() => { try { di.focus(); } catch (e) {} }, 40);
+            } else {
+              resetarFormularioProg();
+            }
+          });
           const bExpTodos = document.getElementById("btnSugarboExpandirTodos");
           if (bExpTodos) bExpTodos.addEventListener("click", () => {
             document.querySelectorAll("#listaCiclosProgramados .sugarbo-ciclo-bloco").forEach(b => {
