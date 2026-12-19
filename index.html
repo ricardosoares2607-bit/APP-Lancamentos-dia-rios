@@ -344,12 +344,15 @@
       .ocorrencias-outros-input:focus { border-color: #15803d; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); background: #fefce8; }
       #prodIndWrapper .resumo-tabela th { white-space: normal; overflow: visible; text-overflow: initial; line-height: 1.2; padding: 6px 4px; text-align: center; vertical-align: middle; }
       #prodIndWrapper .resumo-tabela td { white-space: normal; overflow: visible; text-overflow: initial; text-align: center; vertical-align: middle; padding: 5px 5px; }
+      #prodIndWrapper .resumo-tabela td.prod-cel-com-topo { height: 1px; vertical-align: top !important; padding: 0 !important; }
+      .prod-cel-topo-wrap { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; padding: 4px 5px 5px; }
+      .prod-cel-corpo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; text-align: center; }
       .prod-th-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
       .prod-td-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px 4px; text-align: center; }
       .prod-th-dia-nome { font-weight: 800; font-size: 0.76rem; color: #14532d; }
       .prod-th-dia-data { font-weight: 700; font-size: 0.68rem; color: #166534; }
       .prod-td-dia-extra-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; color: #ffffff; background: #1e40af; padding: 1px 5px; border-radius: 3px; letter-spacing: 0.2px; margin-left: 4px; vertical-align: middle; }
-      .prod-cel-dia-data { display: block; font-size: 0.67rem; font-weight: 700; color: #166534; line-height: 1.2; padding-bottom: 3px; margin-bottom: 3px; border-bottom: 1px dashed rgba(22, 101, 52, 0.22); white-space: normal; }
+      .prod-cel-dia-data { display: block; flex-shrink: 0; width: 100%; font-size: 0.67rem; font-weight: 700; color: #166534; line-height: 1.2; padding-bottom: 3px; margin-bottom: 3px; border-bottom: 1px dashed rgba(22, 101, 52, 0.22); white-space: normal; text-align: center; }
       .prod-cel-dia-data.extra { color: #1e40af; border-bottom-color: rgba(30, 64, 175, 0.25); }
       .prod-cel-valor { display: block; font-size: 0.84rem; font-weight: 800; color: #0f172a; line-height: 1.25; font-variant-numeric: tabular-nums; }
       .prod-cel-vazio { display: block; font-size: 0.78rem; font-weight: 600; color: #64748b; line-height: 1.2; }
@@ -365,6 +368,8 @@
       .col-total .prod-cel-dia-data { color: #92400e; border-bottom-color: rgba(146, 64, 14, 0.24); }
       .td-prod-obs .prod-cel-dia-data { text-align: center; }
       #prodIndWrapper .resumo-tabela td.td-prod-obs { white-space: normal !important; overflow: visible !important; text-overflow: initial !important; text-align: center !important; vertical-align: middle !important; padding: 5px 7px !important; }
+      #prodIndWrapper .resumo-tabela td.td-prod-obs.prod-cel-com-topo { padding: 0 !important; vertical-align: top !important; }
+      #prodIndWrapper .resumo-tabela td.td-prod-obs.prod-cel-com-topo .prod-cel-topo-wrap { padding: 4px 7px 5px; }
       .prod-obs-ocorrencias { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; margin-bottom: 4px; }
       .prod-obs-ocorrencia-item { font-size: 0.75rem; line-height: 1.32; color: #14532d; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 6px; word-break: break-word; text-align: center; width: 100%; box-sizing: border-box; }
       .prod-obs-data { font-weight: 800; color: #166534; }
@@ -1122,6 +1127,8 @@
         #aba-resumo.ativo .resumo-tabela th, #aba-resumo.ativo .resumo-tabela td,
         #aba-ciclo.ativo .resumo-tabela th, #aba-ciclo.ativo .resumo-tabela td,
         #aba-producao-individual.ativo .resumo-tabela th, #aba-producao-individual.ativo .resumo-tabela td { padding: 2px 1px !important; font-size: 0.56rem !important; white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-word !important; text-align: center !important; vertical-align: middle !important; }
+        #aba-producao-individual.ativo .resumo-tabela td.prod-cel-com-topo { padding: 0 !important; vertical-align: top !important; height: 1px !important; }
+        #aba-producao-individual.ativo .resumo-tabela td.prod-cel-com-topo .prod-cel-topo-wrap { padding: 2px 1px !important; }
         #aba-quarteiroes-designados.ativo .qd-aviso-revisao-topo, #aba-quarteiroes-designados.ativo .qd-btn-regularizar, #aba-quarteiroes-designados.ativo .qd-badge-auto { display: none !important; }
         #aba-quarteiroes-designados.ativo .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; font-size: 0.72rem !important; border-collapse: collapse !important; }
         #aba-quarteiroes-designados.ativo .resumo-tabela thead { display: table-header-group; }
@@ -1138,6 +1145,7 @@
       #aba-producao-individual .area-impressao.capturando-pdf .resumo-tabela { min-width: 1410px !important; }
       .area-impressao.capturando-pdf .resumo-tabela th,
       .area-impressao.capturando-pdf .resumo-tabela td { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word !important; word-break: normal !important; line-height: 1.25 !important; vertical-align: middle !important; }
+      #aba-producao-individual .area-impressao.capturando-pdf .resumo-tabela td.prod-cel-com-topo { vertical-align: top !important; padding: 0 !important; height: 1px !important; }
       #aba-resumo .area-impressao.capturando-pdf .resumo-tabela th,
       #aba-ciclo .area-impressao.capturando-pdf .resumo-tabela th { font-size: 11.5px !important; padding: 8px 2px !important; }
       #aba-resumo .area-impressao.capturando-pdf .resumo-tabela td,
@@ -9014,11 +9022,13 @@
                 } else if (ehProdObs) {
                   rep.style.cssText = `width:100%;text-align:center;font-weight:600;font-size:0.76rem;line-height:1.3;padding:2px 0 0;color:#334155;display:block;white-space:normal;word-break:break-word;`;
                   ptd.style.textAlign = 'center';
-                  ptd.style.verticalAlign = 'middle';
+                  if (!ptd.classList.contains('prod-cel-com-topo')) ptd.style.verticalAlign = 'middle';
                 } else {
                   rep.style.cssText = `width:100%;text-align:center;font-weight:700;font-size:0.78rem;line-height:1.3;padding:0;color:#14532d;display:block;`;
-                  ptd.style.padding = '4px 2px';
-                  ptd.style.verticalAlign = 'middle';
+                  if (!ptd.classList.contains('prod-cel-com-topo')) {
+                    ptd.style.padding = '4px 2px';
+                    ptd.style.verticalAlign = 'middle';
+                  }
                 }
               }
               else if (inp.classList.contains("input-pequeno")) {
@@ -23937,6 +23947,19 @@
           }
           return divDia;
         };
+        const montarCelulaComTopo = (td, topoEl, corpoEls) => {
+          td.classList.add("prod-cel-com-topo");
+          const wrap = document.createElement("div");
+          wrap.className = "prod-cel-topo-wrap";
+          wrap.appendChild(topoEl);
+          const corpo = document.createElement("div");
+          corpo.className = "prod-cel-corpo";
+          (Array.isArray(corpoEls) ? corpoEls : [corpoEls]).forEach(el => {
+            if (el) corpo.appendChild(el);
+          });
+          wrap.appendChild(corpo);
+          td.appendChild(wrap);
+        };
         const obterOcorrenciasDoDiaParaProdInd = (colDia) => {
           const registros = [];
           const chavesVistas = new Set();
@@ -24036,14 +24059,13 @@
             if (ocorrsAgente.length > 0) partesTitle.push(ocorrsAgente.join(" · "));
             if (partesTitle.length > 0) td.title = partesTitle.join(" | ");
 
-            td.appendChild(criarCabecalhoDiaCelula(colDia));
-
+            const corpoAg = [];
             if (p > 0) {
               if (colDia.isExtra) td.style.background = "#eff6ff";
               const spNum = document.createElement("span");
               spNum.className = "prod-cel-valor";
               spNum.textContent = fmtIntCell(p);
-              td.appendChild(spNum);
+              corpoAg.push(spNum);
               if (ocorrsAgente.length > 0 || licDia || ocorrCalDia) {
                 const extrasTxt = [];
                 if (ocorrCalDia) extrasTxt.push(ocorrCalDia === "Ponto Facultativo" ? "Ponto Fac." : ocorrCalDia);
@@ -24052,7 +24074,7 @@
                 const spOcorr = document.createElement("span");
                 spOcorr.className = "prod-celula-subocorr";
                 spOcorr.textContent = extrasTxt.join(" · ");
-                td.appendChild(spOcorr);
+                corpoAg.push(spOcorr);
               }
             } else if (ocorrCalDia) {
               td.classList.add("prod-celula-calendario");
@@ -24060,37 +24082,37 @@
               const spCal = document.createElement("span");
               spCal.className = "prod-cel-status";
               spCal.textContent = ocorrsAgente.length > 0 ? `${baseCal} · ${ocorrsAgente.join(" · ")}` : baseCal;
-              td.appendChild(spCal);
+              corpoAg.push(spCal);
             } else if (licDia) {
               td.classList.add("prod-celula-licenca");
               const spLic = document.createElement("span");
               spLic.className = "prod-cel-status";
               spLic.textContent = ocorrsAgente.length > 0 ? `Lic. Méd. · ${ocorrsAgente.join(" · ")}` : "Lic. Méd.";
-              td.appendChild(spLic);
+              corpoAg.push(spLic);
             } else if (ocorrsAgente.length > 0) {
               td.classList.add("prod-celula-ocorrencia");
               const spOcorr = document.createElement("span");
               spOcorr.className = "prod-cel-status";
               spOcorr.textContent = ocorrsAgente.join(" · ");
-              td.appendChild(spOcorr);
+              corpoAg.push(spOcorr);
             } else {
               const spVazio = document.createElement("span");
               spVazio.className = "prod-cel-vazio";
               spVazio.textContent = "—";
-              td.appendChild(spVazio);
+              corpoAg.push(spVazio);
               if (colDia.isExtra) td.style.background = "#eff6ff";
             }
+            montarCelulaComTopo(td, criarCabecalhoDiaCelula(colDia), corpoAg);
             tr.appendChild(td);
           });
           const tT = document.createElement("td"); tT.className = "col-total";
-          tT.appendChild(criarCabecalhoDiaCelula(colDia));
           const spDiaTot = document.createElement("span"); spDiaTot.className = "prod-cel-valor"; spDiaTot.textContent = fmtIntCell(diaTotal);
-          tT.appendChild(spDiaTot);
+          montarCelulaComTopo(tT, criarCabecalhoDiaCelula(colDia), spDiaTot);
           tr.appendChild(tT);
           tg += diaTotal;
           const tO = document.createElement("td"); tO.className = "td-prod-obs";
           if (colDia.isExtra) tO.style.background = "#eff6ff";
-          tO.appendChild(criarCabecalhoDiaCelula(colDia));
+          const corpoObs = [];
           const ocorrDiaLista = obterOcorrenciasDoDiaParaProdInd(colDia);
           if (ocorrDiaLista.length > 0) {
             const listaEl = document.createElement("div");
@@ -24110,9 +24132,12 @@
               itemEl.appendChild(spDesc);
               listaEl.appendChild(itemEl);
             });
-            tO.appendChild(listaEl);
+            corpoObs.push(listaEl);
           }
-          const inp = document.createElement("input"); inp.type = "text"; inp.className = "prod-obs-input"; inp.placeholder = ocorrDiaLista.length > 0 ? "Observação adicional..." : "Observação..."; const ok = `prod-obs-dia-${colDia.key}`; inp.value = getResumoValor(ok, ""); inp.addEventListener("input", () => setResumoValor(ok, inp.value)); inp.addEventListener("focus", () => { inp.style.background = "#fef9c3"; }); inp.addEventListener("blur", () => { inp.style.background = "transparent"; }); tO.appendChild(inp); tr.appendChild(tO);
+          const inp = document.createElement("input"); inp.type = "text"; inp.className = "prod-obs-input"; inp.placeholder = ocorrDiaLista.length > 0 ? "Observação adicional..." : "Observação..."; const ok = `prod-obs-dia-${colDia.key}`; inp.value = getResumoValor(ok, ""); inp.addEventListener("input", () => setResumoValor(ok, inp.value)); inp.addEventListener("focus", () => { inp.style.background = "#fef9c3"; }); inp.addEventListener("blur", () => { inp.style.background = "transparent"; });
+          corpoObs.push(inp);
+          montarCelulaComTopo(tO, criarCabecalhoDiaCelula(colDia), corpoObs);
+          tr.appendChild(tO);
           tb.appendChild(tr);
         });
         const trT = document.createElement("tr"); trT.className = "linha-total-resumo";
@@ -24179,14 +24204,14 @@
         funcoesAux.forEach(({ key, p }) => {
           const tdNome = document.createElement("td"); tdNome.style.textAlign = "center";
           const lbNome = document.createElement("div"); lbNome.className = "prod-cel-dia-data"; lbNome.textContent = "Nome";
-          tdNome.appendChild(lbNome);
           const inpNome = document.createElement("input"); inpNome.type = "text"; inpNome.placeholder = p;
           inpNome.style.cssText = "width:100%; border:none; background:transparent; padding:4px 8px; font-size:0.82rem; font-weight:700; color:#14532d; outline:none; text-align:center;";
           inpNome.value = getResumoValor(key, "");
           inpNome.addEventListener("input", () => setResumoValor(key, inpNome.value));
           inpNome.addEventListener("focus", () => { inpNome.style.background = "#fef9c3"; });
           inpNome.addEventListener("blur", () => { inpNome.style.background = "transparent"; });
-          tdNome.appendChild(inpNome); trNomeAux.appendChild(tdNome);
+          montarCelulaComTopo(tdNome, lbNome, inpNome);
+          trNomeAux.appendChild(tdNome);
         });
         tbA.appendChild(trNomeAux);
 
@@ -24196,7 +24221,6 @@
           funcoesAux.forEach(({ key }) => {
             const td = document.createElement("td");
             if (colDia.isExtra) td.style.background = "#eff6ff";
-            td.appendChild(criarCabecalhoDiaCelula(colDia));
             const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric";
             inp.style.cssText = "width:100%; border:none; background:transparent; padding:4px; font-size:0.82rem; outline:none; text-align:center; font-weight:700; color:#14532d;";
             const ch = `${key}-${dk}`;
@@ -24210,7 +24234,8 @@
             inp.addEventListener("input", () => { setResumoValor(ch, inp.value); recalcularTotal(); });
             inp.addEventListener("blur", () => { const v = getResumoValor(ch, ""); if (v !== "" && v !== undefined) { const f = fmtIntCell(v); setResumoValor(ch, f); inp.value = f; } recalcularTotal(); inp.style.background = "transparent"; });
             inp.addEventListener("focus", () => { inp.style.background = "#fef9c3"; });
-            td.appendChild(inp); trAuxDia.appendChild(td);
+            montarCelulaComTopo(td, criarCabecalhoDiaCelula(colDia), inp);
+            trAuxDia.appendChild(td);
           });
           tbA.appendChild(trAuxDia);
         });
@@ -24229,7 +24254,6 @@
         funcoesAux.forEach(({ key }) => {
           const tdObs = document.createElement("td"); tdObs.className = "td-prod-obs";
           const lbObsAux = document.createElement("div"); lbObsAux.className = "prod-cel-dia-data"; lbObsAux.textContent = "Observação";
-          tdObs.appendChild(lbObsAux);
           const inpObs = document.createElement("input"); inpObs.type = "text"; inpObs.className = "prod-obs-input"; inpObs.placeholder = "Observação...";
           inpObs.style.cssText = "width:100%; border:none; background:transparent; padding:4px 2px; font-size:0.78rem; outline:none; text-align:center;";
           const chObs = `${key}-obs`;
@@ -24237,7 +24261,7 @@
           inpObs.addEventListener("input", () => setResumoValor(chObs, inpObs.value));
           inpObs.addEventListener("focus", () => { inpObs.style.background = "#fef9c3"; });
           inpObs.addEventListener("blur", () => { inpObs.style.background = "transparent"; });
-          tdObs.appendChild(inpObs); trObsAux.appendChild(tdObs);
+          montarCelulaComTopo(tdObs, lbObsAux, inpObs); trObsAux.appendChild(tdObs);
         });
         tbA.appendChild(trObsAux);
         tA_El.appendChild(tbA); w.appendChild(tA_El);
