@@ -761,7 +761,7 @@
       .sugarbo-ciclo-feriados-meta { font-size: 0.72rem; color: #475569; margin-top: 1px; font-variant-numeric: tabular-nums; }
       .sugarbo-ciclo-feriados-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 10px; align-items: start; }
       @media (max-width: 900px) { .sugarbo-ciclo-feriados-layout { grid-template-columns: 1fr; } }
-      .sugarbo-ciclo-cal-meses { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; }
+      .sugarbo-ciclo-cal-meses { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; }
       .sugarbo-ciclo-cal-mes { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
       .sugarbo-ciclo-cal-mes-topo { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; padding-bottom: 3px; border-bottom: 1px solid #e2e8f0; }
       .sugarbo-ciclo-cal-mes-nome { font-size: 0.77rem; font-weight: 800; color: #0f172a; }
@@ -810,11 +810,17 @@
       .sugarbo-cal-metrica-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; color: #64748b; }
       .sugarbo-cal-metrica-val { font-size: 0.9rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
       .sugarbo-cal-metrica-sub { font-size: 0.68rem; color: #64748b; font-variant-numeric: tabular-nums; }
-      .sugarbo-cal-layout { display: grid; grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+      .sugarbo-cal-layout { display: grid; grid-template-columns: minmax(290px, 370px) minmax(0, 1fr); gap: 10px; align-items: stretch; }
       @media (max-width: 860px) { .sugarbo-cal-layout { grid-template-columns: 1fr; } }
       .sugarbo-cal-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
-      .sugarbo-cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 0.66rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
-      .sugarbo-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+      .sugarbo-cal-weekdays { display: grid; grid-template-columns: 34px repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; font-size: 0.63rem; font-weight: 800; color: #64748b; text-transform: uppercase; padding-bottom: 2px; }
+      .sugarbo-cal-weekdays .cab-se { color: #0369a1; }
+      .sugarbo-cal-weekdays .cab-dom { color: #b91c1c; font-weight: 800; }
+      .sugarbo-cal-weekdays .cab-sab { color: #4338ca; font-weight: 800; }
+      .sugarbo-cal-grid { display: grid; grid-template-columns: 34px repeat(7, minmax(0, 1fr)); gap: 3px; align-items: stretch; }
+      .sugarbo-cal-grid .cal-epi-se-cell { min-height: 36px; }
+      .sugarbo-ciclo-cal-mes .sugarbo-cal-grid .cal-epi-se-cell { min-height: 32px; }
+      .sugarbo-cal-se-meta { font-size: 0.68rem; font-weight: 700; color: #0369a1; font-variant-numeric: tabular-nums; }
       .sugarbo-cal-dia { min-height: 36px; border-radius: 5px; border: 1px solid #e2e8f0; background: #fff; padding: 3px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; font-variant-numeric: tabular-nums; position: relative; text-align: center; }
       .sugarbo-cal-dia:hover:not(.vazio) { border-color: #94a3b8; background: #f8fafc; }
       .sugarbo-cal-dia.vazio { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
@@ -5066,14 +5072,20 @@
             <div class="sugarbo-cal-layout">
               <div class="sugarbo-cal-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
-                  <strong id="sugarboCalTituloMes" style="font-size:0.8rem; color:#0f172a;">—</strong>
+                  <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:6px;">
+                    <strong id="sugarboCalTituloMes" style="font-size:0.8rem; color:#0f172a;">—</strong>
+                    <span id="sugarboCalSeFaixa" class="sugarbo-cal-se-meta"></span>
+                  </div>
                   <span style="font-size:0.68rem; color:#64748b;">Clique no dia</span>
                 </div>
                 <div class="sugarbo-cal-weekdays">
-                  <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                  <span class="cab-se">SE</span><span class="cab-dom">Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span class="cab-sab">Sáb</span>
                 </div>
                 <div class="sugarbo-cal-grid" id="sugarboCalGrid"></div>
                 <div class="sugarbo-cal-legenda">
+                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f0f9ff; border-color:#bae6fd;"></span>SE (Dom–Sáb)</span>
+                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#f1f5f9; border-color:#cbd5e1; border-style:dashed;"></span>SE outro ano</span>
+                  <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fef2f2; border-color:#fecaca;"></span>SE inativa</span>
                   <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#ffffff; border-color:#cbd5e1;"></span>Útil</span>
                   <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fef2f2; border-color:#fca5a5;"></span>FER (Feriado)</span>
                   <span class="sugarbo-cal-leg-item"><span class="sugarbo-cal-leg-swatch" style="background:#fffbeb; border-color:#fcd34d;"></span>PF (Ponto Fac.)</span>
@@ -11201,37 +11213,68 @@
           `;
         }
 
-        // Renderizar grade mensal (Dom -> Sáb)
+        // Renderizar grade mensal (SE | Dom -> Sáb) nos moldes do Calendário Epidemiológico Anual
         grid.innerHTML = "";
         const primeiroDiaSemana = new Date(ano, mes, 1).getDay(); // 0=Dom..6=Sab
-        for (let i = 0; i < primeiroDiaSemana; i++) {
-          const vazio = document.createElement("div");
-          vazio.className = "sugarbo-cal-dia vazio";
-          grid.appendChild(vazio);
+        const numRows = Math.ceil((primeiroDiaSemana + ultDia) / 7);
+        const mesStr = String(mes + 1).padStart(2, "0");
+        const seSetMes = new Set();
+
+        for (let r = 0; r < numRows; r++) {
+          const dtWed = new Date(ano, mes, 1 - primeiroDiaSemana + r * 7 + 3);
+          const wedISO = `${dtWed.getFullYear()}-${String(dtWed.getMonth() + 1).padStart(2, "0")}-${String(dtWed.getDate()).padStart(2, "0")}`;
+          const infoSeRow = obterInfoSemanaEpidemiologicaDeISO(wedISO);
+          const seRowNum = infoSeRow ? infoSeRow.se : 0;
+          const anoSeRow = infoSeRow ? infoSeRow.ano : dtWed.getFullYear();
+          const outroAnoSe = anoSeRow !== ano;
+          const seInativa = seRowNum > 0 && !outroAnoSe && semanaEstaInativa(seRowNum, ano, at);
+          if (seRowNum > 0) seSetMes.add(`${outroAnoSe ? anoSeRow + "/" : ""}SE ${pad2(seRowNum)}`);
+
+          const faixaRowTxt = infoSeRow ? ` · ${formatarDataBR(infoSeRow.inicioISO)} a ${formatarDataBR(infoSeRow.terminoISO)} (Dom–Sáb)` : "";
+          const seCell = document.createElement("div");
+          seCell.className = `cal-epi-se-cell${outroAnoSe ? " se-outro-ano" : ""}${seInativa ? " se-inativa" : ""}`;
+          seCell.textContent = pad2(seRowNum);
+          seCell.title = `Semana Epidemiológica ${pad2(seRowNum)}${outroAnoSe ? ` (${anoSeRow})` : ""}${faixaRowTxt}${seInativa ? ` · Inativa em ${obterAtividadeLabel(at)}` : ""}`;
+          grid.appendChild(seCell);
+
+          for (let c = 0; c < 7; c++) {
+            const d = r * 7 + c - primeiroDiaSemana + 1;
+            if (d < 1 || d > ultDia) {
+              const vazio = document.createElement("div");
+              vazio.className = "sugarbo-cal-dia vazio";
+              grid.appendChild(vazio);
+              continue;
+            }
+            const iso = `${ano}-${mesStr}-${String(d).padStart(2, "0")}`;
+            const ehFds = diaEhFimDeSemanaISO(iso);
+            const exc = obterExcecaoCalendarioData(iso);
+            const classif = obterClassificacaoEfetivaData(iso);
+            const temProd = Boolean(mapaProd[iso]);
+            const seDia = obterSemanaEpidemiologicaDeISO(iso);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            let cls = "sugarbo-cal-dia ";
+            let tag = "";
+            if (classif === "Feriado") { cls += "dia-feriado"; tag = "FER"; }
+            else if (classif === "Ponto Facultativo") { cls += "dia-pf"; tag = "PF"; }
+            else if (ehFds) { cls += "dia-fimsemana"; tag = ""; }
+            else { cls += "dia-util"; tag = ""; }
+            if (iso === _sugarboCalDataSelUI) cls += " dia-selecionado";
+            btn.className = cls;
+            btn.title = `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)}) · SE ${pad2(seDia)}${classif ? ` · ${classif}` : (ehFds ? " · Fim de semana" : " · Dia útil")}${exc.descricao ? ` — ${exc.descricao}` : ""}${temProd ? " · Possui produção lançada" : ""}`;
+            btn.innerHTML = `${temProd ? `<span class="sugarbo-cal-dia-prod" title="Possui lançamento de produção preservado"></span>` : ""}<span class="sugarbo-cal-dia-num">${String(d).padStart(2, "0")}</span>${tag ? `<span class="sugarbo-cal-dia-tag">${tag}</span>` : ""}`;
+            btn.addEventListener("click", () => {
+              _sugarboCalDataSelUI = iso;
+              renderizarCalendarioSugarbo();
+            });
+            grid.appendChild(btn);
+          }
         }
-        for (let d = 1; d <= ultDia; d++) {
-          const iso = `${ano}-${String(mes + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-          const ehFds = diaEhFimDeSemanaISO(iso);
-          const exc = obterExcecaoCalendarioData(iso);
-          const classif = obterClassificacaoEfetivaData(iso);
-          const temProd = Boolean(mapaProd[iso]);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          let cls = "sugarbo-cal-dia ";
-          let tag = "";
-          if (classif === "Feriado") { cls += "dia-feriado"; tag = "FER"; }
-          else if (classif === "Ponto Facultativo") { cls += "dia-pf"; tag = "PF"; }
-          else if (ehFds) { cls += "dia-fimsemana"; tag = ""; }
-          else { cls += "dia-util"; tag = ""; }
-          if (iso === _sugarboCalDataSelUI) cls += " dia-selecionado";
-          btn.className = cls;
-          btn.title = `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)})${classif ? ` · ${classif}` : (ehFds ? " · Fim de semana" : " · Dia útil")}${exc.descricao ? ` — ${exc.descricao}` : ""}${temProd ? " · Possui produção lançada" : ""}`;
-          btn.innerHTML = `${temProd ? `<span class="sugarbo-cal-dia-prod" title="Possui lançamento de produção preservado"></span>` : ""}<span class="sugarbo-cal-dia-num">${String(d).padStart(2, "0")}</span>${tag ? `<span class="sugarbo-cal-dia-tag">${tag}</span>` : ""}`;
-          btn.addEventListener("click", () => {
-            _sugarboCalDataSelUI = iso;
-            renderizarCalendarioSugarbo();
-          });
-          grid.appendChild(btn);
+
+        const seFaixaEl = document.getElementById("sugarboCalSeFaixa");
+        if (seFaixaEl) {
+          const seArrMes = Array.from(seSetMes);
+          seFaixaEl.textContent = seArrMes.length > 1 ? `${seArrMes[0]} – ${seArrMes[seArrMes.length - 1]}` : (seArrMes[0] || "");
         }
 
         // Editor do dia selecionado
@@ -11750,29 +11793,49 @@
         const mesesCardsHtml = mesesPeriodo.map(m => {
           const resMes = resumirPeriodoCalendario(m.iniMes, m.fimMes, { ano: m.ano, atividade: at });
           const primeiroDiaSem = new Date(m.ano, m.mes, 1).getDay();
+          const numRowsM = Math.ceil((primeiroDiaSem + m.ultDia) / 7);
+          const seSetM = new Set();
           let celulasHtml = "";
-          for (let i = 0; i < primeiroDiaSem; i++) {
-            celulasHtml += `<div class="sugarbo-cal-dia sugarbo-ciclo-cal-dia vazio"></div>`;
+          for (let r = 0; r < numRowsM; r++) {
+            const dtWed = new Date(m.ano, m.mes, 1 - primeiroDiaSem + r * 7 + 3);
+            const wedISO = `${dtWed.getFullYear()}-${String(dtWed.getMonth() + 1).padStart(2, "0")}-${String(dtWed.getDate()).padStart(2, "0")}`;
+            const infoSeRow = obterInfoSemanaEpidemiologicaDeISO(wedISO);
+            const seRowNum = infoSeRow ? infoSeRow.se : 0;
+            const anoSeRow = infoSeRow ? infoSeRow.ano : dtWed.getFullYear();
+            const outroAnoSe = anoSeRow !== m.ano;
+            const seInativa = seRowNum > 0 && !outroAnoSe && semanaEstaInativa(seRowNum, m.ano, at);
+            if (seRowNum > 0) seSetM.add(`${outroAnoSe ? anoSeRow + "/" : ""}SE ${pad2(seRowNum)}`);
+            const faixaRowTxt = infoSeRow ? ` · ${formatarDataBR(infoSeRow.inicioISO)} a ${formatarDataBR(infoSeRow.terminoISO)} (Dom–Sáb)` : "";
+            celulasHtml += `<div class="cal-epi-se-cell ${outroAnoSe ? "se-outro-ano" : ""} ${seInativa ? "se-inativa" : ""}" title="${escaparHtmlSegura(`Semana Epidemiológica ${pad2(seRowNum)}${outroAnoSe ? ` (${anoSeRow})` : ""}${faixaRowTxt}${seInativa ? ` · Inativa em ${obterAtividadeLabel(at)}` : ""}`)}">${pad2(seRowNum)}</div>`;
+
+            for (let c = 0; c < 7; c++) {
+              const d = r * 7 + c - primeiroDiaSem + 1;
+              if (d < 1 || d > m.ultDia) {
+                celulasHtml += `<div class="sugarbo-cal-dia sugarbo-ciclo-cal-dia vazio"></div>`;
+                continue;
+              }
+              const iso = `${m.ano}-${String(m.mes + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+              const ehFds = diaEhFimDeSemanaISO(iso);
+              const exc = obterExcecaoCalendarioData(iso);
+              const classif = obterClassificacaoEfetivaData(iso);
+              const temProd = Boolean(mapaProd[iso]);
+              const seDia = obterSemanaEpidemiologicaDeISO(iso);
+              const foraPeriodo = Boolean((iniPer && iso < iniPer) || (fimPer && iso > fimPer));
+              let cls = "sugarbo-cal-dia sugarbo-ciclo-cal-dia ";
+              let tag = "";
+              if (classif === "Feriado") { cls += "dia-feriado"; tag = "FER"; }
+              else if (classif === "Ponto Facultativo") { cls += "dia-pf"; tag = "PF"; }
+              else if (ehFds) { cls += "dia-fimsemana"; }
+              else { cls += "dia-util"; }
+              if (foraPeriodo) cls += " fora-periodo";
+              if (iso === isoSel) cls += " dia-selecionado";
+              const tituloDia = `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)}) · SE ${pad2(seDia)}${classif ? ` · ${classif}` : (ehFds ? " · Fim de semana" : " · Dia útil")}${foraPeriodo ? " · Fora das datas do ciclo" : ""}${exc.descricao ? ` — ${exc.descricao}` : ""}${temProd ? " · Possui produção lançada" : ""}`;
+              celulasHtml += `<button type="button" class="${cls}" data-ciclo-iso="${iso}" title="${escaparHtmlSegura(tituloDia)}">${temProd ? `<span class="sugarbo-cal-dia-prod" title="Possui lançamento de produção preservado"></span>` : ""}<span class="sugarbo-cal-dia-num">${String(d).padStart(2, "0")}</span>${tag ? `<span class="sugarbo-cal-dia-tag">${tag}</span>` : ""}</button>`;
+            }
           }
-          for (let d = 1; d <= m.ultDia; d++) {
-            const iso = `${m.ano}-${String(m.mes + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-            const ehFds = diaEhFimDeSemanaISO(iso);
-            const exc = obterExcecaoCalendarioData(iso);
-            const classif = obterClassificacaoEfetivaData(iso);
-            const temProd = Boolean(mapaProd[iso]);
-            const foraPeriodo = Boolean((iniPer && iso < iniPer) || (fimPer && iso > fimPer));
-            let cls = "sugarbo-cal-dia sugarbo-ciclo-cal-dia ";
-            let tag = "";
-            if (classif === "Feriado") { cls += "dia-feriado"; tag = "FER"; }
-            else if (classif === "Ponto Facultativo") { cls += "dia-pf"; tag = "PF"; }
-            else if (ehFds) { cls += "dia-fimsemana"; }
-            else { cls += "dia-util"; }
-            if (foraPeriodo) cls += " fora-periodo";
-            if (iso === isoSel) cls += " dia-selecionado";
-            const tituloDia = `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)})${classif ? ` · ${classif}` : (ehFds ? " · Fim de semana" : " · Dia útil")}${foraPeriodo ? " · Fora das datas do ciclo" : ""}${exc.descricao ? ` — ${exc.descricao}` : ""}${temProd ? " · Possui produção lançada" : ""}`;
-            celulasHtml += `<button type="button" class="${cls}" data-ciclo-iso="${iso}" title="${escaparHtmlSegura(tituloDia)}">${temProd ? `<span class="sugarbo-cal-dia-prod" title="Possui lançamento de produção preservado"></span>` : ""}<span class="sugarbo-cal-dia-num">${String(d).padStart(2, "0")}</span>${tag ? `<span class="sugarbo-cal-dia-tag">${tag}</span>` : ""}</button>`;
-          }
-          const resumoMesTxt = `${resMes.diasUteisEfetivos} úteis${resMes.diasExcluidos > 0 ? ` · ${resMes.diasFeriado} FER · ${resMes.diasPontoFacultativo} PF` : ""}`;
+          const seArrM = Array.from(seSetM);
+          const seFaixaM = seArrM.length > 1 ? `${seArrM[0]} – ${seArrM[seArrM.length - 1]}` : (seArrM[0] || "");
+          const resumoMesTxt = `${seFaixaM ? `${seFaixaM} · ` : ""}${resMes.diasUteisEfetivos} úteis${resMes.diasExcluidos > 0 ? ` · ${resMes.diasFeriado} FER · ${resMes.diasPontoFacultativo} PF` : ""}`;
           return `
             <div class="sugarbo-ciclo-cal-mes">
               <div class="sugarbo-ciclo-cal-mes-topo">
@@ -11780,7 +11843,7 @@
                 <span class="sugarbo-ciclo-cal-mes-resumo">${escaparHtmlSegura(resumoMesTxt)}</span>
               </div>
               <div class="sugarbo-cal-weekdays">
-                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                <span class="cab-se">SE</span><span class="cab-dom">Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span class="cab-sab">Sáb</span>
               </div>
               <div class="sugarbo-cal-grid">${celulasHtml}</div>
             </div>
