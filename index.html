@@ -342,10 +342,10 @@
       .ocorrencias-outros-box.visivel { display: flex; }
       .ocorrencias-outros-input { flex: 1; min-width: 180px; min-height: 32px; padding: 4px 8px; border: 1.5px solid #16a34a; border-radius: 5px; background: #ffffff; font-size: 0.82rem; font-weight: 600; color: #14532d; outline: none; }
       .ocorrencias-outros-input:focus { border-color: #15803d; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); background: #fefce8; }
-      #prodIndWrapper .resumo-tabela th { white-space: normal; overflow: visible; text-overflow: initial; line-height: 1.2; padding: 6px 4px; vertical-align: middle; }
-      #prodIndWrapper .resumo-tabela td { white-space: normal; overflow: visible; text-overflow: initial; vertical-align: middle; padding: 5px 5px; }
+      #prodIndWrapper .resumo-tabela th { white-space: normal; overflow: visible; text-overflow: initial; line-height: 1.2; padding: 6px 4px; text-align: center; vertical-align: middle; }
+      #prodIndWrapper .resumo-tabela td { white-space: normal; overflow: visible; text-overflow: initial; text-align: center; vertical-align: middle; padding: 5px 5px; }
       .prod-th-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-      .prod-td-dia { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 2px 4px; }
+      .prod-td-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px 4px; text-align: center; }
       .prod-th-dia-nome { font-weight: 800; font-size: 0.76rem; color: #14532d; }
       .prod-th-dia-data { font-weight: 700; font-size: 0.68rem; color: #166534; }
       .prod-td-dia-extra-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; color: #ffffff; background: #1e40af; padding: 1px 5px; border-radius: 3px; letter-spacing: 0.2px; margin-left: 4px; vertical-align: middle; }
@@ -363,13 +363,13 @@
       .prod-celula-licenca .prod-cel-dia-data { color: #1e40af; border-bottom-color: rgba(29, 78, 216, 0.24); }
       .prod-celula-ocorrencia .prod-cel-dia-data { color: #166534; border-bottom-color: rgba(22, 101, 52, 0.24); }
       .col-total .prod-cel-dia-data { color: #92400e; border-bottom-color: rgba(146, 64, 14, 0.24); }
-      .td-prod-obs .prod-cel-dia-data { text-align: left; }
-      #prodIndWrapper .resumo-tabela td.td-prod-obs { white-space: normal !important; overflow: visible !important; text-overflow: initial !important; text-align: left !important; vertical-align: middle; padding: 5px 7px !important; }
-      .prod-obs-ocorrencias { display: flex; flex-direction: column; gap: 3px; margin-bottom: 4px; }
-      .prod-obs-ocorrencia-item { font-size: 0.75rem; line-height: 1.32; color: #14532d; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 6px; word-break: break-word; }
+      .td-prod-obs .prod-cel-dia-data { text-align: center; }
+      #prodIndWrapper .resumo-tabela td.td-prod-obs { white-space: normal !important; overflow: visible !important; text-overflow: initial !important; text-align: center !important; vertical-align: middle !important; padding: 5px 7px !important; }
+      .prod-obs-ocorrencias { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; margin-bottom: 4px; }
+      .prod-obs-ocorrencia-item { font-size: 0.75rem; line-height: 1.32; color: #14532d; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 6px; word-break: break-word; text-align: center; width: 100%; box-sizing: border-box; }
       .prod-obs-data { font-weight: 800; color: #166534; }
       .prod-obs-desc { font-weight: 600; color: #1e293b; }
-      .prod-obs-input { width: 100%; border: none; background: transparent; padding: 4px 2px; font-size: 0.78rem; outline: none; text-align: left; color: #1e293b; }
+      .prod-obs-input { width: 100%; border: none; background: transparent; padding: 4px 2px; font-size: 0.78rem; outline: none; text-align: center; color: #1e293b; }
       .grupo-calendario-dia { background: #ffffff; border: 1px solid #cbd5e1; }
       .grupo-calendario-dia.tem-ocorrencia { background: #fffbeb; border: 1.5px solid #f59e0b; }
       .grupo-calendario-dia.tem-ocorrencia label { color: #92400e; }
@@ -1121,7 +1121,7 @@
         #aba-resumo.ativo .resumo-tabela, #aba-ciclo.ativo .resumo-tabela, #aba-producao-individual.ativo .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; font-size: 0.56rem !important; }
         #aba-resumo.ativo .resumo-tabela th, #aba-resumo.ativo .resumo-tabela td,
         #aba-ciclo.ativo .resumo-tabela th, #aba-ciclo.ativo .resumo-tabela td,
-        #aba-producao-individual.ativo .resumo-tabela th, #aba-producao-individual.ativo .resumo-tabela td { padding: 2px 1px !important; font-size: 0.56rem !important; white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+        #aba-producao-individual.ativo .resumo-tabela th, #aba-producao-individual.ativo .resumo-tabela td { padding: 2px 1px !important; font-size: 0.56rem !important; white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-word !important; text-align: center !important; vertical-align: middle !important; }
         #aba-quarteiroes-designados.ativo .qd-aviso-revisao-topo, #aba-quarteiroes-designados.ativo .qd-btn-regularizar, #aba-quarteiroes-designados.ativo .qd-badge-auto { display: none !important; }
         #aba-quarteiroes-designados.ativo .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; font-size: 0.72rem !important; border-collapse: collapse !important; }
         #aba-quarteiroes-designados.ativo .resumo-tabela thead { display: table-header-group; }
@@ -9012,7 +9012,8 @@
                   ptd.style.padding = '1.5px 1px';
                   ptd.style.verticalAlign = 'middle';
                 } else if (ehProdObs) {
-                  rep.style.cssText = `width:100%;text-align:left;font-weight:600;font-size:0.76rem;line-height:1.3;padding:2px 0 0;color:#334155;display:block;white-space:normal;word-break:break-word;`;
+                  rep.style.cssText = `width:100%;text-align:center;font-weight:600;font-size:0.76rem;line-height:1.3;padding:2px 0 0;color:#334155;display:block;white-space:normal;word-break:break-word;`;
+                  ptd.style.textAlign = 'center';
                   ptd.style.verticalAlign = 'middle';
                 } else {
                   rep.style.cssText = `width:100%;text-align:center;font-weight:700;font-size:0.78rem;line-height:1.3;padding:0;color:#14532d;display:block;`;
@@ -24230,7 +24231,7 @@
           const lbObsAux = document.createElement("div"); lbObsAux.className = "prod-cel-dia-data"; lbObsAux.textContent = "Observação";
           tdObs.appendChild(lbObsAux);
           const inpObs = document.createElement("input"); inpObs.type = "text"; inpObs.className = "prod-obs-input"; inpObs.placeholder = "Observação...";
-          inpObs.style.cssText = "width:100%; border:none; background:transparent; padding:4px 2px; font-size:0.78rem; outline:none; text-align:left;";
+          inpObs.style.cssText = "width:100%; border:none; background:transparent; padding:4px 2px; font-size:0.78rem; outline:none; text-align:center;";
           const chObs = `${key}-obs`;
           inpObs.value = getResumoValor(chObs, "");
           inpObs.addEventListener("input", () => setResumoValor(chObs, inpObs.value));
