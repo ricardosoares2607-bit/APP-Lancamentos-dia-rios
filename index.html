@@ -927,6 +927,10 @@
       .sugarbo-sem-dist-table th, .sugarbo-sem-dist-table td { border-bottom: 1px solid #e2e8f0; padding: 5px 7px; text-align: center; }
       .sugarbo-sem-dist-table th { background: #f1f5f9; font-weight: 800; color: #334155; font-size: 0.68rem; text-transform: uppercase; }
       .aba-dia.tem-ocorrencia-cal { border-bottom: 3px solid #d97706 !important; }
+      .aba-dia.tem-ocorrencia-cal.tipo-feriado { border-bottom-color: #dc2626 !important; }
+      .aba-dia-feriado { display: block; max-width: 100%; font-size: 0.65rem; font-weight: 700; line-height: 1.15; color: #92400e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .aba-dia.tipo-feriado .aba-dia-feriado { color: #991b1b; }
+      .aba-dia.ativa .aba-dia-feriado { color: #fef3c7; }
       /* Aba Calendário Epidemiológico Anual */
       .cal-epi-container { display: flex; flex-direction: column; gap: 12px; }
       .cal-epi-toolbar { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
@@ -16305,6 +16309,17 @@
         }
         return "";
       }
+      function obterDescricaoFeriadoData(iso) {
+        if (!ehDataISOValida(iso)) return "";
+        const exc = obterExcecaoCalendarioData(iso);
+        if (exc && exc.descricao) return String(exc.descricao).trim();
+        const anoIso = anoDeISO(iso);
+        if (anoIso && typeof gerarFeriadosOficiaisAno === "function") {
+          const ofc = gerarFeriadosOficiaisAno(anoIso).find(f => f && f.iso === iso);
+          if (ofc && ofc.descricao) return String(ofc.descricao).trim();
+        }
+        return "";
+      }
       function atualizarBannerCalendarioDia() {
         const d = diaAtual();
         const sel = document.getElementById("ocorrenciaCalendarioDia");
@@ -16316,8 +16331,8 @@
         if (banner) {
           if (val && d) {
             const dBR = formatarDataBR(d.data || "");
-            const exc = ehDataISOValida(d.data) ? obterExcecaoCalendarioData(d.data) : { descricao: "" };
-            const descTxt = exc.descricao ? ` (${escaparHtmlSegura(exc.descricao)})` : "";
+            const descFeriado = obterDescricaoFeriadoData(d.data);
+            const descTxt = descFeriado ? ` — ${escaparHtmlSegura(descFeriado)}` : "";
             const notaProd = temDadosProducaoReais(d)
               ? ' <span style="color:#475569; font-weight:600;">(Os lançamentos existentes nesta data foram preservados.)</span>'
               : "";
@@ -18747,11 +18762,17 @@
           obterDiasExtrasOrdenados(s).forEach(({ key, dia }) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "aba-dia extra" + (estado.diaAtivo === key ? " ativa" : "");
+            const ocExtra = dia ? obterOcorrenciaCalendarioDia(dia) : "";
+            const descExtra = ocExtra ? obterDescricaoFeriadoData(dia?.data || "") : "";
+            const ehFerExtra = ocExtra === "Feriado";
+            const sigOcExtra = ehFerExtra ? " (FER)" : (ocExtra === "Ponto Facultativo" ? " (PF)" : "");
+            btn.className = "aba-dia extra" + (estado.diaAtivo === key ? " ativa" : "") + (ocExtra ? ` tem-ocorrencia-cal${ehFerExtra ? " tipo-feriado" : ""}` : "");
             btn.dataset.dia = key;
             const brFull = dia?.data ? formatarDataBR(dia.data) : "";
-            btn.innerHTML = `<span class="aba-dia-nome">📌 ${escaparHtmlSegura(obterAbrevDia(dia?.data))}</span>${brFull ? `<span class="aba-dia-data">${escaparHtmlSegura(brFull)}</span>` : ""}`;
-            btn.title = `Dia extra pós-LIRAa: ${obterRotuloDiaSimples(dia, key)}`;
+            btn.innerHTML = `<span class="aba-dia-nome">📌 ${escaparHtmlSegura(obterAbrevDia(dia?.data) + sigOcExtra)}</span>${brFull ? `<span class="aba-dia-data">${escaparHtmlSegura(brFull)}</span>` : ""}${ocExtra && descExtra ? `<span class="aba-dia-feriado">${escaparHtmlSegura(descExtra)}</span>` : ""}`;
+            btn.title = ocExtra
+              ? `Dia extra pós-LIRAa: ${obterRotuloDiaSimples(dia, key)} · ${ocExtra}${descExtra ? ` — ${descExtra}` : ""}`
+              : `Dia extra pós-LIRAa: ${obterRotuloDiaSimples(dia, key)}`;
             btn.addEventListener("click", () => {
               estado.diaAtivo = key;
               salvarPreferenciaLocal();
@@ -18767,14 +18788,18 @@
           const btn = document.createElement("button");
           btn.type = "button";
           const dObj = s?.dias?.[dk] || null;
-          const ocDia = dObj ? obterOcorrenciaCalendarioDia(dObj) : "";
-          btn.className = "aba-dia" + (estado.diaAtivo === dk ? " ativa" : "") + (ocDia ? " tem-ocorrencia-cal" : "");
-          btn.dataset.dia = dk;
-          const sigOc = ocDia === "Feriado" ? " (FER)" : (ocDia === "Ponto Facultativo" ? " (PF)" : "");
           const isoDia = dObj?.data || (perSem?.inicioISO ? adicionarDiasISO(perSem.inicioISO, offDias[dk] || 0) : "");
+          const ocDia = dObj ? obterOcorrenciaCalendarioDia(dObj) : (isoDia ? obterExcecaoCalendarioData(isoDia).tipo : "");
+          const descOcDia = ocDia ? obterDescricaoFeriadoData(isoDia) : "";
+          const ehFeriado = ocDia === "Feriado";
+          btn.className = "aba-dia" + (estado.diaAtivo === dk ? " ativa" : "") + (ocDia ? ` tem-ocorrencia-cal${ehFeriado ? " tipo-feriado" : ""}` : "");
+          btn.dataset.dia = dk;
+          const sigOc = ehFeriado ? " (FER)" : (ocDia === "Ponto Facultativo" ? " (PF)" : "");
           const dataDiaBR = isoDia ? formatarDataBR(isoDia) : "";
-          btn.innerHTML = `<span class="aba-dia-nome">${escaparHtmlSegura((rotulosCurto[dk] || dk) + sigOc)}</span>${dataDiaBR ? `<span class="aba-dia-data">${escaparHtmlSegura(dataDiaBR)}</span>` : ""}`;
-          if (ocDia) btn.title = `${rotulosCurto[dk] || dk}: ${ocDia} (Programação Anual SUGARBO)`;
+          btn.innerHTML = `<span class="aba-dia-nome">${escaparHtmlSegura((rotulosCurto[dk] || dk) + sigOc)}</span>${dataDiaBR ? `<span class="aba-dia-data">${escaparHtmlSegura(dataDiaBR)}</span>` : ""}${ocDia && descOcDia ? `<span class="aba-dia-feriado">${escaparHtmlSegura(descOcDia)}</span>` : ""}`;
+          if (ocDia) {
+            btn.title = `${rotulosCurto[dk] || dk}: ${ocDia}${descOcDia ? ` — ${descOcDia}` : ""} (Programação Anual SUGARBO)`;
+          }
           btn.addEventListener("click", () => {
             estado.diaAtivo = dk;
             salvarPreferenciaLocal();
