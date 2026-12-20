@@ -28738,7 +28738,7 @@
               const ativa = document.querySelector(".conteudo-aba.ativo");
               if (ativa && ativa.id) alvoId = ativa.id.replace(/^aba-/, "");
             }
-            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "ocorrencias" || alvoId === "dashboard");
+            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "dashboard");
             let st = document.getElementById("pmcd-print-orientacao-style");
             if (!st) {
               st = document.createElement("style");
@@ -30237,7 +30237,7 @@
                 _ocorrLimiteExibido = Math.min(dados.length, 1500);
                 renderizarTabelaHistoricoOcorrencias(dados);
               }
-              gerarPDF("areaOcorrenciasImpressao", `PMCD_Ocorrencias_Agentes_${hojeISO()}.pdf`, { orientacao: "landscape" })
+              gerarPDF("areaOcorrenciasImpressao", `PMCD_Ocorrencias_Agentes_${hojeISO()}.pdf`, { orientacao: "portrait" })
                 .catch(e => alert("❌ " + (e?.message || e)))
                 .finally(() => {
                   if (_ocorrSubabaAtiva === "historico" && prevLim !== _ocorrLimiteExibido) {
