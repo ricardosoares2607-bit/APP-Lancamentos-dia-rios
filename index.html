@@ -6436,12 +6436,12 @@
             </div>
             <div class="ocorr-campo">
               <label for="ocorrFiltroTipo">Situação / Ocorrência</label>
-              <select id="ocorrFiltroTipo"><option value="">Todas</option></select>
+              <select id="ocorrFiltroTipo"><option value="" selected>Todas (com ou sem ocorrência)</option></select>
             </div>
             <div class="ocorr-campo">
               <label for="ocorrFiltroAtividade">Atividade</label>
               <select id="ocorrFiltroAtividade">
-                <option value="todas">Todas as atividades</option>
+                <option value="todas" selected>Todas as atividades</option>
                 <option value="ciclo">Ciclo de Visita</option>
                 <option value="liraa">LIRAa</option>
                 <option value="bloqueio">Bloqueio</option>
@@ -6462,8 +6462,8 @@
             <div class="ocorr-campo">
               <label for="ocorrFiltroOrdem">Ordem</label>
               <select id="ocorrFiltroOrdem">
+                <option value="asc" selected>Mais antiga primeiro</option>
                 <option value="desc">Mais recente primeiro</option>
-                <option value="asc">Mais antiga primeiro</option>
               </select>
             </div>
             <div class="ocorr-campo">
@@ -28945,8 +28945,15 @@
               }
             }
             if (id === "ocorrencias") {
+              const selTipoOc = document.getElementById("ocorrFiltroTipo");
+              const selAtivOc = document.getElementById("ocorrFiltroAtividade");
+              const selOrdemOc = document.getElementById("ocorrFiltroOrdem");
+              let filtroResetado = false;
+              if (selTipoOc && selTipoOc.value !== "") { selTipoOc.value = ""; filtroResetado = true; }
+              if (selAtivOc && selAtivOc.value !== "todas") { selAtivOc.value = "todas"; filtroResetado = true; }
+              if (selOrdemOc && selOrdemOc.value !== "asc") { selOrdemOc.value = "asc"; filtroResetado = true; }
               const sigOC = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}|${hojeISO()}`;
-              if (_tabRenderSig.ocorrencias !== sigOC) {
+              if (_tabRenderSig.ocorrencias !== sigOC || filtroResetado) {
                 renderizarAbaOcorrencias(true);
                 _tabRenderSig.ocorrencias = sigOC;
               }
@@ -29828,7 +29835,7 @@
               tipo: document.getElementById("ocorrFiltroTipo")?.value || "",
               atividade: document.getElementById("ocorrFiltroAtividade")?.value || "todas",
               periodo: document.getElementById("ocorrFiltroPeriodo")?.value || "tudo",
-              ordem: document.getElementById("ocorrFiltroOrdem")?.value || "desc",
+              ordem: document.getElementById("ocorrFiltroOrdem")?.value || "asc",
               busca: String(document.getElementById("ocorrFiltroBusca")?.value || "").trim().toLowerCase(),
               dataIni: document.getElementById("ocorrDataInicio")?.value || "",
               dataFim: document.getElementById("ocorrDataFim")?.value || ""
@@ -30198,7 +30205,7 @@
               setVal("ocorrFiltroTipo", "");
               setVal("ocorrFiltroAtividade", "todas");
               setVal("ocorrFiltroPeriodo", "tudo");
-              setVal("ocorrFiltroOrdem", "desc");
+              setVal("ocorrFiltroOrdem", "asc");
               setVal("ocorrFiltroBusca", "");
               setVal("ocorrDataInicio", "");
               setVal("ocorrDataFim", "");
