@@ -224,10 +224,265 @@
       .btn-aba-nav[data-aba="indices-liraa"] { --tab-bg: #6d28d9; --tab-accent: #c4b5fd; --tab-text-active: #5b21b6; --tab-active-bg: #f5f3ff; }
       .btn-aba-nav[data-aba="indices-ciclo"] { --tab-bg: #4d7c0f; --tab-accent: #bef264; --tab-text-active: #3f6212; --tab-active-bg: #f7fee7; }
       .btn-aba-nav[data-aba="producao-individual"] { --tab-bg: #c2410c; --tab-accent: #fdba74; --tab-text-active: #9a3412; --tab-active-bg: #fff7ed; }
+      .btn-aba-nav[data-aba="ocorrencias"] { --tab-bg: #a16207; --tab-accent: #fde047; --tab-text-active: #713f12; --tab-active-bg: #fefce8; }
       .btn-aba-nav[data-aba="quarteiroes-designados"] { --tab-bg: #be123c; --tab-accent: #fda4af; --tab-text-active: #9f1239; --tab-active-bg: #fff1f2; }
       .btn-aba-nav[data-aba="resumo-reconhecimento"] { --tab-bg: #7e22ce; --tab-accent: #d8b4fe; --tab-text-active: #6b21a8; --tab-active-bg: #faf5ff; }
       .btn-aba-nav[data-aba="andamento-quarteiroes"] { --tab-bg: #0e7490; --tab-accent: #67e8f9; --tab-text-active: #155e75; --tab-active-bg: #ecfeff; }
       .btn-aba-nav[data-aba="relatorio-campo"] { --tab-bg: #b91c1c; --tab-accent: #fca5a5; --tab-text-active: #991b1b; --tab-active-bg: #fef2f2; }
+
+      /* Aba Ocorrências dos Agentes */
+      .ocorr-toolbar {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ocorr-filtros-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 10px;
+        align-items: end;
+      }
+      .ocorr-campo {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+      .ocorr-campo label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      .ocorr-campo select,
+      .ocorr-campo input {
+        width: 100%;
+        min-height: 36px;
+        padding: 6px 9px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 7px;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 0.82rem;
+        font-weight: 600;
+        font-family: inherit;
+      }
+      .ocorr-campo select:focus,
+      .ocorr-campo input:focus {
+        outline: none;
+        border-color: #a16207;
+        background: #ffffff;
+        box-shadow: 0 0 0 2px rgba(161, 98, 7, 0.16);
+      }
+      .ocorr-datas-custom {
+        display: none;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: end;
+      }
+      .ocorr-datas-custom.ativo { display: flex; }
+      .ocorr-datas-custom .ocorr-campo { min-width: 150px; flex: 0 1 180px; }
+      .ocorr-acoes-linha {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 10px;
+      }
+      .ocorr-acoes-grupo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ocorr-btn-sec {
+        border: 1.5px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 34px;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+      .ocorr-btn-sec:hover { background: #f1f5f9; border-color: #94a3b8; }
+      .ocorr-btn-csv {
+        border: 1.5px solid #047857;
+        background: #ecfdf5;
+        color: #065f46;
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 34px;
+      }
+      .ocorr-btn-csv:hover { background: #d1fae5; }
+      .ocorr-kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .ocorr-kpi {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid #64748b;
+        border-radius: 8px;
+        padding: 9px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .ocorr-kpi.normal { border-left-color: #16a34a; }
+      .ocorr-kpi.especial { border-left-color: #d97706; }
+      .ocorr-kpi.licenca { border-left-color: #2563eb; }
+      .ocorr-kpi.feriado { border-left-color: #dc2626; }
+      .ocorr-kpi-lbl { font-size: 0.7rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.25px; }
+      .ocorr-kpi-val { font-size: 1.25rem; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums; line-height: 1.15; }
+      .ocorr-kpi-sub { font-size: 0.7rem; color: #475569; font-weight: 600; }
+      .ocorr-print-filtros {
+        text-align: center;
+        font-size: 0.78rem;
+        color: #475569;
+        font-weight: 600;
+        margin: 4px 0 10px 0;
+      }
+      .ocorr-subpainel { display: none; }
+      .ocorr-subpainel.ativo { display: block; }
+      .ocorr-tabela-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+      table.ocorr-tabela {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 780px;
+        font-size: 0.8rem;
+      }
+      table.ocorr-tabela thead th {
+        background: #1e293b;
+        color: #ffffff;
+        padding: 9px 8px;
+        text-align: left;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.25px;
+        border-bottom: 2px solid #0f172a;
+        white-space: nowrap;
+      }
+      table.ocorr-tabela thead th.num,
+      table.ocorr-tabela tbody td.num { text-align: center; }
+      table.ocorr-tabela tbody tr { border-bottom: 1px solid #e2e8f0; }
+      table.ocorr-tabela tbody tr:nth-child(even) { background: #f8fafc; }
+      table.ocorr-tabela tbody tr:hover { background: #fefce8; }
+      table.ocorr-tabela tbody td {
+        padding: 8px;
+        vertical-align: middle;
+        color: #1e293b;
+      }
+      table.ocorr-tabela.resumo-ag tr.linha-agente-clicavel { cursor: pointer; }
+      table.ocorr-tabela.resumo-ag tr.linha-agente-clicavel:hover { background: #fef9c3; }
+      .ocorr-data-main { font-weight: 800; color: #0f172a; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .ocorr-data-sub { font-size: 0.69rem; color: #64748b; font-weight: 600; white-space: nowrap; }
+      .ocorr-agente-nome { font-weight: 800; color: #0f172a; }
+      .ocorr-agente-inativo { font-size: 0.66rem; color: #94a3b8; font-weight: 700; margin-left: 4px; }
+      .ocorr-badges-wrap { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+      .ocorr-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 3px 8px;
+        border-radius: 5px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.2;
+        border: 1px solid transparent;
+        white-space: normal;
+        word-break: break-word;
+      }
+      .ocorr-tag.normal { background: #dcfce7; color: #166534; border-color: #86efac; }
+      .ocorr-tag.pe { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+      .ocorr-tag.bloqueio { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+      .ocorr-tag.assembleia { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+      .ocorr-tag.chuva { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+      .ocorr-tag.abonada { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
+      .ocorr-tag.licenca { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+      .ocorr-tag.feriado { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+      .ocorr-tag.pf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+      .ocorr-tag.acao { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+      .ocorr-tag.alerta { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+      .ocorr-tag.outros { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+      .ocorr-tag.ativ-ciclo { background: #ecfdf5; color: #166534; border-color: #bbf7d0; font-size: 0.68rem; white-space: nowrap; }
+      .ocorr-tag.ativ-liraa { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; font-size: 0.68rem; white-space: nowrap; }
+      .ocorr-tag.ativ-bloqueio { background: #fff7ed; color: #9a3412; border-color: #fed7aa; font-size: 0.68rem; white-space: nowrap; }
+      .ocorr-tag.ativ-sem { background: #f1f5f9; color: #475569; border-color: #cbd5e1; font-size: 0.68rem; white-space: nowrap; }
+      .ocorr-btn-ver-dia {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #1e293b;
+        border-radius: 5px;
+        padding: 4px 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .ocorr-btn-ver-dia:hover { background: #fefce8; border-color: #a16207; color: #713f12; }
+      .ocorr-vazio {
+        text-align: center;
+        padding: 28px 16px;
+        color: #64748b;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+      .ocorr-paginacao {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        flex-wrap: wrap;
+        font-size: 0.78rem;
+        color: #475569;
+        font-weight: 600;
+      }
+      .ocorr-num-forte { font-weight: 800; font-variant-numeric: tabular-nums; }
+      .ocorr-num-zero { color: #cbd5e1; font-weight: 600; }
+      .ocorr-quarteiroes-dia {
+        margin-top: 2px;
+        font-size: 0.69rem;
+        font-weight: 700;
+        color: #166534;
+        line-height: 1.25;
+        word-break: break-word;
+      }
+      .ocorr-dica-clique { font-size: 0.74rem; color: #64748b; font-weight: 600; margin-bottom: 8px; }
+      #aba-ocorrencias .area-impressao.capturando-pdf .ocorr-btn-ver-dia,
+      #aba-ocorrencias .area-impressao.capturando-pdf .ocorr-paginacao,
+      #aba-ocorrencias .area-impressao.capturando-pdf .ocorr-dica-clique,
+      #aba-ocorrencias .area-impressao.capturando-pdf .col-acao-ocorr { display: none !important; }
+      #aba-ocorrencias .area-impressao.capturando-pdf .ocorr-tabela-wrap { overflow: visible !important; border: 1px solid #94a3b8; }
+      #aba-ocorrencias .area-impressao.capturando-pdf table.ocorr-tabela { min-width: 0 !important; font-size: 0.72rem; }
+      @media (max-width: 700px) {
+        .ocorr-filtros-grid { grid-template-columns: 1fr 1fr; }
+        .ocorr-kpis { grid-template-columns: 1fr 1fr; }
+      }
       main { padding: 14px 18px; }
       .conteudo-aba { display: none; }
       .conteudo-aba.ativo { display: block; }
@@ -1164,7 +1419,16 @@
         body.autenticacao-pendente *, body.atividade-pendente * { display: none !important; }
         main { padding: 0 !important; }
         .conteudo-aba { display: none !important; }
-        #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-producao-individual.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-configuracao.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo, #aba-calendario.ativo { display: block !important; }
+        #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-producao-individual.ativo, #aba-ocorrencias.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-configuracao.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo, #aba-calendario.ativo { display: block !important; }
+        #aba-ocorrencias.ativo > h2,
+        #aba-ocorrencias.ativo .ocorr-toolbar,
+        #aba-ocorrencias.ativo #ocorrViewNav,
+        #aba-ocorrencias.ativo .ocorr-btn-ver-dia,
+        #aba-ocorrencias.ativo .ocorr-paginacao,
+        #aba-ocorrencias.ativo .ocorr-dica-clique,
+        #aba-ocorrencias.ativo .col-acao-ocorr { display: none !important; }
+        #aba-ocorrencias.ativo .ocorr-tabela-wrap { overflow: visible !important; }
+        #aba-ocorrencias.ativo table.ocorr-tabela { min-width: 0 !important; font-size: 0.68rem !important; }
         #aba-calendario.ativo { margin: 0 !important; padding: 0 !important; }
         #aba-calendario.ativo > h2,
         #aba-calendario.ativo .cal-epi-toolbar,
@@ -4932,6 +5196,7 @@
         <button type="button" class="btn-aba-nav" data-aba="quarteiroes-liraa" data-atividades="liraa" style="display:none;"><span class="aba-icone">🏘️</span><span class="aba-rotulo">Quarteirões para o LIRAa</span></button>
         <button type="button" class="btn-aba-nav" data-aba="lancamentos" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📝</span><span class="aba-rotulo">Lançamentos Diários</span></button>
         <button type="button" class="btn-aba-nav" data-aba="producao-individual" data-atividades="ciclo,liraa"><span class="aba-icone">👤</span><span class="aba-rotulo">Produção Individual</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="ocorrencias" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📋</span><span class="aba-rotulo">Ocorrências</span></button>
         <button type="button" class="btn-aba-nav" data-aba="resumo" data-atividades="ciclo,liraa"><span class="aba-icone">📊</span><span class="aba-rotulo">Resumo da Semana</span></button>
         <button type="button" class="btn-aba-nav" data-aba="ciclo" data-atividades="ciclo,liraa"><span class="aba-icone" id="iconeAbaCiclo">🔄</span><span class="aba-rotulo" id="rotuloAbaCiclo">Ciclo</span></button>
         <button type="button" class="btn-aba-nav" data-aba="indices-liraa" data-atividades="liraa" style="display:none;"><span class="aba-icone">🔬</span><span class="aba-rotulo">Índices LIRAa</span></button>
@@ -6153,6 +6418,93 @@
             <div class="subtitulo-doc">PRODUÇÃO INDIVIDUAL DOS AGENTES</div>
           </div>
           <div class="resumo-wrapper" id="prodIndWrapper"></div>
+        </div>
+      </section>
+      <section id="aba-ocorrencias" class="conteudo-aba">
+        <h2>📋 Ocorrências por Agente</h2>
+        <div class="sugarbo-subtabs" id="ocorrViewNav" role="tablist" aria-label="Visualizações de Ocorrências" style="margin-bottom: 10px;">
+          <button type="button" class="sugarbo-subtab ativo" data-ocorr-tab="historico" role="tab" aria-selected="true">📅 Histórico Detalhado</button>
+          <button type="button" class="sugarbo-subtab" data-ocorr-tab="resumo-agentes" role="tab" aria-selected="false">👥 Resumo por Agente</button>
+        </div>
+        <div class="ocorr-toolbar">
+          <div class="ocorr-filtros-grid">
+            <div class="ocorr-campo">
+              <label for="ocorrFiltroAgente">Agente</label>
+              <select id="ocorrFiltroAgente"><option value="">Todos os agentes</option></select>
+            </div>
+            <div class="ocorr-campo">
+              <label for="ocorrFiltroTipo">Situação / Ocorrência</label>
+              <select id="ocorrFiltroTipo"><option value="">Todas</option></select>
+            </div>
+            <div class="ocorr-campo">
+              <label for="ocorrFiltroAtividade">Atividade</label>
+              <select id="ocorrFiltroAtividade">
+                <option value="todas">Todas as atividades</option>
+                <option value="ciclo">Ciclo de Visita</option>
+                <option value="liraa">LIRAa</option>
+                <option value="bloqueio">Bloqueio</option>
+                <option value="sem-atividade">Sem atividade (Feriado / PF)</option>
+              </select>
+            </div>
+            <div class="ocorr-campo">
+              <label for="ocorrFiltroPeriodo">Período</label>
+              <select id="ocorrFiltroPeriodo">
+                <option value="tudo">Todo o histórico</option>
+                <option value="semana">Semana ativa</option>
+                <option value="ciclo">Ciclo ativo</option>
+                <option value="mes">Mês atual</option>
+                <option value="ano">Ano atual</option>
+                <option value="personalizado">Período personalizado</option>
+              </select>
+            </div>
+            <div class="ocorr-campo">
+              <label for="ocorrFiltroOrdem">Ordem</label>
+              <select id="ocorrFiltroOrdem">
+                <option value="desc">Mais recente primeiro</option>
+                <option value="asc">Mais antiga primeiro</option>
+              </select>
+            </div>
+            <div class="ocorr-campo">
+              <label for="ocorrFiltroBusca">Buscar</label>
+              <input type="search" id="ocorrFiltroBusca" placeholder="Agente, motivo, feriado...">
+            </div>
+          </div>
+          <div class="ocorr-datas-custom" id="ocorrDatasCustom">
+            <div class="ocorr-campo">
+              <label for="ocorrDataInicio">De</label>
+              <input type="date" id="ocorrDataInicio">
+            </div>
+            <div class="ocorr-campo">
+              <label for="ocorrDataFim">Até</label>
+              <input type="date" id="ocorrDataFim">
+            </div>
+          </div>
+          <div class="ocorr-acoes-linha">
+            <div class="ocorr-acoes-grupo">
+              <button type="button" class="ocorr-btn-sec" id="btnOcorrLimparFiltros">Limpar filtros</button>
+              <span id="ocorrContagemFiltro" style="font-size:0.78rem; color:#475569; font-weight:700;"></span>
+            </div>
+            <div class="ocorr-acoes-grupo">
+              <button type="button" class="ocorr-btn-csv" id="btnOcorrExportarCSV">📥 Exportar CSV</button>
+              <button type="button" class="btn btn-pdf" id="btnImprimirPDFOcorrencias">🖨️ Baixar PDF</button>
+            </div>
+          </div>
+        </div>
+        <div class="area-impressao" id="areaOcorrenciasImpressao">
+          <div class="cabecalho-resumo">
+            <div class="titulo-doc">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div>
+            <div class="subtitulo-doc">REGISTRO E CONSULTA DE OCORRÊNCIAS POR AGENTE</div>
+          </div>
+          <div class="ocorr-print-filtros" id="ocorrPrintResumoFiltros"></div>
+          <div class="ocorr-kpis" id="ocorrKpisContainer"></div>
+          <div class="ocorr-subpainel ativo" id="ocorrPainelHistorico">
+            <div class="ocorr-tabela-wrap" id="ocorrHistoricoContainer"></div>
+            <div class="ocorr-paginacao" id="ocorrPaginacaoContainer"></div>
+          </div>
+          <div class="ocorr-subpainel" id="ocorrPainelResumoAgentes">
+            <div class="ocorr-dica-clique">Clique em qualquer agente para abrir o histórico detalhado dele.</div>
+            <div class="ocorr-tabela-wrap" id="ocorrResumoAgentesContainer"></div>
+          </div>
         </div>
       </section>
       <section id="aba-quarteiroes-designados" class="conteudo-aba">
@@ -19488,6 +19840,9 @@
         if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) {
           try { renderizarProducaoIndividual(); } catch (e) {}
         }
+        if (document.getElementById("aba-ocorrencias")?.classList.contains("ativo")) {
+          try { if (typeof renderizarAbaOcorrencias === "function") renderizarAbaOcorrencias(true); } catch (e) {}
+        }
         return norm;
       }
       function salvarQtdPEOcorrenciaAgenteDia(ag, rawQtd) {
@@ -28311,7 +28666,7 @@
           aplicarFonte(fS);
           const selF = document.getElementById("selectFonte"); if (selF) selF.addEventListener("change", e => aplicarFonte(e.target.value));
           const inPA = document.getElementById("progAno"); if (inPA && !inPA.value) inPA.value = new Date().getFullYear();
-          const MAPA = { "dashboard": { icone: "📈", titulo: "Dashboard" }, "calendario": { icone: "📅", titulo: "Calendário" }, "sugarbo": { icone: "🍬", titulo: "SUGARBO" }, "configuracao": { icone: "⚙️", titulo: "Configuração" }, "config-equipe": { icone: "⚙️", titulo: "Configuração da Equipe" }, "config-estrato": { icone: "🗺️", titulo: "Configuração do Estrato" }, "quarteiroes-liraa": { icone: "🏘️", titulo: "Quarteirões para o LIRAa" }, "lancamentos": { icone: "📝", titulo: "Lançamentos Diários" }, "resumo": { icone: "📊", titulo: "Resumo da Semana" }, "ciclo": { icone: "🔄", titulo: "Ciclo" }, "indices-liraa": { icone: "🔬", titulo: "Índices LIRAa" }, "indices-ciclo": { icone: "📋", titulo: "Índices do Ciclo" }, "producao-individual": { icone: "👤", titulo: "Produção Individual" }, "quarteiroes-designados": { icone: "🧱", titulo: "Quarteirões Designados" }, "andamento-quarteiroes": { icone: "🏘️", titulo: "Andamento dos Quarteirões" }, "relatorio-campo": { icone: "📄", titulo: "Relatório de Campo" } };
+          const MAPA = { "dashboard": { icone: "📈", titulo: "Dashboard" }, "calendario": { icone: "📅", titulo: "Calendário" }, "sugarbo": { icone: "🍬", titulo: "SUGARBO" }, "configuracao": { icone: "⚙️", titulo: "Configuração" }, "config-equipe": { icone: "⚙️", titulo: "Configuração da Equipe" }, "config-estrato": { icone: "🗺️", titulo: "Configuração do Estrato" }, "quarteiroes-liraa": { icone: "🏘️", titulo: "Quarteirões para o LIRAa" }, "lancamentos": { icone: "📝", titulo: "Lançamentos Diários" }, "resumo": { icone: "📊", titulo: "Resumo da Semana" }, "ciclo": { icone: "🔄", titulo: "Ciclo" }, "indices-liraa": { icone: "🔬", titulo: "Índices LIRAa" }, "indices-ciclo": { icone: "📋", titulo: "Índices do Ciclo" }, "producao-individual": { icone: "👤", titulo: "Produção Individual" }, "ocorrencias": { icone: "📋", titulo: "Ocorrências" }, "quarteiroes-designados": { icone: "🧱", titulo: "Quarteirões Designados" }, "andamento-quarteiroes": { icone: "🏘️", titulo: "Andamento dos Quarteirões" }, "relatorio-campo": { icone: "📄", titulo: "Relatório de Campo" } };
           let _cicloSubabaAtiva = "resumo";
           function ativarSubabaCiclo(chave) {
             const atAtual = normalizarAtividade();
@@ -28383,7 +28738,7 @@
               const ativa = document.querySelector(".conteudo-aba.ativo");
               if (ativa && ativa.id) alvoId = ativa.id.replace(/^aba-/, "");
             }
-            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "dashboard");
+            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "ocorrencias" || alvoId === "dashboard");
             let st = document.getElementById("pmcd-print-orientacao-style");
             if (!st) {
               st = document.createElement("style");
@@ -28585,6 +28940,13 @@
               if (_tabRenderSig["producao-individual"] !== sigPI) {
                 renderizarProducaoIndividual();
                 _tabRenderSig["producao-individual"] = sigPI;
+              }
+            }
+            if (id === "ocorrencias") {
+              const sigOC = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}|${hojeISO()}`;
+              if (_tabRenderSig.ocorrencias !== sigOC) {
+                renderizarAbaOcorrencias(true);
+                _tabRenderSig.ocorrencias = sigOC;
               }
             }
             if (id === "quarteiroes-designados") {
@@ -29043,6 +29405,838 @@
             gerarPDF("areaProducaoIndividual", `PMCD_Producao_Individual_SE${pad2(estado.semanaAtiva)}_${hojeISO()}.pdf`).catch(e => alert("❌ " + (e?.message || e)));
           });
           const bQdPdf = document.getElementById("btnImprimirPDFQuarteiroes"); if (bQdPdf) bQdPdf.addEventListener("click", () => gerarPDF("areaQuarteiroesDesignados", `PMCD_Quarteiroes_Designados_${hojeISO()}.pdf`, { orientacao: "portrait" }).catch(e => alert("❌ " + (e?.message || e))));
+
+          /* ==================== ABA OCORRÊNCIAS POR AGENTE ==================== */
+          const OCORR_TIPO_NORMAL = "__NORMAL__";
+          const OCORR_TIPO_ESPECIAL = "__ESPECIAL__";
+          const OCORR_TIPO_SEM_LANC = "__SEM_LANCAMENTO__";
+          const OCORR_PASSO_PAGINA = 300;
+          let _ocorrSubabaAtiva = "historico";
+          let _ocorrLimiteExibido = OCORR_PASSO_PAGINA;
+          let _ocorrCacheSeq = -1;
+          let _ocorrCacheRegistros = [];
+          let _ocorrUltimosFiltrados = [];
+          let _ocorrListenersProntos = false;
+
+          function classificarTagOcorrencia(descBase) {
+            const t = String(descBase || "").toLowerCase();
+            if (t === "dia de trabalho normal") return "normal";
+            if (t.includes("ponto estratégico") || t === "pe") return "pe";
+            if (t.includes("bloqueio")) return "bloqueio";
+            if (t.includes("assembleia")) return "assembleia";
+            if (t.includes("chuva")) return "chuva";
+            if (t.includes("falta abonada")) return "abonada";
+            if (t.includes("licença médica") || t.includes("licenca medica")) return "licenca";
+            if (t.includes("ponto facultativo")) return "pf";
+            if (t.includes("feriado")) return "feriado";
+            if (t.includes("mutirão") || t.includes("mutirao") || t.includes("ação educativa") || t.includes("acao educativa") || t.includes("capacitação") || t.includes("capacitacao")) return "acao";
+            if (t.includes("paralisação") || t.includes("paralisacao") || t.includes("greve") || t.includes("equipamento")) return "alerta";
+            return "outros";
+          }
+
+          function obterNomeAtividadeOcorr(at) {
+            const n = normalizarAtividade(at);
+            if (n === "liraa") return "LIRAa";
+            if (n === "bloqueio") return "Bloqueio";
+            return "Ciclo";
+          }
+
+          function obterChaveAgenteOcorr(ag) {
+            if (!ag) return "";
+            const cfg = typeof encontrarAgenteConfigPorReferencia === "function"
+              ? encontrarAgenteConfigPorReferencia(ag)
+              : null;
+            if (cfg && cfg.id) return `id:${cfg.id}`;
+            if (ag.id) return `id:${ag.id}`;
+            const nm = String(cfg?.nome || ag.nome || "").trim().toLowerCase();
+            return nm ? `nm:${nm}` : "";
+          }
+
+          function coletarTodosRegistrosOcorrencias() {
+            const seqAtual = typeof _estadoMutacaoSeq === "number" ? _estadoMutacaoSeq : 0;
+            if (_ocorrCacheSeq === seqAtual && _ocorrCacheRegistros.length >= 0 && _ocorrCacheSeq !== -1) {
+              return _ocorrCacheRegistros;
+            }
+            const registros = [];
+            const chavesDiaAgenteAtiv = new Set();
+            const chavesLicDataAgente = new Set();
+            const hoje = hojeISO();
+
+            const cfgAgentesAtivos = new Map();
+            const cfgAgentesNomes = new Map();
+            if (Array.isArray(estado.configEquipe?.agentes)) {
+              estado.configEquipe.agentes.forEach(a => {
+                if (!a || a._deleted) return;
+                const nome = String(a.nome || "Agente").trim();
+                const ch = a.id ? `id:${a.id}` : `nm:${nome.toLowerCase()}`;
+                cfgAgentesAtivos.set(ch, { nome, ativo: a.ativo !== false });
+                cfgAgentesNomes.set(nome.toLowerCase(), { ch, nome, ativo: a.ativo !== false });
+              });
+            }
+
+            const repos = [
+              { at: "ciclo", col: estado.semanas || {} },
+              { at: "liraa", col: estado.semanasLiraa || {} },
+              { at: "bloqueio", col: estado.semanasBloqueio || {} }
+            ];
+
+            repos.forEach(({ at, col }) => {
+              Object.keys(col).forEach(semKey => {
+                const s = col[semKey];
+                if (!s || s._deleted || !s.dias) return;
+                const anoSem = obterAnoSemana(s);
+                const cicloNum = normalizarNumeroCiclo(s.cabecalho?.ciclo || "1");
+                const seLabel = `SE ${pad2(s.numero || semKey)}`;
+                const diasOrd = obterTodosDiasSemanaOrdenados(s);
+
+                diasOrd.forEach(({ key: diaKey, dia: d }) => {
+                  if (!d || d._deleted) return;
+                  const dataISO = String(d.data || "").trim();
+                  const dataValida = /^\d{4}-\d{2}-\d{2}$/.test(dataISO);
+                  const dataBR = dataValida ? formatarDataBR(dataISO) : "";
+                  const diaSemNome = nomeDiaExibido(dataISO, diaKey) || NOMES_DIAS[diaKey] || diaKey;
+                  const ocorrCal = obterOcorrenciaCalendarioDia(d);
+                  const descFeriado = (ocorrCal && dataValida) ? obterDescricaoFeriadoData(dataISO) : "";
+
+                  const agsDia = Array.isArray(d.agentes)
+                    ? d.agentes.filter(a => a && !a._deleted)
+                    : [];
+
+                  agsDia.forEach(aD => {
+                    const nomeBruto = String(aD.nome || "").trim() || "Agente";
+                    let chAg = obterChaveAgenteOcorr(aD);
+                    if (!cfgAgentesAtivos.has(chAg) && cfgAgentesNomes.has(nomeBruto.toLowerCase())) {
+                      chAg = cfgAgentesNomes.get(nomeBruto.toLowerCase()).ch;
+                    }
+                    const infoCfg = cfgAgentesAtivos.get(chAg);
+                    const agNome = infoCfg ? infoCfg.nome : nomeBruto;
+                    const agAtivo = infoCfg ? infoCfg.ativo : (aD.ativo !== false);
+
+                    const chaveUnica = `${at}::${semKey}::${diaKey}::${chAg}`;
+                    if (chavesDiaAgenteAtiv.has(chaveUnica)) return;
+                    chavesDiaAgenteAtiv.add(chaveUnica);
+
+                    const trabalhou = agenteTrabalhouNoDia(aD, at);
+                    const prodQtd = trabalhou ? calcularProducaoAgenteDia(aD) : 0;
+                    const quarteiroesDia = trabalhou ? obterQuarteiroesTrabalhadosDiaOcorr(aD) : [];
+                    const itens = [];
+                    const categorias = new Set();
+                    let peQtdDia = 0;
+
+                    if (ocorrCal) {
+                      const labelCal = descFeriado ? `${ocorrCal} — ${descFeriado}` : ocorrCal;
+                      itens.push({
+                        base: ocorrCal,
+                        label: labelCal,
+                        classe: classificarTagOcorrencia(ocorrCal),
+                        origem: "calendario"
+                      });
+                      categorias.add(ocorrCal.toLowerCase());
+                    }
+
+                    const licDia = dataValida ? obterLicencaMedicaAgenteNaData({ id: aD.id, nome: agNome }, dataISO) : null;
+                    if (licDia) {
+                      const diasLic = licDia.diasTotais || calcularDiasPeriodoInclusivoISO(licDia.dataInicio, licDia.dataFim);
+                      const iniBR = formatarDataBR(licDia.dataInicio);
+                      const fimBR = formatarDataBR(licDia.dataFim);
+                      const diasTxt = diasLic > 0 ? ` (${diasLic} ${diasLic === 1 ? "dia" : "dias"})` : "";
+                      itens.push({
+                        base: "Licença Médica",
+                        label: `Licença Médica — ${iniBR} a ${fimBR}${diasTxt}`,
+                        classe: "licenca",
+                        origem: "licenca"
+                      });
+                      categorias.add("licença médica");
+                      chavesLicDataAgente.add(`${dataISO}::${chAg}`);
+                    }
+
+                    const listaOcorrAg = lerOcorrenciasAgenteDia(aD);
+                    listaOcorrAg.forEach(desc => {
+                      const chLower = desc.toLowerCase();
+                      if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCal && chLower === ocorrCal.toLowerCase()) return;
+                      if (chLower === "licença médica" && licDia) return;
+                      let labelFinal = desc;
+                      if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
+                        const qPE = lerQtdOcorrenciaPEAgenteDia(aD);
+                        peQtdDia += qPE;
+                        if (qPE > 0) labelFinal = `${desc} — ${qPE} ${qPE === 1 ? "PE" : "PE's"}`;
+                      } else if (chLower === OCORRENCIA_OUTROS_LABEL.toLowerCase()) {
+                        const descOutros = lerDescOutrosOcorrenciaAgenteDia(aD);
+                        if (descOutros) labelFinal = `${desc} — ${descOutros}`;
+                      }
+                      if (!categorias.has(chLower)) {
+                        categorias.add(chLower);
+                        itens.push({
+                          base: desc,
+                          label: labelFinal,
+                          classe: classificarTagOcorrencia(desc),
+                          origem: "agente"
+                        });
+                      }
+                    });
+
+                    const temOcorrenciaEspecial = itens.length > 0;
+                    const semLancamento = !trabalhou && !temOcorrenciaEspecial;
+
+                    // Ignora dias futuros completamente vazios para manter a consulta limpa
+                    if (semLancamento && dataValida && dataISO > hoje) return;
+                    // Ignora agentes inativos em dias sem nenhum lançamento ou ocorrência
+                    if (semLancamento && !agAtivo) return;
+
+                    if (trabalhou) {
+                      itens.unshift({
+                        base: "Dia de trabalho normal",
+                        label: "Dia de trabalho normal",
+                        classe: "normal",
+                        origem: "producao"
+                      });
+                    } else if (semLancamento) {
+                      itens.push({
+                        base: "Sem lançamento",
+                        label: "Sem lançamento",
+                        classe: "outros",
+                        origem: "vazio"
+                      });
+                    }
+
+                    const temFeriadoOuPF = Boolean(ocorrCal || categorias.has("feriado") || categorias.has("ponto facultativo"));
+                    const semExpediente = !trabalhou && temFeriadoOuPF;
+                    const atividadeExibida = semExpediente ? "Sem atividade" : obterNomeAtividadeOcorr(at);
+
+                    registros.push({
+                      dataISO,
+                      dataBR: dataBR || "—",
+                      diaSem: diaSemNome,
+                      ano: dataValida ? Number(dataISO.slice(0, 4)) : anoSem,
+                      seLabel,
+                      semKey: String(semKey),
+                      diaKey,
+                      atividade: semExpediente ? "sem-atividade" : at,
+                      atividadeOrigem: at,
+                      atividadeLabel: atividadeExibida,
+                      cicloNum: semExpediente ? "" : cicloNum,
+                      cicloOrigem: cicloNum,
+                      agenteChave: chAg,
+                      agenteNome: agNome,
+                      agenteAtivo: agAtivo,
+                      trabalhou,
+                      semExpediente,
+                      temOcorrenciaEspecial,
+                      semLancamento,
+                      producao: prodQtd,
+                      quarteiroes: quarteiroesDia,
+                      peQtd: peQtdDia,
+                      temLicenca: Boolean(licDia || categorias.has("licença médica")),
+                      temFeriadoOuPF,
+                      categorias: Array.from(categorias),
+                      itens,
+                      buscaTexto: `${agNome} ${dataBR} ${diaSemNome} ${seLabel} ${atividadeExibida} ${quarteiroesDia.join(" ")} ${itens.map(i => i.label).join(" ")}`.toLowerCase()
+                    });
+                  });
+                });
+              });
+            });
+
+            // Em dias de Feriado/Ponto Facultativo sem expediente, mantém apenas um registro por agente/data
+            // (e oculta a linha "Sem atividade" se houver produção real registrada na mesma data em outra atividade)
+            const trabalhadosDataAgente = new Set();
+            registros.forEach(r => {
+              if (r.trabalhou && r.dataISO) trabalhadosDataAgente.add(`${r.dataISO}::${r.agenteChave}`);
+            });
+            const semExpVistos = new Set();
+            const registrosConsolidados = registros.filter(r => {
+              if (!r.semExpediente || !r.dataISO) return true;
+              const chDA = `${r.dataISO}::${r.agenteChave}`;
+              if (trabalhadosDataAgente.has(chDA)) return false;
+              if (semExpVistos.has(chDA)) return false;
+              semExpVistos.add(chDA);
+              return true;
+            });
+            registros.length = 0;
+            registrosConsolidados.forEach(r => registros.push(r));
+
+            // Garante que licenças médicas registradas em datas sem semana aberta também possam ser consultadas
+            if (Array.isArray(estado.licencasMedicas)) {
+              estado.licencasMedicas.forEach(lic => {
+                if (!lic || lic._deleted || !lic.dataInicio || !lic.dataFim) return;
+                const ini = String(lic.dataInicio).trim();
+                const fim = String(lic.dataFim).trim();
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(ini) || !/^\d{4}-\d{2}-\d{2}$/.test(fim)) return;
+                let chAg = lic.agenteId ? `id:${lic.agenteId}` : "";
+                const nomeLic = String(lic.agenteNome || "Agente").trim();
+                if (!chAg || !cfgAgentesAtivos.has(chAg)) {
+                  const porNome = cfgAgentesNomes.get(nomeLic.toLowerCase());
+                  if (porNome) chAg = porNome.ch;
+                  else if (!chAg) chAg = `nm:${nomeLic.toLowerCase()}`;
+                }
+                const infoCfg = cfgAgentesAtivos.get(chAg);
+                const agNome = infoCfg ? infoCfg.nome : nomeLic;
+                const agAtivo = infoCfg ? infoCfg.ativo : true;
+                const diasLic = lic.diasTotais || calcularDiasPeriodoInclusivoISO(ini, fim);
+                const iniBR = formatarDataBR(ini);
+                const fimBR = formatarDataBR(fim);
+                const diasTxt = diasLic > 0 ? ` (${diasLic} ${diasLic === 1 ? "dia" : "dias"})` : "";
+                const labelLic = `Licença Médica — ${iniBR} a ${fimBR}${diasTxt}`;
+
+                const pIni = ini.split("-").map(Number);
+                const pFim = fim.split("-").map(Number);
+                const dtCur = new Date(Date.UTC(pIni[0], pIni[1] - 1, pIni[2]));
+                const dtEnd = new Date(Date.UTC(pFim[0], pFim[1] - 1, pFim[2]));
+                let seguranca = 0;
+                while (dtCur <= dtEnd && seguranca < 400) {
+                  seguranca++;
+                  const dow = dtCur.getUTCDay();
+                  const iso = `${dtCur.getUTCFullYear()}-${String(dtCur.getUTCMonth() + 1).padStart(2, "0")}-${String(dtCur.getUTCDate()).padStart(2, "0")}`;
+                  if (dow >= 1 && dow <= 5 && !chavesLicDataAgente.has(`${iso}::${chAg}`)) {
+                    chavesLicDataAgente.add(`${iso}::${chAg}`);
+                    const dataBR = formatarDataBR(iso);
+                    const diaSemNome = nomeDiaExibido(iso, "") || "";
+                    registros.push({
+                      dataISO: iso,
+                      dataBR,
+                      diaSem: diaSemNome,
+                      ano: dtCur.getUTCFullYear(),
+                      seLabel: "—",
+                      semKey: "",
+                      diaKey: "",
+                      atividade: "ciclo",
+                      atividadeLabel: "Licença",
+                      cicloNum: "",
+                      agenteChave: chAg,
+                      agenteNome: agNome,
+                      agenteAtivo: agAtivo,
+                      trabalhou: false,
+                      temOcorrenciaEspecial: true,
+                      semLancamento: false,
+                      producao: 0,
+                      quarteiroes: [],
+                      peQtd: 0,
+                      temLicenca: true,
+                      temFeriadoOuPF: false,
+                      categorias: ["licença médica"],
+                      itens: [{ base: "Licença Médica", label: labelLic, classe: "licenca", origem: "licenca" }],
+                      buscaTexto: `${agNome} ${dataBR} ${diaSemNome} ${labelLic}`.toLowerCase()
+                    });
+                  }
+                  dtCur.setUTCDate(dtCur.getUTCDate() + 1);
+                }
+              });
+            }
+
+            _ocorrCacheSeq = seqAtual;
+            _ocorrCacheRegistros = registros;
+            return registros;
+          }
+
+          function popularOpcoesFiltrosOcorrencias(todos) {
+            const selAg = document.getElementById("ocorrFiltroAgente");
+            if (selAg) {
+              const prevAg = selAg.value;
+              const mapaAg = new Map();
+              if (Array.isArray(estado.configEquipe?.agentes)) {
+                estado.configEquipe.agentes.forEach(a => {
+                  if (!a || a._deleted) return;
+                  const nm = String(a.nome || "Agente").trim();
+                  const ch = a.id ? `id:${a.id}` : `nm:${nm.toLowerCase()}`;
+                  mapaAg.set(ch, { nome: nm, ativo: a.ativo !== false });
+                });
+              }
+              todos.forEach(r => {
+                if (!mapaAg.has(r.agenteChave)) {
+                  mapaAg.set(r.agenteChave, { nome: r.agenteNome, ativo: r.agenteAtivo });
+                }
+              });
+              const listaAg = Array.from(mapaAg.entries()).sort((a, b) => a[1].nome.localeCompare(b[1].nome, "pt-BR"));
+              selAg.innerHTML = `<option value="">Todos os agentes</option>` + listaAg.map(([ch, info]) =>
+                `<option value="${escaparHtmlSegura(ch)}">${escaparHtmlSegura(info.nome)}${info.ativo ? "" : " (inativo)"}</option>`
+              ).join("");
+              if (prevAg && mapaAg.has(prevAg)) selAg.value = prevAg;
+            }
+
+            const selTipo = document.getElementById("ocorrFiltroTipo");
+            if (selTipo) {
+              const prevTipo = selTipo.value;
+              const tiposPadrao = Array.isArray(OCORRENCIAS_DIA_OPCOES) ? OCORRENCIAS_DIA_OPCOES.slice() : [];
+              const extrasSet = new Set();
+              const padraoLower = new Set(tiposPadrao.map(t => t.toLowerCase()));
+              todos.forEach(r => {
+                r.itens.forEach(it => {
+                  const low = String(it.base || "").toLowerCase();
+                  if (!low || low === "dia de trabalho normal" || low === "sem lançamento") return;
+                  if (!padraoLower.has(low)) extrasSet.add(it.base);
+                });
+              });
+              const extras = Array.from(extrasSet).sort((a, b) => a.localeCompare(b, "pt-BR"));
+              selTipo.innerHTML =
+                `<option value="">Todas (com ou sem ocorrência)</option>` +
+                `<option value="${OCORR_TIPO_ESPECIAL}">Apenas com ocorrência especial</option>` +
+                `<option value="${OCORR_TIPO_NORMAL}">Dia de trabalho normal</option>` +
+                `<option value="${OCORR_TIPO_SEM_LANC}">Sem lançamento</option>` +
+                tiposPadrao.map(op => `<option value="${escaparHtmlSegura(op.toLowerCase())}">${escaparHtmlSegura(op)}</option>`).join("") +
+                extras.map(op => `<option value="${escaparHtmlSegura(op.toLowerCase())}">${escaparHtmlSegura(op)}</option>`).join("");
+              if (prevTipo && Array.from(selTipo.options).some(o => o.value === prevTipo)) selTipo.value = prevTipo;
+            }
+          }
+
+          function obterFiltrosOcorrencias() {
+            return {
+              agente: document.getElementById("ocorrFiltroAgente")?.value || "",
+              tipo: document.getElementById("ocorrFiltroTipo")?.value || "",
+              atividade: document.getElementById("ocorrFiltroAtividade")?.value || "todas",
+              periodo: document.getElementById("ocorrFiltroPeriodo")?.value || "tudo",
+              ordem: document.getElementById("ocorrFiltroOrdem")?.value || "desc",
+              busca: String(document.getElementById("ocorrFiltroBusca")?.value || "").trim().toLowerCase(),
+              dataIni: document.getElementById("ocorrDataInicio")?.value || "",
+              dataFim: document.getElementById("ocorrDataFim")?.value || ""
+            };
+          }
+
+          function filtrarRegistrosOcorrencias(todos, f) {
+            const hoje = hojeISO();
+            const mesAtual = hoje.slice(0, 7);
+            const anoAtual = Number(hoje.slice(0, 4));
+            const atAtiva = normalizarAtividade();
+            const semAtiva = String(estado?.semanaAtiva || "");
+            const sAtual = (typeof repoAtivo === "function") ? repoAtivo(atAtiva)?.[semAtiva] : null;
+            const cicloAtivo = sAtual ? normalizarNumeroCiclo(sAtual.cabecalho?.ciclo || "1") : "1";
+
+            const filtrados = todos.filter(r => {
+              if (f.agente && r.agenteChave !== f.agente) return false;
+              if (f.atividade !== "todas" && r.atividade !== f.atividade) {
+                if (!(r.atividadeLabel === "Licença" && f.atividade === "ciclo")) return false;
+              }
+              if (f.periodo === "semana") {
+                const atFiltroSem = r.atividadeOrigem || r.atividade;
+                if (r.semKey !== semAtiva || (atFiltroSem !== atAtiva && r.atividadeLabel !== "Licença" && !r.semExpediente)) return false;
+              } else if (f.periodo === "ciclo") {
+                const atFiltroCic = r.atividadeOrigem || r.atividade;
+                const cicFiltro = r.cicloOrigem || r.cicloNum;
+                if (cicFiltro !== cicloAtivo || (atFiltroCic !== atAtiva && r.atividadeLabel !== "Licença")) return false;
+              } else if (f.periodo === "mes") {
+                if (!r.dataISO || r.dataISO.slice(0, 7) !== mesAtual) return false;
+              } else if (f.periodo === "ano") {
+                if (Number(r.ano) !== anoAtual) return false;
+              } else if (f.periodo === "personalizado") {
+                if (f.dataIni && (!r.dataISO || r.dataISO < f.dataIni)) return false;
+                if (f.dataFim && (!r.dataISO || r.dataISO > f.dataFim)) return false;
+              }
+              if (f.tipo === OCORR_TIPO_NORMAL) {
+                if (!r.trabalhou) return false;
+              } else if (f.tipo === OCORR_TIPO_ESPECIAL) {
+                if (!r.temOcorrenciaEspecial) return false;
+              } else if (f.tipo === OCORR_TIPO_SEM_LANC) {
+                if (!r.semLancamento) return false;
+              } else if (f.tipo) {
+                if (!r.categorias.includes(f.tipo)) return false;
+              } else {
+                // Na visualização padrão ("Todas"), oculta linhas totalmente vazias "Sem lançamento"
+                if (r.semLancamento) return false;
+              }
+              if (f.busca && !r.buscaTexto.includes(f.busca)) return false;
+              return true;
+            });
+
+            filtrados.sort((a, b) => {
+              const cmpData = (a.dataISO || "").localeCompare(b.dataISO || "");
+              if (cmpData !== 0) return f.ordem === "asc" ? cmpData : -cmpData;
+              const cmpAg = a.agenteNome.localeCompare(b.agenteNome, "pt-BR");
+              if (cmpAg !== 0) return cmpAg;
+              return a.atividadeLabel.localeCompare(b.atividadeLabel, "pt-BR");
+            });
+
+            return filtrados;
+          }
+
+          function abrirDiaNaAbaLancamentosOcorr(idx) {
+            const reg = _ocorrUltimosFiltrados[idx];
+            if (!reg || !reg.semKey) return;
+            const atAlvo = normalizarAtividade(reg.atividadeOrigem || reg.atividade);
+            const atAtual = normalizarAtividade();
+            if (!estado._ultimaSemanaPorAtividade) estado._ultimaSemanaPorAtividade = {};
+            estado._ultimaSemanaPorAtividade[atAlvo] = String(reg.semKey);
+            if (atAlvo !== atAtual && typeof selecionarAtividadeSistema === "function") {
+              selecionarAtividadeSistema(atAlvo, "lancamentos");
+            }
+            estado.semanaAtiva = String(reg.semKey);
+            estado.diaAtivo = reg.diaKey || "segunda";
+            _lancamentosDomDirty = true;
+            salvarPreferenciaLocal();
+            alternarAba("lancamentos");
+            renderizar();
+          }
+
+          function ativarSubabaOcorrencias(chave) {
+            _ocorrSubabaAtiva = chave === "resumo-agentes" ? "resumo-agentes" : "historico";
+            document.querySelectorAll("#ocorrViewNav .sugarbo-subtab").forEach(btn => {
+              const ativa = btn.dataset.ocorrTab === _ocorrSubabaAtiva;
+              btn.classList.toggle("ativo", ativa);
+              btn.setAttribute("aria-selected", ativa ? "true" : "false");
+            });
+            document.getElementById("ocorrPainelHistorico")?.classList.toggle("ativo", _ocorrSubabaAtiva === "historico");
+            document.getElementById("ocorrPainelResumoAgentes")?.classList.toggle("ativo", _ocorrSubabaAtiva === "resumo-agentes");
+          }
+
+          function renderizarKpisOcorrencias(filtrados) {
+            const kpis = document.getElementById("ocorrKpisContainer");
+            if (!kpis) return;
+            const total = filtrados.length;
+            const normais = filtrados.filter(r => r.trabalhou).length;
+            const especiais = filtrados.filter(r => r.temOcorrenciaEspecial).length;
+            const licencas = filtrados.filter(r => r.temLicenca).length;
+            const feriados = filtrados.filter(r => r.temFeriadoOuPF).length;
+            const peTotal = filtrados.reduce((acc, r) => acc + (Number(r.peQtd) || 0), 0);
+            const agentesUnicos = new Set(filtrados.map(r => r.agenteChave)).size;
+            kpis.innerHTML = `
+              <div class="ocorr-kpi">
+                <span class="ocorr-kpi-lbl">Registros</span>
+                <span class="ocorr-kpi-val">${total}</span>
+                <span class="ocorr-kpi-sub">${agentesUnicos} ${agentesUnicos === 1 ? "agente" : "agentes"}</span>
+              </div>
+              <div class="ocorr-kpi normal">
+                <span class="ocorr-kpi-lbl">Dias normais</span>
+                <span class="ocorr-kpi-val">${normais}</span>
+                <span class="ocorr-kpi-sub">com produção / PE</span>
+              </div>
+              <div class="ocorr-kpi especial">
+                <span class="ocorr-kpi-lbl">Com ocorrência</span>
+                <span class="ocorr-kpi-val">${especiais}</span>
+                <span class="ocorr-kpi-sub">${peTotal > 0 ? `${peTotal} PE's somados` : "bloqueio, chuva, etc."}</span>
+              </div>
+              <div class="ocorr-kpi licenca">
+                <span class="ocorr-kpi-lbl">Licenças médicas</span>
+                <span class="ocorr-kpi-val">${licencas}</span>
+                <span class="ocorr-kpi-sub">dias registrados</span>
+              </div>
+              <div class="ocorr-kpi feriado">
+                <span class="ocorr-kpi-lbl">Feriado / PF</span>
+                <span class="ocorr-kpi-val">${feriados}</span>
+                <span class="ocorr-kpi-sub">dias sem expediente</span>
+              </div>
+            `;
+          }
+
+          function obterQuarteiroesTrabalhadosDiaOcorr(ag) {
+            if (!ag || !ag.valores) return [];
+            const v = ag.valores;
+            const lista = [];
+            const vistos = new Set();
+            for (let c = 1; c <= 7; c++) {
+              const raw = String(v[`b1-r0-c${c}`] || "").trim();
+              if (!raw) continue;
+              const itens = (typeof extrairQuarteiroesDeTexto === "function")
+                ? extrairQuarteiroesDeTexto(raw)
+                : raw.split(/[,;\/\n\r]+/).map(x => x.trim()).filter(Boolean);
+              itens.forEach(q => {
+                const limpo = String(q || "").trim();
+                if (!limpo || limpo === "-" || limpo === "—") return;
+                const ch = limpo.toLowerCase();
+                if (vistos.has(ch)) return;
+                vistos.add(ch);
+                lista.push(limpo);
+              });
+            }
+            return lista;
+          }
+
+          function renderizarTabelaHistoricoOcorrencias(filtrados) {
+            const wrap = document.getElementById("ocorrHistoricoContainer");
+            const pag = document.getElementById("ocorrPaginacaoContainer");
+            if (!wrap) return;
+            if (filtrados.length === 0) {
+              wrap.innerHTML = `<div class="ocorr-vazio">Nenhuma ocorrência encontrada para os filtros selecionados.</div>`;
+              if (pag) pag.innerHTML = "";
+              return;
+            }
+            const visiveis = filtrados.slice(0, _ocorrLimiteExibido);
+            const linhas = visiveis.map((r, idx) => {
+              const clsAt = r.semExpediente
+                ? "ativ-sem"
+                : (r.atividadeLabel === "LIRAa" ? "ativ-liraa" : (r.atividadeLabel === "Bloqueio" ? "ativ-bloqueio" : (r.atividadeLabel === "Licença" ? "licenca" : "ativ-ciclo")));
+              const atTxt = (r.atividadeLabel === "Ciclo" && r.cicloNum)
+                ? `Ciclo ${pad2(r.cicloNum)}`
+                : (r.atividadeLabel === "LIRAa" && r.cicloNum ? `LIRAa ${pad2(r.cicloNum)}` : r.atividadeLabel);
+              const tagsHtml = r.itens.map(it =>
+                `<span class="ocorr-tag ${escaparHtmlSegura(it.classe)}">${escaparHtmlSegura(it.label)}</span>`
+              ).join("");
+              const quarteiroesTxt = (r.quarteiroes && r.quarteiroes.length > 0)
+                ? `<div class="ocorr-quarteiroes-dia">Q: ${escaparHtmlSegura(r.quarteiroes.join(", "))}</div>`
+                : "";
+              const prodHtml = r.trabalhou
+                ? `<div class="ocorr-num-forte">${r.producao > 0 ? `${r.producao} imóveis` : "Ativo"}</div>${quarteiroesTxt}`
+                : `<span class="ocorr-num-zero">—</span>`;
+              const acaoHtml = r.semKey
+                ? `<button type="button" class="ocorr-btn-ver-dia" data-ocorr-idx="${idx}">✏️ Ver dia</button>`
+                : `<span style="font-size:0.7rem; color:#64748b;">Config.</span>`;
+              return `
+                <tr>
+                  <td>
+                    <span class="ocorr-agente-nome">${escaparHtmlSegura(r.agenteNome)}</span>
+                    ${r.agenteAtivo ? "" : `<span class="ocorr-agente-inativo">(inativo)</span>`}
+                  </td>
+                  <td>
+                    <div class="ocorr-data-main">${escaparHtmlSegura(r.dataBR)}</div>
+                    <div class="ocorr-data-sub">${escaparHtmlSegura(r.diaSem)}${r.seLabel && r.seLabel !== "—" ? ` • ${escaparHtmlSegura(r.seLabel)}` : ""}</div>
+                  </td>
+                  <td><span class="ocorr-tag ${clsAt}">${escaparHtmlSegura(atTxt)}</span></td>
+                  <td><div class="ocorr-badges-wrap">${tagsHtml}</div></td>
+                  <td class="num">${prodHtml}</td>
+                  <td class="num col-acao-ocorr">${acaoHtml}</td>
+                </tr>
+              `;
+            }).join("");
+
+            wrap.innerHTML = `
+              <table class="ocorr-tabela">
+                <thead>
+                  <tr>
+                    <th>Agente</th>
+                    <th>Data</th>
+                    <th>Atividade</th>
+                    <th>Situação / Ocorrência</th>
+                    <th class="num">Produção</th>
+                    <th class="num col-acao-ocorr">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>${linhas}</tbody>
+              </table>
+            `;
+
+            wrap.querySelectorAll(".ocorr-btn-ver-dia[data-ocorr-idx]").forEach(btn => {
+              btn.addEventListener("click", () => {
+                abrirDiaNaAbaLancamentosOcorr(Number(btn.dataset.ocorrIdx));
+              });
+            });
+
+            if (pag) {
+              if (filtrados.length > visiveis.length) {
+                const rest = filtrados.length - visiveis.length;
+                pag.innerHTML = `
+                  <span>Mostrando ${visiveis.length} de ${filtrados.length} registros.</span>
+                  <button type="button" class="ocorr-btn-sec" id="btnOcorrMostrarMais">Mostrar mais (+${Math.min(OCORR_PASSO_PAGINA, rest)})</button>
+                  <button type="button" class="ocorr-btn-sec" id="btnOcorrMostrarTodos">Mostrar todos (${filtrados.length})</button>
+                `;
+                document.getElementById("btnOcorrMostrarMais")?.addEventListener("click", () => {
+                  _ocorrLimiteExibido += OCORR_PASSO_PAGINA;
+                  renderizarTabelaHistoricoOcorrencias(_ocorrUltimosFiltrados);
+                });
+                document.getElementById("btnOcorrMostrarTodos")?.addEventListener("click", () => {
+                  _ocorrLimiteExibido = filtrados.length;
+                  renderizarTabelaHistoricoOcorrencias(_ocorrUltimosFiltrados);
+                });
+              } else {
+                pag.innerHTML = `<span>${filtrados.length} ${filtrados.length === 1 ? "registro exibido" : "registros exibidos"}.</span>`;
+              }
+            }
+          }
+
+          function renderizarTabelaResumoPorAgente(filtrados) {
+            const wrap = document.getElementById("ocorrResumoAgentesContainer");
+            if (!wrap) return;
+            if (filtrados.length === 0) {
+              wrap.innerHTML = `<div class="ocorr-vazio">Nenhum dado encontrado para os filtros selecionados.</div>`;
+              return;
+            }
+            const porAg = new Map();
+            filtrados.forEach(r => {
+              if (!porAg.has(r.agenteChave)) {
+                porAg.set(r.agenteChave, {
+                  chave: r.agenteChave,
+                  nome: r.agenteNome,
+                  ativo: r.agenteAtivo,
+                  normal: 0,
+                  peDias: 0,
+                  peQtd: 0,
+                  bloqueio: 0,
+                  chuva: 0,
+                  assembleia: 0,
+                  abonada: 0,
+                  licenca: 0,
+                  feriadoPF: 0,
+                  outras: 0,
+                  total: 0
+                });
+              }
+              const s = porAg.get(r.agenteChave);
+              s.total++;
+              if (r.trabalhou) s.normal++;
+              const cats = r.categorias;
+              if (cats.some(c => c.includes("ponto estratégico"))) { s.peDias++; s.peQtd += Number(r.peQtd) || 0; }
+              if (cats.some(c => c.includes("bloqueio"))) s.bloqueio++;
+              if (cats.some(c => c.includes("chuva"))) s.chuva++;
+              if (cats.some(c => c.includes("assembleia"))) s.assembleia++;
+              if (cats.some(c => c.includes("falta abonada"))) s.abonada++;
+              if (r.temLicenca) s.licenca++;
+              if (r.temFeriadoOuPF) s.feriadoPF++;
+              const outrasNoDia = cats.filter(c =>
+                !c.includes("ponto estratégico") &&
+                !c.includes("bloqueio") &&
+                !c.includes("chuva") &&
+                !c.includes("assembleia") &&
+                !c.includes("falta abonada") &&
+                c !== "licença médica" &&
+                c !== "feriado" &&
+                c !== "ponto facultativo"
+              ).length;
+              s.outras += outrasNoDia;
+            });
+
+            const lista = Array.from(porAg.values()).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+            const fmtNum = (n, extra = "") => n > 0 ? `<span class="ocorr-num-forte">${n}${extra}</span>` : `<span class="ocorr-num-zero">0</span>`;
+            const linhas = lista.map(s => `
+              <tr class="linha-agente-clicavel" data-ag-chave="${escaparHtmlSegura(s.chave)}" title="Ver histórico detalhado de ${escaparHtmlSegura(s.nome)}">
+                <td><span class="ocorr-agente-nome">${escaparHtmlSegura(s.nome)}</span>${s.ativo ? "" : `<span class="ocorr-agente-inativo">(inativo)</span>`}</td>
+                <td class="num">${fmtNum(s.normal)}</td>
+                <td class="num">${fmtNum(s.peDias, s.peQtd > 0 ? ` <small style="color:#0f766e;">(${s.peQtd})</small>` : "")}</td>
+                <td class="num">${fmtNum(s.bloqueio)}</td>
+                <td class="num">${fmtNum(s.chuva)}</td>
+                <td class="num">${fmtNum(s.assembleia)}</td>
+                <td class="num">${fmtNum(s.abonada)}</td>
+                <td class="num">${fmtNum(s.licenca)}</td>
+                <td class="num">${fmtNum(s.feriadoPF)}</td>
+                <td class="num">${fmtNum(s.outras)}</td>
+                <td class="num"><strong>${s.total}</strong></td>
+              </tr>
+            `).join("");
+
+            wrap.innerHTML = `
+              <table class="ocorr-tabela resumo-ag">
+                <thead>
+                  <tr>
+                    <th>Agente</th>
+                    <th class="num">Normal</th>
+                    <th class="num">PE (qtd)</th>
+                    <th class="num">Bloqueio</th>
+                    <th class="num">Chuva</th>
+                    <th class="num">Assembleia</th>
+                    <th class="num">Falta Abonada</th>
+                    <th class="num">Lic. Médica</th>
+                    <th class="num">Feriado/PF</th>
+                    <th class="num">Outras</th>
+                    <th class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody>${linhas}</tbody>
+              </table>
+            `;
+
+            wrap.querySelectorAll("tr[data-ag-chave]").forEach(tr => {
+              tr.addEventListener("click", () => {
+                const selAg = document.getElementById("ocorrFiltroAgente");
+                if (selAg) selAg.value = tr.dataset.agChave || "";
+                _ocorrLimiteExibido = OCORR_PASSO_PAGINA;
+                ativarSubabaOcorrencias("historico");
+                renderizarAbaOcorrencias(false);
+              });
+            });
+          }
+
+          function configurarListenersOcorrencias() {
+            if (_ocorrListenersProntos) return;
+            _ocorrListenersProntos = true;
+            document.querySelectorAll("#ocorrViewNav .sugarbo-subtab").forEach(btn => {
+              btn.addEventListener("click", () => ativarSubabaOcorrencias(btn.dataset.ocorrTab));
+            });
+            ["ocorrFiltroAgente", "ocorrFiltroTipo", "ocorrFiltroAtividade", "ocorrFiltroPeriodo", "ocorrFiltroOrdem", "ocorrDataInicio", "ocorrDataFim"].forEach(id => {
+              document.getElementById(id)?.addEventListener("change", () => {
+                const per = document.getElementById("ocorrFiltroPeriodo")?.value || "tudo";
+                document.getElementById("ocorrDatasCustom")?.classList.toggle("ativo", per === "personalizado");
+                _ocorrLimiteExibido = OCORR_PASSO_PAGINA;
+                renderizarAbaOcorrencias(false);
+              });
+            });
+            document.getElementById("ocorrFiltroBusca")?.addEventListener("input", () => {
+              _ocorrLimiteExibido = OCORR_PASSO_PAGINA;
+              renderizarAbaOcorrencias(false);
+            });
+            document.getElementById("btnOcorrLimparFiltros")?.addEventListener("click", () => {
+              const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+              setVal("ocorrFiltroAgente", "");
+              setVal("ocorrFiltroTipo", "");
+              setVal("ocorrFiltroAtividade", "todas");
+              setVal("ocorrFiltroPeriodo", "tudo");
+              setVal("ocorrFiltroOrdem", "desc");
+              setVal("ocorrFiltroBusca", "");
+              setVal("ocorrDataInicio", "");
+              setVal("ocorrDataFim", "");
+              document.getElementById("ocorrDatasCustom")?.classList.remove("ativo");
+              _ocorrLimiteExibido = OCORR_PASSO_PAGINA;
+              renderizarAbaOcorrencias(false);
+            });
+            document.getElementById("btnOcorrExportarCSV")?.addEventListener("click", () => {
+              const dados = _ocorrUltimosFiltrados || [];
+              if (dados.length === 0) { alert("Não há registros para exportar com os filtros atuais."); return; }
+              const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+              const cab = ["Agente", "Data", "Dia", "SE", "Atividade", "Ciclo", "Situação / Ocorrências", "Produção (imóveis)", "Quarteirões trabalhados"];
+              const linhas = dados.map(r => [
+                r.agenteNome,
+                r.dataBR,
+                r.diaSem,
+                r.seLabel,
+                r.atividadeLabel,
+                r.cicloNum || "",
+                r.itens.map(i => i.label).join(" | "),
+                r.trabalhou ? r.producao : "",
+                (r.quarteiroes && r.quarteiroes.length > 0) ? r.quarteiroes.join(", ") : ""
+              ].map(escCsv).join(";"));
+              const csv = "\uFEFF" + [cab.map(escCsv).join(";"), ...linhas].join("\r\n");
+              const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `PMCD_Ocorrencias_Agentes_${hojeISO()}.csv`;
+              document.body.appendChild(a);
+              a.click();
+              setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 250);
+            });
+            document.getElementById("btnImprimirPDFOcorrencias")?.addEventListener("click", () => {
+              const prevLim = _ocorrLimiteExibido;
+              const dados = _ocorrUltimosFiltrados || [];
+              if (_ocorrSubabaAtiva === "historico" && dados.length > prevLim) {
+                _ocorrLimiteExibido = Math.min(dados.length, 1500);
+                renderizarTabelaHistoricoOcorrencias(dados);
+              }
+              gerarPDF("areaOcorrenciasImpressao", `PMCD_Ocorrencias_Agentes_${hojeISO()}.pdf`, { orientacao: "landscape" })
+                .catch(e => alert("❌ " + (e?.message || e)))
+                .finally(() => {
+                  if (_ocorrSubabaAtiva === "historico" && prevLim !== _ocorrLimiteExibido) {
+                    _ocorrLimiteExibido = prevLim;
+                    renderizarTabelaHistoricoOcorrencias(_ocorrUltimosFiltrados);
+                  }
+                });
+            });
+          }
+
+          function renderizarAbaOcorrencias(repopularOpcoes = true) {
+            configurarListenersOcorrencias();
+            if (repopularOpcoes) _ocorrCacheSeq = -1;
+            const todos = coletarTodosRegistrosOcorrencias();
+            if (repopularOpcoes) popularOpcoesFiltrosOcorrencias(todos);
+            const f = obterFiltrosOcorrencias();
+            const filtrados = filtrarRegistrosOcorrencias(todos, f);
+            _ocorrUltimosFiltrados = filtrados;
+
+            const cnt = document.getElementById("ocorrContagemFiltro");
+            if (cnt) cnt.textContent = `${filtrados.length} ${filtrados.length === 1 ? "registro encontrado" : "registros encontrados"}`;
+
+            const resumoFiltros = document.getElementById("ocorrPrintResumoFiltros");
+            if (resumoFiltros) {
+              const txtSel = (id) => {
+                const el = document.getElementById(id);
+                return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].textContent : "";
+              };
+              const partes = [
+                `Agente: ${txtSel("ocorrFiltroAgente") || "Todos"}`,
+                `Tipo: ${txtSel("ocorrFiltroTipo") || "Todas"}`,
+                `Atividade: ${txtSel("ocorrFiltroAtividade") || "Todas"}`,
+                `Período: ${f.periodo === "personalizado" ? `${f.dataIni ? formatarDataBR(f.dataIni) : "início"} a ${f.dataFim ? formatarDataBR(f.dataFim) : "hoje"}` : (txtSel("ocorrFiltroPeriodo") || "Todo o histórico")}`
+              ];
+              resumoFiltros.textContent = partes.join("  •  ");
+            }
+
+            renderizarKpisOcorrencias(filtrados);
+            renderizarTabelaHistoricoOcorrencias(filtrados);
+            renderizarTabelaResumoPorAgente(filtrados);
+          }
           
           function fecharModalDiagnostico() {
             const m = document.getElementById("modalDiagnostico");
