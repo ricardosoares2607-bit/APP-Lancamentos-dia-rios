@@ -6443,7 +6443,7 @@
                 <option value="ciclo">Ciclo de Visita</option>
                 <option value="liraa">LIRAa</option>
                 <option value="bloqueio">Bloqueio</option>
-                <option value="sem-atividade">Sem atividade (Feriado / PF)</option>
+                <option value="sem-atividade">Sem atividade</option>
               </select>
             </div>
             <div class="ocorr-campo">
@@ -29600,7 +29600,7 @@
                     }
 
                     const temFeriadoOuPF = Boolean(ocorrCal || categorias.has("feriado") || categorias.has("ponto facultativo"));
-                    const semExpediente = !trabalhou && temFeriadoOuPF;
+                    const semExpediente = !trabalhou;
                     const atividadeExibida = semExpediente ? "Sem atividade" : obterNomeAtividadeOcorr(at);
 
                     registros.push({
@@ -29637,20 +29637,59 @@
               });
             });
 
-            // Em dias de Feriado/Ponto Facultativo sem expediente, mantém apenas um registro por agente/data
+            // Em dias sem produção (Licença Médica, Feriado, Ponto Facultativo, Falta Abonada, Chuva, etc.),
+            // mantém apenas um registro consolidado por agente/data como "Sem atividade"
             // (e oculta a linha "Sem atividade" se houver produção real registrada na mesma data em outra atividade)
-            const trabalhadosDataAgente = new Set();
+            const trabalhadosDataAgente = new Map();
             registros.forEach(r => {
-              if (r.trabalhou && r.dataISO) trabalhadosDataAgente.add(`${r.dataISO}::${r.agenteChave}`);
+              if (r.trabalhou && r.dataISO) {
+                const chDA = `${r.dataISO}::${r.agenteChave}`;
+                if (!trabalhadosDataAgente.has(chDA)) trabalhadosDataAgente.set(chDA, r);
+              }
             });
-            const semExpVistos = new Set();
-            const registrosConsolidados = registros.filter(r => {
-              if (!r.semExpediente || !r.dataISO) return true;
+            const mesclarOcorrenciasNoRegistro = (dest, src) => {
+              const catsDest = new Set(dest.categorias);
+              src.itens.forEach(it => {
+                if (it.origem === "vazio" || it.origem === "producao") return;
+                const low = String(it.base || "").toLowerCase();
+                if (!catsDest.has(low)) {
+                  catsDest.add(low);
+                  dest.itens.push(it);
+                  dest.temOcorrenciaEspecial = true;
+                  dest.semLancamento = false;
+                }
+              });
+              dest.itens = dest.itens.filter(it => !(it.origem === "vazio" && dest.temOcorrenciaEspecial));
+              dest.categorias = Array.from(catsDest);
+              if (src.temLicenca) dest.temLicenca = true;
+              if (src.temFeriadoOuPF) dest.temFeriadoOuPF = true;
+              dest.buscaTexto = `${dest.agenteNome} ${dest.dataBR} ${dest.diaSem} ${dest.seLabel} ${dest.atividadeLabel} ${(dest.quarteiroes || []).join(" ")} ${dest.itens.map(i => i.label).join(" ")}`.toLowerCase();
+            };
+            const semExpPorChave = new Map();
+            const registrosConsolidados = [];
+            registros.forEach(r => {
+              if (!r.semExpediente || !r.dataISO) {
+                registrosConsolidados.push(r);
+                return;
+              }
               const chDA = `${r.dataISO}::${r.agenteChave}`;
-              if (trabalhadosDataAgente.has(chDA)) return false;
-              if (semExpVistos.has(chDA)) return false;
-              semExpVistos.add(chDA);
-              return true;
+              const trabExistente = trabalhadosDataAgente.get(chDA);
+              if (trabExistente) {
+                mesclarOcorrenciasNoRegistro(trabExistente, r);
+                return;
+              }
+              const semExistente = semExpPorChave.get(chDA);
+              if (semExistente) {
+                mesclarOcorrenciasNoRegistro(semExistente, r);
+                if (!semExistente.semKey && r.semKey) {
+                  semExistente.semKey = r.semKey;
+                  semExistente.diaKey = r.diaKey;
+                  semExistente.atividadeOrigem = r.atividadeOrigem;
+                }
+                return;
+              }
+              semExpPorChave.set(chDA, r);
+              registrosConsolidados.push(r);
             });
             registros.length = 0;
             registrosConsolidados.forEach(r => registros.push(r));
@@ -29699,13 +29738,16 @@
                       seLabel: "—",
                       semKey: "",
                       diaKey: "",
-                      atividade: "ciclo",
-                      atividadeLabel: "Licença",
+                      atividade: "sem-atividade",
+                      atividadeOrigem: "ciclo",
+                      atividadeLabel: "Sem atividade",
                       cicloNum: "",
+                      cicloOrigem: "",
                       agenteChave: chAg,
                       agenteNome: agNome,
                       agenteAtivo: agAtivo,
                       trabalhou: false,
+                      semExpediente: true,
                       temOcorrenciaEspecial: true,
                       semLancamento: false,
                       producao: 0,
