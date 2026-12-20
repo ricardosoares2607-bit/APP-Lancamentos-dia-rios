@@ -6451,10 +6451,10 @@
             <div class="ocorr-campo">
               <label for="ocorrFiltroPeriodo">Período</label>
               <select id="ocorrFiltroPeriodo">
+                <option value="mes" selected>Mês atual</option>
                 <option value="tudo">Todo o histórico</option>
                 <option value="semana">Semana ativa</option>
                 <option value="ciclo">Ciclo ativo</option>
-                <option value="mes">Mês atual</option>
                 <option value="ano">Ano atual</option>
                 <option value="personalizado">Período personalizado</option>
               </select>
@@ -28947,10 +28947,12 @@
             if (id === "ocorrencias") {
               const selTipoOc = document.getElementById("ocorrFiltroTipo");
               const selAtivOc = document.getElementById("ocorrFiltroAtividade");
+              const selPerOc = document.getElementById("ocorrFiltroPeriodo");
               const selOrdemOc = document.getElementById("ocorrFiltroOrdem");
               let filtroResetado = false;
               if (selTipoOc && selTipoOc.value !== "") { selTipoOc.value = ""; filtroResetado = true; }
               if (selAtivOc && selAtivOc.value !== "todas") { selAtivOc.value = "todas"; filtroResetado = true; }
+              if (selPerOc && selPerOc.value !== "mes") { selPerOc.value = "mes"; document.getElementById("ocorrDatasCustom")?.classList.remove("ativo"); filtroResetado = true; }
               if (selOrdemOc && selOrdemOc.value !== "asc") { selOrdemOc.value = "asc"; filtroResetado = true; }
               const sigOC = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}|${hojeISO()}`;
               if (_tabRenderSig.ocorrencias !== sigOC || filtroResetado) {
@@ -29429,7 +29431,7 @@
 
           function classificarTagOcorrencia(descBase) {
             const t = String(descBase || "").toLowerCase();
-            if (t === "dia de trabalho normal") return "normal";
+            if (t.startsWith("dia de trabalho normal")) return "normal";
             if (t.includes("ponto estratégico") || t === "pe") return "pe";
             if (t.includes("bloqueio")) return "bloqueio";
             if (t.includes("assembleia")) return "assembleia";
@@ -29593,9 +29595,12 @@
                     if (semLancamento && !agAtivo) return;
 
                     if (trabalhou) {
+                      const labelNormal = at === "liraa"
+                        ? "Dia de trabalho normal do LIRAa"
+                        : (at === "bloqueio" ? "Dia de trabalho normal de Bloqueio" : "Dia de trabalho normal do Ciclo");
                       itens.unshift({
-                        base: "Dia de trabalho normal",
-                        label: "Dia de trabalho normal",
+                        base: labelNormal,
+                        label: labelNormal,
                         classe: "normal",
                         origem: "producao"
                       });
@@ -29813,7 +29818,7 @@
               todos.forEach(r => {
                 r.itens.forEach(it => {
                   const low = String(it.base || "").toLowerCase();
-                  if (!low || low === "dia de trabalho normal" || low === "sem lançamento") return;
+                  if (!low || low.startsWith("dia de trabalho normal") || low === "sem lançamento") return;
                   if (!padraoLower.has(low)) extrasSet.add(it.base);
                 });
               });
@@ -29821,7 +29826,7 @@
               selTipo.innerHTML =
                 `<option value="">Todas (com ou sem ocorrência)</option>` +
                 `<option value="${OCORR_TIPO_ESPECIAL}">Apenas com ocorrência especial</option>` +
-                `<option value="${OCORR_TIPO_NORMAL}">Dia de trabalho normal</option>` +
+                `<option value="${OCORR_TIPO_NORMAL}">Dia de trabalho normal do Ciclo</option>` +
                 `<option value="${OCORR_TIPO_SEM_LANC}">Sem lançamento</option>` +
                 tiposPadrao.map(op => `<option value="${escaparHtmlSegura(op.toLowerCase())}">${escaparHtmlSegura(op)}</option>`).join("") +
                 extras.map(op => `<option value="${escaparHtmlSegura(op.toLowerCase())}">${escaparHtmlSegura(op)}</option>`).join("");
@@ -29834,7 +29839,7 @@
               agente: document.getElementById("ocorrFiltroAgente")?.value || "",
               tipo: document.getElementById("ocorrFiltroTipo")?.value || "",
               atividade: document.getElementById("ocorrFiltroAtividade")?.value || "todas",
-              periodo: document.getElementById("ocorrFiltroPeriodo")?.value || "tudo",
+              periodo: document.getElementById("ocorrFiltroPeriodo")?.value || "mes",
               ordem: document.getElementById("ocorrFiltroOrdem")?.value || "asc",
               busca: String(document.getElementById("ocorrFiltroBusca")?.value || "").trim().toLowerCase(),
               dataIni: document.getElementById("ocorrDataInicio")?.value || "",
@@ -30000,12 +30005,6 @@
             }
             const visiveis = filtrados.slice(0, _ocorrLimiteExibido);
             const linhas = visiveis.map((r, idx) => {
-              const clsAt = r.semExpediente
-                ? "ativ-sem"
-                : (r.atividadeLabel === "LIRAa" ? "ativ-liraa" : (r.atividadeLabel === "Bloqueio" ? "ativ-bloqueio" : (r.atividadeLabel === "Licença" ? "licenca" : "ativ-ciclo")));
-              const atTxt = (r.atividadeLabel === "Ciclo" && r.cicloNum)
-                ? `Ciclo ${pad2(r.cicloNum)}`
-                : (r.atividadeLabel === "LIRAa" && r.cicloNum ? `LIRAa ${pad2(r.cicloNum)}` : r.atividadeLabel);
               const tagsHtml = r.itens.map(it =>
                 `<span class="ocorr-tag ${escaparHtmlSegura(it.classe)}">${escaparHtmlSegura(it.label)}</span>`
               ).join("");
@@ -30028,7 +30027,6 @@
                     <div class="ocorr-data-main">${escaparHtmlSegura(r.dataBR)}</div>
                     <div class="ocorr-data-sub">${escaparHtmlSegura(r.diaSem)}${r.seLabel && r.seLabel !== "—" ? ` • ${escaparHtmlSegura(r.seLabel)}` : ""}</div>
                   </td>
-                  <td><span class="ocorr-tag ${clsAt}">${escaparHtmlSegura(atTxt)}</span></td>
                   <td><div class="ocorr-badges-wrap">${tagsHtml}</div></td>
                   <td class="num">${prodHtml}</td>
                   <td class="num col-acao-ocorr">${acaoHtml}</td>
@@ -30042,7 +30040,6 @@
                   <tr>
                     <th>Agente</th>
                     <th>Data</th>
-                    <th>Atividade</th>
                     <th>Situação / Ocorrência</th>
                     <th class="num">Produção</th>
                     <th class="num col-acao-ocorr">Ação</th>
@@ -30189,7 +30186,7 @@
             });
             ["ocorrFiltroAgente", "ocorrFiltroTipo", "ocorrFiltroAtividade", "ocorrFiltroPeriodo", "ocorrFiltroOrdem", "ocorrDataInicio", "ocorrDataFim"].forEach(id => {
               document.getElementById(id)?.addEventListener("change", () => {
-                const per = document.getElementById("ocorrFiltroPeriodo")?.value || "tudo";
+                const per = document.getElementById("ocorrFiltroPeriodo")?.value || "mes";
                 document.getElementById("ocorrDatasCustom")?.classList.toggle("ativo", per === "personalizado");
                 _ocorrLimiteExibido = OCORR_PASSO_PAGINA;
                 renderizarAbaOcorrencias(false);
@@ -30204,7 +30201,7 @@
               setVal("ocorrFiltroAgente", "");
               setVal("ocorrFiltroTipo", "");
               setVal("ocorrFiltroAtividade", "todas");
-              setVal("ocorrFiltroPeriodo", "tudo");
+              setVal("ocorrFiltroPeriodo", "mes");
               setVal("ocorrFiltroOrdem", "asc");
               setVal("ocorrFiltroBusca", "");
               setVal("ocorrDataInicio", "");
@@ -30217,13 +30214,12 @@
               const dados = _ocorrUltimosFiltrados || [];
               if (dados.length === 0) { alert("Não há registros para exportar com os filtros atuais."); return; }
               const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-              const cab = ["Agente", "Data", "Dia", "SE", "Atividade", "Ciclo", "Situação / Ocorrências", "Produção (imóveis)", "Quarteirões trabalhados"];
+              const cab = ["Agente", "Data", "Dia", "SE", "Ciclo", "Situação / Ocorrências", "Produção (imóveis)", "Quarteirões trabalhados"];
               const linhas = dados.map(r => [
                 r.agenteNome,
                 r.dataBR,
                 r.diaSem,
                 r.seLabel,
-                r.atividadeLabel,
                 r.cicloNum || "",
                 r.itens.map(i => i.label).join(" | "),
                 r.trabalhou ? r.producao : "",
@@ -30279,7 +30275,7 @@
                 `Agente: ${txtSel("ocorrFiltroAgente") || "Todos"}`,
                 `Tipo: ${txtSel("ocorrFiltroTipo") || "Todas"}`,
                 `Atividade: ${txtSel("ocorrFiltroAtividade") || "Todas"}`,
-                `Período: ${f.periodo === "personalizado" ? `${f.dataIni ? formatarDataBR(f.dataIni) : "início"} a ${f.dataFim ? formatarDataBR(f.dataFim) : "hoje"}` : (txtSel("ocorrFiltroPeriodo") || "Todo o histórico")}`
+                `Período: ${f.periodo === "personalizado" ? `${f.dataIni ? formatarDataBR(f.dataIni) : "início"} a ${f.dataFim ? formatarDataBR(f.dataFim) : "hoje"}` : (txtSel("ocorrFiltroPeriodo") || "Mês atual")}`
               ];
               resumoFiltros.textContent = partes.join("  •  ");
             }
