@@ -473,6 +473,8 @@
         word-break: break-word;
       }
       .ocorr-dica-clique { font-size: 0.74rem; color: #64748b; font-weight: 600; margin-bottom: 8px; }
+      #aba-ocorrencias .area-impressao.capturando-pdf { border: none !important; padding: 6px 8px 8px !important; margin: 0 !important; }
+      #aba-ocorrencias .area-impressao.capturando-pdf .cabecalho-resumo { margin-bottom: 10px; padding-bottom: 8px; }
       #aba-ocorrencias .area-impressao.capturando-pdf .ocorr-btn-ver-dia,
       #aba-ocorrencias .area-impressao.capturando-pdf .ocorr-paginacao,
       #aba-ocorrencias .area-impressao.capturando-pdf .ocorr-dica-clique,
@@ -9822,7 +9824,7 @@
                 const img = cv.toDataURL('image/png');
                 pdf.addImage(img, 'PNG', posX, posY, drawW, drawH, undefined, 'FAST');
               } else if (totalPdfHeight <= maxContentH) {
-                const posY = totalPdfHeight >= maxContentH * 0.85
+                const posY = (elementoId === "areaOcorrenciasImpressao" || totalPdfHeight >= maxContentH * 0.85)
                   ? marginTop
                   : Math.max(marginTop, marginTop + (maxContentH - totalPdfHeight) / 2);
                 const img = cv.toDataURL('image/png');
