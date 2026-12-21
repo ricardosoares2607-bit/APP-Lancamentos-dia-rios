@@ -25133,14 +25133,14 @@
                   <span class="qd-total-label">Imóveis Programados</span>
                   <span class="qd-total-valor" style="color:#0284c7">${baseImoveisProgramados > 0 ? formatarNumeroMilhar(baseImoveisProgramados) : "—"}</span>
                 </div>
-                <div class="qd-total-item" data-qd-campo="inspecionados">
-                  <span class="qd-total-label">Inspecionados</span>
-                  <span class="qd-total-valor" style="color:#7c3aed">${formatarNumeroMilhar(agg.TOTAL)}</span>
-                </div>${blocoRecuperadosQd}
                 <div class="qd-total-item" data-qd-campo="informados">
                   <span class="qd-total-label">Informados</span>
                   <span class="qd-total-valor" style="color:#0f172a">${formatarNumeroMilhar(agg.INFORMADOS)}</span>
-                </div>${blocosPendenciaQd}
+                </div>
+                <div class="qd-total-item" data-qd-campo="inspecionados">
+                  <span class="qd-total-label">Inspecionados</span>
+                  <span class="qd-total-valor" style="color:#7c3aed">${formatarNumeroMilhar(agg.TOTAL)}</span>
+                </div>${blocoRecuperadosQd}${blocosPendenciaQd}
                 <div class="qd-total-item" data-qd-campo="restam">
                   <span class="qd-total-label">Restam</span>
                   <span class="qd-total-valor" style="color:#d97706">${restamImoveis != null ? formatarNumeroMilhar(restamImoveis) : "—"}</span>

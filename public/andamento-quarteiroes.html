@@ -3887,6 +3887,7 @@
     <button class="acao info" onclick="sincronizarResumoPMCDAgora()">🔄 Sincronizar com PMCD</button>
     <button class="acao" onclick="adicionarPagina('resumo')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('resumo')">📄 Gerar PDF</button>
+    <button class="acao info" onclick="exportarCSVSubabaResumo('resumo')">📥 Exportar CSV</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
     <span class="badge-nuvem online" id="statusPMCD">☁️ PMCD Conectado (Tempo Real)</span>
   </div>
@@ -3902,6 +3903,7 @@
   <div class="barra-botoes-tabelas">
     <button class="acao" onclick="adicionarPagina('bases')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('bases')">📄 Gerar PDF</button>
+    <button class="acao info" onclick="exportarCSVSubabaResumo('bases')">📥 Exportar CSV</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
   </div>
   <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
@@ -3917,7 +3919,9 @@
   <div class="barra-botoes-tabelas">
     <button class="acao" onclick="adicionarPagina('basesliraa')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('basesliraa')">📄 Gerar PDF (Geral)</button>
+    <button class="acao info" onclick="exportarCSVSubabaResumo('basesliraa')">📥 Exportar CSV (Geral)</button>
     <button class="acao sucesso" onclick="gerarPDF('basesliraaselecionados')">📄 Gerar PDF (Selecionados LIRAa)</button>
+    <button class="acao info" onclick="exportarCSVSubabaResumo('basesliraaselecionados')">📥 Exportar CSV (Selecionados LIRAa)</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
     <button class="acao perigo" onclick="limparSelecaoLiraa()">🧹 Desmarcar Todos</button>
   </div>
@@ -3960,6 +3964,7 @@
   <div class="barra-botoes-tabelas">
     <button class="acao" onclick="adicionarPagina('livres')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('livres')">📄 Gerar PDF</button>
+    <button class="acao info" onclick="exportarCSVSubabaResumo('livres')">📥 Exportar CSV</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
   </div>
   <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
@@ -3974,6 +3979,7 @@
   <div class="barra-botoes-tabelas">
     <button class="acao" onclick="adicionarPagina('parciais')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('parciais')">📄 Gerar PDF</button>
+    <button class="acao info" onclick="exportarCSVSubabaResumo('parciais')">📥 Exportar CSV</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
   </div>
   <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
@@ -3986,6 +3992,7 @@
     <button class="acao info btn-toggle-selecao" id="btnModoSelecaoCoflagrados" onclick="alternarModoSelecao('coflagrados')">🔲 Selecionar Células</button>
     <button class="acao" onclick="adicionarPagina('coflagrados')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('coflagrados')">📄 Gerar PDF</button>
+    <button class="acao info" onclick="exportarCSVSubabaResumo('coflagrados')">📥 Exportar CSV</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
   </div>
   <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
@@ -3997,6 +4004,7 @@
   <div class="barra-botoes-tabelas">
     <button class="acao" onclick="adicionarPagina('resumogeral')">➕ Nova Dupla de Tabelas</button>
     <button class="acao sucesso" onclick="gerarPDF('resumogeral')">📄 Gerar PDF</button>
+    <button class="acao info" onclick="exportarCSVSubabaResumo('resumogeral')">📥 Exportar CSV</button>
     <button class="acao" onclick="imprimir()">🖨️ Imprimir</button>
   </div>
   <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
@@ -17303,6 +17311,145 @@
     a.download = `andamento_dos_quarteiroes_${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+  }
+
+  function escaparCelulaCSV(valor) {
+    const str = String(valor ?? "").replace(/\r?\n/g, " ").trim();
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+
+  function extrairTextoCelulaCSV(cell) {
+    if (!cell) return "";
+    const campo = cell.querySelector("input, select, textarea");
+    if (campo) {
+      if (campo.tagName === "SELECT") {
+        const opt = campo.options && campo.options[campo.selectedIndex];
+        return String((opt ? opt.text : campo.value) || "").trim();
+      }
+      return String(campo.value || "").trim();
+    }
+    const clone = cell.cloneNode(true);
+    clone.querySelectorAll(".badge-auto, .badge-legado, .qd-badge-auto, .no-print").forEach(el => el.remove());
+    return String(clone.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function exportarCSVSubabaResumo(tipo) {
+    flushOrdenacoesPendentesDia();
+    flushOrdenacoesPendentesBoletins();
+    const configMapa = {
+      resumo: { id: "tabelaResumo", aba: "resumo", nome: "resumo_reconhecimento", titulo: "RESUMO DE RECONHECIMENTO" },
+      bases: { id: "tabelaBases", aba: "bases", nome: "bases", titulo: "BASES" },
+      basesliraa: { id: "tabelaBasesLiraa", aba: "basesliraa", nome: "bases_liraa_geral", titulo: "BASES + LIRAa (TABELA GERAL)", incluirSelLiraa: true },
+      basesliraaselecionados: { id: "tabelaLiraaSelecionados", aba: "basesliraa", nome: "bases_liraa_selecionados", titulo: "QUARTEIRÕES SELECIONADOS PARA O LIRAa" },
+      livres: { id: "tabelaLivres", aba: "livres", nome: "quarteiroes_livres", titulo: "QUARTEIRÕES LIVRES" },
+      parciais: { id: "tabelaParciais", aba: "parciais", nome: "quarteiroes_parcialmente_conflagrados", titulo: "QUARTEIRÕES PARCIALMENTE CONFLAGRADOS" },
+      coflagrados: { id: "tabelaCoflagrados", aba: "coflagrados", nome: "quarteiroes_conflagrados", titulo: "QUARTEIRÕES CONFLAGRADOS" },
+      resumogeral: { id: "tabelaResumoGeral", aba: "resumogeral", nome: "resumo_geral", titulo: "RESUMO GERAL" }
+    };
+    const cfg = configMapa[tipo];
+    if (!cfg) return;
+    if (tipo === "basesliraaselecionados" && quarteiroesLiraaSelecionados.size === 0) {
+      alert("Nenhum quarteirão selecionado para o LIRAa para exportar CSV.");
+      return;
+    }
+    if (_abasSujas.has(cfg.aba)) {
+      renderizarAbaPorNome(cfg.aba);
+    }
+    const container = document.getElementById(cfg.id);
+    if (!container || !container.children.length) {
+      alert("Não há dados para exportar CSV.");
+      return;
+    }
+    const tabelas = Array.from(container.querySelectorAll(".dupla-tabelas > .tabela-dupla > table, .tabela-liraa-exclusiva-wrapper > table.tabela-liraa-exclusiva"));
+    if (tabelas.length === 0) {
+      alert("Não há tabelas disponíveis para exportar CSV.");
+      return;
+    }
+    let cabecalho = [];
+    const linhasDados = [];
+    const ehColunaIndice = (h) => /^(n[º°]?|pos(i[çc][ãa]o)?)$/i.test(String(h || "").trim());
+    const ehColunaSomavel = (h) => /^(r|c|tb|pe|o|total|liraa|res\.?|com\.?|ter\.?|p\.?\s*est\.?|out\.?)$/i.test(String(h || "").trim());
+
+    tabelas.forEach(tb => {
+      if (cabecalho.length === 0) {
+        const ths = tb.querySelectorAll("thead tr th");
+        if (ths.length > 0) {
+          cabecalho = Array.from(ths).map(th => extrairTextoCelulaCSV(th));
+          if (cfg.incluirSelLiraa) cabecalho.push("Selecionado LIRAa");
+        }
+      }
+      tb.querySelectorAll("tbody tr").forEach(tr => {
+        if (tr.classList.contains("linha-total")) return;
+        const cells = Array.from(tr.querySelectorAll("td"));
+        if (cells.length === 0) return;
+        const valores = cells.map(td => extrairTextoCelulaCSV(td));
+        const temConteudo = valores.some((v, idx) => {
+          if (idx === 0 && ehColunaIndice(cabecalho[idx])) return false;
+          return String(v || "").trim() !== "";
+        });
+        if (!temConteudo) return;
+        if (cfg.incluirSelLiraa) {
+          valores.push(tr.classList.contains("linha-liraa-selecionada") ? "SIM" : "NÃO");
+        }
+        linhasDados.push(valores);
+      });
+    });
+
+    if (linhasDados.length === 0) {
+      alert("Não há linhas preenchidas para exportar CSV.");
+      return;
+    }
+
+    const linhasCSV = [];
+    linhasCSV.push(escaparCelulaCSV(cfg.titulo));
+    if (cabecalho.length > 0) {
+      linhasCSV.push(cabecalho.map(escaparCelulaCSV).join(";"));
+    }
+    const somas = cabecalho.map(h => ehColunaSomavel(h) ? 0 : null);
+    let idxRotuloTotal = cabecalho.findIndex(h => /quarteir/i.test(h));
+    if (idxRotuloTotal < 0) idxRotuloTotal = 0;
+
+    linhasDados.forEach(vals => {
+      linhasCSV.push(vals.map(escaparCelulaCSV).join(";"));
+      vals.forEach((v, idx) => {
+        if (somas[idx] !== null) {
+          const numLimpo = parseInt(String(v || "").replace(/\./g, "").replace(/\D/g, ""), 10);
+          if (!isNaN(numLimpo)) somas[idx] += numLimpo;
+        }
+      });
+    });
+
+    if (somas.some(s => s !== null)) {
+      const linhaTotal = cabecalho.map((_, idx) => {
+        if (idx === idxRotuloTotal) return `TOTAL (${linhasDados.length})`;
+        if (somas[idx] !== null) return String(somas[idx]);
+        return "";
+      });
+      linhasCSV.push(linhaTotal.map(escaparCelulaCSV).join(";"));
+    }
+
+    const tabelasResumoImoveis = Array.from(container.querySelectorAll(".tabela-dupla-resumo-imoveis table.tabela-boletins-resumo"));
+    if (tabelasResumoImoveis.length > 0) {
+      linhasCSV.push("");
+      linhasCSV.push(escaparCelulaCSV("RESUMO DOS IMÓVEIS"));
+      tabelasResumoImoveis.forEach(trb => {
+        trb.querySelectorAll("tr").forEach(tr => {
+          const cells = Array.from(tr.querySelectorAll("th, td"));
+          if (cells.length === 0) return;
+          linhasCSV.push(cells.map(c => escaparCelulaCSV(extrairTextoCelulaCSV(c))).join(";"));
+        });
+      });
+    }
+
+    const csv = "\uFEFF" + linhasCSV.join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${cfg.nome}_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    mostrarAviso(`📥 CSV exportado: ${cfg.nome}_${new Date().toISOString().slice(0, 10)}.csv`);
   }
 
   // ===== Inicialização =====
