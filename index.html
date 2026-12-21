@@ -655,6 +655,36 @@
       .ocorrencias-licenca-erro { font-size: 0.74rem; font-weight: 700; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 4px; padding: 4px 8px; display: none; }
       .ocorrencias-licenca-erro.visivel { display: block; }
       .ocorrencias-licenca-vinculo { font-size: 0.74rem; color: #1e40af; font-weight: 600; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+      .ocorrencias-licenca-check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; border-radius: 5px; padding: 6px 10px; cursor: pointer; user-select: none; min-height: 36px; box-sizing: border-box; }
+      .ocorrencias-licenca-check input { width: 15px; height: 15px; accent-color: #dc2626; cursor: pointer; margin: 0; }
+      .ocorrencias-licenca-status-box { display: flex; flex-direction: column; gap: 4px; padding: 7px 9px; border-radius: 5px; font-size: 0.74rem; line-height: 1.3; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; }
+      .ocorrencias-licenca-status-box.dispensa { background: #f0fdf4; border-color: #86efac; color: #166534; }
+      .ocorrencias-licenca-status-box.pericia, .ocorrencias-licenca-status-box.acidente { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+      .ocorrencias-licenca-status-box.pendente { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+      .badge-status-licenca { display: inline-flex; align-items: center; gap: 4px; font-size: 0.69rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; line-height: 1.25; white-space: nowrap; }
+      .badge-status-licenca.dispensa { background: #dcfce7; border-color: #86efac; color: #166534; }
+      .badge-status-licenca.pericia { background: #fee2e2; border-color: #f87171; color: #991b1b; }
+      .badge-status-licenca.acidente { background: #dc2626; border-color: #991b1b; color: #ffffff; }
+      .badge-status-licenca.pendente { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+      .lic-controle-card { border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 10px 12px; background: #ffffff; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+      .lic-controle-card.dispensa { border-color: #86efac; background: #f0fdf4; }
+      .lic-controle-card.pericia, .lic-controle-card.acidente { border-color: #f87171; background: #fef2f2; }
+      .lic-controle-card.pendente { border-color: #fcd34d; background: #fffbeb; }
+      .lic-controle-topo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.84rem; font-weight: 800; color: #0f172a; }
+      .lic-controle-situacao { font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: 0.2px; }
+      .lic-controle-situacao.dispensa { background: #166534; color: #ffffff; }
+      .lic-controle-situacao.pericia { background: #b91c1c; color: #ffffff; }
+      .lic-controle-situacao.acidente { background: #7f1d1d; color: #ffffff; }
+      .lic-controle-situacao.pendente { background: #b45309; color: #ffffff; }
+      .lic-controle-tabela { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.76rem; border: 1px solid #cbd5e1; }
+      .lic-controle-tabela th, .lic-controle-tabela td { border: 1px solid #e2e8f0; padding: 4px 8px; text-align: left; color: #0f172a; }
+      .lic-controle-tabela th { background: #f1f5f9; font-weight: 700; width: 42%; }
+      .lic-controle-aviso { font-size: 0.72rem; color: #475569; background: rgba(255,255,255,0.75); border: 1px dashed #cbd5e1; border-radius: 5px; padding: 6px 8px; line-height: 1.35; }
+      .lic-controle-alerta { font-size: 0.73rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 5px; padding: 5px 8px; }
+      .lic-edit-inline { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; font-size: 0.74rem; }
+      .lic-edit-inline label { display: flex; flex-direction: column; gap: 2px; font-weight: 700; color: #1e40af; }
+      .lic-edit-inline input[type="date"] { padding: 3px 6px; border: 1px solid #93c5fd; border-radius: 4px; font-size: 0.74rem; font-weight: 700; background: #fff; color: #0f172a; }
+      .lic-edit-inline-check { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 5px; color: #991b1b !important; cursor: pointer; padding-bottom: 4px; }
       .prod-celula-calendario { background: #fffbeb !important; color: #92400e !important; font-weight: 700; font-size: 0.7rem !important; white-space: normal !important; word-break: break-word; line-height: 1.15; padding: 4px 3px !important; }
       .prod-celula-ocorrencia { background: #f0fdf4 !important; color: #166534 !important; font-weight: 700; font-size: 0.68rem !important; white-space: normal !important; word-break: break-word; line-height: 1.18; padding: 4px 3px !important; }
       .prod-celula-subocorr { display: block; margin-top: 2px; font-size: 0.62rem; font-weight: 700; color: #166534; background: #dcfce7; border: 1px solid #86efac; border-radius: 3px; padding: 1px 3px; white-space: normal; word-break: break-word; line-height: 1.15; }
@@ -19894,7 +19924,7 @@
         }
         return null;
       }
-      function upsertLicencaMedicaAgente({ ag, dataInicio, dataFim, licId = "" }) {
+      function upsertLicencaMedicaAgente({ ag, dataInicio, dataFim, dataProtocolo = undefined, acidenteTrabalho = undefined, licId = "" }) {
         if (estaModoLeitura() || !ag) return null;
         const ini = String(dataInicio || "").trim();
         const fim = String(dataFim || "").trim();
@@ -19919,6 +19949,8 @@
           alvo.dataInicio = ini;
           alvo.dataFim = fim;
           alvo.diasTotais = diasTotais;
+          if (dataProtocolo !== undefined) alvo.dataProtocolo = String(dataProtocolo || "").trim();
+          if (acidenteTrabalho !== undefined) alvo.acidenteTrabalho = Boolean(acidenteTrabalho);
           alvo.atualizadoEm = agora;
           alvo._deleted = false;
           delete alvo._deletedAtMs;
@@ -19930,6 +19962,8 @@
             dataInicio: ini,
             dataFim: fim,
             diasTotais,
+            dataProtocolo: dataProtocolo !== undefined ? String(dataProtocolo || "").trim() : "",
+            acidenteTrabalho: Boolean(acidenteTrabalho),
             criadoEm: agora,
             atualizadoEm: agora,
             _deleted: false
@@ -19938,6 +19972,7 @@
         }
         salvar("config_geral", { dirtyKeys: ["licencasMedicas"] });
         atualizarObservacaoSupervisaoSemana();
+        atualizarBadgesLicencaNoDom();
         renderizarCabecalhoResumo();
         renderizarRodape();
         if (abaEstaAtiva("producao-individual")) {
@@ -19956,6 +19991,7 @@
         licRef.atualizadoEm = agora;
         salvar("config_geral", { dirtyKeys: ["licencasMedicas"] });
         atualizarObservacaoSupervisaoSemana();
+        atualizarBadgesLicencaNoDom();
         renderizarCabecalhoResumo();
         renderizarRodape();
         if (abaEstaAtiva("producao-individual")) {
@@ -20183,19 +20219,55 @@
         wrapTot.appendChild(lblTot);
         wrapTot.appendChild(boxTotDias);
 
+        const wrapProt = document.createElement("div");
+        wrapProt.className = "ocorrencias-licenca-campo";
+        const lblProt = document.createElement("label");
+        lblProt.setAttribute("for", `lic-prot-${sufId}`);
+        lblProt.textContent = "Data de protocolo do atestado";
+        const inpLicProt = document.createElement("input");
+        inpLicProt.type = "date";
+        inpLicProt.id = `lic-prot-${sufId}`;
+        inpLicProt.value = licAtiva?.dataProtocolo || "";
+        inpLicProt.title = "Data de apresentação/protocolo pelo processo regular (inicia a contagem de 90 dias corridos — IN nº 01/2026, art. 5º, §1º).";
+        if (estaModoLeitura()) inpLicProt.disabled = true;
+        wrapProt.appendChild(lblProt);
+        wrapProt.appendChild(inpLicProt);
+
+        const wrapAcid = document.createElement("div");
+        wrapAcid.className = "ocorrencias-licenca-campo";
+        const lblAcid = document.createElement("label");
+        lblAcid.className = "ocorrencias-licenca-check";
+        lblAcid.setAttribute("for", `lic-acid-${sufId}`);
+        const inpLicAcid = document.createElement("input");
+        inpLicAcid.type = "checkbox";
+        inpLicAcid.id = `lic-acid-${sufId}`;
+        inpLicAcid.checked = Boolean(licAtiva?.acidenteTrabalho);
+        if (estaModoLeitura()) inpLicAcid.disabled = true;
+        const spAcid = document.createElement("span");
+        spAcid.textContent = "Acidente de trabalho (art. 6º)";
+        lblAcid.appendChild(inpLicAcid);
+        lblAcid.appendChild(spAcid);
+        wrapAcid.appendChild(lblAcid);
+
         licGrid.appendChild(wrapIni);
         licGrid.appendChild(wrapFim);
         licGrid.appendChild(wrapTot);
+        licGrid.appendChild(wrapProt);
+        licGrid.appendChild(wrapAcid);
 
         const licErro = document.createElement("div");
         licErro.className = "ocorrencias-licenca-erro";
         const licVinculo = document.createElement("div");
         licVinculo.className = "ocorrencias-licenca-vinculo";
+        const licStatusBox = document.createElement("div");
+        licStatusBox.className = "ocorrencias-licenca-status-box";
+        licStatusBox.style.display = "none";
 
         licBox.appendChild(licTopo);
         licBox.appendChild(licGrid);
         licBox.appendChild(licErro);
         licBox.appendChild(licVinculo);
+        licBox.appendChild(licStatusBox);
 
         const footer = document.createElement("div");
         footer.className = "ocorrencias-dia-footer";
@@ -20230,6 +20302,32 @@
             licVinculo.innerHTML = `<span>Vínculo: <strong>${escaparHtmlSegura(agNomeEx)}</strong> (${escaparHtmlSegura(formatarDataBR(iniVal))} a ${escaparHtmlSegura(formatarDataBR(fimVal))})</span>`;
           } else {
             licVinculo.innerHTML = `<span>Informe início e término para vincular a <strong>${escaparHtmlSegura(agNomeEx)}</strong>.</span>`;
+          }
+          const ctrl = calcularControleLicencasMedicasAgente(resolverAgenteVivo(ag), dataDiaISO);
+          if (ctrl && ctrl.totalRegistros > 0) {
+            licStatusBox.style.display = "flex";
+            licStatusBox.className = `ocorrencias-licenca-status-box ${ctrl.codigo}`;
+            const pAt = ctrl.periodoAtual;
+            const linhasStatus = [`<strong>${escaparHtmlSegura(ctrl.status)}</strong>`];
+            if (pAt) {
+              linhasStatus.push(`1º protocolo: <strong>${escaparHtmlSegura(formatarDataBR(pAt.dataInicio))}</strong> · Período (90d): <strong>${escaparHtmlSegura(formatarDataBR(pAt.dataInicio))} a ${escaparHtmlSegura(formatarDataBR(pAt.dataFim))}</strong> · Acumulado: <strong>${pAt.totalDias}/15 dias</strong> · Restam: <strong>${pAt.diasRestantes}</strong>`);
+              if (pAt.temSobreposicao) {
+                linhasStatus.push(`<span style="color:#92400e;">⚠️ Há períodos sobrepostos neste ciclo — confira as datas.</span>`);
+              }
+            }
+            if (ctrl.registrosPendentesInfo.length > 0) {
+              linhasStatus.push(`<span style="color:#92400e;">ℹ️ ${ctrl.registrosPendentesInfo.length} registro(s) sem data de protocolo (não presumida como início da licença).</span>`);
+            }
+            if (!String(inpLicProt.value || "").trim() && dCnt > 0) {
+              linhasStatus.push(`<span style="color:#92400e;">Informe a data de apresentação/protocolo do atestado para iniciar a contagem dos 90 dias.</span>`);
+            }
+            licStatusBox.innerHTML = linhasStatus.join("<br>");
+          } else if (dCnt > 0 && !String(inpLicProt.value || "").trim()) {
+            licStatusBox.style.display = "flex";
+            licStatusBox.className = "ocorrencias-licenca-status-box pendente";
+            licStatusBox.innerHTML = `<strong>AGUARDANDO INFORMAÇÕES</strong><span>Informe a data de apresentação/protocolo do atestado para classificar corretamente.</span>`;
+          } else {
+            licStatusBox.style.display = "none";
           }
           return dCnt;
         };
@@ -20307,10 +20405,12 @@
           if (estaModoLeitura()) return;
           const ini = String(inpLicIni.value || "").trim();
           const fim = String(inpLicFim.value || "").trim();
+          const prot = String(inpLicProt.value || "").trim();
+          const acid = Boolean(inpLicAcid.checked);
           const dCnt = atualizarTotalLicencaUi(ini, fim);
           if (dCnt <= 0) return;
           const agV = resolverAgenteVivo(ag);
-          const saved = upsertLicencaMedicaAgente({ ag: agV, dataInicio: ini, dataFim: fim, licId: licAtualId });
+          const saved = upsertLicencaMedicaAgente({ ag: agV, dataInicio: ini, dataFim: fim, dataProtocolo: prot, acidenteTrabalho: acid, licId: licAtualId });
           if (saved) {
             licAtiva = saved;
             licAtualId = saved.id;
@@ -20319,8 +20419,11 @@
         };
         inpLicIni.addEventListener("change", persistirLicencaDosInputs);
         inpLicFim.addEventListener("change", persistirLicencaDosInputs);
+        inpLicProt.addEventListener("change", persistirLicencaDosInputs);
+        inpLicAcid.addEventListener("change", persistirLicencaDosInputs);
         inpLicIni.addEventListener("input", () => atualizarTotalLicencaUi(inpLicIni.value, inpLicFim.value));
         inpLicFim.addEventListener("input", () => atualizarTotalLicencaUi(inpLicIni.value, inpLicFim.value));
+        inpLicProt.addEventListener("input", () => atualizarTotalLicencaUi(inpLicIni.value, inpLicFim.value));
 
         const checkboxes = [];
         obterOpcoesOcorrenciasDia().forEach(opcao => {
@@ -20362,7 +20465,14 @@
               } else {
                 if (!inpLicIni.value) inpLicIni.value = dataDiaISO;
                 if (!inpLicFim.value || inpLicFim.value < inpLicIni.value) inpLicFim.value = inpLicIni.value;
-                const saved = upsertLicencaMedicaAgente({ ag: agV, dataInicio: inpLicIni.value, dataFim: inpLicFim.value, licId: licAtualId });
+                const saved = upsertLicencaMedicaAgente({
+                  ag: agV,
+                  dataInicio: inpLicIni.value,
+                  dataFim: inpLicFim.value,
+                  dataProtocolo: String(inpLicProt.value || "").trim(),
+                  acidenteTrabalho: Boolean(inpLicAcid.checked),
+                  licId: licAtualId
+                });
                 if (saved) {
                   licAtiva = saved;
                   licAtualId = saved.id;
@@ -20500,10 +20610,16 @@
             info.innerHTML += `<span class="tag-sub-sup" title="${escaparHtmlSegura(`Substituindo a supervisão neste período (${subSupAg.motivo || "Férias"}) com produção de campo liberada.`)}">👔 Na supervisão · Campo ativo</span>`;
           }
         }
+        const badgeLicWrap = document.createElement("span");
+        badgeLicWrap.className = "badge-licenca-slot";
+        badgeLicWrap.dataset.agenteId = ag.id || "";
+        badgeLicWrap.dataset.agenteNome = ag.nome || "";
+        info.appendChild(badgeLicWrap);
         cab.appendChild(info);
         const ac = document.createElement("div"); ac.className = "acoes";
         const bt = document.createElement("button"); bt.type = "button"; bt.dataset.acao = "toggle-agente"; bt.className = ag.ativo ? "btn-cinza" : "btn-verde"; bt.textContent = ag.ativo ? "Inativar" : "Reativar"; bt.addEventListener("click", () => toggleAgente(ag.id));
         ac.appendChild(bt); cab.appendChild(ac); col.appendChild(cab);
+        preencherBadgeLicencaElemento(badgeLicWrap, ag, dA?.data || hojeISO());
         const corpo = document.createElement("div"); corpo.className = "corpo-tabelas-agente";
         const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
         corpo.appendChild(criarBlocoQuarteirao(ag)); corpo.appendChild(criarSeparador());
@@ -25994,6 +26110,212 @@
         const licencas = listarLicencasMedicasAgente(agRef);
         return licencas.find(l => l.dataInicio && l.dataFim && iso >= l.dataInicio && iso <= l.dataFim) || null;
       }
+      function ehDataISOValidaLicenca(iso) {
+        return /^\d{4}-\d{2}-\d{2}$/.test(String(iso || "").trim());
+      }
+      function adicionarDiasISOLicenca(iso, deltaDias) {
+        const s = String(iso || "").trim();
+        if (!ehDataISOValidaLicenca(s)) return "";
+        const [y, m, d] = s.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + (Number(deltaDias) || 0)));
+        return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+      }
+      function calcularControleLicencasMedicasAgente(agRef, dataReferenciaISO = "") {
+        const LIMITE_DIAS_DISPENSA = 15;
+        const brutos = listarLicencasMedicasAgente(agRef);
+        const cfgAg = encontrarAgenteConfigPorReferencia(agRef);
+        const agenteId = cfgAg?.id || agRef?.id || "";
+        const agenteNome = cfgAg?.nome || agRef?.nome || (brutos[0]?.agenteNome) || "Agente";
+        const vistosIds = new Set();
+        const vistosAssinaturas = new Set();
+        const registrosUnicos = [];
+        brutos.forEach(l => {
+          if (!l || l._deleted) return;
+          if (l.id) {
+            if (vistosIds.has(l.id)) return;
+            vistosIds.add(l.id);
+          }
+          const ini = String(l.dataInicio || "").trim();
+          const fim = String(l.dataFim || "").trim();
+          const prot = String(l.dataProtocolo || "").trim();
+          const acid = Boolean(l.acidenteTrabalho);
+          const assinatura = `${ini}|${fim}|${prot}|${acid ? "1" : "0"}`;
+          if (ini && fim && vistosAssinaturas.has(assinatura)) return;
+          if (ini && fim) vistosAssinaturas.add(assinatura);
+          const dias = (ehDataISOValidaLicenca(ini) && ehDataISOValidaLicenca(fim))
+            ? calcularDiasPeriodoInclusivoISO(ini, fim)
+            : 0;
+          registrosUnicos.push({
+            id: l.id || "",
+            agenteId: l.agenteId || agenteId,
+            agenteNome: l.agenteNome || agenteNome,
+            dataInicio: ini,
+            dataFim: fim,
+            dataProtocolo: prot,
+            acidenteTrabalho: acid,
+            dias,
+            ref: l
+          });
+        });
+
+        const completos = [];
+        const registrosPendentesInfo = [];
+        registrosUnicos.forEach(r => {
+          const datasValidas = ehDataISOValidaLicenca(r.dataInicio) && ehDataISOValidaLicenca(r.dataFim) && r.dias > 0;
+          const protValido = ehDataISOValidaLicenca(r.dataProtocolo);
+          if (datasValidas && protValido) {
+            completos.push(r);
+          } else {
+            const motivosFalta = [];
+            if (!datasValidas) motivosFalta.push("data de início/término inválida ou ausente");
+            if (!protValido) motivosFalta.push("data de protocolo/apresentação do atestado ausente");
+            registrosPendentesInfo.push({ ...r, motivosFalta });
+          }
+        });
+
+        completos.sort((a, b) => {
+          if (a.dataProtocolo !== b.dataProtocolo) return a.dataProtocolo.localeCompare(b.dataProtocolo);
+          if (a.dataInicio !== b.dataInicio) return a.dataInicio.localeCompare(b.dataInicio);
+          return String(a.id || "").localeCompare(String(b.id || ""));
+        });
+
+        const periodos = [];
+        completos.forEach(r => {
+          let atual = periodos.length > 0 ? periodos[periodos.length - 1] : null;
+          if (!atual || r.dataProtocolo > atual.dataFim) {
+            atual = {
+              numero: periodos.length + 1,
+              dataInicio: r.dataProtocolo,
+              dataFim: adicionarDiasISOLicenca(r.dataProtocolo, 89),
+              registros: [],
+              totalDias: 0,
+              diasRestantes: LIMITE_DIAS_DISPENSA,
+              temAcidenteTrabalho: false,
+              temSobreposicao: false,
+              sobreposicoes: [],
+              ultrapassaFimPeriodo: false,
+              codigo: "dispensa",
+              status: "DISPENSA DE PERÍCIA PREVISTA"
+            };
+            periodos.push(atual);
+          }
+          atual.registros.push(r);
+          atual.totalDias += r.dias;
+          if (r.acidenteTrabalho) atual.temAcidenteTrabalho = true;
+          if (r.dataFim > atual.dataFim) atual.ultrapassaFimPeriodo = true;
+        });
+
+        periodos.forEach(p => {
+          for (let i = 0; i < p.registros.length; i++) {
+            for (let j = i + 1; j < p.registros.length; j++) {
+              const a = p.registros[i];
+              const b = p.registros[j];
+              if (a.dataInicio <= b.dataFim && b.dataInicio <= a.dataFim) {
+                p.temSobreposicao = true;
+                p.sobreposicoes.push({ a, b });
+              }
+            }
+          }
+          p.diasRestantes = Math.max(0, LIMITE_DIAS_DISPENSA - p.totalDias);
+          if (p.temAcidenteTrabalho) {
+            p.codigo = "acidente";
+            p.status = "PERÍCIA MÉDICA NECESSÁRIA — ACIDENTE DE TRABALHO";
+          } else if (p.totalDias > LIMITE_DIAS_DISPENSA) {
+            p.codigo = "pericia";
+            p.status = "PERÍCIA MÉDICA NECESSÁRIA";
+          } else {
+            p.codigo = "dispensa";
+            p.status = "DISPENSA DE PERÍCIA PREVISTA";
+          }
+        });
+
+        const refISO = ehDataISOValidaLicenca(dataReferenciaISO) ? String(dataReferenciaISO).trim() : "";
+        let periodoAtual = null;
+        if (periodos.length > 0) {
+          if (refISO) {
+            periodoAtual = periodos.find(p => refISO >= p.dataInicio && refISO <= p.dataFim)
+              || periodos.find(p => p.registros.some(r => refISO >= r.dataInicio && refISO <= r.dataFim))
+              || periodos[periodos.length - 1];
+          } else {
+            periodoAtual = periodos[periodos.length - 1];
+          }
+        }
+
+        const temAcidentePendente = registrosPendentesInfo.some(r => r.acidenteTrabalho);
+        let codigo = "dispensa";
+        let status = "DISPENSA DE PERÍCIA PREVISTA";
+        if (!periodoAtual) {
+          if (registrosPendentesInfo.length === 0) {
+            codigo = "nenhuma";
+            status = "";
+          } else if (temAcidentePendente) {
+            codigo = "acidente";
+            status = "PERÍCIA MÉDICA NECESSÁRIA — ACIDENTE DE TRABALHO";
+          } else {
+            codigo = "pendente";
+            status = "AGUARDANDO INFORMAÇÕES";
+          }
+        } else {
+          if (periodoAtual.temAcidenteTrabalho || temAcidentePendente) {
+            codigo = "acidente";
+            status = "PERÍCIA MÉDICA NECESSÁRIA — ACIDENTE DE TRABALHO";
+          } else if (periodoAtual.totalDias > LIMITE_DIAS_DISPENSA) {
+            codigo = "pericia";
+            status = "PERÍCIA MÉDICA NECESSÁRIA";
+          } else if (registrosPendentesInfo.length > 0) {
+            codigo = "pendente";
+            status = "AGUARDANDO INFORMAÇÕES";
+          } else {
+            codigo = "dispensa";
+            status = "DISPENSA DE PERÍCIA PREVISTA";
+          }
+        }
+
+        return {
+          agenteId,
+          agenteNome,
+          totalRegistros: registrosUnicos.length,
+          periodos,
+          periodoAtual,
+          registrosPendentesInfo,
+          temSobreposicaoGlobal: periodos.some(p => p.temSobreposicao),
+          codigo,
+          status
+        };
+      }
+      function preencherBadgeLicencaElemento(slotEl, agRef, dataRefISO = "") {
+        if (!slotEl) return;
+        const ctrl = calcularControleLicencasMedicasAgente(agRef, dataRefISO);
+        if (!ctrl || ctrl.totalRegistros === 0) {
+          slotEl.innerHTML = "";
+          return;
+        }
+        const pAt = ctrl.periodoAtual;
+        let texto = "";
+        if (ctrl.codigo === "acidente") texto = "🚨 Perícia — Acidente de trabalho";
+        else if (ctrl.codigo === "pericia") texto = `⚠️ Perícia necessária (${pAt ? pAt.totalDias : 0}/15d)`;
+        else if (ctrl.codigo === "pendente") texto = "⏳ Aguardando informações";
+        else texto = `🩺 Dispensa prevista (${pAt ? pAt.totalDias : 0}/15d)`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `badge-status-licenca ${ctrl.codigo}`;
+        btn.textContent = texto;
+        btn.title = `${ctrl.status} — Clique para consultar histórico e período de 90 dias (IN nº 01/2026)`;
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const agCfg = encontrarAgenteConfigPorReferencia(agRef);
+          abrirModalAfastamentosConsulta(agCfg?.id || agRef?.id || "", "licencas");
+        });
+        slotEl.innerHTML = "";
+        slotEl.appendChild(btn);
+      }
+      function atualizarBadgesLicencaNoDom() {
+        const dataRefISO = diaAtual()?.data || hojeISO();
+        document.querySelectorAll(".badge-licenca-slot").forEach(slot => {
+          const agRef = { id: slot.dataset.agenteId || "", nome: slot.dataset.agenteNome || "" };
+          preencherBadgeLicencaElemento(slot, agRef, dataRefISO);
+        });
+      }
       function sincronizarAgentesComSemanaAtiva(floorTs = 0, propagarExclusoesTodasSemanas = false) {
         if (!estado.configEquipe?.agentes) return;
         const agora = agoraSyncMs(Math.max(Number(floorTs) || 0, Number(estado.configEquipe._ts) || 0));
@@ -26436,6 +26758,76 @@
           cont.innerHTML = `<div style="text-align:center; padding: 24px 12px; color:#64748b; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:6px;">Nenhum registro encontrado.</div>`;
           return;
         }
+        if (tipoFiltro === "todos" || tipoFiltro === "licencas") {
+          const mapaAgentesLic = new Map();
+          registros.forEach(reg => {
+            if (reg.tipo !== "licenca") return;
+            const ch = reg.agenteId || String(reg.agenteNome || "").trim().toLowerCase();
+            if (!ch || mapaAgentesLic.has(ch)) return;
+            mapaAgentesLic.set(ch, { id: reg.agenteId || "", nome: reg.agenteNome || "Agente" });
+          });
+          mapaAgentesLic.forEach(agRef => {
+            const ctrl = calcularControleLicencasMedicasAgente(agRef);
+            if (!ctrl || ctrl.totalRegistros === 0) return;
+            const boxCtrl = document.createElement("div");
+            boxCtrl.className = `lic-controle-card ${ctrl.codigo}`;
+            const topo = document.createElement("div");
+            topo.className = "lic-controle-topo";
+            topo.innerHTML = `<span>🩺 ${escaparHtmlSegura(ctrl.agenteNome)}</span><span class="lic-controle-situacao ${ctrl.codigo}">${escaparHtmlSegura(ctrl.status)}</span>`;
+            boxCtrl.appendChild(topo);
+
+            const pAt = ctrl.periodoAtual;
+            if (pAt) {
+              const ordinais = ["Primeiro", "Segundo", "Terceiro", "Quarto", "Quinto", "Sexto", "Sétimo", "Oitavo", "Nono", "Décimo"];
+              const linhasTbl = [
+                ["Primeiro protocolo", formatarDataBR(pAt.dataInicio)],
+                ["Período de controle (90 dias)", `${formatarDataBR(pAt.dataInicio)} a ${formatarDataBR(pAt.dataFim)}`]
+              ];
+              pAt.registros.forEach((lr, idx) => {
+                const rot = idx < ordinais.length ? `${ordinais[idx]} afastamento` : `${idx + 1}º afastamento`;
+                const det = `${lr.dias} ${lr.dias === 1 ? "dia" : "dias"} (${formatarDataBR(lr.dataInicio)} a ${formatarDataBR(lr.dataFim)} · protocolo ${formatarDataBR(lr.dataProtocolo)}${lr.acidenteTrabalho ? " · Acidente de trabalho" : ""})`;
+                linhasTbl.push([rot, det]);
+              });
+              linhasTbl.push(["Total acumulado", `${pAt.totalDias} ${pAt.totalDias === 1 ? "dia" : "dias"}`]);
+              linhasTbl.push(["Dias restantes até 15 dias", String(pAt.diasRestantes)]);
+              const tbl = document.createElement("table");
+              tbl.className = "lic-controle-tabela";
+              tbl.innerHTML = `<tbody>${linhasTbl.map(([k, v]) => `<tr><th>${escaparHtmlSegura(k)}</th><td>${escaparHtmlSegura(v)}</td></tr>`).join("")}</tbody>`;
+              boxCtrl.appendChild(tbl);
+              if (pAt.ultrapassaFimPeriodo) {
+                const alU = document.createElement("div");
+                alU.className = "lic-controle-alerta";
+                alU.textContent = "⚠️ Há afastamento cuja data de término ultrapassa o encerramento deste período de 90 dias. Ao surgir novo atestado após o término, uma nova contagem será iniciada automaticamente pela data do novo protocolo.";
+                boxCtrl.appendChild(alU);
+              }
+              if (pAt.temSobreposicao) {
+                const alS = document.createElement("div");
+                alS.className = "lic-controle-alerta";
+                const paresTxt = pAt.sobreposicoes.map(s => `${formatarDataBR(s.a.dataInicio)}–${formatarDataBR(s.a.dataFim)} × ${formatarDataBR(s.b.dataInicio)}–${formatarDataBR(s.b.dataFim)}`).join("; ");
+                alS.textContent = `⚠️ Períodos sobrepostos detectados para conferência: ${paresTxt}.`;
+                boxCtrl.appendChild(alS);
+              }
+            }
+            if (ctrl.registrosPendentesInfo.length > 0) {
+              const alP = document.createElement("div");
+              alP.className = "lic-controle-alerta";
+              alP.textContent = `ℹ️ ${ctrl.registrosPendentesInfo.length} registro(s) antigo(s) ou incompleto(s) aguardando data de protocolo do atestado. Informe abaixo para classificação completa.`;
+              boxCtrl.appendChild(alP);
+            }
+            if (ctrl.periodos.length > 1) {
+              const histDiv = document.createElement("div");
+              histDiv.style.cssText = "font-size:0.73rem; color:#334155;";
+              const outros = ctrl.periodos.filter(p => p !== pAt);
+              histDiv.innerHTML = `<strong>Períodos anteriores preservados:</strong> ` + outros.map(p => `${escaparHtmlSegura(formatarDataBR(p.dataInicio))} a ${escaparHtmlSegura(formatarDataBR(p.dataFim))} (${p.totalDias}d — ${escaparHtmlSegura(p.status)})`).join(" · ");
+              boxCtrl.appendChild(histDiv);
+            }
+            const aviso = document.createElement("div");
+            aviso.className = "lic-controle-aviso";
+            aviso.textContent = "Controle e orientação administrativa (IN nº 01/2026, arts. 5º a 11º). Não confirma deferimento oficial nem dispensa definitiva de perícia; a Coordenação de Perícia Médica pode convocar de ofício.";
+            boxCtrl.appendChild(aviso);
+            cont.appendChild(boxCtrl);
+          });
+        }
         registros.forEach(reg => {
           const card = document.createElement("div");
           card.className = `afastamento-item ${reg.tipo}`;
@@ -26445,7 +26837,49 @@
             const dIniBR = reg.dataInicio ? formatarDataBR(reg.dataInicio) : "—";
             const dFimBR = reg.dataFim ? formatarDataBR(reg.dataFim) : "—";
             const dTxt = reg.diasTotais > 0 ? `${reg.diasTotais} ${reg.diasTotais === 1 ? "dia" : "dias"}` : "—";
-            left.innerHTML = `<div class="afastamento-titulo">🩺 Licença Médica · ${escaparHtmlSegura(reg.agenteNome)}</div><div class="afastamento-meta">Período: <strong>${escaparHtmlSegura(dIniBR)} a ${escaparHtmlSegura(dFimBR)}</strong> · Duração: <strong>${escaparHtmlSegura(dTxt)}</strong></div>`;
+            const protAtual = String(reg.licRef?.dataProtocolo || "").trim();
+            const acidAtual = Boolean(reg.licRef?.acidenteTrabalho);
+            const protBR = protAtual ? formatarDataBR(protAtual) : "não informado (aguardando informação)";
+            const acidTag = acidAtual ? ` · <strong style="color:#b91c1c;">Acidente de trabalho (art. 6º)</strong>` : "";
+            left.innerHTML = `<div class="afastamento-titulo">🩺 Licença Médica · ${escaparHtmlSegura(reg.agenteNome)}</div><div class="afastamento-meta">Período: <strong>${escaparHtmlSegura(dIniBR)} a ${escaparHtmlSegura(dFimBR)}</strong> · Duração: <strong>${escaparHtmlSegura(dTxt)}</strong><br>Protocolo do atestado: <strong>${escaparHtmlSegura(protBR)}</strong>${acidTag}</div>`;
+            if (!estaModoLeitura() && reg.licRef) {
+              const editWrap = document.createElement("div");
+              editWrap.className = "lic-edit-inline";
+              const lblP = document.createElement("label");
+              lblP.textContent = "Data de protocolo";
+              const inpP = document.createElement("input");
+              inpP.type = "date";
+              inpP.value = protAtual;
+              inpP.addEventListener("change", () => {
+                reg.licRef.dataProtocolo = String(inpP.value || "").trim();
+                reg.licRef.atualizadoEm = agoraSyncMs(Number(reg.licRef.atualizadoEm) || 0);
+                salvar("config_geral", { dirtyKeys: ["licencasMedicas"] });
+                atualizarBadgesLicencaNoDom();
+                renderizarListaConsultaAfastamentos();
+                renderizar();
+              });
+              lblP.appendChild(inpP);
+              const lblA = document.createElement("label");
+              lblA.className = "lic-edit-inline-check";
+              const inpA = document.createElement("input");
+              inpA.type = "checkbox";
+              inpA.checked = acidAtual;
+              inpA.addEventListener("change", () => {
+                reg.licRef.acidenteTrabalho = Boolean(inpA.checked);
+                reg.licRef.atualizadoEm = agoraSyncMs(Number(reg.licRef.atualizadoEm) || 0);
+                salvar("config_geral", { dirtyKeys: ["licencasMedicas"] });
+                atualizarBadgesLicencaNoDom();
+                renderizarListaConsultaAfastamentos();
+                renderizar();
+              });
+              const spA = document.createElement("span");
+              spA.textContent = "Acidente de trabalho";
+              lblA.appendChild(inpA);
+              lblA.appendChild(spA);
+              editWrap.appendChild(lblP);
+              editWrap.appendChild(lblA);
+              left.appendChild(editWrap);
+            }
             card.appendChild(left);
             if (!estaModoLeitura() && reg.licRef) {
               const btnRm = document.createElement("button");
@@ -26454,11 +26888,7 @@
               btnRm.textContent = "🗑️ Excluir";
               btnRm.addEventListener("click", () => {
                 if (!confirm(`Excluir o registro de Licença Médica de ${reg.agenteNome} (${dIniBR} a ${dFimBR})?`)) return;
-                const agora = agoraSyncMs();
-                reg.licRef._deleted = true;
-                reg.licRef._deletedAtMs = agora;
-                reg.licRef.atualizadoEm = agora;
-                salvar("config_geral", { dirtyKeys: ["licencasMedicas"] });
+                removerLicencaMedicaAgente(reg.licRef);
                 renderizarListaConsultaAfastamentos();
                 renderizar();
                 renderizarConfigEquipe();
