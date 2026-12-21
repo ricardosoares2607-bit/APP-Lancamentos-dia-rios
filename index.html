@@ -29527,8 +29527,8 @@
                     if (chavesDiaAgenteAtiv.has(chaveUnica)) return;
                     chavesDiaAgenteAtiv.add(chaveUnica);
 
-                    const trabalhou = agenteTrabalhouNoDia(aD, at);
-                    const prodQtd = trabalhou ? calcularProducaoAgenteDia(aD) : 0;
+                    const prodQtd = (aD && !aD._deleted && aD.ativo !== false) ? calcularProducaoAgenteDia(aD) : 0;
+                    const trabalhou = prodQtd > 0;
                     const quarteiroesDia = trabalhou ? obterQuarteiroesTrabalhadosDiaOcorr(aD) : [];
                     const itens = [];
                     const categorias = new Set();
