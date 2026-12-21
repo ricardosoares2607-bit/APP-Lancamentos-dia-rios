@@ -596,17 +596,27 @@
         const vL = agL.valores || {};
         const vLTs = agL._valoresTs || {};
         Object.keys(vL).forEach((vk) => {
-          const tCellL = toMs(vLTs[vk], aLTs);
+          const expL = toMs(vLTs[vk], 0);
+          const expR = toMs(agR._valoresTs[vk], 0);
           const hasR = (vk in agR.valores) || agR._valoresTs[vk] !== undefined;
-          const tCellR = hasR ? toMs(agR._valoresTs[vk], aRTs) : 0;
           const temL = hasNonEmptyValue(vL[vk]);
           const temR = hasNonEmptyValue(agR.valores[vk]);
+          // Um carimbo explícito por célula (_valoresTs[vk] > 0) sempre vence uma célula legada sem carimbo,
+          // impedindo que backups/caches antigos ressuscitem campos apagados quando _ts da semana é renovado.
+          if (expL > 0 && expR === 0) {
+            agR.valores[vk] = vL[vk];
+            agR._valoresTs[vk] = expL;
+            return;
+          }
+          if (expR > 0 && expL === 0) {
+            return;
+          }
+          const tCellL = expL > 0 ? expL : aLTs;
+          const tCellR = hasR ? (expR > 0 ? expR : aRTs) : 0;
           // Preserva célula apagada intencionalmente se tCellL > tCellR
           if (tCellL > tCellR || (tCellL === tCellR && temL && !temR)) {
             agR.valores[vk] = vL[vk];
-            agR._valoresTs[vk] = tCellL;
-          } else if (hasR && agR._valoresTs[vk] === undefined && tCellR > 0) {
-            agR._valoresTs[vk] = tCellR;
+            if (expL > 0) agR._valoresTs[vk] = expL;
           }
         });
       });

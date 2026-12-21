@@ -13487,7 +13487,6 @@
             Object.keys(col || {}).forEach(sk => {
               const s = col[sk];
               if (!s) return;
-              s._ts = Math.max(Number(s._ts) || 0, now);
               const anoSem = Number(s.ano) || obterAnoSemana(s) || (_anoArquivoAtivo ? Number(_anoArquivoAtivo) : new Date().getFullYear());
               const docId = obterDocIdSemana(at, anoSem, sk);
               eng?.enqueueSyncOp?.(scopeAtual, semSubcol, docId, { dirtyKeys: [docId], updatedAtMs: now });
