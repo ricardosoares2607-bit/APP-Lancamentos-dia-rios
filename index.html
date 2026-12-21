@@ -24719,7 +24719,7 @@
               const fimBR = formatarDataBR(licDia.dataFim);
               const diasTxt = diasLic > 0 ? ` (${diasLic} ${diasLic === 1 ? "dia" : "dias"})` : "";
               const descLic = `Licença Médica — ${iniBR} a ${fimBR}${diasTxt}`;
-              const chLic = `${ag.id}::licenca`;
+              const chLic = `${ag.id}::licença médica`;
               if (!chavesVistas.has(chLic)) {
                 chavesVistas.add(chLic);
                 registros.push({ prefixo: ag.nome, descricao: descLic, tipo: "licenca" });
@@ -24730,6 +24730,7 @@
             lerOcorrenciasAgenteDia(aD).forEach(desc => {
               const chLower = desc.toLowerCase();
               if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCalendario && chLower === ocorrCalendario.toLowerCase()) return;
+              if (chLower === "licença médica" && licDia) return;
               let descFinal = desc;
               if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
                 const qtdPE = lerQtdOcorrenciaPEAgenteDia(aD);
