@@ -6771,6 +6771,8 @@
                   <select id="selectSubSupMotivo">
                     <option value="Férias">Férias</option>
                     <option value="Licença">Licença</option>
+                    <option value="Licença Médica">Licença Médica</option>
+                    <option value="Licença-prêmio">Licença-prêmio</option>
                     <option value="Afastamento">Afastamento</option>
                     <option value="Outros motivos">Outros motivos</option>
                   </select>
@@ -7328,6 +7330,14 @@
         <p style="font-weight: 600; margin-bottom: 8px;">Tem certeza de que deseja excluir?</p>
         <div id="detalhesExclusaoProg" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 10px; font-size: 0.82rem; color: #991b1b;"></div>
         <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;"><button type="button" class="btn btn-cinza" onclick="fecharModalExclusaoProg()">Cancelar</button><button type="button" class="btn btn-pdf" onclick="executarExclusaoProgramacaoConfirmada()" style="background: #dc2626;">🗑️ Sim, Excluir</button></div>
+      </div>
+    </div>
+    <div class="modal-overlay" id="modalConfirmarExclusaoSubSup">
+      <div class="modal-conteudo" style="max-width: 440px;">
+        <div class="modal-header"><h3 style="color: #b91c1c;">🗑️ Excluir Substituição</h3><button type="button" class="btn-fechar-modal" onclick="fecharModalExclusaoSubSup()">&times;</button></div>
+        <p style="font-weight: 600; margin-bottom: 8px;">Tem certeza de que deseja excluir esta substituição?</p>
+        <div id="detalhesExclusaoSubSup" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 10px; font-size: 0.82rem; color: #991b1b;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;"><button type="button" class="btn btn-cinza" onclick="fecharModalExclusaoSubSup()">Cancelar</button><button type="button" class="btn btn-pdf" onclick="executarExclusaoSubSupConfirmada()" style="background: #dc2626;">🗑️ Sim, Excluir</button></div>
       </div>
     </div>
     <div class="modal-overlay" id="modalRegularizarQuarteirao">
@@ -25929,11 +25939,17 @@
         atualizarTotais();
         renderizarConfigEquipe();
       }
-      function excluirSubstituicaoSupervisor(subId) {
-        if (estaModoLeitura() || !estado.configEquipe?.substituicoesSupervisor) return;
+      let _idSubSupParaExcluir = null;
+      function fecharModalExclusaoSubSup() {
+        _idSubSupParaExcluir = null;
+        document.getElementById("modalConfirmarExclusaoSubSup")?.classList.remove("ativo");
+      }
+      function executarExclusaoSubSupConfirmada() {
+        const subId = _idSubSupParaExcluir;
+        fecharModalExclusaoSubSup();
+        if (!subId || estaModoLeitura() || !estado.configEquipe?.substituicoesSupervisor) return;
         const reg = estado.configEquipe.substituicoesSupervisor.find(x => x && !x._deleted && x.id === subId);
         if (!reg) return;
-        if (!confirm(`Excluir a substituição de "${reg.substituto || "Substituto"}"?`)) return;
         const agora = agoraSyncMs(Math.max(Number(reg.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0));
         reg._deleted = true;
         reg._deletedAtMs = agora;
@@ -25948,6 +25964,25 @@
         renderizar();
         atualizarTotais();
         renderizarConfigEquipe();
+      }
+      function excluirSubstituicaoSupervisor(subId) {
+        if (estaModoLeitura() || !estado.configEquipe?.substituicoesSupervisor) return;
+        const reg = estado.configEquipe.substituicoesSupervisor.find(x => x && !x._deleted && x.id === subId);
+        if (!reg) return;
+        const modal = document.getElementById("modalConfirmarExclusaoSubSup");
+        const det = document.getElementById("detalhesExclusaoSubSup");
+        if (!modal) {
+          _idSubSupParaExcluir = subId;
+          executarExclusaoSubSupConfirmada();
+          return;
+        }
+        _idSubSupParaExcluir = subId;
+        if (det) {
+          const iniTxt = reg.dataInicio ? formatarDataBR(reg.dataInicio) : "—";
+          const fimTxt = reg.dataFim ? formatarDataBR(reg.dataFim) : "Em aberto";
+          det.innerHTML = `<strong>Substituto(a):</strong> ${escaparHtmlSegura(reg.substituto || "—")}<br><strong>Motivo:</strong> ${escaparHtmlSegura(reg.motivo || "Férias")}<br><strong>Período:</strong> ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}`;
+        }
+        modal.classList.add("ativo");
       }
       function renderizarSubstituicoesSupervisor() {
         const dl = document.getElementById("listaSugestoesSubstitutoSup");
@@ -29945,7 +29980,7 @@
             if (t.includes("férias") || t.includes("ferias")) return "ferias";
             if (t.includes("ponto facultativo")) return "pf";
             if (t.includes("feriado")) return "feriado";
-            if (t.includes("licença prêmio") || t.includes("licenca premio") || t.includes("exoner") || t.includes("aposent") || t.includes("inativ") || t.includes("cedid") || t.includes("transfer")) return "inatividade";
+            if (t.includes("licença prêmio") || t.includes("licenca premio") || t.includes("licença-prêmio") || t.includes("licenca-premio") || t.includes("exoner") || t.includes("aposent") || t.includes("inativ") || t.includes("cedid") || t.includes("transfer")) return "inatividade";
             if (t.includes("mutirão") || t.includes("mutirao") || t.includes("ação educativa") || t.includes("acao educativa") || t.includes("capacitação") || t.includes("capacitacao")) return "acao";
             if (t.includes("paralisação") || t.includes("paralisacao") || t.includes("greve") || t.includes("equipamento")) return "alerta";
             return "outros";
