@@ -423,6 +423,8 @@
       .ocorr-tag.chuva { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
       .ocorr-tag.abonada { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
       .ocorr-tag.licenca { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+      .ocorr-tag.ferias { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+      .ocorr-tag.inatividade { background: #f1f5f9; color: #334155; border-color: #94a3b8; }
       .ocorr-tag.feriado { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
       .ocorr-tag.pf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
       .ocorr-tag.acao { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
@@ -6528,6 +6530,7 @@
             <div class="subtitulo-doc">REGISTRO E CONSULTA DE OCORRÊNCIAS POR AGENTE</div>
           </div>
           <div class="ocorr-print-filtros" id="ocorrPrintResumoFiltros"></div>
+          <div id="ocorrStatusGestaoContainer" style="display:none; margin-bottom:10px; padding:8px 11px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; font-size:0.79rem; color:#1e293b; line-height:1.45;"></div>
           <div class="ocorr-kpis" id="ocorrKpisContainer"></div>
           <div class="ocorr-subpainel ativo" id="ocorrPainelHistorico">
             <div class="ocorr-tabela-wrap" id="ocorrHistoricoContainer"></div>
@@ -6740,7 +6743,9 @@
               <div class="config-grupo"><label for="cfgEstrato">📍 Estrato:</label><input type="text" id="cfgEstrato" /></div>
               <div class="config-grupo"><label for="cfgEquipe">👥 Equipe:</label><input type="text" id="cfgEquipe" /></div>
               <div class="config-grupo"><label for="cfgSupervisor">👔 Supervisor Titular:</label><input type="text" id="cfgSupervisor" /></div>
+              <div class="config-grupo"><label for="cfgSupervisorStatus">📝 Status / Ocorrências do Supervisor:</label><input type="text" id="cfgSupervisorStatus" placeholder="Ex.: Ativo, Férias, Licença, Reunião..." /></div>
               <div class="config-grupo"><label for="cfgResponsavel">✍️ Responsável:</label><input type="text" id="cfgResponsavel" /></div>
+              <div class="config-grupo"><label for="cfgResponsavelStatus">📝 Status / Ocorrências do Responsável:</label><input type="text" id="cfgResponsavelStatus" placeholder="Ex.: Ativo, Férias, Licença, Reunião..." /></div>
             </div>
             <div id="bannerSubstituicaoSupervisorAtiva" class="sub-sup-banner" style="display:none;"></div>
             <div class="config-acoes-barra">
@@ -25539,7 +25544,7 @@
         const agora = agoraSyncMs();
         if (d?.agentes?.length > 0) ini = d.agentes.filter(a => a && !a._deleted).map(a => ({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", ativo: a.ativo !== false, atualizadoEm: a.atualizadoEm || agora }));
         else ini = NOMES_AGENTES_PADRAO.map(nome => ({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome, ativo: true, atualizadoEm: agora }));
-        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", responsavel: rod?.responsavel || "", agentes: ini, substituicoesSupervisor: [], _ts: 0, _fieldTs: {} };
+        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", responsavel: rod?.responsavel || "", supervisorStatus: "", responsavelStatus: "", agentes: ini, substituicoesSupervisor: [], _ts: 0, _fieldTs: {} };
       }
       function obterTextoAgentesEquipe(sem) {
         if (estado.configEquipe?.agentes?.length > 0) { const a = estado.configEquipe.agentes.filter(x => x && !x._deleted && x.ativo !== false).map(x => String(x.nome || "").trim()).filter(Boolean); if (a.length > 0) return a.join(", "); }
@@ -26090,6 +26095,62 @@
           if (encerradoCobridor) return false;
         }
         return true;
+      }
+      function listarPeriodosInatividadeAgente(cfgAg) {
+        if (!cfgAg || typeof cfgAg !== "object") return [];
+        const hoje = hojeISO();
+        const porId = new Map();
+        const adicionar = (h, ehAtual = false) => {
+          if (!h || h._deleted || !h.dataInicio) return;
+          const ini = String(h.dataInicio || "").trim();
+          if (!ehDataISOValidaLicenca(ini)) return;
+          const id = h.id ? String(h.id) : `${ini}::${String(h.motivo || "")}::${String(h.descricao || "")}`;
+          const prev = porId.get(id);
+          const dataFim = String(h.dataFim || "").trim();
+          const dataFimPrevista = String(h.dataFimPrevista || "").trim();
+          if (prev) {
+            if (dataFim && !prev.dataFim) prev.dataFim = dataFim;
+            if (dataFimPrevista && !prev.dataFimPrevista) prev.dataFimPrevista = dataFimPrevista;
+            if (ehAtual) prev.ehAtual = true;
+            return;
+          }
+          const motivo = formatarRotuloMotivoInatividade(h);
+          // Se encerrada (dataFim = retorno), último dia de inatividade é o dia anterior ao retorno.
+          // Se aberta com término previsto, usa dataFimPrevista; se aberta sem término, usa hoje.
+          let fimInclusivo = "";
+          if (ehDataISOValidaLicenca(dataFim)) {
+            fimInclusivo = adicionarDiasISOLicenca(dataFim, -1);
+          } else if (ehDataISOValidaLicenca(dataFimPrevista)) {
+            fimInclusivo = dataFimPrevista;
+          } else if (cfgAg.ativo === false || ehAtual) {
+            fimInclusivo = hoje;
+          }
+          if (!fimInclusivo || fimInclusivo < ini) return;
+          porId.set(id, {
+            id,
+            motivo,
+            dataInicio: ini,
+            dataFim,
+            dataFimPrevista,
+            fimInclusivo,
+            ehAtual
+          });
+        };
+        if (Array.isArray(cfgAg.historicoInatividade)) {
+          cfgAg.historicoInatividade.forEach(h => adicionar(h, false));
+        }
+        if (cfgAg.inatividadeAtual && typeof cfgAg.inatividadeAtual === "object" && cfgAg.ativo === false) {
+          adicionar(cfgAg.inatividadeAtual, true);
+        }
+        return Array.from(porId.values()).sort((a, b) => a.dataInicio.localeCompare(b.dataInicio));
+      }
+      function obterInatividadeAgenteNaData(agRef, dataISO) {
+        const iso = String(dataISO || "").trim();
+        if (!ehDataISOValidaLicenca(iso)) return null;
+        const cfgAg = encontrarAgenteConfigPorReferencia(agRef);
+        if (!cfgAg) return null;
+        const periodos = listarPeriodosInatividadeAgente(cfgAg);
+        return periodos.find(p => iso >= p.dataInicio && iso <= p.fimInclusivo) || null;
       }
       function listarLicencasMedicasAgente(agRef) {
         const lista = Array.isArray(estado?.licencasMedicas) ? estado.licencasMedicas : [];
@@ -26919,7 +26980,7 @@
       function renderizarConfigEquipe() {
         if (!estado.configEquipe) estado.configEquipe = obterConfigEquipePadrao();
         const cfg = estado.configEquipe;
-        const ins = [["cfgBairro","bairro"],["cfgEstrato","estrato"],["cfgEquipe","equipe"],["cfgSupervisor","supervisor"],["cfgResponsavel","responsavel"]];
+        const ins = [["cfgBairro","bairro"],["cfgEstrato","estrato"],["cfgEquipe","equipe"],["cfgSupervisor","supervisor"],["cfgSupervisorStatus","supervisorStatus"],["cfgResponsavel","responsavel"],["cfgResponsavelStatus","responsavelStatus"]];
         ins.forEach(([id, k]) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = cfg[k] || ""; });
         renderizarSubstituicoesSupervisor();
         const tb = document.getElementById("listaAgentesConfigTbody"); if (!tb) return;
@@ -27028,6 +27089,19 @@
             if (prop === "supervisor") renderizarSubstituicoesSupervisor();
             salvar("tudo"); renderizarCabecalhoResumo(); renderizarRodape(); renderizarCiclo();
           });
+        });
+        [["cfgSupervisorStatus","supervisorStatus"],["cfgResponsavelStatus","responsavelStatus"]].forEach(([id, prop]) => {
+          const el = document.getElementById(id); if (!el) return;
+          el.addEventListener("input", e => {
+            const agora = agoraSyncMs();
+            if (!estado.configEquipe) estado.configEquipe = obterConfigEquipePadrao();
+            estado.configEquipe[prop] = e.target.value;
+            if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
+            estado.configEquipe._fieldTs[prop] = agora;
+            estado.configEquipe._ts = agora;
+            salvar("config_geral", { dirtyKeys: ["configEquipe"], adiar: true });
+          });
+          el.addEventListener("blur", () => { flushSalvarPendente(); });
         });
         limparFormularioSubstituicaoSupervisor();
         document.getElementById("btnSalvarSubSup")?.addEventListener("click", salvarSubstituicaoSupervisor);
@@ -29868,8 +29942,10 @@
             if (t.includes("chuva")) return "chuva";
             if (t.includes("falta abonada")) return "abonada";
             if (t.includes("licença médica") || t.includes("licenca medica")) return "licenca";
+            if (t.includes("férias") || t.includes("ferias")) return "ferias";
             if (t.includes("ponto facultativo")) return "pf";
             if (t.includes("feriado")) return "feriado";
+            if (t.includes("licença prêmio") || t.includes("licenca premio") || t.includes("exoner") || t.includes("aposent") || t.includes("inativ") || t.includes("cedid") || t.includes("transfer")) return "inatividade";
             if (t.includes("mutirão") || t.includes("mutirao") || t.includes("ação educativa") || t.includes("acao educativa") || t.includes("capacitação") || t.includes("capacitacao")) return "acao";
             if (t.includes("paralisação") || t.includes("paralisacao") || t.includes("greve") || t.includes("equipamento")) return "alerta";
             return "outros";
@@ -29901,6 +29977,7 @@
             const registros = [];
             const chavesDiaAgenteAtiv = new Set();
             const chavesLicDataAgente = new Set();
+            const chavesInatDataAgente = new Set();
             const hoje = hojeISO();
 
             const cfgAgentesAtivos = new Map();
@@ -29964,7 +30041,10 @@
                     const categorias = new Set();
                     let peQtdDia = 0;
 
-                    if (ocorrCal) {
+                    const inatDia = dataValida ? obterInatividadeAgenteNaData({ id: aD.id, nome: agNome }, dataISO) : null;
+                    const inatPrevalece = Boolean(inatDia && !trabalhou);
+
+                    if (ocorrCal && !inatPrevalece) {
                       const labelCal = descFeriado ? `${ocorrCal} — ${descFeriado}` : ocorrCal;
                       itens.push({
                         base: ocorrCal,
@@ -29973,6 +30053,19 @@
                         origem: "calendario"
                       });
                       categorias.add(ocorrCal.toLowerCase());
+                    }
+
+                    if (inatDia) {
+                      const labelInat = inatDia.motivo;
+                      const classeInat = classificarTagOcorrencia(inatDia.motivo);
+                      itens.push({
+                        base: inatDia.motivo,
+                        label: labelInat,
+                        classe: classeInat === "outros" ? "inatividade" : classeInat,
+                        origem: "inatividade"
+                      });
+                      categorias.add(inatDia.motivo.toLowerCase());
+                      chavesInatDataAgente.add(`${dataISO}::${chAg}`);
                     }
 
                     const licDia = dataValida ? obterLicencaMedicaAgenteNaData({ id: aD.id, nome: agNome }, dataISO) : null;
@@ -29994,6 +30087,7 @@
                     const listaOcorrAg = lerOcorrenciasAgenteDia(aD);
                     listaOcorrAg.forEach(desc => {
                       const chLower = desc.toLowerCase();
+                      if (inatPrevalece && (chLower === "feriado" || chLower === "ponto facultativo")) return;
                       if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCal && chLower === ocorrCal.toLowerCase()) return;
                       if (chLower === "licença médica" && licDia) return;
                       let labelFinal = desc;
@@ -30043,7 +30137,9 @@
                       });
                     }
 
-                    const temFeriadoOuPF = Boolean(ocorrCal || categorias.has("feriado") || categorias.has("ponto facultativo"));
+                    const temFeriadoOuPF = inatPrevalece
+                      ? false
+                      : Boolean(ocorrCal || categorias.has("feriado") || categorias.has("ponto facultativo"));
                     const semExpediente = !trabalhou;
                     const atividadeExibida = semExpediente ? "Sem atividade" : obterNomeAtividadeOcorr(at);
 
@@ -30093,9 +30189,22 @@
             });
             const mesclarOcorrenciasNoRegistro = (dest, src) => {
               const catsDest = new Set(dest.categorias);
+              const destTemInat = !dest.trabalhou && (dest.itens || []).some(it => it.origem === "inatividade");
+              const srcTemInat = !src.trabalhou && (src.itens || []).some(it => it.origem === "inatividade");
+              if (srcTemInat && !dest.trabalhou) {
+                dest.itens = (dest.itens || []).filter(it => {
+                  const low = String(it.base || "").toLowerCase();
+                  return it.origem !== "calendario" && low !== "feriado" && low !== "ponto facultativo";
+                });
+                catsDest.delete("feriado");
+                catsDest.delete("ponto facultativo");
+                dest.temFeriadoOuPF = false;
+              }
+              const inatPrevaleceDest = destTemInat || (srcTemInat && !dest.trabalhou);
               src.itens.forEach(it => {
                 if (it.origem === "vazio" || it.origem === "producao") return;
                 const low = String(it.base || "").toLowerCase();
+                if (inatPrevaleceDest && (it.origem === "calendario" || low === "feriado" || low === "ponto facultativo")) return;
                 if (!catsDest.has(low)) {
                   catsDest.add(low);
                   dest.itens.push(it);
@@ -30106,7 +30215,7 @@
               dest.itens = dest.itens.filter(it => !(it.origem === "vazio" && dest.temOcorrenciaEspecial));
               dest.categorias = Array.from(catsDest);
               if (src.temLicenca) dest.temLicenca = true;
-              if (src.temFeriadoOuPF) dest.temFeriadoOuPF = true;
+              if (src.temFeriadoOuPF && !inatPrevaleceDest) dest.temFeriadoOuPF = true;
               dest.buscaTexto = `${dest.agenteNome} ${dest.dataBR} ${dest.diaSem} ${dest.seLabel} ${dest.atividadeLabel} ${(dest.quarteiroes || []).join(" ")} ${dest.itens.map(i => i.label).join(" ")}`.toLowerCase();
             };
             const semExpPorChave = new Map();
@@ -30203,6 +30312,164 @@
                       itens: [{ base: "Licença Médica", label: labelLic, classe: "licenca", origem: "licenca" }],
                       buscaTexto: `${agNome} ${dataBR} ${diaSemNome} ${labelLic}`.toLowerCase()
                     });
+                  }
+                  dtCur.setUTCDate(dtCur.getUTCDate() + 1);
+                }
+              });
+            }
+
+            // Garante que inatividades registradas em Configuração da equipe (ex.: Férias)
+            // apareçam em Ocorrências em todos os dias úteis do período, mesmo sem semana aberta,
+            // prevalecendo sobre Feriado/Ponto Facultativo quando não houver produção.
+            if (Array.isArray(estado.configEquipe?.agentes)) {
+              const mapaRegPorDataAg = new Map();
+              registros.forEach(r => {
+                if (r.dataISO && r.agenteChave) mapaRegPorDataAg.set(`${r.dataISO}::${r.agenteChave}`, r);
+              });
+              estado.configEquipe.agentes.forEach(cfgAg => {
+                if (!cfgAg || cfgAg._deleted) return;
+                const agNome = String(cfgAg.nome || "Agente").trim();
+                const chAg = cfgAg.id ? `id:${cfgAg.id}` : `nm:${agNome.toLowerCase()}`;
+                const agAtivo = cfgAg.ativo !== false;
+                const periodos = listarPeriodosInatividadeAgente(cfgAg);
+                periodos.forEach(pInat => {
+                  const labelInat = pInat.motivo;
+                  const classeInatRaw = classificarTagOcorrencia(pInat.motivo);
+                  const classeInat = classeInatRaw === "outros" ? "inatividade" : classeInatRaw;
+
+                  const pIni = pInat.dataInicio.split("-").map(Number);
+                  const pFim = pInat.fimInclusivo.split("-").map(Number);
+                  const dtCur = new Date(Date.UTC(pIni[0], pIni[1] - 1, pIni[2]));
+                  const dtEnd = new Date(Date.UTC(pFim[0], pFim[1] - 1, pFim[2]));
+                  let seguranca = 0;
+                  while (dtCur <= dtEnd && seguranca < 400) {
+                    seguranca++;
+                    const dow = dtCur.getUTCDay();
+                    const iso = `${dtCur.getUTCFullYear()}-${String(dtCur.getUTCMonth() + 1).padStart(2, "0")}-${String(dtCur.getUTCDate()).padStart(2, "0")}`;
+                    if (dow >= 1 && dow <= 5) {
+                      const chDA = `${iso}::${chAg}`;
+                      if (!chavesInatDataAgente.has(chDA)) {
+                        chavesInatDataAgente.add(chDA);
+                        const regExist = mapaRegPorDataAg.get(chDA);
+                        if (regExist) {
+                          const cats = new Set(regExist.categorias || []);
+                          if (!regExist.trabalhou) {
+                            regExist.itens = (regExist.itens || []).filter(it => {
+                              const low = String(it.base || "").toLowerCase();
+                              return it.origem !== "vazio" && it.origem !== "calendario" && low !== "feriado" && low !== "ponto facultativo";
+                            });
+                            cats.delete("feriado");
+                            cats.delete("ponto facultativo");
+                            regExist.temFeriadoOuPF = false;
+                          }
+                          if (!cats.has(pInat.motivo.toLowerCase())) {
+                            cats.add(pInat.motivo.toLowerCase());
+                            regExist.itens.push({ base: pInat.motivo, label: labelInat, classe: classeInat, origem: "inatividade" });
+                          }
+                          regExist.categorias = Array.from(cats);
+                          regExist.temOcorrenciaEspecial = true;
+                          regExist.semLancamento = false;
+                          regExist.buscaTexto = `${regExist.agenteNome} ${regExist.dataBR} ${regExist.diaSem} ${regExist.seLabel} ${regExist.atividadeLabel} ${(regExist.quarteiroes || []).join(" ")} ${regExist.itens.map(i => i.label).join(" ")}`.toLowerCase();
+                        } else {
+                          const dataBR = formatarDataBR(iso);
+                          const diaSemNome = nomeDiaExibido(iso, "") || "";
+                          const novoReg = {
+                            dataISO: iso,
+                            dataBR,
+                            diaSem: diaSemNome,
+                            ano: dtCur.getUTCFullYear(),
+                            seLabel: "—",
+                            semKey: "",
+                            diaKey: "",
+                            atividade: "sem-atividade",
+                            atividadeOrigem: "ciclo",
+                            atividadeLabel: "Sem atividade",
+                            cicloNum: "",
+                            cicloOrigem: "",
+                            agenteChave: chAg,
+                            agenteNome: agNome,
+                            agenteAtivo: agAtivo,
+                            trabalhou: false,
+                            semExpediente: true,
+                            temOcorrenciaEspecial: true,
+                            semLancamento: false,
+                            producao: 0,
+                            quarteiroes: [],
+                            peQtd: 0,
+                            temLicenca: false,
+                            temFeriadoOuPF: false,
+                            categorias: [pInat.motivo.toLowerCase()],
+                            itens: [{ base: pInat.motivo, label: labelInat, classe: classeInat, origem: "inatividade" }],
+                            buscaTexto: `${agNome} ${dataBR} ${diaSemNome} ${labelInat}`.toLowerCase()
+                          };
+                          registros.push(novoReg);
+                          mapaRegPorDataAg.set(chDA, novoReg);
+                        }
+                      }
+                    }
+                    dtCur.setUTCDate(dtCur.getUTCDate() + 1);
+                  }
+                });
+              });
+            }
+
+            // Inclui períodos de afastamento/substituição do Supervisor Titular em Ocorrências (apenas o motivo, ex.: Férias)
+            if (typeof listarSubstituicoesSupervisor === "function") {
+              listarSubstituicoesSupervisor(false).forEach(sub => {
+                if (!sub || !sub.dataInicio || !ehDataISOValidaLicenca(sub.dataInicio)) return;
+                const supNome = String(sub.titular || estado.configEquipe?.supervisor || "Supervisor Titular").trim();
+                const chSup = `sup:${supNome.toLowerCase()}`;
+                const motSup = String(sub.motivo || "Afastamento").trim() || "Afastamento";
+                const fimInclusivo = ehDataISOValidaLicenca(sub.dataFim) ? sub.dataFim : hoje;
+                if (!fimInclusivo || fimInclusivo < sub.dataInicio) return;
+                const classeSupRaw = classificarTagOcorrencia(motSup);
+                const classeSup = classeSupRaw === "outros" ? "inatividade" : classeSupRaw;
+                const pIni = sub.dataInicio.split("-").map(Number);
+                const pFim = fimInclusivo.split("-").map(Number);
+                const dtCur = new Date(Date.UTC(pIni[0], pIni[1] - 1, pIni[2]));
+                const dtEnd = new Date(Date.UTC(pFim[0], pFim[1] - 1, pFim[2]));
+                let seguranca = 0;
+                while (dtCur <= dtEnd && seguranca < 400) {
+                  seguranca++;
+                  const dow = dtCur.getUTCDay();
+                  const iso = `${dtCur.getUTCFullYear()}-${String(dtCur.getUTCMonth() + 1).padStart(2, "0")}-${String(dtCur.getUTCDate()).padStart(2, "0")}`;
+                  if (dow >= 1 && dow <= 5) {
+                    const chDA = `${iso}::${chSup}`;
+                    if (!chavesInatDataAgente.has(chDA)) {
+                      chavesInatDataAgente.add(chDA);
+                      const dataBR = formatarDataBR(iso);
+                      const diaSemNome = nomeDiaExibido(iso, "") || "";
+                      const rotuloPessoa = `${supNome} (Supervisor)`;
+                      registros.push({
+                        dataISO: iso,
+                        dataBR,
+                        diaSem: diaSemNome,
+                        ano: dtCur.getUTCFullYear(),
+                        seLabel: "—",
+                        semKey: "",
+                        diaKey: "",
+                        atividade: "sem-atividade",
+                        atividadeOrigem: "ciclo",
+                        atividadeLabel: "Sem atividade",
+                        cicloNum: "",
+                        cicloOrigem: "",
+                        agenteChave: chSup,
+                        agenteNome: rotuloPessoa,
+                        agenteAtivo: true,
+                        trabalhou: false,
+                        semExpediente: true,
+                        temOcorrenciaEspecial: true,
+                        semLancamento: false,
+                        producao: 0,
+                        quarteiroes: [],
+                        peQtd: 0,
+                        temLicenca: false,
+                        temFeriadoOuPF: false,
+                        categorias: [motSup.toLowerCase()],
+                        itens: [{ base: motSup, label: motSup, classe: classeSup, origem: "inatividade" }],
+                        buscaTexto: `${rotuloPessoa} ${dataBR} ${diaSemNome} ${motSup}`.toLowerCase()
+                      });
+                    }
                   }
                   dtCur.setUTCDate(dtCur.getUTCDate() + 1);
                 }
@@ -30363,6 +30630,23 @@
           }
 
           function renderizarKpisOcorrencias(filtrados) {
+            const gestaoEl = document.getElementById("ocorrStatusGestaoContainer");
+            if (gestaoEl) {
+              const supNome = String(estado.configEquipe?.supervisor || "Supervisor Titular").trim();
+              const supSt = String(estado.configEquipe?.supervisorStatus || "").trim();
+              const respNome = String(estado.configEquipe?.responsavel || "Responsável").trim();
+              const respSt = String(estado.configEquipe?.responsavelStatus || "").trim();
+              const linhasGestao = [];
+              if (supSt) linhasGestao.push(`<div><strong>👔 Supervisor (${escaparHtmlSegura(supNome)}):</strong> ${escaparHtmlSegura(supSt)}</div>`);
+              if (respSt) linhasGestao.push(`<div><strong>✍️ Responsável (${escaparHtmlSegura(respNome)}):</strong> ${escaparHtmlSegura(respSt)}</div>`);
+              if (linhasGestao.length > 0) {
+                gestaoEl.innerHTML = linhasGestao.join("");
+                gestaoEl.style.display = "block";
+              } else {
+                gestaoEl.innerHTML = "";
+                gestaoEl.style.display = "none";
+              }
+            }
             const kpis = document.getElementById("ocorrKpisContainer");
             if (!kpis) return;
             const total = filtrados.length;

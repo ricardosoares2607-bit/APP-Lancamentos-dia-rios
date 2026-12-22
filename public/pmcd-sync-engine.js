@@ -704,7 +704,7 @@
         const eqLTs = toMs(eqL._ts, tsL);
         const eqRTs = toMs(eqR._ts, tsR);
         eqR._fieldTs = { ...(eqR._fieldTs || {}) };
-        ['bairro', 'estrato', 'equipe', 'supervisor', 'responsavel'].forEach((fk) => {
+        ['bairro', 'estrato', 'equipe', 'supervisor', 'responsavel', 'supervisorStatus', 'responsavelStatus'].forEach((fk) => {
           if (eqL[fk] === undefined) return;
           const fL = effectiveFieldTs(eqL[fk], eqL._fieldTs?.[fk], eqLTs);
           const fR = effectiveFieldTs(eqR[fk], eqR._fieldTs?.[fk], eqRTs);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pmcd-sugarbo-v202';
+const CACHE_NAME = 'pmcd-sugarbo-v205';
 const ARQUIVOS = [
   './',
   './index.html',
