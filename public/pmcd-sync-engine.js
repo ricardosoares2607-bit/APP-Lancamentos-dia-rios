@@ -775,6 +775,16 @@
         if (eqL._subSupSeeded202612 || eqR._subSupSeeded202612) {
           eqR._subSupSeeded202612 = true;
         }
+        const origSubRespL = Array.isArray(eqL.substituicoesResponsavel) ? eqL.substituicoesResponsavel : [];
+        const origSubRespR = Array.isArray(eqR.substituicoesResponsavel) ? eqR.substituicoesResponsavel : [];
+        if (origSubRespL.length > 0 || origSubRespR.length > 0) {
+          eqR.substituicoesResponsavel = mergeArrayByIdWithTombstones(origSubRespL, origSubRespR, {
+            idField: 'id',
+            tsField: 'atualizadoEm'
+          });
+        } else if (!Array.isArray(eqR.substituicoesResponsavel) && Array.isArray(eqL.substituicoesResponsavel)) {
+          eqR.substituicoesResponsavel = [];
+        }
         eqR._ts = Math.max(eqLTs, eqRTs);
       }
     }

@@ -6748,6 +6748,7 @@
               <div class="config-grupo"><label for="cfgResponsavelStatus">📝 Status / Ocorrências do Responsável:</label><input type="text" id="cfgResponsavelStatus" placeholder="Ex.: Ativo, Férias, Licença, Reunião..." /></div>
             </div>
             <div id="bannerSubstituicaoSupervisorAtiva" class="sub-sup-banner" style="display:none;"></div>
+            <div id="bannerSubstituicaoResponsavelAtiva" class="sub-sup-banner" style="display:none;"></div>
             <div class="config-acoes-barra">
               <span id="statusSalvarConfig" class="status-config-msg">💾 Salvo automaticamente</span>
               <button type="button" class="btn btn-aplicar-semana" id="btnAplicarSemanaAtual">🔄 Sincronizar</button>
@@ -6801,6 +6802,55 @@
               </div>
             </div>
             <div id="listaSubstituicoesSupervisor" class="sub-sup-lista"></div>
+          </div>
+          <div class="config-card" id="cardSubstituicaoResponsavel">
+            <div class="config-card-header">
+              <h3>🏖️ Substituição / Férias do Responsável</h3>
+              <p>Registre férias ou afastamentos do responsável titular. Durante o período informado, o substituto assume automaticamente os rodapés das semanas, consolidações, aba Produção e relatórios sem apagar o titular.</p>
+            </div>
+            <div id="formSubstituicaoResponsavelWrap">
+              <input type="hidden" id="inputSubRespEditId" value="" />
+              <div class="sub-sup-form-grid">
+                <div class="sub-sup-campo">
+                  <label for="inputSubRespSubstituto">👤 Substituto(a) (quem vai assumir):</label>
+                  <input type="text" id="inputSubRespSubstituto" list="listaSugestoesSubstitutoResp" placeholder="Ex.: Nome do substituto (não o titular)" />
+                  <datalist id="listaSugestoesSubstitutoResp"></datalist>
+                </div>
+                <div class="sub-sup-campo">
+                  <label for="selectSubRespMotivo">📋 Motivo:</label>
+                  <select id="selectSubRespMotivo">
+                    <option value="Férias">Férias</option>
+                    <option value="Licença">Licença</option>
+                    <option value="Licença Médica">Licença Médica</option>
+                    <option value="Licença-prêmio">Licença-prêmio</option>
+                    <option value="Afastamento">Afastamento</option>
+                    <option value="Outros motivos">Outros motivos</option>
+                  </select>
+                </div>
+                <div class="sub-sup-campo">
+                  <label for="inputSubRespDescricao">📝 Observação (opcional):</label>
+                  <input type="text" id="inputSubRespDescricao" placeholder="Ex.: Férias do responsável titular" />
+                </div>
+                <div class="sub-sup-campo">
+                  <label for="inputSubRespInicio">📅 Início:</label>
+                  <input type="date" id="inputSubRespInicio" />
+                </div>
+                <div class="sub-sup-campo">
+                  <label for="inputSubRespFim">📅 Último dia (opcional):</label>
+                  <input type="date" id="inputSubRespFim" />
+                </div>
+              </div>
+              <label class="sub-sup-check" for="chkSubRespInativarAgente">
+                <input type="checkbox" id="chkSubRespInativarAgente" />
+                <span>Afastar substituto(a) da produção de campo durante o período (deixe desmarcado se também for a campo produzir enquanto responde como responsável).</span>
+              </label>
+              <div id="erroSubRespForm" class="sub-sup-erro"></div>
+              <div class="sub-sup-acoes-form">
+                <button type="button" class="btn btn-cadastrar-agente" id="btnSalvarSubResp">💾 Salvar Substituição</button>
+                <button type="button" class="btn btn-cinza" id="btnCancelarSubResp" style="display:none;">✖ Cancelar Edição</button>
+              </div>
+            </div>
+            <div id="listaSubstituicoesResponsavel" class="sub-sup-lista"></div>
           </div>
           <div class="config-card">
             <div class="config-card-header">
@@ -7338,6 +7388,14 @@
         <p style="font-weight: 600; margin-bottom: 8px;">Tem certeza de que deseja excluir esta substituição?</p>
         <div id="detalhesExclusaoSubSup" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 10px; font-size: 0.82rem; color: #991b1b;"></div>
         <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;"><button type="button" class="btn btn-cinza" onclick="fecharModalExclusaoSubSup()">Cancelar</button><button type="button" class="btn btn-pdf" onclick="executarExclusaoSubSupConfirmada()" style="background: #dc2626;">🗑️ Sim, Excluir</button></div>
+      </div>
+    </div>
+    <div class="modal-overlay" id="modalConfirmarExclusaoSubResp">
+      <div class="modal-conteudo" style="max-width: 440px;">
+        <div class="modal-header"><h3 style="color: #b91c1c;">🗑️ Excluir Substituição do Responsável</h3><button type="button" class="btn-fechar-modal" onclick="fecharModalExclusaoSubResp()">&times;</button></div>
+        <p style="font-weight: 600; margin-bottom: 8px;">Tem certeza de que deseja excluir esta substituição?</p>
+        <div id="detalhesExclusaoSubResp" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 10px; font-size: 0.82rem; color: #991b1b;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;"><button type="button" class="btn btn-cinza" onclick="fecharModalExclusaoSubResp()">Cancelar</button><button type="button" class="btn btn-pdf" onclick="executarExclusaoSubRespConfirmada()" style="background: #dc2626;">🗑️ Sim, Excluir</button></div>
       </div>
     </div>
     <div class="modal-overlay" id="modalRegularizarQuarteirao">
@@ -10144,7 +10202,11 @@
           ? obterSupervisorEfetivoNoPeriodo(p.inicioISO, p.terminoISO, "", false, "semana")
           : (estado.configEquipe?.supervisor || "");
         if (supEfetivoCriacao) cab.supervisor = supEfetivoCriacao;
-        const rod = criarRodapeVazio(); if (estado.configEquipe?.responsavel) rod.responsavel = estado.configEquipe.responsavel;
+        const rod = criarRodapeVazio();
+        const respEfetivoCriacao = typeof obterResponsavelEfetivoNoPeriodo === "function"
+          ? obterResponsavelEfetivoNoPeriodo(p.inicioISO, p.terminoISO, "", false, "semana")
+          : (estado.configEquipe?.responsavel || "");
+        if (respEfetivoCriacao) rod.responsavel = respEfetivoCriacao;
         return { atividade: at, ano, dias, resumo: { valores: {} }, cabecalho: cab, rodape: rod };
       }
       function consultarProgramacaoPorData(iso, at = null) {
@@ -19686,19 +19748,43 @@
       function renderizarRodape() {
         atualizarObservacaoSupervisaoSemana();
         const s = semana(); const r = s ? s.rodape : {};
+        const atRod = normalizarAtividade();
+        const pSemRod = (s && s.cabecalho)
+          ? obterPeriodoDaSemana(estado.semanaAtiva, obterAnoSemana(s), normalizarNumeroCiclo(s.cabecalho.ciclo || "1"), atRod)
+          : null;
         document.querySelectorAll("[data-rodape]").forEach(el => {
-          const k = el.dataset.rodape; const vd = (k === "responsavel" && estado.configEquipe?.responsavel) ? estado.configEquipe.responsavel : "";
-          if (document.activeElement !== el) el.value = r && r[k] ? r[k] : vd;
-          if (r && !r[k] && vd) r[k] = vd;
-          if (k === "responsavel") { const f = (r && r.fontResponsavel) || ""; if (f) { el.style.setProperty("font-family", f, "important"); el.style.setProperty("font-size", "1.35rem", "important"); } else { el.style.removeProperty("font-family"); el.style.removeProperty("font-size"); } }
+          const k = el.dataset.rodape;
+          if (k === "responsavel") {
+            const subRespSem = pSemRod ? obterSubstituicaoResponsavelParaIntervalo(pSemRod.inicioISO, pSemRod.terminoISO, "semana") : null;
+            const valRespEf = pSemRod
+              ? obterResponsavelEfetivoNoPeriodo(pSemRod.inicioISO, pSemRod.terminoISO, r?.responsavel, Boolean(s?._rodResponsavelManual), "semana")
+              : (r?.responsavel || estado.configEquipe?.responsavel || "");
+            if (document.activeElement !== el) el.value = valRespEf;
+            if (r && valRespEf && r.responsavel !== valRespEf && (!s?._rodResponsavelManual || (subRespSem && ehNomeResponsavelTitular(r.responsavel, subRespSem)))) r.responsavel = valRespEf;
+            const f = (r && r.fontResponsavel) || ""; if (f) { el.style.setProperty("font-family", f, "important"); el.style.setProperty("font-size", "1.35rem", "important"); } else { el.style.removeProperty("font-family"); el.style.removeProperty("font-size"); }
+          } else {
+            if (document.activeElement !== el) el.value = (r && r[k]) ? r[k] : "";
+          }
         });
-        const cr = objConsolidadoAtivo().rodape || {};
+        const consObjRod = objConsolidadoAtivo();
+        const cr = consObjRod.rodape || {};
+        const cIRod = obterFiltroConsolidadoAtivo() || identificarCicloAtivo();
+        const anPrefRod = obterAnoSemana(s);
+        const progRod =
+          (estado.programacao || []).find(p => p && !p._deleted && Number(p.ano) === Number(anPrefRod) && normalizarNumeroCiclo(p.ciclo) === cIRod && progCorrespondeAtividade(p, atRod)) ||
+          (estado.programacao || []).find(p => p && !p._deleted && normalizarNumeroCiclo(p.ciclo) === cIRod && progCorrespondeAtividade(p, atRod));
+        const anRod = progRod && progRod.ano ? Number(progRod.ano) : anPrefRod;
+        const dCRod = obterDatasCicloEfetivas(anRod, cIRod, atRod);
         document.querySelectorAll("[data-ciclorodape]").forEach(el => {
           const k = el.dataset.ciclorodape;
           if (k === "observacao") { if (document.activeElement !== el) el.value = cr.observacao || ""; return; }
-          const vd = (k === "responsavel" && estado.configEquipe?.responsavel) ? estado.configEquipe.responsavel : "";
-          if (document.activeElement !== el) el.value = cr[k] || vd || "";
-          if (k === "responsavel") { const f = cr.fontResponsavel || ""; if (f) { el.style.setProperty("font-family", f, "important"); el.style.setProperty("font-size", "1.35rem", "important"); } else { el.style.removeProperty("font-family"); el.style.removeProperty("font-size"); } }
+          if (k === "responsavel") {
+            const valRespCicloEf = obterResponsavelEfetivoNoPeriodo(dCRod.inicio, dCRod.termino, cr.responsavel || "", Boolean(consObjRod?._rodResponsavelManual), "referencia");
+            if (document.activeElement !== el) el.value = valRespCicloEf;
+            const f = cr.fontResponsavel || ""; if (f) { el.style.setProperty("font-family", f, "important"); el.style.setProperty("font-size", "1.35rem", "important"); } else { el.style.removeProperty("font-family"); el.style.removeProperty("font-size"); }
+          } else {
+            if (document.activeElement !== el) el.value = cr[k] || "";
+          }
         });
       }
       const TEMAS_CORES_AGENTES = [
@@ -23052,7 +23138,7 @@
           terminoISO: pS.terminoISO || converterDataBRparaISO(cab.semanaTermino) || ""
         };
         res.rodape = {
-          responsavel: sem.rodape?.responsavel || estLiraa?.responsavel || estado.configEquipe?.responsavel || "",
+          responsavel: obterResponsavelEfetivoNoPeriodo(pS.inicioISO, pS.terminoISO, sem.rodape?.responsavel || estLiraa?.responsavel || "", Boolean(sem?._rodResponsavelManual), "semana"),
           data: sem.rodape?.data || pS.terminoISO || hojeISO()
         };
 
@@ -24067,7 +24153,7 @@
           terminoISO
         };
         res.rodape = {
-          responsavel: consObj?.rodape?.responsavel || ultimaRod.responsavel || estCiclo?.responsavel || estado.configEquipe?.responsavel || "",
+          responsavel: obterResponsavelEfetivoNoPeriodo(inicioISO, terminoISO, consObj?.rodape?.responsavel || ultimaRod.responsavel || estCiclo?.responsavel || "", Boolean(consObj?._rodResponsavelManual), "referencia"),
           data: terminoISO || ultimaRod.data || hojeISO()
         };
 
@@ -25091,6 +25177,16 @@
               "semana"
             );
             inpNome.value = valEfAux;
+          } else if (key === "prod-responsavel") {
+            const subRespProd = obterSubstituicaoResponsavelParaIntervalo(pSem.inicioISO, pSem.terminoISO, "semana");
+            const valEfRespAux = obterResponsavelEfetivoNoPeriodo(
+              pSem.inicioISO,
+              pSem.terminoISO,
+              valSalvoAux,
+              Boolean(valSalvoAux && !(subRespProd && ehNomeResponsavelTitular(valSalvoAux, subRespProd))),
+              "semana"
+            );
+            inpNome.value = valEfRespAux;
           } else {
             inpNome.value = valSalvoAux;
           }
@@ -25568,7 +25664,7 @@
         const agora = agoraSyncMs();
         if (d?.agentes?.length > 0) ini = d.agentes.filter(a => a && !a._deleted).map(a => ({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", ativo: a.ativo !== false, atualizadoEm: a.atualizadoEm || agora }));
         else ini = NOMES_AGENTES_PADRAO.map(nome => ({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome, ativo: true, atualizadoEm: agora }));
-        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", responsavel: rod?.responsavel || "", supervisorStatus: "", responsavelStatus: "", agentes: ini, substituicoesSupervisor: [], _ts: 0, _fieldTs: {} };
+        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", responsavel: rod?.responsavel || "", supervisorStatus: "", responsavelStatus: "", agentes: ini, substituicoesSupervisor: [], substituicoesResponsavel: [], _ts: 0, _fieldTs: {} };
       }
       function obterTextoAgentesEquipe(sem) {
         if (estado.configEquipe?.agentes?.length > 0) { const a = estado.configEquipe.agentes.filter(x => x && !x._deleted && x.ativo !== false).map(x => String(x.nome || "").trim()).filter(Boolean); if (a.length > 0) return a.join(", "); }
@@ -26097,6 +26193,464 @@
           card.querySelector('[data-sub-acao="retorno"]')?.addEventListener("click", () => encerrarSubstituicaoSupervisor(sub.id));
           card.querySelector('[data-sub-acao="editar"]')?.addEventListener("click", () => preencherFormularioEdicaoSubSup(sub.id));
           card.querySelector('[data-sub-acao="excluir"]')?.addEventListener("click", () => excluirSubstituicaoSupervisor(sub.id));
+          cont.appendChild(card);
+        });
+      }
+      function normalizarSubstituicaoResponsavel(reg) {
+        if (!reg || typeof reg !== "object") return null;
+        return {
+          id: String(reg.id || "").trim() || ("sub_resp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+          titular: String(reg.titular || "").trim(),
+          substituto: String(reg.substituto || "").trim(),
+          motivo: String(reg.motivo || "Férias").trim() || "Férias",
+          descricao: String(reg.descricao || "").trim(),
+          dataInicio: /^\d{4}-\d{2}-\d{2}$/.test(String(reg.dataInicio || "").trim()) ? String(reg.dataInicio).trim() : "",
+          dataFim: /^\d{4}-\d{2}-\d{2}$/.test(String(reg.dataFim || "").trim()) ? String(reg.dataFim).trim() : "",
+          agenteId: String(reg.agenteId || "").trim(),
+          inativarComoAgente: Boolean(reg.inativarComoAgente),
+          _deleted: Boolean(reg._deleted),
+          _deletedAtMs: Number(reg._deletedAtMs) || 0,
+          atualizadoEm: Number(reg.atualizadoEm) || 0
+        };
+      }
+      function listarSubstituicoesResponsavel(incluirExcluidos = false) {
+        const lista = Array.isArray(estado?.configEquipe?.substituicoesResponsavel)
+          ? estado.configEquipe.substituicoesResponsavel
+          : [];
+        return lista
+          .map(normalizarSubstituicaoResponsavel)
+          .filter(x => x && (incluirExcluidos || !x._deleted))
+          .sort((a, b) => {
+            const cmpIni = String(b.dataInicio || "").localeCompare(String(a.dataInicio || ""));
+            if (cmpIni !== 0) return cmpIni;
+            return (Number(b.atualizadoEm) || 0) - (Number(a.atualizadoEm) || 0);
+          });
+      }
+      function obterSubstituicaoResponsavelNaData(dataISO = null) {
+        const iso = /^\d{4}-\d{2}-\d{2}$/.test(String(dataISO || "").trim()) ? String(dataISO).trim() : hojeISO();
+        const ativas = listarSubstituicoesResponsavel(false);
+        return ativas.find(sub => sub.substituto && sub.dataInicio && iso >= sub.dataInicio && (!sub.dataFim || iso <= sub.dataFim)) || null;
+      }
+      function obterSubstituicaoResponsavelParaIntervalo(inicioISO, terminoISO, modo = "semana") {
+        const ini = /^\d{4}-\d{2}-\d{2}$/.test(String(inicioISO || "").trim()) ? String(inicioISO).trim() : "";
+        const fim = /^\d{4}-\d{2}-\d{2}$/.test(String(terminoISO || "").trim()) ? String(terminoISO).trim() : ini;
+        if (!ini) return obterSubstituicaoResponsavelNaData(hojeISO());
+        if (modo === "referencia") {
+          const hj = hojeISO();
+          if (hj >= ini && hj <= fim) return obterSubstituicaoResponsavelNaData(hj);
+          return obterSubstituicaoResponsavelNaData(fim);
+        }
+        const ativas = listarSubstituicoesResponsavel(false).filter(sub => {
+          if (!sub.substituto || !sub.dataInicio) return false;
+          if (sub.dataInicio > fim) return false;
+          if (sub.dataFim && sub.dataFim < ini) return false;
+          return true;
+        });
+        if (ativas.length === 0) return null;
+        const naFim = ativas.find(sub => fim >= sub.dataInicio && (!sub.dataFim || fim <= sub.dataFim));
+        return naFim || ativas[0];
+      }
+      function ehNomeResponsavelTitular(nome, sub = null) {
+        const nm = String(nome || "").trim().toLowerCase();
+        if (!nm) return false;
+        const titCfg = String(estado?.configEquipe?.responsavel || "").trim().toLowerCase();
+        const titSub = String(sub?.titular || "").trim().toLowerCase();
+        return Boolean((titCfg && nm === titCfg) || (titSub && nm === titSub));
+      }
+      function obterResponsavelEfetivoNaData(dataISO = null, fallback = "") {
+        const titular = String(estado?.configEquipe?.responsavel || "").trim();
+        const sub = obterSubstituicaoResponsavelNaData(dataISO);
+        if (sub && sub.substituto) return sub.substituto;
+        return titular || String(fallback || "").trim();
+      }
+      function obterResponsavelEfetivoNoPeriodo(inicioISO, terminoISO, valorRod = "", ehManual = false, modo = "semana") {
+        const titular = String(estado?.configEquipe?.responsavel || "").trim();
+        const valManual = String(valorRod || "").trim();
+        const sub = obterSubstituicaoResponsavelParaIntervalo(inicioISO, terminoISO, modo);
+        if (sub && sub.substituto) {
+          if (!ehManual || !valManual || ehNomeResponsavelTitular(valManual, sub)) {
+            return sub.substituto;
+          }
+          return valManual;
+        }
+        if (ehManual && valManual) return valManual;
+        return titular || valManual || "";
+      }
+      function removerInativacaoAgentePorSubstituicaoResponsavel(subId, agenteIdPreferido, nomeSubstituto, agoraTs) {
+        const ag = encontrarAgenteConfigSubstitutoSupervisor(agenteIdPreferido, nomeSubstituto);
+        if (!ag) return false;
+        const inatId = "inat_sub_resp_" + String(subId || "").trim();
+        let alterou = false;
+        if (Array.isArray(ag.historicoInatividade)) {
+          ag.historicoInatividade.forEach(h => {
+            if (h && h.id === inatId && !h._deleted) {
+              h._deleted = true;
+              h._deletedAtMs = agoraTs;
+              h.atualizadoEm = agoraTs;
+              alterou = true;
+            }
+          });
+        }
+        if (ag.inatividadeAtual && ag.inatividadeAtual.id === inatId) {
+          ag.inatividadeAtual = null;
+          ag.ativo = true;
+          alterou = true;
+        }
+        if (alterou) ag.atualizadoEm = agoraTs;
+        return alterou;
+      }
+      function sincronizarAgenteComSubstituicaoResponsavel(sub, agoraTs) {
+        if (!sub || sub._deleted) return false;
+        if (!sub.inativarComoAgente) {
+          return removerInativacaoAgentePorSubstituicaoResponsavel(sub.id, sub.agenteId, sub.substituto, agoraTs);
+        }
+        const ag = encontrarAgenteConfigSubstitutoSupervisor(sub.agenteId, sub.substituto);
+        if (!ag) return false;
+        sub.agenteId = ag.id;
+        const inatId = "inat_sub_resp_" + sub.id;
+        const hj = hojeISO();
+        const encerrouNoPassado = Boolean(sub.dataFim && sub.dataFim < hj);
+        const motDesc = `Substituindo responsável (${sub.motivo || "Férias"})`;
+        if (!Array.isArray(ag.historicoInatividade)) ag.historicoInatividade = [];
+        let hist = ag.historicoInatividade.find(h => h && h.id === inatId);
+        if (!hist) {
+          hist = {
+            id: inatId,
+            motivo: "Outros motivos",
+            descricao: motDesc,
+            dataInicio: sub.dataInicio,
+            dataFimPrevista: sub.dataFim || "",
+            dataFim: encerrouNoPassado ? adicionarDiasISO(sub.dataFim, 1) : "",
+            encerradoEm: encerrouNoPassado ? agoraTs : 0,
+            atualizadoEm: agoraTs,
+            _deleted: false
+          };
+          ag.historicoInatividade.push(hist);
+        } else {
+          hist._deleted = false;
+          hist.motivo = "Outros motivos";
+          hist.descricao = motDesc;
+          hist.dataInicio = sub.dataInicio;
+          hist.dataFimPrevista = sub.dataFim || "";
+          hist.dataFim = encerrouNoPassado ? adicionarDiasISO(sub.dataFim, 1) : "";
+          hist.encerradoEm = encerrouNoPassado ? agoraTs : 0;
+          hist.atualizadoEm = agoraTs;
+        }
+        if (encerrouNoPassado) {
+          if (ag.inatividadeAtual && ag.inatividadeAtual.id === inatId) {
+            ag.inatividadeAtual = null;
+            ag.ativo = true;
+          }
+        } else if (ag.ativo !== false || (ag.inatividadeAtual && ag.inatividadeAtual.id === inatId)) {
+          ag.ativo = false;
+          ag.inatividadeAtual = {
+            id: inatId,
+            motivo: "Outros motivos",
+            descricao: motDesc,
+            dataInicio: sub.dataInicio,
+            dataFimPrevista: sub.dataFim || "",
+            criadoEm: ag.inatividadeAtual?.criadoEm || agoraTs,
+            atualizadoEm: agoraTs
+          };
+        }
+        ag.atualizadoEm = agoraTs;
+        return true;
+      }
+      function limparFormularioSubstituicaoResponsavel() {
+        const inpId = document.getElementById("inputSubRespEditId");
+        const inpSub = document.getElementById("inputSubRespSubstituto");
+        const selMot = document.getElementById("selectSubRespMotivo");
+        const inpDesc = document.getElementById("inputSubRespDescricao");
+        const inpIni = document.getElementById("inputSubRespInicio");
+        const inpFim = document.getElementById("inputSubRespFim");
+        const chkAg = document.getElementById("chkSubRespInativarAgente");
+        const btnSav = document.getElementById("btnSalvarSubResp");
+        const btnCan = document.getElementById("btnCancelarSubResp");
+        const err = document.getElementById("erroSubRespForm");
+        if (inpId) inpId.value = "";
+        if (inpSub) inpSub.value = "";
+        if (selMot) selMot.value = "Férias";
+        if (inpDesc) inpDesc.value = "";
+        if (inpIni) inpIni.value = hojeISO();
+        if (inpFim) inpFim.value = "";
+        if (chkAg) chkAg.checked = false;
+        if (btnSav) btnSav.textContent = "💾 Salvar Substituição";
+        if (btnCan) btnCan.style.display = "none";
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+      }
+      function preencherFormularioEdicaoSubResp(subId) {
+        if (estaModoLeitura()) return;
+        const sub = listarSubstituicoesResponsavel(false).find(x => x.id === subId);
+        if (!sub) return;
+        const inpId = document.getElementById("inputSubRespEditId");
+        const inpSub = document.getElementById("inputSubRespSubstituto");
+        const selMot = document.getElementById("selectSubRespMotivo");
+        const inpDesc = document.getElementById("inputSubRespDescricao");
+        const inpIni = document.getElementById("inputSubRespInicio");
+        const inpFim = document.getElementById("inputSubRespFim");
+        const chkAg = document.getElementById("chkSubRespInativarAgente");
+        const btnSav = document.getElementById("btnSalvarSubResp");
+        const btnCan = document.getElementById("btnCancelarSubResp");
+        const err = document.getElementById("erroSubRespForm");
+        if (inpId) inpId.value = sub.id;
+        if (inpSub) inpSub.value = sub.substituto || "";
+        if (selMot) selMot.value = sub.motivo || "Férias";
+        if (inpDesc) inpDesc.value = sub.descricao || "";
+        if (inpIni) inpIni.value = sub.dataInicio || hojeISO();
+        if (inpFim) inpFim.value = sub.dataFim || "";
+        if (chkAg) chkAg.checked = Boolean(sub.inativarComoAgente);
+        if (btnSav) btnSav.textContent = "💾 Atualizar Substituição";
+        if (btnCan) btnCan.style.display = "inline-flex";
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+        inpSub?.focus();
+      }
+      function atualizarSemanasComResponsavelEfetivo(agoraTs) {
+        ["ciclo", "liraa", "bloqueio"].forEach(atRepo => {
+          const col = repoAtivo(atRepo);
+          if (!col || typeof col !== "object") return;
+          Object.keys(col).forEach(sk => {
+            const s = col[sk];
+            if (!s || s._deleted || !s.rodape) return;
+            const anoS = obterAnoSemana(s);
+            const cN = normalizarNumeroCiclo(s.cabecalho?.ciclo || "1");
+            const pS = obterPeriodoDaSemana(sk, anoS, cN, s.atividade || atRepo);
+            const subSem = obterSubstituicaoResponsavelParaIntervalo(pS.inicioISO, pS.terminoISO, "semana");
+            const rodRespAtual = String(s.rodape.responsavel || "").trim();
+            const podeAtualizarRod = !s._rodResponsavelManual || !rodRespAtual || (subSem && ehNomeResponsavelTitular(rodRespAtual, subSem));
+            const respEf = obterResponsavelEfetivoNoPeriodo(pS.inicioISO, pS.terminoISO, rodRespAtual, !podeAtualizarRod, "semana");
+            let mudou = false;
+            if (podeAtualizarRod && respEf && s.rodape.responsavel !== respEf) {
+              s.rodape.responsavel = respEf;
+              if (subSem && ehNomeResponsavelTitular(rodRespAtual, subSem)) s._rodResponsavelManual = false;
+              if (!s._rodTs) s._rodTs = {};
+              s._rodTs.responsavel = agoraTs;
+              mudou = true;
+            }
+            if (s.resumo?.valores && respEf) {
+              const prodRespAtual = String(s.resumo.valores["prod-responsavel"] || "").trim();
+              if (subSem && (!prodRespAtual || ehNomeResponsavelTitular(prodRespAtual, subSem)) && prodRespAtual !== respEf) {
+                s.resumo.valores["prod-responsavel"] = respEf;
+                if (!s.resumo._valoresTs) s.resumo._valoresTs = {};
+                s.resumo._valoresTs["prod-responsavel"] = agoraTs;
+                mudou = true;
+              }
+            }
+            if (mudou) s._ts = Math.max(Number(s._ts) || 0, agoraTs);
+          });
+        });
+        [estado?.ciclo, estado?.cicloLiraa].forEach(cons => {
+          if (!cons || !cons.rodape) return;
+          if (cons._rodResponsavelManual && ehNomeResponsavelTitular(cons.rodape.responsavel)) {
+            cons._rodResponsavelManual = false;
+            cons._ts = Math.max(Number(cons._ts) || 0, agoraTs);
+          }
+        });
+      }
+      function salvarSubstituicaoResponsavel() {
+        if (estaModoLeitura()) return;
+        if (!estado.configEquipe) estado.configEquipe = obterConfigEquipePadrao();
+        if (!Array.isArray(estado.configEquipe.substituicoesResponsavel)) estado.configEquipe.substituicoesResponsavel = [];
+        const editId = String(document.getElementById("inputSubRespEditId")?.value || "").trim();
+        const substituto = String(document.getElementById("inputSubRespSubstituto")?.value || "").trim();
+        const motivo = String(document.getElementById("selectSubRespMotivo")?.value || "Férias").trim();
+        const descricao = String(document.getElementById("inputSubRespDescricao")?.value || "").trim();
+        const dataInicio = String(document.getElementById("inputSubRespInicio")?.value || "").trim();
+        const dataFim = String(document.getElementById("inputSubRespFim")?.value || "").trim();
+        const inativarComoAgente = Boolean(document.getElementById("chkSubRespInativarAgente")?.checked);
+        const err = document.getElementById("erroSubRespForm");
+        const mostrarErro = (msg) => {
+          if (err) { err.style.display = "block"; err.textContent = "⚠️ " + msg; }
+        };
+        if (err) { err.style.display = "none"; err.textContent = ""; }
+        if (!substituto) {
+          mostrarErro("Informe o nome do(a) responsável substituto(a).");
+          document.getElementById("inputSubRespSubstituto")?.focus();
+          return;
+        }
+        if (!dataInicio || !/^\d{4}-\d{2}-\d{2}$/.test(dataInicio)) {
+          mostrarErro("Informe a data de início da substituição.");
+          document.getElementById("inputSubRespInicio")?.focus();
+          return;
+        }
+        if (dataFim && (!/^\d{4}-\d{2}-\d{2}$/.test(dataFim) || dataFim < dataInicio)) {
+          mostrarErro("A data final não pode ser anterior à data de início.");
+          document.getElementById("inputSubRespFim")?.focus();
+          return;
+        }
+        const agora = agoraSyncMs(Number(estado.configEquipe?._ts) || 0);
+        const titularAtual = String(estado.configEquipe.responsavel || "").trim();
+        if (titularAtual && substituto.toLowerCase() === titularAtual.toLowerCase()) {
+          mostrarErro(`"${substituto}" já é o responsável titular. Informe o nome de quem vai substituí-lo neste período.`);
+          document.getElementById("inputSubRespSubstituto")?.focus();
+          return;
+        }
+        const agMatch = encontrarAgenteConfigSubstitutoSupervisor("", substituto);
+        let reg = editId ? estado.configEquipe.substituicoesResponsavel.find(x => x && x.id === editId) : null;
+        if (reg) {
+          const nomeAnt = reg.substituto;
+          const agIdAnt = reg.agenteId;
+          reg.titular = reg.titular || titularAtual;
+          reg.substituto = substituto;
+          reg.motivo = motivo;
+          reg.descricao = descricao;
+          reg.dataInicio = dataInicio;
+          reg.dataFim = dataFim;
+          reg.inativarComoAgente = inativarComoAgente;
+          reg.agenteId = agMatch?.id || reg.agenteId || "";
+          reg._deleted = false;
+          reg._deletedAtMs = 0;
+          reg.atualizadoEm = agora;
+          if (!inativarComoAgente || (nomeAnt && nomeAnt.trim().toLowerCase() !== substituto.trim().toLowerCase())) {
+            removerInativacaoAgentePorSubstituicaoResponsavel(reg.id, agIdAnt, nomeAnt, agora);
+          }
+        } else {
+          reg = {
+            id: "sub_resp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            titular: titularAtual,
+            substituto,
+            motivo,
+            descricao,
+            dataInicio,
+            dataFim,
+            agenteId: agMatch?.id || "",
+            inativarComoAgente,
+            _deleted: false,
+            _deletedAtMs: 0,
+            atualizadoEm: agora
+          };
+          estado.configEquipe.substituicoesResponsavel.push(reg);
+        }
+        estado.configEquipe._ts = agora;
+        const mexeuAgente = sincronizarAgenteComSubstituicaoResponsavel(reg, agora);
+        if (mexeuAgente) sincronizarAgentesComSemanaAtiva(agora, true);
+        atualizarSemanasComResponsavelEfetivo(agora);
+        salvar("tudo");
+        limparFormularioSubstituicaoResponsavel();
+        renderizar();
+        atualizarTotais();
+        renderizarConfigEquipe();
+      }
+      function encerrarSubstituicaoResponsavel(subId) {
+        if (estaModoLeitura() || !estado.configEquipe?.substituicoesResponsavel) return;
+        const reg = estado.configEquipe.substituicoesResponsavel.find(x => x && !x._deleted && x.id === subId);
+        if (!reg) return;
+        const hj = hojeISO();
+        const ultimoDia = (reg.dataInicio && hj > reg.dataInicio) ? adicionarDiasISO(hj, -1) : (reg.dataInicio || hj);
+        const agora = agoraSyncMs(Math.max(Number(reg.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0));
+        reg.dataFim = ultimoDia;
+        reg.atualizadoEm = agora;
+        estado.configEquipe._ts = agora;
+        const mexeuAgente = sincronizarAgenteComSubstituicaoResponsavel(reg, agora);
+        if (mexeuAgente) sincronizarAgentesComSemanaAtiva(agora, true);
+        atualizarSemanasComResponsavelEfetivo(agora);
+        salvar("tudo");
+        limparFormularioSubstituicaoResponsavel();
+        renderizar();
+        atualizarTotais();
+        renderizarConfigEquipe();
+      }
+      let _idSubRespParaExcluir = null;
+      function fecharModalExclusaoSubResp() {
+        _idSubRespParaExcluir = null;
+        document.getElementById("modalConfirmarExclusaoSubResp")?.classList.remove("ativo");
+      }
+      function executarExclusaoSubRespConfirmada() {
+        const subId = _idSubRespParaExcluir;
+        fecharModalExclusaoSubResp();
+        if (!subId || estaModoLeitura() || !estado.configEquipe?.substituicoesResponsavel) return;
+        const reg = estado.configEquipe.substituicoesResponsavel.find(x => x && !x._deleted && x.id === subId);
+        if (!reg) return;
+        const agora = agoraSyncMs(Math.max(Number(reg.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0));
+        reg._deleted = true;
+        reg._deletedAtMs = agora;
+        reg.atualizadoEm = agora;
+        estado.configEquipe._ts = agora;
+        const mexeuAgente = removerInativacaoAgentePorSubstituicaoResponsavel(reg.id, reg.agenteId, reg.substituto, agora);
+        if (mexeuAgente) sincronizarAgentesComSemanaAtiva(agora, true);
+        atualizarSemanasComResponsavelEfetivo(agora);
+        salvar("tudo", { imediato: true });
+        limparFormularioSubstituicaoResponsavel();
+        renderizar();
+        atualizarTotais();
+        renderizarConfigEquipe();
+      }
+      function excluirSubstituicaoResponsavel(subId) {
+        if (estaModoLeitura() || !estado.configEquipe?.substituicoesResponsavel) return;
+        const reg = estado.configEquipe.substituicoesResponsavel.find(x => x && !x._deleted && x.id === subId);
+        if (!reg) return;
+        const modal = document.getElementById("modalConfirmarExclusaoSubResp");
+        const det = document.getElementById("detalhesExclusaoSubResp");
+        if (!modal) {
+          _idSubRespParaExcluir = subId;
+          executarExclusaoSubRespConfirmada();
+          return;
+        }
+        _idSubRespParaExcluir = subId;
+        if (det) {
+          const iniTxt = reg.dataInicio ? formatarDataBR(reg.dataInicio) : "—";
+          const fimTxt = reg.dataFim ? formatarDataBR(reg.dataFim) : "Em aberto";
+          det.innerHTML = `<strong>Substituto(a):</strong> ${escaparHtmlSegura(reg.substituto || "—")}<br><strong>Motivo:</strong> ${escaparHtmlSegura(reg.motivo || "Férias")}<br><strong>Período:</strong> ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}`;
+        }
+        modal.classList.add("ativo");
+      }
+      function renderizarSubstituicoesResponsavel() {
+        const dl = document.getElementById("listaSugestoesSubstitutoResp");
+        if (dl) {
+          const nomes = (estado.configEquipe?.agentes || [])
+            .filter(a => a && !a._deleted && String(a.nome || "").trim())
+            .map(a => String(a.nome).trim());
+          dl.innerHTML = Array.from(new Set(nomes)).map(n => `<option value="${escaparHtmlSegura(n)}"></option>`).join("");
+        }
+        const hj = hojeISO();
+        const lista = listarSubstituicoesResponsavel(false);
+        const ativaHoje = obterSubstituicaoResponsavelNaData(hj);
+        const banner = document.getElementById("bannerSubstituicaoResponsavelAtiva");
+        if (banner) {
+          if (ativaHoje) {
+            const titularExib = String(estado.configEquipe?.responsavel || ativaHoje.titular || "Responsável Titular").trim();
+            const periodoTxt = ativaHoje.dataFim
+              ? `${formatarDataBR(ativaHoje.dataInicio)} até ${formatarDataBR(ativaHoje.dataFim)}`
+              : `desde ${formatarDataBR(ativaHoje.dataInicio)} (em aberto)`;
+            const agSubAtiva = encontrarAgenteConfigSubstitutoSupervisor(ativaHoje.agenteId, ativaHoje.substituto);
+            const notaCampoAtivo = (!ativaHoje.inativarComoAgente && agSubAtiva && agSubAtiva.ativo !== false)
+              ? `<br><span>Atuação dupla: permanece ativa como agente de campo nos dias em que também produzir.</span>`
+              : "";
+            banner.style.display = "flex";
+            banner.innerHTML = `<div class="sub-sup-banner-info"><strong>🏖️ Substituição de responsável ativa no período (${escaparHtmlSegura(ativaHoje.motivo || "Férias")}):</strong> <strong>${escaparHtmlSegura(ativaHoje.substituto)}</strong> está respondendo como responsável no lugar de <strong>${escaparHtmlSegura(titularExib)}</strong> (${escaparHtmlSegura(periodoTxt)}).${notaCampoAtivo}</div><div class="sub-sup-banner-acoes"><button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" id="btnBannerEditarSubResp">✏️ Editar</button><button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" id="btnBannerRetornoSubResp">✅ Registrar Retorno</button></div>`;
+            banner.querySelector("#btnBannerEditarSubResp")?.addEventListener("click", () => preencherFormularioEdicaoSubResp(ativaHoje.id));
+            banner.querySelector("#btnBannerRetornoSubResp")?.addEventListener("click", () => encerrarSubstituicaoResponsavel(ativaHoje.id));
+          } else {
+            banner.style.display = "none";
+            banner.innerHTML = "";
+          }
+        }
+        const cont = document.getElementById("listaSubstituicoesResponsavel");
+        if (!cont) return;
+        cont.innerHTML = "";
+        if (lista.length === 0) {
+          cont.innerHTML = `<div style="font-size:0.8rem; color:#64748b; padding:10px; border:1px dashed #cbd5e1; border-radius:6px; text-align:center;">Nenhuma substituição registrada.</div>`;
+          return;
+        }
+        lista.forEach(sub => {
+          const emAndamento = sub.dataInicio && hj >= sub.dataInicio && (!sub.dataFim || hj <= sub.dataFim);
+          const futura = sub.dataInicio && sub.dataInicio > hj;
+          const classeCard = emAndamento ? "ativa" : (futura ? "futura" : "encerrada");
+          const rotuloStatus = emAndamento ? "Em andamento" : (futura ? "Programada" : "Encerrada");
+          const iniTxt = sub.dataInicio ? formatarDataBR(sub.dataInicio) : "—";
+          const fimTxt = sub.dataFim ? formatarDataBR(sub.dataFim) : "Em aberto";
+          const dias = sub.dataFim ? calcularDiasPeriodoInclusivoISO(sub.dataInicio, sub.dataFim) : 0;
+          const diasTxt = dias > 0 ? ` · ${dias} dia(s)` : "";
+          const descTxt = sub.descricao ? ` — ${sub.descricao}` : "";
+          const agMatchCard = encontrarAgenteConfigSubstitutoSupervisor(sub.agenteId, sub.substituto);
+          const agTxt = sub.inativarComoAgente
+            ? " · Afastado(a) da produção de campo no período"
+            : (agMatchCard ? " · Responsável + produção em campo ativa" : "");
+          const card = document.createElement("div");
+          card.className = `sub-sup-card ${classeCard}`;
+          card.innerHTML = `<div><div class="sub-sup-card-titulo">✍️ ${escaparHtmlSegura(sub.substituto)} (${escaparHtmlSegura(rotuloStatus)})</div><div class="sub-sup-card-meta">${escaparHtmlSegura(sub.motivo || "Férias")}${escaparHtmlSegura(descTxt)}<br>Titular: ${escaparHtmlSegura(sub.titular || estado.configEquipe?.responsavel || "—")} · Período: ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}${escaparHtmlSegura(diasTxt)}${escaparHtmlSegura(agTxt)}</div></div><div class="sub-sup-card-acoes">${!sub.dataFim || sub.dataFim >= hj ? `<button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" data-sub-acao="retorno">✅ Retorno</button>` : ""}<button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" data-sub-acao="editar">✏️ Editar</button><button type="button" class="btn-acao-cfg excluir btn-sub-sup-acao" data-sub-acao="excluir">🗑️ Excluir</button></div>`;
+          card.querySelector('[data-sub-acao="retorno"]')?.addEventListener("click", () => encerrarSubstituicaoResponsavel(sub.id));
+          card.querySelector('[data-sub-acao="editar"]')?.addEventListener("click", () => preencherFormularioEdicaoSubResp(sub.id));
+          card.querySelector('[data-sub-acao="excluir"]')?.addEventListener("click", () => excluirSubstituicaoResponsavel(sub.id));
           cont.appendChild(card);
         });
       }
@@ -27073,6 +27627,7 @@
         const ins = [["cfgBairro","bairro"],["cfgEstrato","estrato"],["cfgEquipe","equipe"],["cfgSupervisor","supervisor"],["cfgSupervisorStatus","supervisorStatus"],["cfgResponsavel","responsavel"],["cfgResponsavelStatus","responsavelStatus"]];
         ins.forEach(([id, k]) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = cfg[k] || ""; });
         renderizarSubstituicoesSupervisor();
+        renderizarSubstituicoesResponsavel();
         const tb = document.getElementById("listaAgentesConfigTbody"); if (!tb) return;
         const a = Array.isArray(cfg.agentes) ? cfg.agentes.filter(x => x && !x._deleted) : [];
         const tot = a.length; const at = a.filter(x => x.ativo !== false).length; const inat = tot - at;
@@ -27175,8 +27730,22 @@
                 s._cabTs[cab] = agora;
               }
             }
-            if (rod && s?.rodape) { s.rodape[rod] = e.target.value; if (!s._rodTs) s._rodTs = {}; s._rodTs[rod] = agora; }
+            if (rod && s?.rodape) {
+              let aplicarRodNaSemanaAtual = true;
+              if (rod === "responsavel") {
+                const pSem = obterPeriodoDaSemana(estado.semanaAtiva, obterAnoSemana(s), normalizarNumeroCiclo(s.cabecalho?.ciclo || "1"), normalizarAtividade());
+                if (obterSubstituicaoResponsavelParaIntervalo(pSem.inicioISO, pSem.terminoISO, "semana")) {
+                  aplicarRodNaSemanaAtual = false;
+                }
+              }
+              if (aplicarRodNaSemanaAtual) {
+                s.rodape[rod] = e.target.value;
+                if (!s._rodTs) s._rodTs = {};
+                s._rodTs[rod] = agora;
+              }
+            }
             if (prop === "supervisor") renderizarSubstituicoesSupervisor();
+            if (prop === "responsavel") renderizarSubstituicoesResponsavel();
             salvar("tudo"); renderizarCabecalhoResumo(); renderizarRodape(); renderizarCiclo();
           });
         });
@@ -27196,6 +27765,9 @@
         limparFormularioSubstituicaoSupervisor();
         document.getElementById("btnSalvarSubSup")?.addEventListener("click", salvarSubstituicaoSupervisor);
         document.getElementById("btnCancelarSubSup")?.addEventListener("click", limparFormularioSubstituicaoSupervisor);
+        limparFormularioSubstituicaoResponsavel();
+        document.getElementById("btnSalvarSubResp")?.addEventListener("click", salvarSubstituicaoResponsavel);
+        document.getElementById("btnCancelarSubResp")?.addEventListener("click", limparFormularioSubstituicaoResponsavel);
         const bAdd = document.getElementById("btnCadastrarAgenteEquipe"), inN = document.getElementById("inputNomeNovoAgente");
         if (bAdd && inN) { const ex = () => { const n = inN.value.trim(); if (!n) { alert("Digite o nome."); inN.focus(); return; } cadastrarAgenteConfig(n); inN.value = ""; }; bAdd.addEventListener("click", ex); inN.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); }
         const bS = document.getElementById("btnAplicarSemanaAtual");
@@ -27216,8 +27788,10 @@
             }
           }
           if (s?.rodape && estado.configEquipe) {
+            const pSemRod = obterPeriodoDaSemana(estado.semanaAtiva, obterAnoSemana(s), normalizarNumeroCiclo(s.cabecalho?.ciclo || "1"), s.atividade || estado.atividadeAtiva);
             if (!s._rodTs) s._rodTs = {};
-            s.rodape.responsavel = estado.configEquipe.responsavel || "";
+            s._rodResponsavelManual = false;
+            s.rodape.responsavel = obterResponsavelEfetivoNoPeriodo(pSemRod.inicioISO, pSemRod.terminoISO, "", false, "semana");
             s._rodTs.responsavel = agora;
           }
           salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe();
@@ -27808,7 +28382,7 @@
           gerarPDF("areaRelatorioCampo", `PMCD_Relatorio_Campo_${d}_${hojeISO()}.pdf`, { orientacao: "portrait" }).catch(e => alert("❌ " + (e?.message || e)));
         });
         document.querySelectorAll("[data-rc]").forEach(inp => { const k = inp.dataset.rc; const ev = (inp.tagName === "SELECT" || inp.type === "checkbox") ? "change" : "input"; inp.addEventListener(ev, () => { const r = obterRelatorioCampoAtivo(); const agora = agoraSyncMs(); if (inp.type === "checkbox") r[k] = !!inp.checked; else r[k] = inp.value; if (!r._fieldTs) r._fieldTs = {}; r._fieldTs[k] = agora; r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); }); });
-        const b4 = document.getElementById("btnRcAutoPreencher"); if (b4) b4.addEventListener("click", () => { const r = obterRelatorioCampoAtivo(); const c = estado.configEquipe || {}; const agora = agoraSyncMs(); if (!r._fieldTs) r._fieldTs = {}; if (c.estrato && !r.estrato) { r.estrato = c.estrato; r._fieldTs.estrato = agora; } if (c.bairro && !r.localidade) { r.localidade = c.bairro; r._fieldTs.localidade = agora; } const dataRefRc = r.dataAtividade || hojeISO(); const subAtivaRc = obterSubstituicaoSupervisorNaData(dataRefRc); const supAtivoRc = obterSupervisorEfetivoNaData(dataRefRc, c.supervisor || ""); if (supAtivoRc && (!r.supervisorNome || (subAtivaRc && ehNomeSupervisorTitular(r.supervisorNome, subAtivaRc)))) { r.supervisorNome = supAtivoRc; r._fieldTs.supervisorNome = agora; } if (c.responsavel && !r.agenteNome) { r.agenteNome = c.responsavel; r._fieldTs.agenteNome = agora; } r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); renderizarRelatorioCampo(); const b = b4; const t = b.textContent; b.textContent = "✅ Preenchido!"; setTimeout(() => { b.textContent = t; }, 1500); });
+        const b4 = document.getElementById("btnRcAutoPreencher"); if (b4) b4.addEventListener("click", () => { const r = obterRelatorioCampoAtivo(); const c = estado.configEquipe || {}; const agora = agoraSyncMs(); if (!r._fieldTs) r._fieldTs = {}; if (c.estrato && !r.estrato) { r.estrato = c.estrato; r._fieldTs.estrato = agora; } if (c.bairro && !r.localidade) { r.localidade = c.bairro; r._fieldTs.localidade = agora; } const dataRefRc = r.dataAtividade || hojeISO(); const subAtivaRc = obterSubstituicaoSupervisorNaData(dataRefRc); const supAtivoRc = obterSupervisorEfetivoNaData(dataRefRc, c.supervisor || ""); if (supAtivoRc && (!r.supervisorNome || (subAtivaRc && ehNomeSupervisorTitular(r.supervisorNome, subAtivaRc)))) { r.supervisorNome = supAtivoRc; r._fieldTs.supervisorNome = agora; } const subRespAtivaRc = obterSubstituicaoResponsavelNaData(dataRefRc); const respAtivoRc = obterResponsavelEfetivoNaData(dataRefRc, c.responsavel || ""); if (respAtivoRc && (!r.agenteNome || (subRespAtivaRc && ehNomeResponsavelTitular(r.agenteNome, subRespAtivaRc)))) { r.agenteNome = respAtivoRc; r._fieldTs.agenteNome = agora; } r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); renderizarRelatorioCampo(); const b = b4; const t = b.textContent; b.textContent = "✅ Preenchido!"; setTimeout(() => { b.textContent = t; }, 1500); });
       }
 
       const REC_CAMPOS_CABECALHO = ["uf", "distrito", "municipio", "localidade", "subdistrito", "sublocal", "categoria"];
@@ -29865,8 +30439,19 @@
               const agora = agoraSyncMs();
               const k = inp.dataset.rodape;
               const s = semana();
-              if (s?.rodape) { s.rodape[k] = inp.value; if (!s._rodTs) s._rodTs = {}; s._rodTs[k] = agora; s._ts = agora; }
-              const tocouEquipe = estado.configEquipe && k === "responsavel" && String(inp.value || "").trim() !== "";
+              if (s?.rodape) {
+                s.rodape[k] = inp.value;
+                if (k === "responsavel") s._rodResponsavelManual = String(inp.value || "").trim() !== "";
+                if (!s._rodTs) s._rodTs = {}; s._rodTs[k] = agora; s._ts = agora;
+              }
+              let permiteAtualizarRespTitular = true;
+              if (k === "responsavel" && s?.cabecalho) {
+                const pSemRod = obterPeriodoDaSemana(estado.semanaAtiva, obterAnoSemana(s), normalizarNumeroCiclo(s.cabecalho.ciclo || "1"), normalizarAtividade());
+                if (obterSubstituicaoResponsavelParaIntervalo(pSemRod.inicioISO, pSemRod.terminoISO, "semana")) {
+                  permiteAtualizarRespTitular = false;
+                }
+              }
+              const tocouEquipe = estado.configEquipe && permiteAtualizarRespTitular && k === "responsavel" && String(inp.value || "").trim() !== "";
               if (tocouEquipe) {
                 estado.configEquipe.responsavel = inp.value;
                 if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
@@ -29936,8 +30521,23 @@
               const k = inp.dataset.ciclorodape;
               const cons = objConsolidadoAtivo();
               cons.rodape[k] = inp.value;
+              if (k === "responsavel") cons._rodResponsavelManual = String(inp.value || "").trim() !== "";
               cons._ts = agora;
-              const tocouEquipe = estado.configEquipe && k === "responsavel" && String(inp.value || "").trim() !== "";
+              let permiteAtualizarRespTitularCiclo = true;
+              if (k === "responsavel") {
+                const atRodCiclo = normalizarAtividade();
+                const cIRodCiclo = obterFiltroConsolidadoAtivo() || identificarCicloAtivo();
+                const anPrefRodCiclo = obterAnoSemana(semana());
+                const progRodCiclo =
+                  (estado.programacao || []).find(p => p && !p._deleted && Number(p.ano) === Number(anPrefRodCiclo) && normalizarNumeroCiclo(p.ciclo) === cIRodCiclo && progCorrespondeAtividade(p, atRodCiclo)) ||
+                  (estado.programacao || []).find(p => p && !p._deleted && normalizarNumeroCiclo(p.ciclo) === cIRodCiclo && progCorrespondeAtividade(p, atRodCiclo));
+                const anRodCiclo = progRodCiclo && progRodCiclo.ano ? Number(progRodCiclo.ano) : anPrefRodCiclo;
+                const dCRodCiclo = obterDatasCicloEfetivas(anRodCiclo, cIRodCiclo, atRodCiclo);
+                if (obterSubstituicaoResponsavelParaIntervalo(dCRodCiclo.inicio, dCRodCiclo.termino, "referencia")) {
+                  permiteAtualizarRespTitularCiclo = false;
+                }
+              }
+              const tocouEquipe = estado.configEquipe && permiteAtualizarRespTitularCiclo && k === "responsavel" && String(inp.value || "").trim() !== "";
               if (tocouEquipe) {
                 estado.configEquipe.responsavel = inp.value;
                 if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
@@ -30558,6 +31158,69 @@
                         categorias: [motSup.toLowerCase()],
                         itens: [{ base: motSup, label: motSup, classe: classeSup, origem: "inatividade" }],
                         buscaTexto: `${rotuloPessoa} ${dataBR} ${diaSemNome} ${motSup}`.toLowerCase()
+                      });
+                    }
+                  }
+                  dtCur.setUTCDate(dtCur.getUTCDate() + 1);
+                }
+              });
+            }
+
+            // Inclui períodos de afastamento/substituição do Responsável Titular em Ocorrências (apenas o motivo, ex.: Férias)
+            if (typeof listarSubstituicoesResponsavel === "function") {
+              listarSubstituicoesResponsavel(false).forEach(sub => {
+                if (!sub || !sub.dataInicio || !ehDataISOValidaLicenca(sub.dataInicio)) return;
+                const respNome = String(sub.titular || estado.configEquipe?.responsavel || "Responsável Titular").trim();
+                const chResp = `resp:${respNome.toLowerCase()}`;
+                const motResp = String(sub.motivo || "Afastamento").trim() || "Afastamento";
+                const fimInclusivo = ehDataISOValidaLicenca(sub.dataFim) ? sub.dataFim : hoje;
+                if (!fimInclusivo || fimInclusivo < sub.dataInicio) return;
+                const classeRespRaw = classificarTagOcorrencia(motResp);
+                const classeResp = classeRespRaw === "outros" ? "inatividade" : classeRespRaw;
+                const pIni = sub.dataInicio.split("-").map(Number);
+                const pFim = fimInclusivo.split("-").map(Number);
+                const dtCur = new Date(Date.UTC(pIni[0], pIni[1] - 1, pIni[2]));
+                const dtEnd = new Date(Date.UTC(pFim[0], pFim[1] - 1, pFim[2]));
+                let seguranca = 0;
+                while (dtCur <= dtEnd && seguranca < 400) {
+                  seguranca++;
+                  const dow = dtCur.getUTCDay();
+                  const iso = `${dtCur.getUTCFullYear()}-${String(dtCur.getUTCMonth() + 1).padStart(2, "0")}-${String(dtCur.getUTCDate()).padStart(2, "0")}`;
+                  if (dow >= 1 && dow <= 5) {
+                    const chDA = `${iso}::${chResp}`;
+                    if (!chavesInatDataAgente.has(chDA)) {
+                      chavesInatDataAgente.add(chDA);
+                      const dataBR = formatarDataBR(iso);
+                      const diaSemNome = nomeDiaExibido(iso, "") || "";
+                      const rotuloPessoa = `${respNome} (Responsável)`;
+                      registros.push({
+                        dataISO: iso,
+                        dataBR,
+                        diaSem: diaSemNome,
+                        ano: dtCur.getUTCFullYear(),
+                        seLabel: "—",
+                        semKey: "",
+                        diaKey: "",
+                        atividade: "sem-atividade",
+                        atividadeOrigem: "ciclo",
+                        atividadeLabel: "Sem atividade",
+                        cicloNum: "",
+                        cicloOrigem: "",
+                        agenteChave: chResp,
+                        agenteNome: rotuloPessoa,
+                        agenteAtivo: true,
+                        trabalhou: false,
+                        semExpediente: true,
+                        temOcorrenciaEspecial: true,
+                        semLancamento: false,
+                        producao: 0,
+                        quarteiroes: [],
+                        peQtd: 0,
+                        temLicenca: false,
+                        temFeriadoOuPF: false,
+                        categorias: [motResp.toLowerCase()],
+                        itens: [{ base: motResp, label: motResp, classe: classeResp, origem: "inatividade" }],
+                        buscaTexto: `${rotuloPessoa} ${dataBR} ${diaSemNome} ${motResp}`.toLowerCase()
                       });
                     }
                   }
