@@ -6762,8 +6762,8 @@
               <input type="hidden" id="inputSubSupEditId" value="" />
               <div class="sub-sup-form-grid">
                 <div class="sub-sup-campo">
-                  <label for="inputSubSupSubstituto">👤 Substituto(a):</label>
-                  <input type="text" id="inputSubSupSubstituto" list="listaSugestoesSubstitutoSup" placeholder="Ex.: Augusta Rocha" />
+                  <label for="inputSubSupSubstituto">👤 Substituto(a) (quem vai assumir):</label>
+                  <input type="text" id="inputSubSupSubstituto" list="listaSugestoesSubstitutoSup" placeholder="Ex.: Augusta Rocha (não o titular)" />
                   <datalist id="listaSugestoesSubstitutoSup"></datalist>
                 </div>
                 <div class="sub-sup-campo">
@@ -19675,9 +19675,10 @@
             if (document.activeElement !== i) i.value = valAgentes;
           }
           else if (k === "supervisor") {
+            const subCab = obterSubstituicaoSupervisorParaIntervalo(pA.inicioISO, pA.terminoISO, "semana");
             const valSup = obterSupervisorEfetivoNoPeriodo(pA.inicioISO, pA.terminoISO, cab?.supervisor, Boolean(s?._cabSupervisorManual), "semana");
             if (document.activeElement !== i) i.value = valSup;
-            if (cab && !s?._cabSupervisorManual && valSup && cab.supervisor !== valSup) cab.supervisor = valSup;
+            if (cab && valSup && cab.supervisor !== valSup && (!s?._cabSupervisorManual || (subCab && ehNomeSupervisorTitular(cab.supervisor, subCab)))) cab.supervisor = valSup;
           }
           else { const vd = (estado.configEquipe && estado.configEquipe[k]) ? estado.configEquipe[k] : ""; if (document.activeElement !== i) i.value = cab && cab[k] ? cab[k] : vd; if (cab && !cab[k] && vd) cab[k] = vd; }
         });
@@ -25079,7 +25080,20 @@
           const lbNome = document.createElement("div"); lbNome.className = "prod-cel-dia-data"; lbNome.textContent = "Nome";
           const inpNome = document.createElement("input"); inpNome.type = "text"; inpNome.placeholder = p;
           inpNome.style.cssText = "width:100%; border:none; background:transparent; padding:4px 8px; font-size:0.82rem; font-weight:700; color:#14532d; outline:none; text-align:center;";
-          inpNome.value = getResumoValor(key, "");
+          const valSalvoAux = getResumoValor(key, "");
+          if (key === "prod-supervisor") {
+            const subProd = obterSubstituicaoSupervisorParaIntervalo(pSem.inicioISO, pSem.terminoISO, "semana");
+            const valEfAux = obterSupervisorEfetivoNoPeriodo(
+              pSem.inicioISO,
+              pSem.terminoISO,
+              valSalvoAux,
+              Boolean(valSalvoAux && !(subProd && ehNomeSupervisorTitular(valSalvoAux, subProd))),
+              "semana"
+            );
+            inpNome.value = valEfAux;
+          } else {
+            inpNome.value = valSalvoAux;
+          }
           inpNome.addEventListener("input", () => setResumoValor(key, inpNome.value));
           inpNome.addEventListener("focus", () => { inpNome.style.background = "#fef9c3"; });
           inpNome.addEventListener("blur", () => { inpNome.style.background = "transparent"; });
@@ -25616,6 +25630,13 @@
         const naFim = ativas.find(sub => fim >= sub.dataInicio && (!sub.dataFim || fim <= sub.dataFim));
         return naFim || ativas[0];
       }
+      function ehNomeSupervisorTitular(nome, sub = null) {
+        const nm = String(nome || "").trim().toLowerCase();
+        if (!nm) return false;
+        const titCfg = String(estado?.configEquipe?.supervisor || "").trim().toLowerCase();
+        const titSub = String(sub?.titular || "").trim().toLowerCase();
+        return Boolean((titCfg && nm === titCfg) || (titSub && nm === titSub));
+      }
       function obterSupervisorEfetivoNaData(dataISO = null, fallback = "") {
         const titular = String(estado?.configEquipe?.supervisor || "").trim();
         const sub = obterSubstituicaoSupervisorNaData(dataISO);
@@ -25625,9 +25646,14 @@
       function obterSupervisorEfetivoNoPeriodo(inicioISO, terminoISO, valorCab = "", ehManual = false, modo = "semana") {
         const titular = String(estado?.configEquipe?.supervisor || "").trim();
         const valManual = String(valorCab || "").trim();
-        if (ehManual && valManual) return valManual;
         const sub = obterSubstituicaoSupervisorParaIntervalo(inicioISO, terminoISO, modo);
-        if (sub && sub.substituto) return sub.substituto;
+        if (sub && sub.substituto) {
+          if (!ehManual || !valManual || ehNomeSupervisorTitular(valManual, sub)) {
+            return sub.substituto;
+          }
+          return valManual;
+        }
+        if (ehManual && valManual) return valManual;
         return titular || valManual || "";
       }
       function encontrarAgenteConfigSubstitutoSupervisor(agenteId, nomeSubstituto) {
@@ -25822,20 +25848,44 @@
         inpSub?.focus();
       }
       function atualizarSemanasNaoManuaisComSupervisorEfetivo(agoraTs) {
-        const col = repoAtivo();
-        if (!col || typeof col !== "object") return;
-        Object.keys(col).forEach(sk => {
-          const s = col[sk];
-          if (!s || s._deleted || s._cabSupervisorManual || !s.cabecalho) return;
-          const anoS = obterAnoSemana(s);
-          const cN = normalizarNumeroCiclo(s.cabecalho.ciclo || "1");
-          const pS = obterPeriodoDaSemana(sk, anoS, cN, s.atividade || estado.atividadeAtiva);
-          const supEf = obterSupervisorEfetivoNoPeriodo(pS.inicioISO, pS.terminoISO, "", false, "semana");
-          if (supEf && s.cabecalho.supervisor !== supEf) {
-            s.cabecalho.supervisor = supEf;
-            if (!s._cabTs) s._cabTs = {};
-            s._cabTs.supervisor = agoraTs;
-            s._ts = Math.max(Number(s._ts) || 0, agoraTs);
+        ["ciclo", "liraa", "bloqueio"].forEach(atRepo => {
+          const col = repoAtivo(atRepo);
+          if (!col || typeof col !== "object") return;
+          Object.keys(col).forEach(sk => {
+            const s = col[sk];
+            if (!s || s._deleted || !s.cabecalho) return;
+            const anoS = obterAnoSemana(s);
+            const cN = normalizarNumeroCiclo(s.cabecalho.ciclo || "1");
+            const pS = obterPeriodoDaSemana(sk, anoS, cN, s.atividade || atRepo);
+            const subSem = obterSubstituicaoSupervisorParaIntervalo(pS.inicioISO, pS.terminoISO, "semana");
+            const cabSupAtual = String(s.cabecalho.supervisor || "").trim();
+            const podeAtualizarCab = !s._cabSupervisorManual || !cabSupAtual || (subSem && ehNomeSupervisorTitular(cabSupAtual, subSem));
+            const supEf = obterSupervisorEfetivoNoPeriodo(pS.inicioISO, pS.terminoISO, cabSupAtual, !podeAtualizarCab, "semana");
+            let mudou = false;
+            if (podeAtualizarCab && supEf && s.cabecalho.supervisor !== supEf) {
+              s.cabecalho.supervisor = supEf;
+              if (subSem && ehNomeSupervisorTitular(cabSupAtual, subSem)) s._cabSupervisorManual = false;
+              if (!s._cabTs) s._cabTs = {};
+              s._cabTs.supervisor = agoraTs;
+              mudou = true;
+            }
+            if (s.resumo?.valores && supEf) {
+              const prodSupAtual = String(s.resumo.valores["prod-supervisor"] || "").trim();
+              if (subSem && (!prodSupAtual || ehNomeSupervisorTitular(prodSupAtual, subSem)) && prodSupAtual !== supEf) {
+                s.resumo.valores["prod-supervisor"] = supEf;
+                if (!s.resumo._valoresTs) s.resumo._valoresTs = {};
+                s.resumo._valoresTs["prod-supervisor"] = agoraTs;
+                mudou = true;
+              }
+            }
+            if (mudou) s._ts = Math.max(Number(s._ts) || 0, agoraTs);
+          });
+        });
+        [estado?.ciclo, estado?.cicloLiraa].forEach(cons => {
+          if (!cons || !cons.cabecalho) return;
+          if (cons._cabSupervisorManual && ehNomeSupervisorTitular(cons.cabecalho.supervisor)) {
+            cons._cabSupervisorManual = false;
+            cons._ts = Math.max(Number(cons._ts) || 0, agoraTs);
           }
         });
       }
@@ -25872,6 +25922,11 @@
         }
         const agora = agoraSyncMs(Number(estado.configEquipe?._ts) || 0);
         const titularAtual = String(estado.configEquipe.supervisor || "").trim();
+        if (titularAtual && substituto.toLowerCase() === titularAtual.toLowerCase()) {
+          mostrarErro(`"${substituto}" já é o supervisor titular. Informe o nome de quem vai substituí-lo neste período.`);
+          document.getElementById("inputSubSupSubstituto")?.focus();
+          return;
+        }
         const agMatch = encontrarAgenteConfigSubstitutoSupervisor("", substituto);
         let reg = editId ? estado.configEquipe.substituicoesSupervisor.find(x => x && x.id === editId) : null;
         if (reg) {
@@ -27753,7 +27808,7 @@
           gerarPDF("areaRelatorioCampo", `PMCD_Relatorio_Campo_${d}_${hojeISO()}.pdf`, { orientacao: "portrait" }).catch(e => alert("❌ " + (e?.message || e)));
         });
         document.querySelectorAll("[data-rc]").forEach(inp => { const k = inp.dataset.rc; const ev = (inp.tagName === "SELECT" || inp.type === "checkbox") ? "change" : "input"; inp.addEventListener(ev, () => { const r = obterRelatorioCampoAtivo(); const agora = agoraSyncMs(); if (inp.type === "checkbox") r[k] = !!inp.checked; else r[k] = inp.value; if (!r._fieldTs) r._fieldTs = {}; r._fieldTs[k] = agora; r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); }); });
-        const b4 = document.getElementById("btnRcAutoPreencher"); if (b4) b4.addEventListener("click", () => { const r = obterRelatorioCampoAtivo(); const c = estado.configEquipe || {}; const agora = agoraSyncMs(); if (!r._fieldTs) r._fieldTs = {}; if (c.estrato && !r.estrato) { r.estrato = c.estrato; r._fieldTs.estrato = agora; } if (c.bairro && !r.localidade) { r.localidade = c.bairro; r._fieldTs.localidade = agora; } const supAtivoRc = obterSupervisorEfetivoNaData(r.dataAtividade || hojeISO(), c.supervisor || ""); if (supAtivoRc && !r.supervisorNome) { r.supervisorNome = supAtivoRc; r._fieldTs.supervisorNome = agora; } if (c.responsavel && !r.agenteNome) { r.agenteNome = c.responsavel; r._fieldTs.agenteNome = agora; } r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); renderizarRelatorioCampo(); const b = b4; const t = b.textContent; b.textContent = "✅ Preenchido!"; setTimeout(() => { b.textContent = t; }, 1500); });
+        const b4 = document.getElementById("btnRcAutoPreencher"); if (b4) b4.addEventListener("click", () => { const r = obterRelatorioCampoAtivo(); const c = estado.configEquipe || {}; const agora = agoraSyncMs(); if (!r._fieldTs) r._fieldTs = {}; if (c.estrato && !r.estrato) { r.estrato = c.estrato; r._fieldTs.estrato = agora; } if (c.bairro && !r.localidade) { r.localidade = c.bairro; r._fieldTs.localidade = agora; } const dataRefRc = r.dataAtividade || hojeISO(); const subAtivaRc = obterSubstituicaoSupervisorNaData(dataRefRc); const supAtivoRc = obterSupervisorEfetivoNaData(dataRefRc, c.supervisor || ""); if (supAtivoRc && (!r.supervisorNome || (subAtivaRc && ehNomeSupervisorTitular(r.supervisorNome, subAtivaRc)))) { r.supervisorNome = supAtivoRc; r._fieldTs.supervisorNome = agora; } if (c.responsavel && !r.agenteNome) { r.agenteNome = c.responsavel; r._fieldTs.agenteNome = agora; } r.atualizadoEm = agora; salvar("relatorios_e_resumo", { dirtyKeys: ["relatoriosCampo"] }); renderizarRelatorioCampo(); const b = b4; const t = b.textContent; b.textContent = "✅ Preenchido!"; setTimeout(() => { b.textContent = t; }, 1500); });
       }
 
       const REC_CAMPOS_CABECALHO = ["uf", "distrito", "municipio", "localidade", "subdistrito", "sublocal", "categoria"];
