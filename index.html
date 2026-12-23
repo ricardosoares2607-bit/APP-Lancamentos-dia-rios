@@ -4946,6 +4946,181 @@
           padding: 6px 10px;
         }
       }
+      @media screen and (max-width: 768px) {
+        #aba-configuracao {
+          padding-left: 8px;
+          padding-right: 8px;
+        }
+        #aba-config-equipe .config-equipe-container {
+          gap: 12px;
+          width: 100%;
+          max-width: 100%;
+        }
+        #aba-config-equipe .config-card {
+          padding: 12px;
+          overflow: hidden;
+        }
+        #aba-config-equipe .config-card-header h3 {
+          font-size: 0.98rem;
+          flex-wrap: wrap;
+        }
+        #aba-config-equipe .config-card-header > div {
+          flex-direction: column;
+          align-items: flex-start !important;
+        }
+        #aba-config-equipe #btnAbrirConsultaAfastamentos,
+        #aba-config-equipe #btnGerenciarAcessoConfig {
+          width: 100%;
+          justify-content: center;
+          min-height: 40px;
+        }
+        #aba-config-equipe .config-grid-campos,
+        #aba-config-equipe .sub-sup-form-grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        #aba-config-equipe .config-grupo input,
+        #aba-config-equipe .sub-sup-campo input,
+        #aba-config-equipe .sub-sup-campo select {
+          width: 100%;
+          min-height: 42px;
+          font-size: 15px;
+          box-sizing: border-box;
+        }
+        #aba-config-equipe .config-acoes-barra,
+        #aba-config-equipe .sub-sup-banner,
+        #aba-config-equipe .sub-sup-card {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+        }
+        #aba-config-equipe .config-acoes-barra .btn,
+        #aba-config-equipe .sub-sup-acoes-form .btn {
+          width: 100%;
+          justify-content: center;
+          min-height: 40px;
+        }
+        #aba-config-equipe .sub-sup-banner-acoes,
+        #aba-config-equipe .sub-sup-card-acoes,
+        #aba-config-equipe .sub-sup-acoes-form {
+          width: 100%;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        #aba-config-equipe .sub-sup-banner-acoes .btn-acao-cfg,
+        #aba-config-equipe .sub-sup-card-acoes .btn-acao-cfg {
+          flex: 1 1 auto;
+          justify-content: center;
+          min-height: 38px;
+        }
+        #aba-config-equipe .tabela-agentes-config-wrap {
+          border: none;
+          border-radius: 0;
+          overflow-x: visible;
+          background: transparent;
+        }
+        #aba-config-equipe .tabela-agentes-config {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          border-collapse: separate;
+        }
+        #aba-config-equipe .tabela-agentes-config thead {
+          display: none;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          width: 100%;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody tr {
+          display: grid;
+          grid-template-columns: 42px minmax(0, 1fr);
+          gap: 8px 10px;
+          align-items: center;
+          width: 100%;
+          box-sizing: border-box;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 8px;
+          padding: 10px;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
+        #aba-config-equipe .tabela-agentes-config tbody tr.linha-inativo {
+          background: #fef2f2;
+          border-color: #fecaca;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody tr:has(td[colspan]) {
+          display: block;
+          text-align: center;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          padding: 0;
+          border: none;
+          box-sizing: border-box;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(1) {
+          grid-column: 1;
+          grid-row: 1;
+          font-size: 0.78rem;
+          background: #f1f5f9;
+          border-radius: 6px;
+          padding: 8px 4px;
+          text-align: center;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody tr.linha-inativo td:nth-child(1) {
+          background: #fee2e2;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(2) {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(2) .input-nome-ag-cfg {
+          width: 100% !important;
+          max-width: none !important;
+          min-height: 40px;
+          font-size: 15px !important;
+          padding: 7px 10px !important;
+          box-sizing: border-box;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(3) {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          font-size: 0.8rem;
+          line-height: 1.4;
+          word-break: break-word;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(3) .cfg-status-cell {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 4px 8px;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(4) {
+          grid-column: 1 / -1;
+          grid-row: 3;
+          padding-top: 8px;
+          border-top: 1px dashed #e2e8f0;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(4) > div {
+          justify-content: stretch !important;
+          width: 100%;
+          gap: 6px !important;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(4) .btn-acao-cfg {
+          flex: 1 1 auto;
+          justify-content: center;
+          min-height: 38px;
+          padding: 6px 8px;
+          font-size: 0.78rem;
+          white-space: nowrap;
+        }
+      }
     </style>
   </head>
   <body class="fonte-merriweather autenticacao-pendente atividade-pendente">
