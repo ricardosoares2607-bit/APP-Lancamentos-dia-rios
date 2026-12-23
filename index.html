@@ -2226,16 +2226,32 @@
         animation: aberturaFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
       }
       .abertura-titulo {
-        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
         font-weight: 900;
-        line-height: 1.14;
+        line-height: 1.15;
         color: #ffffff;
         text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
-        margin-bottom: 10px;
-        text-wrap: balance;
+        margin-bottom: 12px;
         opacity: 0;
         transform: translateY(18px);
         animation: aberturaFadeUp 1.0s cubic-bezier(0.16, 1, 0.3, 1) 2.2s forwards;
+      }
+      .abertura-titulo .ace-destaque-branco {
+        display: block;
+        font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+        letter-spacing: 2px;
+      }
+      .abertura-titulo .ace-destaque-ouro {
+        display: block;
+        font-size: clamp(1.02rem, 2.15vw, 1.42rem);
+        font-weight: 800;
+        line-height: 1.28;
+        text-wrap: balance;
+        letter-spacing: 0.2px;
       }
       .abertura-titulo .ace-destaque-ouro,
       .login-topo h2 .ace-destaque-ouro {
@@ -2356,7 +2372,7 @@
         .abertura-anel-externo, .abertura-anel-segundo { animation: none !important; display: none; }
         .abertura-traco-escudo, .abertura-traco-folha { animation: none !important; stroke-dashoffset: 0 !important; }
       }
-      /* Tela de Login Completa — Tema ACE Campo */
+      /* Tela de Login Completa — Tema ACE - Acompanhamento, Controle e Estatística */
       .tela-login {
         position: fixed;
         inset: 0;
@@ -2418,13 +2434,39 @@
         display: block;
       }
       .login-topo h2 {
-        font-size: 1.32rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 3px;
         font-weight: 900;
+        line-height: 1.2;
         color: #ffffff;
         text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-        margin: 0 0 6px;
+        margin: 0 0 8px;
         border: none;
         padding: 0;
+      }
+      .login-topo h2 .ace-destaque-branco {
+        display: block;
+        font-size: 1.55rem;
+        letter-spacing: 1.6px;
+        line-height: 1.1;
+      }
+      .login-topo h2 .ace-destaque-ouro {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 800;
+        line-height: 1.28;
+        text-wrap: balance;
+      }
+      .login-topo h2 .ace-subsigla-pmcd {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        color: #bbf7d0;
+        margin-top: 2px;
       }
       .login-topo p {
         font-size: 0.84rem;
@@ -5583,8 +5625,8 @@
     </style>
   </head>
   <body class="fonte-merriweather autenticacao-pendente atividade-pendente">
-    <!-- Tela de Abertura Animada (10 segundos) — Tema ACE Campo -->
-    <div id="telaAberturaAnimada" class="tela-abertura" role="dialog" aria-label="Abertura do aplicativo ACE Campo PMCD">
+    <!-- Tela de Abertura Animada (10 segundos) — Tema ACE - Acompanhamento, Controle e Estatística -->
+    <div id="telaAberturaAnimada" class="tela-abertura" role="dialog" aria-label="Abertura do aplicativo ACE - Acompanhamento, Controle e Estatística PMCD">
       <div class="abertura-fundo-imagem" aria-hidden="true"></div>
       <div class="abertura-grade-fundo" aria-hidden="true"></div>
       <svg class="abertura-horizonte-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
@@ -5606,7 +5648,7 @@
           <div class="abertura-anel-segundo"></div>
           <img
             src="./assets/aistudio/pwa-512x512_c836d024.png"
-            alt="ACE Campo — Registro dos Trabalhos Diários"
+            alt="ACE - Acompanhamento, Controle e Estatística — Registro dos Trabalhos Diários"
             class="abertura-logo-img"
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./assets/aistudio/pwa-maskable-512x512_c836d024.png';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';"
           />
@@ -5617,7 +5659,7 @@
           </svg>
         </div>
         <div class="abertura-sigla">PMCD · Vigilância e Campo</div>
-        <h1 class="abertura-titulo"><span class="ace-destaque-branco">ACE</span> <span class="ace-destaque-ouro">CAMPO</span></h1>
+        <h1 class="abertura-titulo"><span class="ace-destaque-branco">ACE</span><span class="ace-destaque-ouro">Acompanhamento, Controle e Estatística</span></h1>
         <p class="abertura-subtitulo">Registro dos Trabalhos Diários — Lançamentos de Campo &amp; Produção, ciclos de visita e acompanhamento operacional.</p>
         <div class="abertura-pilares">
           <span>📋 Trabalhos Diários</span>
@@ -5641,7 +5683,7 @@
       <button type="button" id="btnPularAbertura" class="btn-pular-abertura">Pular abertura →</button>
     </div>
 
-    <!-- Tela de Login Obrigatório — Tema ACE Campo -->
+    <!-- Tela de Login Obrigatório — Tema ACE - Acompanhamento, Controle e Estatística -->
     <div id="telaLoginSistema" class="tela-login" role="dialog" aria-modal="true" aria-labelledby="tituloLoginSistema">
       <div class="login-fundo-imagem" aria-hidden="true"></div>
       <svg class="login-horizonte-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
@@ -5662,7 +5704,7 @@
           <div class="login-topo-icone">
             <img
               src="./assets/aistudio/pwa-512x512_c836d024.png"
-              alt="ACE Campo — Registro dos Trabalhos Diários"
+              alt="ACE - Acompanhamento, Controle e Estatística — Registro dos Trabalhos Diários"
               class="login-topo-img"
               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./assets/aistudio/pwa-192x192_f781630d.png';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';"
             />
@@ -5671,7 +5713,7 @@
               <path d="M60 32C45 41 39 56 44 71C48.5 82 60 88 60 88C60 88 71.5 82 76 71C81 56 75 41 60 32Z" fill="rgba(34, 197, 94, 0.2)" stroke="#166534" stroke-width="4" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h2 id="tituloLoginSistema" class="login-titulo-serif">ACE <span class="ace-destaque-ouro">CAMPO</span> · PMCD</h2>
+          <h2 id="tituloLoginSistema" class="login-titulo-serif"><span class="ace-destaque-branco">ACE</span><span class="ace-destaque-ouro">Acompanhamento, Controle e Estatística</span><span class="ace-subsigla-pmcd">PMCD</span></h2>
           <p>Registro dos Trabalhos Diários — Faça login com um usuário autorizado para acessar os lançamentos, relatórios e indicadores.</p>
         </div>
         <form id="formLoginSistema" class="login-corpo" autocomplete="on">
