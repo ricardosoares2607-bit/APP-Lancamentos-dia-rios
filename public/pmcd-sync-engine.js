@@ -899,6 +899,20 @@
       }
     });
 
+    // 5d. programacaoPE (programação quinzenal de visitas a Pontos Estratégicos por ano)
+    res.programacaoPE = { ...(res.programacaoPE || {}) };
+    const peL = localCfg.programacaoPE || {};
+    Object.keys(peL).forEach((anoKey) => {
+      const vL = peL[anoKey];
+      const vR = res.programacaoPE[anoKey];
+      if (!vL || typeof vL !== 'object') return;
+      const tL = toMs(vL.atualizadoEm, tsL);
+      const tR = vR && typeof vR === 'object' ? toMs(vR.atualizadoEm, tsR) : 0;
+      if (!vR || tL > tR) {
+        res.programacaoPE[anoKey] = cloneDeep(vL);
+      }
+    });
+
     // 6. semanasIndex (mapa de documentos em /semanas/{semanaDocId})
     res.semanasIndex = { ...(res.semanasIndex || {}) };
     const idxL = localCfg.semanasIndex || {};

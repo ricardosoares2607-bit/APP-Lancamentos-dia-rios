@@ -1449,7 +1449,7 @@
       .estrato-barra-seg.conflagrados { background: #dc2626; }
       @media print {
         body { background: #fff; }
-        header, nav.barra-navegacao-abas, nav.barra-navegacao-dropdown, .faixa-programacao, .barra-semanas, .abas-dias, .barra-lancamento-dia, .modal-overlay, .banner-confirmacao, #bannerModoArquivoAnual, .sugarbo-arq-painel, #telaAberturaAnimada, #telaLoginSistema, #telaEscolhaAtividade, #popoverTipoImovel, .popover-tipo-imovel, .badge-tipo-imovel.pendente, #aba-relatorio-campo .config-card, #aba-relatorio-campo > h2 { display: none !important; }
+        header, nav.barra-navegacao-abas, nav.barra-navegacao-dropdown, .faixa-programacao, .barra-semanas, .abas-dias, .barra-lancamento-dia, .modal-overlay, .banner-confirmacao, #bannerModoArquivoAnual, #bannerAlertaSemanaPE, .badge-aba-pe, .sugarbo-arq-painel, #telaAberturaAnimada, #telaLoginSistema, #telaEscolhaAtividade, #popoverTipoImovel, .popover-tipo-imovel, .badge-tipo-imovel.pendente, #aba-relatorio-campo .config-card, #aba-relatorio-campo > h2 { display: none !important; }
         body.autenticacao-pendente *, body.atividade-pendente * { display: none !important; }
         main { padding: 0 !important; }
         .conteudo-aba { display: none !important; }
@@ -2028,12 +2028,14 @@
       body.autenticacao-pendente main,
       body.autenticacao-pendente #bannerModoLeitura,
       body.autenticacao-pendente #bannerModoArquivoAnual,
+      body.autenticacao-pendente #bannerAlertaSemanaPE,
       body.autenticacao-pendente #telaEscolhaAtividade,
       body.atividade-pendente header,
       body.atividade-pendente nav.barra-abas-horizontal,
       body.atividade-pendente main,
       body.atividade-pendente #bannerModoLeitura,
-      body.atividade-pendente #bannerModoArquivoAnual {
+      body.atividade-pendente #bannerModoArquivoAnual,
+      body.atividade-pendente #bannerAlertaSemanaPE {
         display: none !important;
       }
       body.autenticacao-pendente,
@@ -4808,6 +4810,97 @@
       .btn-voltar-base-ativa:hover {
         background: #78350f;
       }
+      .banner-alerta-pe {
+        background: #f5f3ff;
+        color: #4c1d95;
+        border-bottom: 1px solid #c4b5fd;
+        border-left: 4px solid #7c3aed;
+        padding: 7px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.79rem;
+        position: relative;
+        z-index: 95;
+      }
+      .banner-alerta-pe .banner-conteudo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        line-height: 1.35;
+        min-width: 0;
+      }
+      .banner-alerta-pe .banner-icone {
+        font-size: 1.05rem;
+        flex-shrink: 0;
+      }
+      .banner-alerta-pe .banner-texto {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 2px 6px;
+        min-width: 0;
+      }
+      .banner-alerta-pe .banner-texto strong {
+        color: #5b21b6;
+        font-weight: 800;
+      }
+      .banner-alerta-pe .banner-texto span {
+        color: #4c1d95;
+      }
+      .banner-alerta-pe .banner-acoes {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .btn-alerta-pe-ver {
+        background: #7c3aed;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 0.74rem;
+        border: 1px solid #6d28d9;
+        border-radius: 5px;
+        padding: 5px 10px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s ease;
+      }
+      .btn-alerta-pe-ver:hover {
+        background: #6d28d9;
+      }
+      .btn-alerta-pe-dispensar {
+        background: #ffffff;
+        color: #5b21b6;
+        font-weight: 700;
+        font-size: 0.73rem;
+        border: 1px solid #c4b5fd;
+        border-radius: 5px;
+        padding: 5px 9px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s ease;
+      }
+      .btn-alerta-pe-dispensar:hover {
+        background: #ede9fe;
+      }
+      .badge-aba-pe {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 4px;
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: #7c3aed;
+        color: #ffffff;
+        font-size: 0.61rem;
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        line-height: 1.25;
+        vertical-align: middle;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+      }
       .sugarbo-arq-painel {
         margin-top: 14px;
         background: #f8fafc;
@@ -4944,6 +5037,22 @@
         .btn-voltar-base-ativa {
           min-height: 36px;
           padding: 6px 10px;
+        }
+        .banner-alerta-pe {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 9px 12px;
+          gap: 8px;
+        }
+        .banner-alerta-pe .banner-acoes {
+          width: 100%;
+          flex-wrap: wrap;
+        }
+        .btn-alerta-pe-ver,
+        .btn-alerta-pe-dispensar {
+          min-height: 34px;
+          flex: 1 1 auto;
+          text-align: center;
         }
       }
       @media screen and (max-width: 768px) {
@@ -5121,6 +5230,356 @@
           white-space: nowrap;
         }
       }
+      /* Pontos Estratégicos (PE) no Calendário Epidemiológico e SUGARBO */
+      .cal-epi-se-cell.se-pe {
+        flex-direction: column;
+        gap: 1px;
+        background: #f5f3ff;
+        border-color: #c4b5fd;
+        color: #5b21b6;
+        line-height: 1.05;
+        padding: 2px 1px;
+      }
+      .cal-epi-se-cell.se-pe.se-inativa {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #991b1b;
+      }
+      .cal-epi-se-pe-tag {
+        font-size: 0.5rem;
+        font-weight: 800;
+        color: #6d28d9;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .cal-epi-dia.dia-prog-pe {
+        box-shadow: inset 0 -2px 0 #7c3aed;
+      }
+      .cal-epi-dia.dia-prog-pe.dia-hoje {
+        box-shadow: inset 0 0 0 1.5px #0284c7, inset 0 -3px 0 #7c3aed;
+      }
+      .cal-epi-dia.dia-prog-pe.dia-selecionado {
+        box-shadow: 0 0 0 2px #0284c7, inset 0 -3px 0 #7c3aed;
+      }
+      .cal-epi-pe-strip {
+        background: #f5f3ff;
+        border: 1px solid #c4b5fd;
+        border-radius: 8px;
+        padding: 8px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .cal-epi-pe-strip-titulo {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: #4c1d95;
+      }
+      .cal-epi-pe-strip-meta {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #5b21b6;
+        font-variant-numeric: tabular-nums;
+      }
+      .cal-epi-pe-strip-btn {
+        background: #ffffff;
+        color: #5b21b6;
+        border: 1px solid #a78bfa;
+        border-radius: 6px;
+        padding: 5px 10px;
+        font-size: 0.73rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .cal-epi-pe-strip-btn:hover {
+        background: #ede9fe;
+      }
+      .cal-epi-pe-box {
+        margin-top: 6px;
+        padding: 7px 9px;
+        border-radius: 6px;
+        background: #f5f3ff;
+        border: 1px solid #c4b5fd;
+        color: #4c1d95;
+      }
+      .cal-epi-pe-box-titulo {
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: #5b21b6;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .cal-epi-pe-box-meta {
+        font-size: 0.7rem;
+        color: #4c1d95;
+        margin-top: 2px;
+        line-height: 1.35;
+        font-variant-numeric: tabular-nums;
+      }
+      .sugarbo-pe-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .sugarbo-pe-card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .sugarbo-pe-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 8px;
+      }
+      .sugarbo-pe-card-header h3 {
+        margin: 0 0 2px;
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: #4c1d95;
+      }
+      .sugarbo-pe-card-header p {
+        margin: 0;
+        font-size: 0.78rem;
+        color: #475569;
+        line-height: 1.4;
+      }
+      .sugarbo-pe-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 10px 12px;
+        align-items: end;
+      }
+      .sugarbo-pe-campo {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .sugarbo-pe-campo label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #334155;
+      }
+      .sugarbo-pe-campo input,
+      .sugarbo-pe-campo select {
+        padding: 7px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        background: #fff;
+        color: #0f172a;
+        min-height: 38px;
+        box-sizing: border-box;
+      }
+      .sugarbo-pe-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #334155;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      .sugarbo-pe-check input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        accent-color: #7c3aed;
+      }
+      .sugarbo-pe-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: #f5f3ff;
+        color: #5b21b6;
+        border: 1px solid #c4b5fd;
+        font-variant-numeric: tabular-nums;
+      }
+      .sugarbo-pe-tabela-wrap {
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+      }
+      .sugarbo-pe-tabela {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+        min-width: 560px;
+      }
+      .sugarbo-pe-tabela th {
+        background: #f5f3ff;
+        color: #4c1d95;
+        font-weight: 800;
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1.5px solid #c4b5fd;
+        white-space: nowrap;
+      }
+      .sugarbo-pe-tabela td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e2e8f0;
+        color: #1e293b;
+        vertical-align: middle;
+        font-variant-numeric: tabular-nums;
+      }
+      .sugarbo-pe-tabela tr:hover {
+        background: #faf5ff;
+      }
+      .sugarbo-pe-tabela tr.pe-atual {
+        background: #ede9fe;
+        font-weight: 700;
+      }
+      .sugarbo-pe-btn-ver {
+        background: #fff;
+        color: #5b21b6;
+        border: 1px solid #c4b5fd;
+        border-radius: 5px;
+        padding: 4px 9px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .sugarbo-pe-btn-ver:hover {
+        background: #ede9fe;
+      }
+      .sugarbo-pe-btn-ajustar {
+        background: #f5f3ff;
+        color: #6d28d9;
+        border: 1px solid #c4b5fd;
+        border-radius: 5px;
+        padding: 4px 9px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .sugarbo-pe-btn-ajustar:hover {
+        background: #ddd6fe;
+      }
+      .sugarbo-pe-btn-ajustar:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .sugarbo-pe-acoes {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .sugarbo-pe-tabela tr.pe-cancelado {
+        background: #fef2f2;
+        color: #991b1b;
+      }
+      .sugarbo-pe-tabela tr.pe-cancelado td {
+        opacity: 0.85;
+      }
+      .sugarbo-pe-tabela tr.pe-ajustado {
+        background: #fffbeb;
+      }
+      .sugarbo-pe-tag-ajustado {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+        font-size: 0.66rem;
+        font-weight: 800;
+        vertical-align: middle;
+      }
+      .sugarbo-pe-tag-cancelado {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+        font-size: 0.66rem;
+        font-weight: 800;
+        vertical-align: middle;
+      }
+      .sugarbo-pe-obs {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.72rem;
+        color: #475569;
+        font-weight: 500;
+      }
+      @media screen and (max-width: 768px) {
+        .sugarbo-pe-form-grid {
+          grid-template-columns: 1fr;
+        }
+        .sugarbo-pe-card {
+          padding: 12px;
+        }
+        .sugarbo-pe-tabela-wrap {
+          border: none;
+          overflow-x: visible;
+        }
+        .sugarbo-pe-tabela {
+          min-width: 0;
+          display: block;
+        }
+        .sugarbo-pe-tabela thead {
+          display: none;
+        }
+        .sugarbo-pe-tabela tbody {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .sugarbo-pe-tabela tbody tr {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 4px 8px;
+          border: 1px solid #c4b5fd;
+          border-radius: 7px;
+          padding: 9px 10px;
+          background: #fff;
+        }
+        .sugarbo-pe-tabela tbody tr.pe-atual {
+          background: #ede9fe;
+          border-color: #7c3aed;
+        }
+        .sugarbo-pe-tabela tbody td {
+          border: none;
+          padding: 0;
+          display: block;
+        }
+        .sugarbo-pe-tabela tbody td:nth-child(1) { grid-column: 1; font-weight: 800; color: #4c1d95; }
+        .sugarbo-pe-tabela tbody td:nth-child(2) { grid-column: 2; text-align: right; font-weight: 700; color: #5b21b6; }
+        .sugarbo-pe-tabela tbody td:nth-child(3) { grid-column: 1 / -1; font-size: 0.8rem; }
+        .sugarbo-pe-tabela tbody td:nth-child(4) { grid-column: 1 / -1; font-size: 0.76rem; color: #475569; }
+        .sugarbo-pe-tabela tbody td:nth-child(5) { grid-column: 1; font-size: 0.75rem; color: #475569; align-self: center; }
+        .sugarbo-pe-tabela tbody td:nth-child(6) { grid-column: 2; text-align: right; }
+      }
+      @media print {
+        #aba-calendario.ativo .cal-epi-pe-strip { padding: 3px 6px !important; border-radius: 5px !important; }
+        #aba-calendario.ativo .cal-epi-se-pe-tag { font-size: 5px !important; }
+      }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-pe-strip { padding: 4px 8px !important; }
+      #areaCalendarioImpressao.capturando-pdf .cal-epi-se-pe-tag { font-size: 6px !important; }
     </style>
   </head>
   <body class="fonte-merriweather autenticacao-pendente atividade-pendente">
@@ -5401,7 +5860,7 @@
         <button type="button" class="btn-aba-nav ativa" data-aba="dashboard" data-atividades="ciclo,liraa"><span class="aba-icone">📈</span><span class="aba-rotulo" id="rotuloAbaDashboard">Dashboard</span></button>
         <button type="button" class="btn-aba-nav" data-aba="configuracao" data-atividades="ciclo,liraa"><span class="aba-icone">⚙️</span><span class="aba-rotulo">Configuração</span></button>
         <button type="button" class="btn-aba-nav" data-aba="quarteiroes-liraa" data-atividades="liraa" style="display:none;"><span class="aba-icone">🏘️</span><span class="aba-rotulo">Quarteirões para o LIRAa</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="calendario" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📅</span><span class="aba-rotulo" id="rotuloAbaCalendario">Calendário</span></button>
+        <button type="button" class="btn-aba-nav" data-aba="calendario" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📅</span><span class="aba-rotulo" id="rotuloAbaCalendario">Calendário</span><span id="badgeAbaPE" class="badge-aba-pe" style="display:none;" title="Semana de inspeção aos Pontos Estratégicos (PE)">PE</span></button>
         <button type="button" class="btn-aba-nav" data-aba="sugarbo" data-atividades="ciclo,liraa" data-integrado-calendario="true" style="display:none;"><span class="aba-icone">🍬</span><span class="aba-rotulo" id="rotuloAbaSugarbo">SUGARBO</span></button>
         <button type="button" class="btn-aba-nav" data-aba="lancamentos" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📝</span><span class="aba-rotulo">Lançamentos Diários</span></button>
         <button type="button" class="btn-aba-nav" data-aba="producao-individual" data-atividades="ciclo,liraa"><span class="aba-icone">👤</span><span class="aba-rotulo">Produção Individual</span></button>
@@ -5437,6 +5896,19 @@
       </div>
       <div class="banner-acoes">
         <button type="button" class="btn-voltar-base-ativa" id="btnVoltarBaseAtivaBanner">↩ Voltar à Base Ativa</button>
+      </div>
+    </div>
+    <div id="bannerAlertaSemanaPE" class="banner-alerta-pe" role="status" aria-live="polite" style="display: none;">
+      <div class="banner-conteudo">
+        <span class="banner-icone" aria-hidden="true">📍</span>
+        <div class="banner-texto">
+          <strong id="bannerAlertaPETitulo">Semana de Ponto Estratégico (PE)</strong>
+          <span id="bannerAlertaPEDetalhe"></span>
+        </div>
+      </div>
+      <div class="banner-acoes">
+        <button type="button" class="btn-alerta-pe-ver" id="btnAlertaPEVerCalendario">📅 Ver no Calendário</button>
+        <button type="button" class="btn-alerta-pe-dispensar" id="btnAlertaPEDispensar" title="Ocultar este alerta apenas durante esta semana">✕ Dispensar esta semana</button>
       </div>
     </div>
     <div id="pmcdPullRefreshIndicator" class="pmcd-pull-refresh-ind" aria-live="polite"></div>
@@ -5534,6 +6006,7 @@
           <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="sugarboPainelCiclos" data-cal-view="ciclos" data-sugarbo-tab="ciclos" data-sugarbo-only="true">Ciclos (SUGARBO)</button>
           <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="sugarboPainelFeriados" data-cal-view="feriados" data-sugarbo-tab="feriados" data-sugarbo-only="true">Feriados e Dias Úteis</button>
           <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="sugarboPainelSemanas" data-cal-view="semanas" data-sugarbo-tab="semanas" data-sugarbo-only="true">Semanas</button>
+          <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="sugarboPainelPE" data-cal-view="pe" data-sugarbo-tab="pe">Pontos Estratégicos (PE)</button>
           <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="sugarboPainelArquivo" data-cal-view="arquivo" data-sugarbo-tab="arquivo" data-sugarbo-only="true">Arquivo Anual</button>
         </nav>
 
@@ -5556,6 +6029,7 @@
                   <option value="observacoes">Destacar dias com observação</option>
                   <option value="feriados">Destacar feriados e pontos fac.</option>
                   <option value="programado">Destacar semanas programadas</option>
+                  <option value="pe">Destacar semanas de Ponto Estratégico (PE)</option>
                 </select>
                 <input type="text" id="calEpiBusca" class="cal-epi-ctrl-input filtro-livre" placeholder="Buscar feriado ou observação..." style="min-width: 195px;" />
               </div>
@@ -5570,9 +6044,12 @@
 
             <div class="cal-epi-prog-strip" id="calEpiProgStrip"></div>
 
+            <div class="cal-epi-pe-strip" id="calEpiPeStrip" style="display:none;"></div>
+
             <div class="cal-epi-legenda">
               <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#f0f9ff; border-color:#7dd3fc;"></span>SE (Semana Epidemiológica)</span>
               <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#ffffff; border-color:#cbd5e1; border-top:3px solid #059669;"></span>Ciclo SUGARBO</span>
+              <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#faf5ff; border-color:#c4b5fd; border-top:3px solid #7c3aed;"></span>Ponto Estratégico (PE)</span>
               <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#ffffff; border-color:#0284c7; box-shadow:inset 0 0 0 1px #0284c7;"></span>Hoje</span>
               <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#fef2f2; border-color:#fca5a5;"></span>Feriado (FER)</span>
               <span class="cal-epi-leg-item"><span class="cal-epi-leg-swatch" style="background:#fffbeb; border-color:#fcd34d;"></span>Ponto Facultativo (PF)</span>
@@ -5742,6 +6219,77 @@
                 <span id="badgeResumoArquivosSugarbo" style="font-size:0.74rem; font-weight:700; color:#475569; font-variant-numeric:tabular-nums;"></span>
                 <button type="button" class="btn btn-verde" id="btnAbrirArquivarAno" style="min-height:36px; padding:6px 14px; font-size:0.78rem; font-weight:700;">Arquivar ano</button>
                 <button type="button" class="btn btn-cinza" id="btnAbrirLimparBaseAtiva" style="min-height:36px; padding:6px 14px; font-size:0.78rem; font-weight:700;">Gerenciar Base Ativa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sugarboPainelPE" class="sugarbo-subpanel" role="tabpanel">
+          <div class="sugarbo-pe-panel">
+            <div class="sugarbo-pe-card">
+              <div class="sugarbo-pe-card-header">
+                <div>
+                  <h3>🎯 Programação de Visitas a Pontos Estratégicos (PE)</h3>
+                  <p>Define os ciclos quinzenais (semana sim, semana não) de inspeção aos Pontos Estratégicos. Você pode alterar a regra do ano inteiro ou clicar em <strong>Ajustar</strong> em qualquer ciclo para mudar a semana, cancelar ou registrar uma observação.</p>
+                </div>
+                <span class="sugarbo-pe-badge" id="peResumoBadge">—</span>
+              </div>
+              <div class="sugarbo-pe-form-grid">
+                <div class="sugarbo-pe-campo">
+                  <label for="peAnoInput">Ano</label>
+                  <input type="number" id="peAnoInput" min="2020" max="2035" />
+                </div>
+                <div class="sugarbo-pe-campo">
+                  <label for="peSemanaInicialSelect">1º Ciclo inicia na</label>
+                  <select id="peSemanaInicialSelect">
+                    <option value="1">SE 01 (semanas ímpares: 1, 3, 5...)</option>
+                    <option value="2">SE 02 (semanas pares: 2, 4, 6...)</option>
+                  </select>
+                </div>
+                <div class="sugarbo-pe-campo">
+                  <label for="peIntervaloSelect">Frequência</label>
+                  <select id="peIntervaloSelect">
+                    <option value="2" selected>Semana sim, semana não (quinzenal)</option>
+                    <option value="1">Toda semana (semanal)</option>
+                    <option value="3">A cada 3 semanas</option>
+                    <option value="4">A cada 4 semanas</option>
+                  </select>
+                </div>
+                <div class="sugarbo-pe-campo">
+                  <label>&nbsp;</label>
+                  <button type="button" class="btn btn-verde" id="btnSalvarConfigPE" style="min-height:38px; font-weight:700; justify-content:center;">💾 Salvar Programação PE</button>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <label class="sugarbo-pe-check" for="peAtivoCheck">
+                  <input type="checkbox" id="peAtivoCheck" checked />
+                  <span>Exibir e ativar programação de PE neste ano no Calendário da SUGARBO</span>
+                </label>
+                <span id="peStatusMsg" style="font-size:0.75rem; font-weight:700; color:#15803d;"></span>
+              </div>
+            </div>
+
+            <div class="sugarbo-pe-card">
+              <div class="sugarbo-pe-card-header">
+                <div>
+                  <h3 id="peTabelaTitulo">📅 Ciclos de Inspeção aos PE</h3>
+                  <p>Os dias úteis já consideram automaticamente os feriados e pontos facultativos registrados no calendário.</p>
+                </div>
+              </div>
+              <div class="sugarbo-pe-tabela-wrap">
+                <table class="sugarbo-pe-tabela">
+                  <thead>
+                    <tr>
+                      <th>Ciclo PE</th>
+                      <th>Semana (SE)</th>
+                      <th>Período (Seg–Sex)</th>
+                      <th>Dias úteis disponíveis</th>
+                      <th>Orientação</th>
+                      <th style="text-align:right;">Calendário</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelaCiclosPEBody"></tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -7573,6 +8121,36 @@
         <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;"><button type="button" class="btn btn-cinza" onclick="fecharModalExclusaoSubResp()">Cancelar</button><button type="button" class="btn btn-pdf" onclick="executarExclusaoSubRespConfirmada()" style="background: #dc2626;">🗑️ Sim, Excluir</button></div>
       </div>
     </div>
+    <div class="modal-overlay" id="modalAjustarCicloPE">
+      <div class="modal-conteudo" style="max-width: 460px;">
+        <div class="modal-header">
+          <h3 style="color: #5b21b6;">✏️ Ajustar Ciclo de PE</h3>
+          <button type="button" class="btn-fechar-modal" onclick="fecharModalAjustarCicloPE()">&times;</button>
+        </div>
+        <div id="ajustePEResumo" style="background:#f5f3ff; border:1px solid #c4b5fd; border-radius:6px; padding:9px 11px; font-size:0.82rem; color:#4c1d95; font-weight:600; margin-bottom:10px;"></div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="sugarbo-pe-campo">
+            <label for="ajustePESemanaSelect">Semana Epidemiológica (SE)</label>
+            <select id="ajustePESemanaSelect"></select>
+          </div>
+          <label class="sugarbo-pe-check" for="ajustePECanceladoCheck">
+            <input type="checkbox" id="ajustePECanceladoCheck" />
+            <span>Cancelar / pular este ciclo (não exibir no calendário nem alertar)</span>
+          </label>
+          <div class="sugarbo-pe-campo">
+            <label for="ajustePEObsInput">Motivo / observação (opcional)</label>
+            <input type="text" id="ajustePEObsInput" maxlength="120" placeholder="Ex.: Adiado por campanha ou feriado" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:14px;">
+          <button type="button" class="btn btn-cinza" id="btnRestaurarPadraoCicloPE" style="display:none;" onclick="restaurarPadraoCicloPE()">↩ Voltar ao padrão</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn btn-cinza" onclick="fecharModalAjustarCicloPE()">Cancelar</button>
+            <button type="button" class="btn btn-verde" onclick="salvarAjusteCicloPE()">💾 Salvar Ajuste</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="modal-overlay" id="modalRegularizarQuarteirao">
       <div class="modal-conteudo" style="max-width: 480px;">
         <div class="modal-header"><h3 style="color: #166534;">✓ Regularizar Quarteirão Concluído</h3><button type="button" class="btn-fechar-modal" onclick="fecharModalRegularizarQuarteirao()">&times;</button></div>
@@ -9156,6 +9734,7 @@
         } catch(e) { console.error("[SelecaoAtividade]", e); }
         salvarPreferenciaLocal();
         salvarEstadoNavegacaoAtual({ atividade: alvo, aba: abaAlvo, escolhaAberta: false, scrollY: 0, scrollX: 0 });
+        try { atualizarAlertaSemanaPE(); } catch(e) {}
       }
       function desbloquearSistemaComSessao(sessao, opcoes = {}) {
         _sessaoUsuarioAtual = sessao;
@@ -9180,6 +9759,7 @@
         } else {
           abrirTelaEscolhaAtividade();
         }
+        try { atualizarAlertaSemanaPE(); } catch(e) {}
       }
       function bloquearSistemaParaLogin(msgErro = "") {
         _sessaoUsuarioAtual = null;
@@ -9538,7 +10118,7 @@
         cicloFiltroConsolidado: "1", liraaFiltroConsolidado: "1",
         semanas: {}, semanasLiraa: {}, semanasBloqueio: {},
         programacao: [], ciclosConfig: {}, licencasMedicas: [],
-        semanasInativas: {}, calendarioExcecoes: {}, calendarioObservacoes: {},
+        semanasInativas: {}, calendarioExcecoes: {}, calendarioObservacoes: {}, programacaoPE: {},
         ciclo: { cabecalho: {}, rodape: {} }, cicloLiraa: { cabecalho: {}, rodape: {} },
         configEquipe: null, configEstrato: null, configEstratoLiraa: null,
         relatoriosCampo: [], _migracaoObsCiclo: false,
@@ -11247,6 +11827,404 @@
         }
         return true;
       }
+      function normalizarConfigPEAno(cfg) {
+        const src = (cfg && typeof cfg === "object") ? cfg : {};
+        const semIni = parseInt(src.semanaInicial, 10);
+        const interv = parseInt(src.intervaloSemanas, 10);
+        const ajustesLimpos = {};
+        if (src.ajustes && typeof src.ajustes === "object" && !Array.isArray(src.ajustes)) {
+          Object.keys(src.ajustes).forEach(k => {
+            const num = parseInt(k, 10);
+            const rawAj = src.ajustes[k];
+            if (isNaN(num) || num < 1 || num > 60 || !rawAj || typeof rawAj !== "object") return;
+            const seAj = parseInt(rawAj.se, 10);
+            const cancelado = Boolean(rawAj.cancelado);
+            const obs = String(rawAj.obs || "").trim().slice(0, 120);
+            const entry = {};
+            if (!isNaN(seAj) && seAj >= 1 && seAj <= 53) entry.se = seAj;
+            if (cancelado) entry.cancelado = true;
+            if (obs) entry.obs = obs;
+            if (Object.keys(entry).length > 0) ajustesLimpos[String(num)] = entry;
+          });
+        }
+        return {
+          ativo: src.ativo !== false,
+          semanaInicial: (!isNaN(semIni) && semIni >= 1 && semIni <= 53) ? semIni : 1,
+          intervaloSemanas: (!isNaN(interv) && interv >= 1 && interv <= 12) ? interv : 2,
+          ajustes: ajustesLimpos,
+          atualizadoEm: Number(src.atualizadoEm) || 0
+        };
+      }
+      function obterConfigProgramacaoPE(ano, estObj = null) {
+        const alvo = estObj || estado;
+        const aKey = String(Number(ano) || new Date().getFullYear());
+        const raw = alvo?.programacaoPE && typeof alvo.programacaoPE === "object" ? alvo.programacaoPE[aKey] : null;
+        return normalizarConfigPEAno(raw);
+      }
+      function gerarCiclosPEAno(ano, estObj = null, opcoes = {}) {
+        const a = Number(ano) || new Date().getFullYear();
+        const cfg = obterConfigProgramacaoPE(a, estObj);
+        if (!cfg.ativo) return [];
+        const incluirCancelados = Boolean(opcoes && opcoes.incluirCancelados);
+        const domSE1 = obterDomingoSE1EpidemiologicaUTC(a);
+        const totalSE = obterTotalSemanasEpidemiologicas(a);
+        const ajustes = (cfg.ajustes && typeof cfg.ajustes === "object") ? cfg.ajustes : {};
+        const ciclos = [];
+        const fmtUTC = (ms) => {
+          const dt = new Date(ms);
+          return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+        };
+        let numCiclo = 1;
+        for (let seOriginal = cfg.semanaInicial; seOriginal <= totalSE; seOriginal += cfg.intervaloSemanas) {
+          const aj = ajustes[String(numCiclo)] || null;
+          const se = (aj && aj.se >= 1 && aj.se <= totalSE) ? aj.se : seOriginal;
+          const cancelado = Boolean(aj && aj.cancelado);
+          const obs = aj && aj.obs ? String(aj.obs) : "";
+          const ajustado = Boolean(cancelado || se !== seOriginal || obs);
+          if (cancelado && !incluirCancelados) {
+            numCiclo++;
+            continue;
+          }
+          const segMs = domSE1 + ((se - 1) * 7 + 1) * 86400000;
+          const sexMs = domSE1 + ((se - 1) * 7 + 5) * 86400000;
+          const inicioISO = fmtUTC(segMs);
+          const terminoISO = fmtUTC(sexMs);
+          let diasUteis = 0;
+          let qtdFer = 0;
+          let qtdPf = 0;
+          for (let d = 0; d < 5; d++) {
+            const dISO = fmtUTC(segMs + d * 86400000);
+            const exc = obterExcecaoCalendarioData(dISO, estObj);
+            if (exc.tipo === "Feriado") qtdFer++;
+            else if (exc.tipo === "Ponto Facultativo") qtdPf++;
+            else diasUteis++;
+          }
+          ciclos.push({
+            ano: a,
+            ciclo: numCiclo,
+            se,
+            seOriginal,
+            cancelado,
+            ajustado,
+            obs,
+            inicioISO,
+            terminoISO,
+            inicioBR: formatarDataBR(inicioISO),
+            terminoBR: formatarDataBR(terminoISO),
+            diasUteis,
+            qtdFer,
+            qtdPf
+          });
+          numCiclo++;
+        }
+        ciclos.sort((x, y) => (x.se - y.se) || (x.ciclo - y.ciclo));
+        return ciclos;
+      }
+      function obterCicloPENaData(iso, estObj = null) {
+        if (!ehDataISOValida(iso)) return null;
+        const infoSe = obterInfoSemanaEpidemiologicaDeISO(iso);
+        if (!infoSe || !infoSe.ano || !infoSe.se) return null;
+        const dow = (() => {
+          const p = String(iso).split("-").map(Number);
+          return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+        })();
+        if (dow < 1 || dow > 5) return null;
+        const ciclos = gerarCiclosPEAno(infoSe.ano, estObj);
+        return ciclos.find(c => c.se === infoSe.se) || null;
+      }
+      const CHAVE_ALERTA_PE_DISPENSADO = "pmcd_alerta_pe_dispensado_v1";
+      let _alertaSemanaPEAtualCache = null;
+      function lerAlertasPEDispensados() {
+        try {
+          const raw = localStorage.getItem(CHAVE_ALERTA_PE_DISPENSADO);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+        } catch (e) { return {}; }
+      }
+      function alertaSemanaPEDispensado(chave) {
+        if (!chave) return false;
+        const mapa = lerAlertasPEDispensados();
+        return Boolean(mapa[String(chave)]);
+      }
+      function dispensarAlertaSemanaPE(chave) {
+        if (!chave) return;
+        try {
+          const mapa = lerAlertasPEDispensados();
+          mapa[String(chave)] = Date.now();
+          const chaves = Object.keys(mapa).sort((a, b) => (mapa[b] || 0) - (mapa[a] || 0)).slice(0, 12);
+          const limpo = {};
+          chaves.forEach(k => { limpo[k] = mapa[k]; });
+          localStorage.setItem(CHAVE_ALERTA_PE_DISPENSADO, JSON.stringify(limpo));
+        } catch (e) {}
+      }
+      function obterAlertaSemanaPEAtual(dataISO = null, estObj = null) {
+        const iso = (dataISO && ehDataISOValida(dataISO)) ? dataISO : hojeISO();
+        if (!ehDataISOValida(iso)) return null;
+        const p = String(iso).split("-").map(Number);
+        const dow = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+        if (dow === 6) return null;
+        const infoSe = obterInfoSemanaEpidemiologicaDeISO(iso);
+        if (!infoSe || !infoSe.ano || !infoSe.se) return null;
+        const ciclos = gerarCiclosPEAno(infoSe.ano, estObj);
+        const ciclo = ciclos.find(c => c.se === infoSe.se) || null;
+        if (!ciclo) return null;
+        const chave = `${ciclo.ano}-SE${String(ciclo.se).padStart(2, "0")}`;
+        const seTxt = String(ciclo.se).padStart(2, "0");
+        const basePeriodo = `${ciclo.ciclo}º ciclo PE · SE ${seTxt}/${ciclo.ano} · ${ciclo.inicioBR} a ${ciclo.terminoBR}`;
+        let diasUteisRestantes = 0;
+        let hojeEhDiaUtil = false;
+        let cursor = Date.UTC(p[0], p[1] - 1, p[2]);
+        const pf = String(ciclo.terminoISO).split("-").map(Number);
+        const fimUtc = Date.UTC(pf[0], pf[1] - 1, pf[2]);
+        if (dow === 0) {
+          diasUteisRestantes = Number(ciclo.diasUteis) || 0;
+        } else {
+          for (let ts = cursor; ts <= fimUtc; ts += DIA_MS_UTC) {
+            const dt = new Date(ts);
+            const dw = dt.getUTCDay();
+            if (dw < 1 || dw > 5) continue;
+            const dISO = `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+            const exc = obterExcecaoCalendarioData(dISO, estObj);
+            const naoUtil = exc && (exc.tipo === "Feriado" || exc.tipo === "Ponto Facultativo");
+            if (!naoUtil) {
+              diasUteisRestantes++;
+              if (dISO === iso) hojeEhDiaUtil = true;
+            }
+          }
+        }
+        let titulo = `Semana de Ponto Estratégico (PE) em andamento`;
+        let detalhe = `${basePeriodo} · qualquer dia útil desta semana.`;
+        if (dow === 0) {
+          titulo = `Semana de Ponto Estratégico (PE) começa amanhã`;
+          detalhe = `${basePeriodo} · a inspeção pode ser feita em qualquer dia útil desta semana.`;
+        } else if (diasUteisRestantes === 0) {
+          titulo = `Semana de Ponto Estratégico (PE) — atenção aos feriados`;
+          detalhe = `${basePeriodo} · os dias restantes estão marcados como feriado ou ponto facultativo.`;
+        } else if (diasUteisRestantes === 1 && hojeEhDiaUtil) {
+          titulo = `Último dia útil — Semana de Ponto Estratégico (PE)`;
+          detalhe = `${basePeriodo} · realize a inspeção hoje.`;
+        } else if (diasUteisRestantes === 1) {
+          detalhe = `${basePeriodo} · resta 1 dia útil nesta semana (qualquer dia útil).`;
+        } else {
+          detalhe = `${basePeriodo} · restam ${diasUteisRestantes} dias úteis (qualquer dia útil desta semana).`;
+        }
+        if (ciclo.obs) {
+          detalhe += ` · Obs: ${ciclo.obs}`;
+        }
+        return { chave, ciclo, titulo, detalhe, dow, diasUteisRestantes, hojeEhDiaUtil };
+      }
+      function atualizarAlertaSemanaPE() {
+        const banner = document.getElementById("bannerAlertaSemanaPE");
+        const tituloEl = document.getElementById("bannerAlertaPETitulo");
+        const detalheEl = document.getElementById("bannerAlertaPEDetalhe");
+        const badgeAba = document.getElementById("badgeAbaPE");
+        const alerta = obterAlertaSemanaPEAtual();
+        _alertaSemanaPEAtualCache = alerta;
+        const emArquivo = (typeof estaEmArquivoAnual === "function") ? estaEmArquivoAnual() : false;
+        if (badgeAba) {
+          badgeAba.style.display = (alerta && !emArquivo) ? "inline-flex" : "none";
+          if (alerta) {
+            badgeAba.title = `${alerta.titulo} — ${alerta.detalhe}`;
+          }
+        }
+        if (!banner) return;
+        if (!alerta || emArquivo || alertaSemanaPEDispensado(alerta.chave)) {
+          banner.style.display = "none";
+          return;
+        }
+        if (tituloEl) tituloEl.textContent = alerta.titulo + ":";
+        if (detalheEl) detalheEl.textContent = alerta.detalhe;
+        banner.style.display = "flex";
+      }
+      function salvarConfigProgramacaoPE(ano, dados = {}) {
+        if (estaModoLeitura()) return false;
+        const a = Number(ano) || new Date().getFullYear();
+        const aKey = String(a);
+        if (!estado.programacaoPE || typeof estado.programacaoPE !== "object") estado.programacaoPE = {};
+        const atual = obterConfigProgramacaoPE(a);
+        const norm = normalizarConfigPEAno({
+          ativo: dados.ativo !== undefined ? Boolean(dados.ativo) : atual.ativo,
+          semanaInicial: dados.semanaInicial !== undefined ? dados.semanaInicial : atual.semanaInicial,
+          intervaloSemanas: dados.intervaloSemanas !== undefined ? dados.intervaloSemanas : atual.intervaloSemanas,
+          ajustes: dados.ajustes !== undefined ? dados.ajustes : atual.ajustes,
+          atualizadoEm: Math.max(agoraSyncMs(Number(estado._cfgTs) || 0), (Number(atual.atualizadoEm) || 0) + 1)
+        });
+        estado.programacaoPE[aKey] = norm;
+        salvar("config_geral", { dirtyKeys: ["programacaoPE"] });
+        renderizarPainelPE();
+        renderizarCalendarioEpidemiologico();
+        try { atualizarAlertaSemanaPE(); } catch(e) {}
+        return true;
+      }
+      let _ajustePEContexto = null;
+      function abrirModalAjustarCicloPE(ano, cicloNum) {
+        if (estaModoLeitura()) return;
+        const a = Number(ano) || obterAnoPadraoCalendarioEpidemiologico();
+        const cNum = parseInt(cicloNum, 10);
+        const ciclos = gerarCiclosPEAno(a, null, { incluirCancelados: true });
+        const alvo = ciclos.find(c => c.ciclo === cNum);
+        if (!alvo) return;
+        _ajustePEContexto = { ano: a, ciclo: cNum, seOriginal: alvo.seOriginal };
+        const modal = document.getElementById("modalAjustarCicloPE");
+        const resumoEl = document.getElementById("ajustePEResumo");
+        const selSE = document.getElementById("ajustePESemanaSelect");
+        const chkCanc = document.getElementById("ajustePECanceladoCheck");
+        const inObs = document.getElementById("ajustePEObsInput");
+        const btnRest = document.getElementById("btnRestaurarPadraoCicloPE");
+        if (!modal || !selSE) return;
+        if (resumoEl) {
+          resumoEl.textContent = `${pad2(alvo.ciclo)}º ciclo PE (${a}) · Regra padrão: SE ${pad2(alvo.seOriginal)}/${a}`;
+        }
+        const domSE1 = obterDomingoSE1EpidemiologicaUTC(a);
+        const totalSE = obterTotalSemanasEpidemiologicas(a);
+        const fmtUTC = (ms) => {
+          const dt = new Date(ms);
+          return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+        };
+        selSE.innerHTML = "";
+        for (let s = 1; s <= totalSE; s++) {
+          const segISO = fmtUTC(domSE1 + ((s - 1) * 7 + 1) * 86400000);
+          const sexISO = fmtUTC(domSE1 + ((s - 1) * 7 + 5) * 86400000);
+          const opt = document.createElement("option");
+          opt.value = String(s);
+          opt.textContent = `SE ${pad2(s)} · ${formatarDataBR(segISO).slice(0, 5)} a ${formatarDataBR(sexISO).slice(0, 5)}${s === alvo.seOriginal ? " (padrão)" : ""}`;
+          selSE.appendChild(opt);
+        }
+        selSE.value = String(alvo.se);
+        if (chkCanc) chkCanc.checked = Boolean(alvo.cancelado);
+        selSE.disabled = Boolean(alvo.cancelado);
+        if (inObs) inObs.value = alvo.obs || "";
+        const cfg = obterConfigProgramacaoPE(a);
+        const temAjuste = Boolean(cfg.ajustes && cfg.ajustes[String(cNum)]);
+        if (btnRest) btnRest.style.display = temAjuste ? "inline-flex" : "none";
+        modal.classList.add("ativo");
+      }
+      function fecharModalAjustarCicloPE() {
+        document.getElementById("modalAjustarCicloPE")?.classList.remove("ativo");
+        _ajustePEContexto = null;
+      }
+      function salvarAjusteCicloPE() {
+        if (!_ajustePEContexto || estaModoLeitura()) return;
+        const { ano, ciclo, seOriginal } = _ajustePEContexto;
+        const selSE = document.getElementById("ajustePESemanaSelect");
+        const chkCanc = document.getElementById("ajustePECanceladoCheck");
+        const inObs = document.getElementById("ajustePEObsInput");
+        const seEscolhida = parseInt(selSE?.value, 10) || seOriginal;
+        const cancelado = Boolean(chkCanc?.checked);
+        const obs = String(inObs?.value || "").trim().slice(0, 120);
+        const atual = obterConfigProgramacaoPE(ano);
+        const novosAjustes = { ...(atual.ajustes || {}) };
+        if (seEscolhida === seOriginal && !cancelado && !obs) {
+          delete novosAjustes[String(ciclo)];
+        } else {
+          const entry = {};
+          if (seEscolhida !== seOriginal) entry.se = seEscolhida;
+          if (cancelado) entry.cancelado = true;
+          if (obs) entry.obs = obs;
+          novosAjustes[String(ciclo)] = entry;
+        }
+        salvarConfigProgramacaoPE(ano, { ajustes: novosAjustes });
+        fecharModalAjustarCicloPE();
+        const st = document.getElementById("peStatusMsg");
+        if (st) {
+          st.textContent = `✅ ${pad2(ciclo)}º ciclo PE atualizado!`;
+          setTimeout(() => { st.textContent = ""; }, 3000);
+        }
+      }
+      function restaurarPadraoCicloPE() {
+        if (!_ajustePEContexto || estaModoLeitura()) return;
+        const { ano, ciclo } = _ajustePEContexto;
+        const atual = obterConfigProgramacaoPE(ano);
+        const novosAjustes = { ...(atual.ajustes || {}) };
+        delete novosAjustes[String(ciclo)];
+        salvarConfigProgramacaoPE(ano, { ajustes: novosAjustes });
+        fecharModalAjustarCicloPE();
+        const st = document.getElementById("peStatusMsg");
+        if (st) {
+          st.textContent = `↩ ${pad2(ciclo)}º ciclo PE restaurado ao padrão!`;
+          setTimeout(() => { st.textContent = ""; }, 3000);
+        }
+      }
+      function renderizarPainelPE() {
+        const inAno = document.getElementById("peAnoInput");
+        const selSemIni = document.getElementById("peSemanaInicialSelect");
+        const selInt = document.getElementById("peIntervaloSelect");
+        const chkAtivo = document.getElementById("peAtivoCheck");
+        const badge = document.getElementById("peResumoBadge");
+        const titulo = document.getElementById("peTabelaTitulo");
+        const tbody = document.getElementById("tabelaCiclosPEBody");
+        const btnSalvar = document.getElementById("btnSalvarConfigPE");
+        if (!tbody) return;
+        const anoPadrao = obterAnoPadraoCalendarioEpidemiologico();
+        if (_calEpiAnoUI === null || _calEpiAnoUI < 2020 || _calEpiAnoUI > 2035) _calEpiAnoUI = anoPadrao;
+        const ano = (inAno && Number(inAno.value) >= 2020 && Number(inAno.value) <= 2035) ? Number(inAno.value) : Number(_calEpiAnoUI);
+        if (inAno && Number(inAno.value) !== ano) inAno.value = String(ano);
+        const cfg = obterConfigProgramacaoPE(ano);
+        if (selSemIni) selSemIni.value = String(cfg.semanaInicial);
+        if (selInt) selInt.value = String(cfg.intervaloSemanas);
+        if (chkAtivo) chkAtivo.checked = cfg.ativo;
+        const leitura = estaModoLeitura();
+        if (selSemIni) selSemIni.disabled = leitura;
+        if (selInt) selInt.disabled = leitura;
+        if (chkAtivo) chkAtivo.disabled = leitura;
+        if (btnSalvar) btnSalvar.disabled = leitura;
+        const ciclosTodos = gerarCiclosPEAno(ano, null, { incluirCancelados: true });
+        const qtdAtivos = ciclosTodos.filter(c => !c.cancelado).length;
+        const qtdAjustados = ciclosTodos.filter(c => c.ajustado).length;
+        const descFreq = cfg.intervaloSemanas === 2 ? "quinzenais" : (cfg.intervaloSemanas === 1 ? "semanais" : `a cada ${cfg.intervaloSemanas} sem.`);
+        if (badge) {
+          badge.textContent = cfg.ativo
+            ? `${qtdAtivos} ciclos ${descFreq} · SE ${pad2(cfg.semanaInicial)}+${qtdAjustados ? ` · ${qtdAjustados} ajuste${qtdAjustados > 1 ? "s" : ""}` : ""}`
+            : `Desativado em ${ano}`;
+        }
+        if (titulo) titulo.textContent = `📅 Ciclos de Inspeção aos Pontos Estratégicos (PE) — ${ano}`;
+        tbody.innerHTML = "";
+        if (!cfg.ativo || ciclosTodos.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:18px; color:#64748b;">Programação de Pontos Estratégicos desativada para ${ano}.</td></tr>`;
+          return;
+        }
+        const hoje = hojeISO();
+        ciclosTodos.forEach(c => {
+          const ehAtual = !c.cancelado && hoje >= c.inicioISO && hoje <= c.terminoISO;
+          const tr = document.createElement("tr");
+          if (c.cancelado) tr.className = "pe-cancelado";
+          else if (ehAtual) tr.className = "pe-atual";
+          else if (c.ajustado) tr.className = "pe-ajustado";
+          const obsExc = [];
+          if (c.qtdFer > 0) obsExc.push(`${c.qtdFer} FER`);
+          if (c.qtdPf > 0) obsExc.push(`${c.qtdPf} PF`);
+          const diasTxt = c.cancelado
+            ? "Ciclo cancelado"
+            : `${c.diasUteis} dia${c.diasUteis === 1 ? "" : "s"} úte${c.diasUteis === 1 ? "l" : "is"}${obsExc.length ? ` (${obsExc.join(", ")})` : ""}`;
+          const tags = [];
+          if (ehAtual) tags.push(`<span class="sugarbo-pe-badge" style="margin-left:4px;">Atual</span>`);
+          if (c.cancelado) tags.push(`<span class="sugarbo-pe-tag-cancelado">Cancelado</span>`);
+          else if (c.se !== c.seOriginal) tags.push(`<span class="sugarbo-pe-tag-ajustado">Movido</span>`);
+          const seTxt = c.se !== c.seOriginal
+            ? `SE ${pad2(c.se)}/${c.ano}<span class="sugarbo-pe-obs">padrão: SE ${pad2(c.seOriginal)}</span>`
+            : `SE ${pad2(c.se)}/${c.ano}`;
+          const orientacaoTxt = (c.cancelado ? `<s>Qualquer dia útil da semana</s>` : `Qualquer dia útil da semana`) + (c.obs ? `<span class="sugarbo-pe-obs">Obs: ${escaparHtmlSegura(c.obs)}</span>` : "");
+          const btnAjustarHtml = !leitura
+            ? `<button type="button" class="sugarbo-pe-btn-ajustar" data-pe-ajustar="${c.ciclo}" data-pe-ano="${c.ano}">✏️ Ajustar</button>`
+            : "";
+          const btnVerHtml = !c.cancelado
+            ? `<button type="button" class="sugarbo-pe-btn-ver" data-pe-ir-iso="${c.inicioISO}" data-pe-ano="${c.ano}">Ver no calendário</button>`
+            : "";
+          tr.innerHTML = `<td>${pad2(c.ciclo)}º ciclo${tags.join("")}</td><td>${seTxt}</td><td>${c.inicioBR} a ${c.terminoBR}</td><td>${escaparHtmlSegura(diasTxt)}</td><td>${orientacaoTxt}</td><td style="text-align:right;"><div class="sugarbo-pe-acoes">${btnAjustarHtml}${btnVerHtml}</div></td>`;
+          tr.querySelector("[data-pe-ajustar]")?.addEventListener("click", () => {
+            abrirModalAjustarCicloPE(c.ano, c.ciclo);
+          });
+          tr.querySelector("[data-pe-ir-iso]")?.addEventListener("click", () => {
+            _calEpiAnoUI = c.ano;
+            _calEpiDataSelUI = c.inicioISO;
+            _calEpiFiltroUI = "pe";
+            _calEpiMarcadorDraft = "";
+            ativarSubabaSugarbo("anual");
+          });
+          tbody.appendChild(tr);
+        });
+      }
       function obterAnoPadraoCalendarioEpidemiologico() {
         const anoArq = (typeof _anoArquivoAtivo === "string" && /^\d{4}$/.test(_anoArquivoAtivo)) ? Number(_anoArquivoAtivo) : 0;
         if (anoArq >= 2020 && anoArq <= 2035) return anoArq;
@@ -11260,6 +12238,7 @@
         const kpisEl = document.getElementById("calEpiKpis");
         const inspEl = document.getElementById("calEpiDiaInspector");
         const listaEl = document.getElementById("calEpiListaItens");
+        try { atualizarAlertaSemanaPE(); } catch(e) {}
         if (!gridEl || !inspEl) return;
 
         const hoje = hojeISO();
@@ -11300,6 +12279,20 @@
           _calEpiCicloDestaqueUI = "";
         }
         const semanasProgSet = new Set(obterSemanasProgramadas(at, ano, { incluirInativas: true }).map(x => Number(x.se)));
+        const cfgPEAno = obterConfigProgramacaoPE(ano);
+        const peCiclosAno = gerarCiclosPEAno(ano);
+        const pePorSE = new Map(peCiclosAno.map(c => [Number(c.se), c]));
+        const peCacheOutrosAnos = new Map();
+        const obterCicloPEPorAnoESe = (aRef, seRef) => {
+          const nAno = Number(aRef);
+          const nSe = Number(seRef);
+          if (!nAno || !nSe) return null;
+          if (nAno === ano) return pePorSE.get(nSe) || null;
+          if (!peCacheOutrosAnos.has(nAno)) {
+            peCacheOutrosAnos.set(nAno, new Map(gerarCiclosPEAno(nAno).map(c => [Number(c.se), c])));
+          }
+          return peCacheOutrosAnos.get(nAno).get(nSe) || null;
+        };
         const mapaProd = obterMapaProducaoPorData();
 
         const anoPrefix = `${ano}-`;
@@ -11398,7 +12391,9 @@
             if (seRowNum > 0) seSetMes.add(`${outroAnoSe ? anoSeRow + "/" : ""}SE ${pad2(seRowNum)}`);
 
             const faixaRowTxt = infoSeRow ? ` · ${formatarDataBR(infoSeRow.inicioISO)} a ${formatarDataBR(infoSeRow.terminoISO)} (Dom–Sáb)` : "";
-            let cellsHtml = `<div class="cal-epi-se-cell ${outroAnoSe ? "se-outro-ano" : ""} ${seInativa ? "se-inativa" : ""}" title="${escaparHtmlSegura(`Semana Epidemiológica ${pad2(seRowNum)}${outroAnoSe ? ` (${anoSeRow})` : ""}${faixaRowTxt}${seInativa ? ` · Inativa em ${obterAtividadeLabel(at)}` : ""}`)}">${pad2(seRowNum)}</div>`;
+            const peRowCiclo = seRowNum > 0 ? obterCicloPEPorAnoESe(anoSeRow, seRowNum) : null;
+            const peRowTitle = peRowCiclo ? ` · PE ${pad2(peRowCiclo.ciclo)}º ciclo (${peRowCiclo.inicioBR} a ${peRowCiclo.terminoBR})` : "";
+            let cellsHtml = `<div class="cal-epi-se-cell ${outroAnoSe ? "se-outro-ano" : ""} ${seInativa ? "se-inativa" : ""} ${peRowCiclo ? "se-pe" : ""}" title="${escaparHtmlSegura(`Semana Epidemiológica ${pad2(seRowNum)}${outroAnoSe ? ` (${anoSeRow})` : ""}${faixaRowTxt}${peRowTitle}${seInativa ? ` · Inativa em ${obterAtividadeLabel(at)}` : ""}`)}"><span>${pad2(seRowNum)}</span>${peRowCiclo ? `<span class="cal-epi-se-pe-tag">PE${peRowCiclo.ciclo}</span>` : ""}</div>`;
 
             for (let c = 0; c < 7; c++) {
               const diaNum = r * 7 + c - startDow + 1;
@@ -11453,6 +12448,10 @@
               if (progPrincipalDia) {
                 cls += ` dia-prog-ciclo ${obterClasseCorCicloSugarbo(progPrincipalDia.ciclo)}`;
               }
+              const peCicloDia = (!ehFds) ? obterCicloPEPorAnoESe(obterInfoSemanaEpidemiologicaDeISO(iso)?.ano, seDia) : null;
+              if (peCicloDia) {
+                cls += " dia-prog-pe";
+              }
               if (iso === hoje) cls += " dia-hoje";
               if (obs.marcado) {
                 cls += ` dia-marcado marc-${obs.marcador || "observacao"}`;
@@ -11466,9 +12465,11 @@
               if (filtroAtivo === "observacoes" && !obs.marcado) atenuado = true;
               else if (filtroAtivo === "feriados" && !temFerOuPf) atenuado = true;
               else if (filtroAtivo === "programado" && !dataEstaEmProg(iso) && !semanasProgSet.has(Number(seDia))) atenuado = true;
+              else if (filtroAtivo === "pe" && !peCicloDia) atenuado = true;
               if (buscaTermo) {
                 const progTexto = progsDoDiaLista.map(p => `${formatarCicloTexto(p.ciclo, at)} ${formatarSiglaCicloSugarbo(p.ciclo, at)}`).join(" ");
-                const hay = `${formatarDataBR(iso)} se ${pad2(seDia)} ${exc.descricao || ""} ${ofc?.descricao || ""} ${obs.texto || ""} ${progTexto}`.toLowerCase();
+                const peTexto = peCicloDia ? `pe ponto estrategico ponto estratégico ${peCicloDia.ciclo} ciclo` : "";
+                const hay = `${formatarDataBR(iso)} se ${pad2(seDia)} ${exc.descricao || ""} ${ofc?.descricao || ""} ${obs.texto || ""} ${progTexto} ${peTexto}`.toLowerCase();
                 if (!hay.includes(buscaTermo)) atenuado = true;
               }
               if (atenuado && iso !== isoSel) cls += " dia-atenuado";
@@ -11478,6 +12479,7 @@
                 `SE ${pad2(seDia)}`
               ];
               if (progPrincipalDia) partesTitle.push(`SUGARBO: ${formatarCicloTexto(progPrincipalDia.ciclo, at)}`);
+              if (peCicloDia) partesTitle.push(`PE ${pad2(peCicloDia.ciclo)}º ciclo (${peCicloDia.inicioBR.slice(0,5)} a ${peCicloDia.terminoBR.slice(0,5)}) — qualquer dia útil`);
               if (exc.tipo) partesTitle.push(`${exc.tipo}${exc.descricao ? `: ${exc.descricao}` : ""}`);
               else if (ofc) partesTitle.push(`Oficial (${ofc.tipoSugerido}): ${ofc.descricao}`);
               if (obs.marcado) {
@@ -11602,6 +12604,33 @@
           }
         }
 
+        const peStripEl = document.getElementById("calEpiPeStrip");
+        if (peStripEl) {
+          if (cfgPEAno.ativo && peCiclosAno.length > 0) {
+            const descFreqStrip = cfgPEAno.intervaloSemanas === 2
+              ? "semana sim, semana não"
+              : (cfgPEAno.intervaloSemanas === 1 ? "semanal" : `a cada ${cfgPEAno.intervaloSemanas} semanas`);
+            const peAtualStrip = peCiclosAno.find(c => hoje >= c.inicioISO && hoje <= c.terminoISO)
+              || peCiclosAno.find(c => c.inicioISO >= hoje)
+              || peCiclosAno[0];
+            const exStrip = peAtualStrip ? ` · Ex.: ${pad2(peAtualStrip.ciclo)}º ciclo (SE ${pad2(peAtualStrip.se)}: ${peAtualStrip.inicioBR.slice(0,5)} a ${peAtualStrip.terminoBR.slice(0,5)})` : "";
+            peStripEl.style.display = "flex";
+            peStripEl.innerHTML = `<div class="cal-epi-pe-strip-titulo"><span>🎯 Pontos Estratégicos (PE) — ${ano}</span><span class="sugarbo-pe-badge">${peCiclosAno.length} ciclos</span><span class="cal-epi-pe-strip-meta">${escaparHtmlSegura(`${descFreqStrip} · início SE ${pad2(cfgPEAno.semanaInicial)}${exStrip}`)}</span></div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="cal-epi-pe-strip-btn" id="btnCalEpiDestacarPE">${filtroAtivo === "pe" ? "Mostrar todos" : "Destacar PE"}</button><button type="button" class="cal-epi-pe-strip-btn" id="btnCalEpiGerenciarPE">Ver ciclos PE →</button></div>`;
+            document.getElementById("btnCalEpiDestacarPE")?.addEventListener("click", () => {
+              _calEpiFiltroUI = (filtroAtivo === "pe") ? "todos" : "pe";
+              renderizarCalendarioEpidemiologico();
+            });
+            document.getElementById("btnCalEpiGerenciarPE")?.addEventListener("click", () => {
+              const inAnoPe = document.getElementById("peAnoInput");
+              if (inAnoPe) inAnoPe.value = String(ano);
+              ativarSubabaSugarbo("pe");
+            });
+          } else {
+            peStripEl.style.display = "none";
+            peStripEl.innerHTML = "";
+          }
+        }
+
         const calPrintCabSub = document.getElementById("calEpiPrintCabSub");
         if (calPrintCabSub) {
           calPrintCabSub.textContent = `CALENDÁRIO EPIDEMIOLÓGICO E SUGARBO — ${ano} · ${obterAtividadeLabel(at).toUpperCase()}`;
@@ -11688,6 +12717,14 @@
                 ${!leitura && at !== "bloqueio" && pDia.id ? `<button type="button" class="cal-epi-prog-btn-editar" id="btnCalEpiEditarProgDia" data-edit-prog="${escaparHtmlSegura(pDia.id)}">Editar ciclo no SUGARBO</button>` : ""}
               </div>`;
             })() : ""}
+            ${(() => {
+              const peSel = obterCicloPENaData(isoSel);
+              if (!peSel) return "";
+              const extraAj = [];
+              if (peSel.se !== peSel.seOriginal) extraAj.push(`Remanejado (padrão: SE ${pad2(peSel.seOriginal)})`);
+              if (peSel.obs) extraAj.push(`Obs: ${escaparHtmlSegura(peSel.obs)}`);
+              return `<div class="cal-epi-pe-box"><div class="cal-epi-pe-box-titulo"><span>🎯</span><span>Ponto Estratégico (PE) — ${pad2(peSel.ciclo)}º Ciclo</span></div><div class="cal-epi-pe-box-meta">SE ${pad2(peSel.se)}/${peSel.ano} · ${peSel.inicioBR} a ${peSel.terminoBR} (Seg–Sex)<br>Durante esses dias, qualquer dia útil pode ser utilizado para a visita de inspeção ao PE.${extraAj.length ? `<br><strong>${extraAj.join(" · ")}</strong>` : ""}</div></div>`;
+            })()}
             ${prodSel ? `<div style="font-size:0.73rem; color:#1e40af; font-weight:600; margin-top:3px;">📝 Possui lançamentos em: ${escaparHtmlSegura(Array.from(prodSel.atividades).map(a => obterAtividadeLabel(a)).join(", "))}</div>` : ""}
           </div>
 
@@ -12540,11 +13577,12 @@
           ciclos: "sugarboPainelCiclos",
           feriados: "sugarboPainelFeriados",
           semanas: "sugarboPainelSemanas",
+          pe: "sugarboPainelPE",
           arquivo: "sugarboPainelArquivo"
         };
         const at = normalizarAtividade();
         let alvo = mapa[chave] ? chave : "anual";
-        if (at === "bloqueio" && alvo !== "anual") alvo = "anual";
+        if (at === "bloqueio" && alvo !== "anual" && alvo !== "pe") alvo = "anual";
         _sugarboSubabaAtiva = alvo;
         document.querySelectorAll("#calEpiViewNav .sugarbo-subtab").forEach(btn => {
           const ativa = (btn.dataset.calView || btn.dataset.sugarboTab) === alvo;
@@ -12560,6 +13598,7 @@
           else if (alvo === "ciclos") { renderizarTabelaProgramacao(); atualizarPreviewPeriodoCiclo(); }
           else if (alvo === "feriados") renderizarCalendarioSugarbo();
           else if (alvo === "semanas") renderizarPainelSemanasInativas();
+          else if (alvo === "pe") renderizarPainelPE();
         } catch (e) {}
       }
       function resetarFormularioProg() {
@@ -13447,6 +14486,7 @@
           semanasInativas: est.semanasInativas ? JSON.parse(JSON.stringify(est.semanasInativas)) : {},
           calendarioExcecoes: est.calendarioExcecoes ? JSON.parse(JSON.stringify(est.calendarioExcecoes)) : {},
           calendarioObservacoes: est.calendarioObservacoes ? JSON.parse(JSON.stringify(est.calendarioObservacoes)) : {},
+          programacaoPE: est.programacaoPE ? JSON.parse(JSON.stringify(est.programacaoPE)) : {},
           semanasIndex,
           indicesLiraaForm: est.indicesLiraaForm ? JSON.parse(JSON.stringify(est.indicesLiraaForm)) : null,
           indicesCicloForm: est.indicesCicloForm ? JSON.parse(JSON.stringify(est.indicesCicloForm)) : null,
@@ -13468,7 +14508,7 @@
         const antes = JSON.stringify({
           configEquipe: est.configEquipe, configEstrato: est.configEstrato, configEstratoLiraa: est.configEstratoLiraa,
           ciclosConfig: est.ciclosConfig, programacao: est.programacao, licencasMedicas: est.licencasMedicas, usuariosPermitidos: est.usuariosPermitidos,
-          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, calendarioObservacoes: est.calendarioObservacoes,
+          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, calendarioObservacoes: est.calendarioObservacoes, programacaoPE: est.programacaoPE,
           indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
           quarteiroesLiraaTabela: est.quarteiroesLiraaTabela, ciclo: est.ciclo, cicloLiraa: est.cicloLiraa
         });
@@ -13485,6 +14525,7 @@
         if (merged.semanasInativas) est.semanasInativas = merged.semanasInativas;
         if (merged.calendarioExcecoes && typeof merged.calendarioExcecoes === "object") est.calendarioExcecoes = merged.calendarioExcecoes;
         if (merged.calendarioObservacoes && typeof merged.calendarioObservacoes === "object") est.calendarioObservacoes = merged.calendarioObservacoes;
+        if (merged.programacaoPE && typeof merged.programacaoPE === "object") est.programacaoPE = merged.programacaoPE;
         if (merged.indicesLiraaForm) est.indicesLiraaForm = merged.indicesLiraaForm;
         if (merged.indicesCicloForm) est.indicesCicloForm = merged.indicesCicloForm;
         if (merged.quarteiroesLiraaTabela) est.quarteiroesLiraaTabela = merged.quarteiroesLiraaTabela;
@@ -13527,7 +14568,7 @@
         const depois = JSON.stringify({
           configEquipe: est.configEquipe, configEstrato: est.configEstrato, configEstratoLiraa: est.configEstratoLiraa,
           ciclosConfig: est.ciclosConfig, programacao: est.programacao, licencasMedicas: est.licencasMedicas, usuariosPermitidos: est.usuariosPermitidos,
-          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, calendarioObservacoes: est.calendarioObservacoes,
+          semanasInativas: est.semanasInativas, calendarioExcecoes: est.calendarioExcecoes, calendarioObservacoes: est.calendarioObservacoes, programacaoPE: est.programacaoPE,
           indicesLiraaForm: est.indicesLiraaForm, indicesCicloForm: est.indicesCicloForm,
           quarteiroesLiraaTabela: est.quarteiroesLiraaTabela, ciclo: est.ciclo, cicloLiraa: est.cicloLiraa
         });
@@ -13640,6 +14681,7 @@
         if (!estado.semanasInativas || typeof estado.semanasInativas !== "object") estado.semanasInativas = {};
         if (!estado.calendarioExcecoes || typeof estado.calendarioExcecoes !== "object") estado.calendarioExcecoes = {};
         if (!estado.calendarioObservacoes || typeof estado.calendarioObservacoes !== "object") estado.calendarioObservacoes = {};
+        if (!estado.programacaoPE || typeof estado.programacaoPE !== "object") estado.programacaoPE = {};
         if (!estado.ciclosConfig) estado.ciclosConfig = {};
         if (!Array.isArray(estado.relatoriosCampo)) estado.relatoriosCampo = [];
         if (!estado.quarteiroesConcluidos || typeof estado.quarteiroesConcluidos !== "object") estado.quarteiroesConcluidos = {};
@@ -13708,6 +14750,7 @@
         try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
         validarSessaoAposSync();
         if (typeof atualizarEstatisticasEscolhaAtividade === "function") atualizarEstatisticasEscolhaAtividade();
+        try { atualizarAlertaSemanaPE(); } catch(e) {}
       }
       function marcarEscopoSujo(escopo, meta = {}) {
         if (estaModoLeitura() || _v2ApplyingRemote) return;
@@ -14143,7 +15186,7 @@
           Object.assign(res, {
             configEquipe: cfgMerged.configEquipe, configEstrato: cfgMerged.configEstrato, configEstratoLiraa: cfgMerged.configEstratoLiraa,
             ciclosConfig: cfgMerged.ciclosConfig, programacao: cfgMerged.programacao, licencasMedicas: cfgMerged.licencasMedicas || [], usuariosPermitidos: cfgMerged.usuariosPermitidos,
-            semanasInativas: cfgMerged.semanasInativas, calendarioExcecoes: cfgMerged.calendarioExcecoes || {}, calendarioObservacoes: cfgMerged.calendarioObservacoes || {}, indicesLiraaForm: cfgMerged.indicesLiraaForm, indicesCicloForm: cfgMerged.indicesCicloForm,
+            semanasInativas: cfgMerged.semanasInativas, calendarioExcecoes: cfgMerged.calendarioExcecoes || {}, calendarioObservacoes: cfgMerged.calendarioObservacoes || {}, programacaoPE: cfgMerged.programacaoPE || {}, indicesLiraaForm: cfgMerged.indicesLiraaForm, indicesCicloForm: cfgMerged.indicesCicloForm,
             quarteiroesLiraaTabela: cfgMerged.quarteiroesLiraaTabela, ciclo: cfgMerged.ciclo, cicloLiraa: cfgMerged.cicloLiraa
           });
           const relMerged = eng.mergeRelatoriosEResumoPayload(extrairPayloadRelatoriosEResumo(local), extrairPayloadRelatoriosEResumo(nuvem));
@@ -14893,6 +15936,7 @@
         if (!estado.semanasInativas || typeof estado.semanasInativas !== "object") estado.semanasInativas = {};
         if (!estado.calendarioExcecoes || typeof estado.calendarioExcecoes !== "object") estado.calendarioExcecoes = {};
         if (!estado.calendarioObservacoes || typeof estado.calendarioObservacoes !== "object") estado.calendarioObservacoes = {};
+        if (!estado.programacaoPE || typeof estado.programacaoPE !== "object") estado.programacaoPE = {};
         if (!estado.ciclosConfig) estado.ciclosConfig = {};
         if (!estado.cicloFiltroConsolidado) estado.cicloFiltroConsolidado = "1";
         if (!estado.liraaFiltroConsolidado) estado.liraaFiltroConsolidado = "1";
@@ -16539,6 +17583,7 @@
         const bLimp = document.getElementById("btnAbrirLimparBaseAtiva");
         if (bArq) bArq.disabled = emArq;
         if (bLimp) bLimp.disabled = emArq;
+        try { atualizarAlertaSemanaPE(); } catch(e) {}
       }
       function sugerirAnoPadraoArquivamento() {
         const atual = new Date().getFullYear();
@@ -30503,6 +31548,61 @@
             _calEpiSubTabUI = "semanas";
             renderizarCalendarioEpidemiologico();
           });
+          const peAnoEl = document.getElementById("peAnoInput");
+          if (peAnoEl) peAnoEl.addEventListener("change", () => {
+            const v = Number(peAnoEl.value);
+            if (v >= 2020 && v <= 2035) _calEpiAnoUI = v;
+            renderizarPainelPE();
+          });
+          const btnSalvarPE = document.getElementById("btnSalvarConfigPE");
+          if (btnSalvarPE) btnSalvarPE.addEventListener("click", () => {
+            const ano = Number(document.getElementById("peAnoInput")?.value) || obterAnoPadraoCalendarioEpidemiologico();
+            const ativo = Boolean(document.getElementById("peAtivoCheck")?.checked);
+            const semanaInicial = parseInt(document.getElementById("peSemanaInicialSelect")?.value, 10) || 1;
+            const intervaloSemanas = parseInt(document.getElementById("peIntervaloSelect")?.value, 10) || 2;
+            const ok = salvarConfigProgramacaoPE(ano, { ativo, semanaInicial, intervaloSemanas });
+            const st = document.getElementById("peStatusMsg");
+            if (st && ok) {
+              st.textContent = "✅ Programação PE salva!";
+              setTimeout(() => { st.textContent = ""; }, 3000);
+            }
+          });
+          const chkAjustePECanc = document.getElementById("ajustePECanceladoCheck");
+          if (chkAjustePECanc) chkAjustePECanc.addEventListener("change", () => {
+            const selSE = document.getElementById("ajustePESemanaSelect");
+            if (selSE) selSE.disabled = Boolean(chkAjustePECanc.checked);
+          });
+          const modalAjPE = document.getElementById("modalAjustarCicloPE");
+          if (modalAjPE) modalAjPE.addEventListener("click", (ev) => {
+            if (ev.target === modalAjPE) fecharModalAjustarCicloPE();
+          });
+          const btnAlertaPEVer = document.getElementById("btnAlertaPEVerCalendario");
+          if (btnAlertaPEVer) btnAlertaPEVer.addEventListener("click", () => {
+            const alerta = _alertaSemanaPEAtualCache || obterAlertaSemanaPEAtual();
+            if (alerta && alerta.ciclo && alerta.ciclo.ano) {
+              _calEpiAnoUI = Number(alerta.ciclo.ano);
+              const peAno = document.getElementById("peAnoInput");
+              if (peAno) peAno.value = String(alerta.ciclo.ano);
+            }
+            if (typeof window._alternarAbaSistema === "function") {
+              window._alternarAbaSistema("calendario");
+            } else {
+              document.querySelector('.btn-aba-nav[data-aba="calendario"]')?.click();
+            }
+            setTimeout(() => { try { ativarSubabaSugarbo("pe"); } catch(e) {} }, 30);
+          });
+          const btnAlertaPEDisp = document.getElementById("btnAlertaPEDispensar");
+          if (btnAlertaPEDisp) btnAlertaPEDisp.addEventListener("click", () => {
+            const alerta = _alertaSemanaPEAtualCache || obterAlertaSemanaPEAtual();
+            if (alerta && alerta.chave) dispensarAlertaSemanaPE(alerta.chave);
+            atualizarAlertaSemanaPE();
+          });
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) {
+              try { atualizarAlertaSemanaPE(); } catch(e) {}
+            }
+          });
+          try { atualizarAlertaSemanaPE(); } catch(e) {}
           const bCalImpOfc = document.getElementById("btnCalEpiImportarOficiais");
           if (bCalImpOfc) bCalImpOfc.addEventListener("click", () => {
             abrirModalImportarFeriados(Number(_calEpiAnoUI) || obterAnoPadraoCalendarioEpidemiologico());
