@@ -1290,6 +1290,15 @@
       .cal-epi-dia.dia-pf { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
       .cal-epi-dia.dia-oficial-ref { background: #fff1f2; border-color: #fda4af; color: #9f1239; border-style: dashed; }
       .cal-epi-dia.dia-pf-oficial-ref { background: #fefce8; border-color: #fde047; color: #854d0e; border-style: dashed; }
+      .cal-epi-dia.dia-transferido-origem { background: #f8fafc; border-color: #94a3b8; color: #334155; border-style: dashed; }
+      .cal-epi-dia.dia-transferido-origem .cal-epi-dia-sub { color: #0369a1; font-weight: 800; }
+      .sugarbo-cal-dia.dia-transferido-origem { border-style: dashed; border-color: #0284c7; background: #f0f9ff; }
+      .sugarbo-cal-dia.dia-transferido-origem .sugarbo-cal-dia-tag { color: #0369a1; }
+      .cal-epi-transf-box { margin-top: 6px; padding: 7px 9px; border-radius: 6px; background: #eff6ff; border: 1px solid #93c5fd; font-size: 0.73rem; color: #1e3a8a; line-height: 1.35; }
+      .cal-epi-transf-box-acoes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+      .cal-epi-btn-transf { background: #f0f9ff; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 5px; padding: 4px 8px; font-size: 0.71rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+      .cal-epi-btn-transf:hover { background: #e0f2fe; }
+      .sugarbo-excecao-item.transferido { background: #f0f9ff; border-color: #93c5fd; }
       .cal-epi-dia.dia-domingo.dia-feriado,
       .cal-epi-dia.dia-domingo.dia-oficial-ref { background: #991b1b; border-color: #7f1d1d; color: #ffffff; }
       .cal-epi-dia.dia-domingo.dia-pf,
@@ -1332,6 +1341,8 @@
       .cal-epi-mes-fer-data { font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; }
       .cal-epi-mes-fer-tipo { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.25px; flex-shrink: 0; color: #991b1b; }
       .cal-epi-mes-fer-item.tipo-pf .cal-epi-mes-fer-tipo { color: #92400e; }
+      .cal-epi-mes-fer-item.tipo-transferido { background: #f1f5f9; color: #334155; border: 1px dashed #cbd5e1; }
+      .cal-epi-mes-fer-item.tipo-transferido .cal-epi-mes-fer-tipo { color: #0369a1; }
       .cal-epi-mes-fer-motivo { flex: 1; min-width: 0; font-weight: 600; word-break: break-word; }
       .cal-epi-sidebar { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 12px; }
       @media (max-width: 1120px) { .cal-epi-sidebar { position: static; } }
@@ -8193,6 +8204,40 @@
         </div>
       </div>
     </div>
+    <div class="modal-overlay" id="modalTransferirFeriado">
+      <div class="modal-conteudo" style="max-width: 470px;">
+        <div class="modal-header">
+          <h3 style="color: #0369a1;">↪ Transferir Feriado / Ponto Facultativo</h3>
+          <button type="button" class="btn-fechar-modal" onclick="fecharModalTransferirFeriado()">&times;</button>
+        </div>
+        <div id="transfFeriadoOrigemInfo" style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:6px; padding:9px 11px; font-size:0.82rem; color:#0c4a6e; font-weight:600; margin-bottom:10px;"></div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="sugarbo-pe-campo">
+            <label for="transfFeriadoTipoSelect">Tipo transferido</label>
+            <select id="transfFeriadoTipoSelect">
+              <option value="Ponto Facultativo">Ponto Facultativo (PF)</option>
+              <option value="Feriado">Feriado (FER)</option>
+            </select>
+          </div>
+          <div class="sugarbo-pe-campo">
+            <label for="transfFeriadoDataDestino">Transferir para a data</label>
+            <input type="date" id="transfFeriadoDataDestino" />
+          </div>
+          <div class="sugarbo-pe-campo">
+            <label for="transfFeriadoDescDestino">Descrição na nova data</label>
+            <input type="text" id="transfFeriadoDescDestino" maxlength="120" placeholder="Ex.: Dia do Servidor Público (transferido de 28/10/2026)" />
+          </div>
+          <div style="font-size:0.75rem; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:8px 10px; line-height:1.38;">
+            A data original continua registrada como referência comemorativa/oficial, mas passa a contar como <strong>dia de trabalho normal</strong>. O feriado ou ponto facultativo passa a valer na nova data escolhida.
+          </div>
+          <div id="transfFeriadoAviso" style="display:none; font-size:0.76rem; font-weight:700; padding:7px 9px; border-radius:6px;"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn btn-cinza" onclick="fecharModalTransferirFeriado()">Cancelar</button>
+          <button type="button" class="btn btn-verde" onclick="confirmarTransferenciaFeriado()">↪ Confirmar Transferência</button>
+        </div>
+      </div>
+    </div>
     <div class="modal-overlay" id="modalRegularizarQuarteirao">
       <div class="modal-conteudo" style="max-width: 480px;">
         <div class="modal-header"><h3 style="color: #166534;">✓ Regularizar Quarteirão Concluído</h3><button type="button" class="btn-fechar-modal" onclick="fecharModalRegularizarQuarteirao()">&times;</button></div>
@@ -11450,22 +11495,29 @@
         return dow === 0 || dow === 6;
       }
       function normalizarExcecaoCalendarioReg(reg) {
-        if (!reg) return { tipo: "", descricao: "", origem: "manual", atualizadoEm: 0 };
+        if (!reg) return { tipo: "", descricao: "", origem: "manual", transferidoPara: "", transferidoDe: "", tipoOriginal: "", atualizadoEm: 0 };
         if (typeof reg === "string") {
-          return { tipo: normalizarOcorrenciaCalendarioDia(reg), descricao: "", origem: "manual", atualizadoEm: 0 };
+          return { tipo: normalizarOcorrenciaCalendarioDia(reg), descricao: "", origem: "manual", transferidoPara: "", transferidoDe: "", tipoOriginal: "", atualizadoEm: 0 };
         }
         const tipo = normalizarOcorrenciaCalendarioDia(reg.tipo);
+        const transferidoPara = ehDataISOValida(reg.transferidoPara) ? String(reg.transferidoPara).trim() : "";
+        const transferidoDe = ehDataISOValida(reg.transferidoDe) ? String(reg.transferidoDe).trim() : "";
+        const tipoOriginal = normalizarOcorrenciaCalendarioDia(reg.tipoOriginal);
+        const manterDesc = Boolean(tipo || transferidoPara);
         return {
           tipo,
-          descricao: tipo ? String(reg.descricao || "").trim() : "",
+          descricao: manterDesc ? String(reg.descricao || "").trim() : "",
           origem: reg.origem === "oficial" ? "oficial" : "manual",
+          transferidoPara,
+          transferidoDe,
+          tipoOriginal,
           atualizadoEm: Number(reg.atualizadoEm) || 0
         };
       }
       function obterExcecaoCalendarioData(iso, estObj = null) {
         const alvo = estObj || estado;
         if (!ehDataISOValida(iso) || !alvo || !alvo.calendarioExcecoes) {
-          return { tipo: "", descricao: "", origem: "manual", atualizadoEm: 0 };
+          return { tipo: "", descricao: "", origem: "manual", transferidoPara: "", transferidoDe: "", tipoOriginal: "", atualizadoEm: 0 };
         }
         const raw = alvo.calendarioExcecoes[String(iso).trim()];
         return normalizarExcecaoCalendarioReg(raw);
@@ -11708,19 +11760,34 @@
           const iso = String(item?.iso || "").trim();
           if (!ehDataISOValida(iso)) return;
           const normTipo = normalizarOcorrenciaCalendarioDia(item?.tipo);
-          const desc = normTipo ? String(item?.descricao || "").trim() : "";
+          const transferidoPara = ehDataISOValida(item?.transferidoPara) ? String(item.transferidoPara).trim() : "";
+          const transferidoDe = ehDataISOValida(item?.transferidoDe) ? String(item.transferidoDe).trim() : "";
+          const tipoOriginal = normalizarOcorrenciaCalendarioDia(item?.tipoOriginal);
+          const desc = (normTipo || transferidoPara) ? String(item?.descricao || "").trim() : "";
           const orig = item?.origem === "oficial" ? "oficial" : "manual";
           const atual = obterExcecaoCalendarioData(iso);
-          if (!opcoes.forcarMesmoValor && atual.tipo === normTipo && atual.descricao === desc && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, iso)) {
+          if (
+            !opcoes.forcarMesmoValor &&
+            atual.tipo === normTipo &&
+            atual.descricao === desc &&
+            atual.transferidoPara === transferidoPara &&
+            atual.transferidoDe === transferidoDe &&
+            atual.tipoOriginal === tipoOriginal &&
+            Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, iso)
+          ) {
             return;
           }
           const tsItem = Math.max(agoraBase + idx, (Number(atual.atualizadoEm) || 0) + 1);
-          estado.calendarioExcecoes[iso] = {
+          const novoReg = {
             tipo: normTipo,
             descricao: desc,
             origem: orig,
             atualizadoEm: tsItem
           };
+          if (transferidoPara) novoReg.transferidoPara = transferidoPara;
+          if (transferidoDe) novoReg.transferidoDe = transferidoDe;
+          if (tipoOriginal) novoReg.tipoOriginal = tipoOriginal;
+          estado.calendarioExcecoes[iso] = novoReg;
           datasAlteradas.add(iso);
           contador++;
         });
@@ -11774,7 +11841,150 @@
         return contador;
       }
       function definirExcecaoCalendarioData(iso, tipo, opcoes = {}) {
-        return definirExcecoesCalendarioEmLote([{ iso, tipo, descricao: opcoes.descricao || "", origem: opcoes.origem || "manual" }], opcoes);
+        return definirExcecoesCalendarioEmLote([{
+          iso,
+          tipo,
+          descricao: opcoes.descricao || "",
+          origem: opcoes.origem || "manual",
+          transferidoPara: opcoes.transferidoPara || "",
+          transferidoDe: opcoes.transferidoDe || "",
+          tipoOriginal: opcoes.tipoOriginal || ""
+        }], opcoes);
+      }
+      let _transfFeriadoContexto = null;
+      function abrirModalTransferirFeriado(isoOrigem, opcoes = {}) {
+        if (estaModoLeitura() || !ehDataISOValida(isoOrigem)) return;
+        const exc = obterExcecaoCalendarioData(isoOrigem);
+        const anoOrig = anoDeISO(isoOrigem);
+        const ofc = (typeof gerarFeriadosOficiaisAno === "function")
+          ? gerarFeriadosOficiaisAno(anoOrig).find(f => f.iso === isoOrigem)
+          : null;
+        const tipoBase = opcoes.tipo || exc.tipoOriginal || exc.tipo || ofc?.tipoSugerido || "Ponto Facultativo";
+        const descBase = (opcoes.descricao !== undefined && opcoes.descricao !== "")
+          ? opcoes.descricao
+          : (exc.descricao || ofc?.descricao || tipoBase);
+        const origem = opcoes.origem || exc.origem || (ofc ? "oficial" : "manual");
+        const destAtual = exc.transferidoPara || "";
+        _transfFeriadoContexto = { isoOrigem, tipoBase, descBase, origem, destAtual };
+
+        const modal = document.getElementById("modalTransferirFeriado");
+        const origEl = document.getElementById("transfFeriadoOrigemInfo");
+        const selTipo = document.getElementById("transfFeriadoTipoSelect");
+        const inpDest = document.getElementById("transfFeriadoDataDestino");
+        const inpDesc = document.getElementById("transfFeriadoDescDestino");
+        const avisoEl = document.getElementById("transfFeriadoAviso");
+        if (!modal || !inpDest) return;
+        if (origEl) {
+          origEl.textContent = `Data original: ${formatarDataBR(isoOrigem)} (${diaSemanaDeISO(isoOrigem) || ""}) — ${descBase}`;
+        }
+        if (selTipo) selTipo.value = tipoBase === "Feriado" ? "Feriado" : "Ponto Facultativo";
+        inpDest.value = destAtual || "";
+        if (inpDesc) inpDesc.value = `${descBase} (transferido de ${formatarDataBR(isoOrigem)})`;
+        if (avisoEl) { avisoEl.style.display = "none"; avisoEl.textContent = ""; }
+        modal.classList.add("ativo");
+      }
+      function fecharModalTransferirFeriado() {
+        document.getElementById("modalTransferirFeriado")?.classList.remove("ativo");
+        _transfFeriadoContexto = null;
+      }
+      function confirmarTransferenciaFeriado() {
+        if (!_transfFeriadoContexto || estaModoLeitura()) return;
+        const { isoOrigem, descBase, origem, destAtual } = _transfFeriadoContexto;
+        const selTipo = document.getElementById("transfFeriadoTipoSelect");
+        const inpDest = document.getElementById("transfFeriadoDataDestino");
+        const inpDesc = document.getElementById("transfFeriadoDescDestino");
+        const avisoEl = document.getElementById("transfFeriadoAviso");
+        const destISO = String(inpDest?.value || "").trim();
+        const mostrarAviso = (msg, cor = "erro") => {
+          if (!avisoEl) return;
+          avisoEl.textContent = msg;
+          avisoEl.style.display = "block";
+          if (cor === "aviso") {
+            avisoEl.style.background = "#fffbeb";
+            avisoEl.style.color = "#92400e";
+            avisoEl.style.border = "1px solid #fcd34d";
+          } else {
+            avisoEl.style.background = "#fef2f2";
+            avisoEl.style.color = "#991b1b";
+            avisoEl.style.border = "1px solid #fca5a5";
+          }
+        };
+        if (!ehDataISOValida(destISO)) {
+          mostrarAviso("Escolha uma nova data válida para transferir.");
+          return;
+        }
+        if (destISO === isoOrigem) {
+          mostrarAviso("A nova data precisa ser diferente da data original.");
+          return;
+        }
+        const tipoTransf = selTipo?.value === "Feriado" ? "Feriado" : "Ponto Facultativo";
+        const descOrigLimpa = String(descBase || "").trim() || tipoTransf;
+        const descDest = String(inpDesc?.value || "").trim() || `${descOrigLimpa} (transferido de ${formatarDataBR(isoOrigem)})`;
+
+        const lote = [];
+        if (destAtual && destAtual !== destISO) {
+          const regAnt = obterExcecaoCalendarioData(destAtual);
+          if (regAnt.transferidoDe === isoOrigem) {
+            lote.push({ iso: destAtual, tipo: "", descricao: "", origem: "manual" });
+          }
+        }
+        lote.push({
+          iso: isoOrigem,
+          tipo: "",
+          descricao: descOrigLimpa,
+          origem,
+          transferidoPara: destISO,
+          tipoOriginal: tipoTransf
+        });
+        lote.push({
+          iso: destISO,
+          tipo: tipoTransf,
+          descricao: descDest,
+          origem: "manual",
+          transferidoDe: isoOrigem
+        });
+        definirExcecoesCalendarioEmLote(lote, { forcarMesmoValor: true });
+        _calEpiDataSelUI = isoOrigem;
+        _sugarboCalDataSelUI = isoOrigem;
+        fecharModalTransferirFeriado();
+        if (typeof mostrarToast === "function") {
+          mostrarToast(`↪ ${tipoTransf} transferido de ${formatarDataBR(isoOrigem)} para ${formatarDataBR(destISO)}. Dia ${formatarDataBR(isoOrigem)} ficou como trabalho normal.`, "ok");
+        }
+      }
+      function desfazerTransferenciaCalendario(isoQualquer) {
+        if (estaModoLeitura() || !ehDataISOValida(isoQualquer)) return false;
+        const reg = obterExcecaoCalendarioData(isoQualquer);
+        let origISO = "";
+        let destISO = "";
+        if (reg.transferidoPara) {
+          origISO = isoQualquer;
+          destISO = reg.transferidoPara;
+        } else if (reg.transferidoDe) {
+          origISO = reg.transferidoDe;
+          destISO = isoQualquer;
+        } else {
+          return false;
+        }
+        const regOrig = obterExcecaoCalendarioData(origISO);
+        const regDest = obterExcecaoCalendarioData(destISO);
+        const anoOrig = anoDeISO(origISO);
+        const ofcOrig = (typeof gerarFeriadosOficiaisAno === "function")
+          ? gerarFeriadosOficiaisAno(anoOrig).find(f => f.iso === origISO)
+          : null;
+        const tipoRestaurado = regOrig.tipoOriginal || regDest.tipo || ofcOrig?.tipoSugerido || "Ponto Facultativo";
+        const descRestaurada = regOrig.descricao || ofcOrig?.descricao || "";
+        const origRestaurada = regOrig.origem || (ofcOrig ? "oficial" : "manual");
+        const lote = [
+          { iso: origISO, tipo: tipoRestaurado, descricao: descRestaurada, origem: origRestaurada }
+        ];
+        if (!regDest.transferidoDe || regDest.transferidoDe === origISO) {
+          lote.push({ iso: destISO, tipo: "", descricao: "", origem: "manual" });
+        }
+        definirExcecoesCalendarioEmLote(lote, { forcarMesmoValor: true });
+        if (typeof mostrarToast === "function") {
+          mostrarToast(`↩ Transferência desfeita: ${tipoRestaurado} voltou para ${formatarDataBR(origISO)}.`, "ok");
+        }
+        return true;
       }
       function atualizarInterfaceAposMudancaCalendario() {
         _estadoMutacaoSeq++;
@@ -12356,14 +12566,17 @@
         oficiaisLista.forEach(ofc => {
           const exc = obterExcecaoCalendarioData(ofc.iso);
           const temExcExplicit = Boolean(estado?.calendarioExcecoes && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, ofc.iso));
-          const tipoEfetivo = temExcExplicit ? exc.tipo : ofc.tipoSugerido;
+          const foiTransferido = Boolean(exc.transferidoPara);
+          const tipoEfetivo = foiTransferido ? (exc.tipoOriginal || ofc.tipoSugerido) : (temExcExplicit ? exc.tipo : ofc.tipoSugerido);
           feriadosCombinadosMap.set(ofc.iso, {
             iso: ofc.iso,
             br: ofc.br,
             diaSemana: ofc.diaSemana,
             ehFds: ofc.ehFimDeSemana,
             tipo: tipoEfetivo,
-            revertidoManual: temExcExplicit && !exc.tipo,
+            revertidoManual: temExcExplicit && !exc.tipo && !foiTransferido,
+            transferidoPara: exc.transferidoPara || "",
+            transferidoDe: exc.transferidoDe || "",
             descricao: (temExcExplicit && exc.descricao) ? exc.descricao : ofc.descricao,
             esfera: ofc.esfera,
             origem: temExcExplicit ? (exc.origem || "manual") : "oficial_ref",
@@ -12374,25 +12587,36 @@
         Object.keys(estado?.calendarioExcecoes || {}).forEach(iso => {
           if (!String(iso).startsWith(anoPrefix) || !ehDataISOValida(iso)) return;
           const exc = obterExcecaoCalendarioData(iso);
-          if (!exc.tipo) return;
+          if (!exc.tipo && !exc.transferidoPara) return;
           const existing = feriadosCombinadosMap.get(iso);
           if (existing) {
-            existing.tipo = exc.tipo;
-            existing.revertidoManual = false;
-            existing.aplicadoNoControle = true;
+            if (exc.transferidoPara) {
+              existing.tipo = exc.tipoOriginal || existing.tipo;
+              existing.revertidoManual = false;
+              existing.aplicadoNoControle = false;
+              existing.transferidoPara = exc.transferidoPara;
+            } else {
+              existing.tipo = exc.tipo;
+              existing.revertidoManual = false;
+              existing.aplicadoNoControle = true;
+              existing.transferidoDe = exc.transferidoDe || "";
+            }
             if (exc.descricao) existing.descricao = exc.descricao;
           } else {
+            const ehTransfOrig = Boolean(exc.transferidoPara);
             feriadosCombinadosMap.set(iso, {
               iso,
               br: formatarDataBR(iso),
               diaSemana: diaSemanaDeISO(iso) || "",
               ehFds: diaEhFimDeSemanaISO(iso),
-              tipo: exc.tipo,
+              tipo: ehTransfOrig ? (exc.tipoOriginal || "Ponto Facultativo") : exc.tipo,
               revertidoManual: false,
-              descricao: exc.descricao || (exc.tipo === "Feriado" ? "Feriado cadastrado" : "Ponto Facultativo cadastrado"),
-              esfera: "Cadastro equipe",
+              transferidoPara: exc.transferidoPara || "",
+              transferidoDe: exc.transferidoDe || "",
+              descricao: exc.descricao || ((exc.tipoOriginal || exc.tipo) === "Feriado" ? "Feriado cadastrado" : "Ponto Facultativo cadastrado"),
+              esfera: exc.transferidoDe ? "Transferido" : "Cadastro equipe",
               origem: exc.origem || "manual",
-              aplicadoNoControle: true
+              aplicadoNoControle: !ehTransfOrig && Boolean(exc.tipo)
             });
           }
         });
@@ -12479,6 +12703,9 @@
                 cls += " dia-pf";
                 subTag = "PF";
                 ferMesCount++;
+              } else if (exc.transferidoPara) {
+                cls += " dia-transferido-origem";
+                subTag = "TRF";
               } else if (ofc && !(temExcExplicit && !exc.tipo)) {
                 cls += ofc.tipoSugerido === "Ponto Facultativo" ? " dia-pf-oficial-ref" : " dia-oficial-ref";
                 subTag = ofc.tipoSugerido === "Ponto Facultativo" ? "PF*" : "FER*";
@@ -12522,7 +12749,8 @@
               ];
               if (progPrincipalDia) partesTitle.push(`SUGARBO: ${formatarCicloTexto(progPrincipalDia.ciclo, at)}`);
               if (peCicloDia) partesTitle.push(`PE ${pad2(peCicloDia.ciclo)}º ciclo (${peCicloDia.inicioBR.slice(0,5)} a ${peCicloDia.terminoBR.slice(0,5)}) — qualquer dia útil`);
-              if (exc.tipo) partesTitle.push(`${exc.tipo}${exc.descricao ? `: ${exc.descricao}` : ""}`);
+              if (exc.tipo) partesTitle.push(`${exc.tipo}${exc.descricao ? `: ${exc.descricao}` : ""}${exc.transferidoDe ? ` (transferido de ${formatarDataBR(exc.transferidoDe)})` : ""}`);
+              else if (exc.transferidoPara) partesTitle.push(`${exc.descricao || ofc?.descricao || "Data comemorativa"} — transferido p/ ${formatarDataBR(exc.transferidoPara)} (trabalho normal)`);
               else if (ofc) partesTitle.push(`Oficial (${ofc.tipoSugerido}): ${ofc.descricao}`);
               if (obs.marcado) {
                 const mInfo = CAL_EPI_MARCADORES[obs.marcador || "observacao"];
@@ -12548,14 +12776,22 @@
               ${feriadosMes.map(f => {
                 const seF = obterSemanaEpidemiologicaDeISO(f.iso);
                 const ehPf = f.tipo === "Ponto Facultativo";
-                const tagF = ehPf ? (f.aplicadoNoControle ? "PF" : "PF*") : (f.aplicadoNoControle ? "FER" : "FER*");
-                const hayF = `${f.br} se ${pad2(seF)} ${f.descricao || ""} ${f.esfera || ""} ${f.tipo || ""}`.toLowerCase();
+                const ehTransfOrig = Boolean(f.transferidoPara);
+                const tagF = ehTransfOrig ? "TRF" : (ehPf ? (f.aplicadoNoControle ? "PF" : "PF*") : (f.aplicadoNoControle ? "FER" : "FER*"));
+                const clsF = ehTransfOrig ? "tipo-transferido" : (ehPf ? "tipo-pf" : "tipo-feriado");
+                const extraTxt = ehTransfOrig
+                  ? ` (→ ${formatarDataBR(f.transferidoPara).slice(0, 5)})`
+                  : (f.transferidoDe ? ` (de ${formatarDataBR(f.transferidoDe).slice(0, 5)})` : "");
+                const hayF = `${f.br} se ${pad2(seF)} ${f.descricao || ""} ${f.esfera || ""} ${f.tipo || ""} ${extraTxt}`.toLowerCase();
                 const atenuadoF = (filtroAtivo === "observacoes" && !obterObservacaoCalendarioData(f.iso).marcado) || (buscaTermo && !hayF.includes(buscaTermo));
+                const titleF = ehTransfOrig
+                  ? `${f.br} (${f.diaSemana}) · SE ${pad2(seF)} · ${f.descricao} — transferido p/ ${formatarDataBR(f.transferidoPara)} (trabalho normal)`
+                  : `${f.br} (${f.diaSemana}) · SE ${pad2(seF)} · ${f.tipo}${f.transferidoDe ? ` (transferido de ${formatarDataBR(f.transferidoDe)})` : (f.aplicadoNoControle ? "" : " (ref. oficial)")} · ${f.esfera}: ${f.descricao}`;
                 return `
-                  <button type="button" class="cal-epi-mes-fer-item ${ehPf ? "tipo-pf" : "tipo-feriado"} ${f.iso === isoSel ? "sel" : ""} ${atenuadoF && f.iso !== isoSel ? "atenuado" : ""}" data-calepi-iso="${f.iso}" title="${escaparHtmlSegura(`${f.br} (${f.diaSemana}) · SE ${pad2(seF)} · ${f.tipo}${f.aplicadoNoControle ? "" : " (ref. oficial)"} · ${f.esfera}: ${f.descricao}`)}">
+                  <button type="button" class="cal-epi-mes-fer-item ${clsF} ${f.iso === isoSel ? "sel" : ""} ${atenuadoF && f.iso !== isoSel ? "atenuado" : ""}" data-calepi-iso="${f.iso}" title="${escaparHtmlSegura(titleF)}">
                     <span class="cal-epi-mes-fer-data">${f.br.slice(0, 5)}</span>
                     <span class="cal-epi-mes-fer-tipo">${tagF}</span>
-                    <span class="cal-epi-mes-fer-motivo">${escaparHtmlSegura(f.descricao)}</span>
+                    <span class="cal-epi-mes-fer-motivo">${escaparHtmlSegura(f.descricao + extraTxt)}</span>
                   </button>
                 `;
               }).join("")}
@@ -12727,10 +12963,12 @@
         const leitura = estaModoLeitura();
 
         const infoStatusDia = excSel.tipo
-          ? `${excSel.tipo}${excSel.descricao ? ` — ${excSel.descricao}` : ""}`
-          : (ofcSel && !(temExcSel && !excSel.tipo)
-              ? `Feriado Oficial (${ofcSel.tipoSugerido}): ${ofcSel.descricao}`
-              : (fdsSel ? "Fim de semana" : "Dia útil normal"));
+          ? `${excSel.tipo}${excSel.descricao ? ` — ${excSel.descricao}` : ""}${excSel.transferidoDe ? ` (transferido de ${formatarDataBR(excSel.transferidoDe)})` : ""}`
+          : (excSel.transferidoPara
+              ? `Dia útil normal — ${excSel.descricao || ofcSel?.descricao || "Data comemorativa"} (transferido p/ ${formatarDataBR(excSel.transferidoPara)})`
+              : (ofcSel && !(temExcSel && !excSel.tipo)
+                  ? `Feriado Oficial (${ofcSel.tipoSugerido}): ${ofcSel.descricao}`
+                  : (fdsSel ? "Fim de semana" : "Dia útil normal")));
 
         inspEl.innerHTML = `
           <div class="cal-epi-painel-titulo">
@@ -12770,10 +13008,30 @@
             ${prodSel ? `<div style="font-size:0.73rem; color:#1e40af; font-weight:600; margin-top:3px;">📝 Possui lançamentos em: ${escaparHtmlSegura(Array.from(prodSel.atividades).map(a => obterAtividadeLabel(a)).join(", "))}</div>` : ""}
           </div>
 
-          ${ofcSel && !excSel.tipo ? `
+          ${excSel.transferidoPara ? `
+            <div class="cal-epi-transf-box">
+              <strong>↪ Transferido para ${formatarDataBR(excSel.transferidoPara)}:</strong> ${escaparHtmlSegura(excSel.descricao || ofcSel?.descricao || "Data oficial")} permanece como referência, mas hoje conta como <strong>trabalho normal</strong>.
+              <div class="cal-epi-transf-box-acoes">
+                <button type="button" class="cal-epi-btn-transf" id="btnCalEpiVerDestinoTransf" data-jump-iso="${excSel.transferidoPara}">📅 Ver ${formatarDataBR(excSel.transferidoPara)}</button>
+                ${!leitura ? `<button type="button" class="cal-epi-btn-transf" id="btnCalEpiAlterarTransf">↪ Alterar data</button><button type="button" class="cal-epi-btn-transf" id="btnCalEpiDesfazerTransf">↩ Desfazer</button>` : ""}
+              </div>
+            </div>
+          ` : ""}
+
+          ${excSel.transferidoDe ? `
+            <div class="cal-epi-transf-box">
+              <strong>↪ Transferido de ${formatarDataBR(excSel.transferidoDe)}:</strong> este dia vale como <strong>${escaparHtmlSegura(excSel.tipo)}</strong> no lugar da data original.
+              <div class="cal-epi-transf-box-acoes">
+                <button type="button" class="cal-epi-btn-transf" id="btnCalEpiVerOrigemTransf" data-jump-iso="${excSel.transferidoDe}">📅 Ver ${formatarDataBR(excSel.transferidoDe)}</button>
+                ${!leitura ? `<button type="button" class="cal-epi-btn-transf" id="btnCalEpiDesfazerTransf">↩ Desfazer transferência</button>` : ""}
+              </div>
+            </div>
+          ` : ""}
+
+          ${ofcSel && !excSel.tipo && !excSel.transferidoPara ? `
             <div style="padding:7px 9px; border-radius:6px; background:#fff1f2; border:1px solid #fecdd3; font-size:0.74rem; color:#9f1239;">
               <strong>📅 Data Oficial (${escaparHtmlSegura(ofcSel.esfera)}):</strong> ${escaparHtmlSegura(ofcSel.descricao)}
-              ${!leitura ? `<div style="margin-top:6px;"><button type="button" class="btn btn-cinza" id="btnCalEpiAplicarOficialDia" style="padding:4px 9px; font-size:0.72rem; font-weight:700;">Aplicar como ${escaparHtmlSegura(ofcSel.tipoSugerido)} no expediente</button></div>` : ""}
+              ${!leitura ? `<div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:5px;"><button type="button" class="btn btn-cinza" id="btnCalEpiAplicarOficialDia" style="padding:4px 9px; font-size:0.72rem; font-weight:700;">Aplicar como ${escaparHtmlSegura(ofcSel.tipoSugerido)} no expediente</button><button type="button" class="cal-epi-btn-transf" id="btnCalEpiTransferirDia">↪ Transferir p/ outra data</button></div>` : ""}
             </div>
           ` : ""}
 
@@ -12820,6 +13078,7 @@
               <input type="text" id="calEpiExcDescInput" value="${escaparHtmlSegura(excSel.descricao || "")}" placeholder="Nome do feriado / motivo..." style="flex:1; min-width:120px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.75rem;" />
               <button type="button" class="btn btn-cinza" id="btnCalEpiSalvarExcDesc" style="padding:5px 9px; font-size:0.72rem;" ${!excSel.tipo ? "disabled" : ""}>Salvar</button>
             </div>
+            ${!leitura && excSel.tipo && !excSel.transferidoDe ? `<div><button type="button" class="cal-epi-btn-transf" id="btnCalEpiTransferirDia" style="width:100%;">↪ Transferir este ${escaparHtmlSegura(excSel.tipo)} para outra data</button></div>` : ""}
           </div>
         `;
 
@@ -12838,6 +13097,34 @@
             definirExcecaoCalendarioData(isoSel, ofcSel.tipoSugerido, { descricao: ofcSel.descricao, origem: "oficial" });
           });
         }
+        const btnTransfDia = document.getElementById("btnCalEpiTransferirDia");
+        if (btnTransfDia) {
+          btnTransfDia.addEventListener("click", () => {
+            abrirModalTransferirFeriado(isoSel);
+          });
+        }
+        const btnAltTransf = document.getElementById("btnCalEpiAlterarTransf");
+        if (btnAltTransf) {
+          btnAltTransf.addEventListener("click", () => {
+            abrirModalTransferirFeriado(isoSel);
+          });
+        }
+        const btnDesfTransf = document.getElementById("btnCalEpiDesfazerTransf");
+        if (btnDesfTransf) {
+          btnDesfTransf.addEventListener("click", () => {
+            desfazerTransferenciaCalendario(isoSel);
+          });
+        }
+        [document.getElementById("btnCalEpiVerDestinoTransf"), document.getElementById("btnCalEpiVerOrigemTransf")].forEach(b => {
+          if (!b) return;
+          b.addEventListener("click", () => {
+            const jIso = b.getAttribute("data-jump-iso");
+            if (!jIso) return;
+            _calEpiDataSelUI = jIso;
+            _calEpiAnoUI = anoDeISO(jIso);
+            renderizarCalendarioEpidemiologico();
+          });
+        });
         inspEl.querySelectorAll("[data-marcador]").forEach(btn => {
           btn.addEventListener("click", () => {
             const mk = btn.getAttribute("data-marcador") || "observacao";
@@ -12981,10 +13268,14 @@
             } else {
               listaEl.innerHTML = ferFiltrados.map(item => {
                 const seI = obterSemanaEpidemiologicaDeISO(item.iso);
-                const clsTipo = item.revertidoManual ? "" : (item.tipo === "Ponto Facultativo" ? "tipo-pf" : "tipo-feriado");
-                const statusBadge = item.revertidoManual
-                  ? "Revertido p/ normal"
-                  : (item.aplicadoNoControle ? `${item.tipo}` : `${item.tipo} (ref. oficial)`);
+                const clsTipo = (item.revertidoManual || item.transferidoPara) ? "" : (item.tipo === "Ponto Facultativo" ? "tipo-pf" : "tipo-feriado");
+                const statusBadge = item.transferidoPara
+                  ? `Trabalho normal · Transferido p/ ${formatarDataBR(item.transferidoPara)}`
+                  : (item.transferidoDe
+                      ? `${item.tipo} · Transferido de ${formatarDataBR(item.transferidoDe)}`
+                      : (item.revertidoManual
+                          ? "Revertido p/ normal"
+                          : (item.aplicadoNoControle ? `${item.tipo}` : `${item.tipo} (ref. oficial)`)));
                 return `
                   <button type="button" class="cal-epi-lista-item ${clsTipo} ${item.iso === isoSel ? "sel" : ""}" data-calepi-jump="${item.iso}">
                     <div style="min-width:0; flex:1;">
@@ -13055,6 +13346,7 @@
           { iso: `${y}-07-02`, descricao: "Independência da Bahia", esfera: "Estadual · BA", tipoSugerido: "Feriado" },
           { iso: `${y}-09-07`, descricao: "Independência do Brasil", esfera: "Nacional", tipoSugerido: "Feriado" },
           { iso: `${y}-10-12`, descricao: "Nossa Senhora Aparecida", esfera: "Nacional", tipoSugerido: "Feriado" },
+          { iso: `${y}-10-28`, descricao: "Dia do Servidor Público", esfera: "Nacional", tipoSugerido: "Ponto Facultativo" },
           { iso: `${y}-11-02`, descricao: "Finados", esfera: "Nacional", tipoSugerido: "Feriado" },
           { iso: `${y}-11-15`, descricao: "Proclamação da República", esfera: "Nacional", tipoSugerido: "Feriado" },
           { iso: `${y}-11-20`, descricao: "Dia Nacional de Zumbi e da Consciência Negra", esfera: "Nacional", tipoSugerido: "Feriado" },
@@ -13283,11 +13575,15 @@
             let tag = "";
             if (classif === "Feriado") { cls += "dia-feriado"; tag = "FER"; }
             else if (classif === "Ponto Facultativo") { cls += "dia-pf"; tag = "PF"; }
+            else if (exc.transferidoPara) { cls += "dia-util dia-transferido-origem"; tag = "TRF"; }
             else if (ehFds) { cls += "dia-fimsemana"; tag = ""; }
             else { cls += "dia-util"; tag = ""; }
             if (iso === _sugarboCalDataSelUI) cls += " dia-selecionado";
             btn.className = cls;
-            btn.title = `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)}) · SE ${pad2(seDia)}${classif ? ` · ${classif}` : (ehFds ? " · Fim de semana" : " · Dia útil")}${exc.descricao ? ` — ${exc.descricao}` : ""}${temProd ? " · Possui produção lançada" : ""}`;
+            const infoExtraTitle = exc.transferidoPara
+              ? ` · ${exc.descricao || "Data transferida"} (transferido p/ ${formatarDataBR(exc.transferidoPara)} — trabalho normal)`
+              : (exc.descricao ? ` — ${exc.descricao}` : "");
+            btn.title = `${formatarDataBR(iso)} (${diaSemanaDeISO(iso)}) · SE ${pad2(seDia)}${classif ? ` · ${classif}` : (ehFds ? " · Fim de semana" : " · Dia útil")}${infoExtraTitle}${temProd ? " · Possui produção lançada" : ""}`;
             btn.innerHTML = `${temProd ? `<span class="sugarbo-cal-dia-prod" title="Possui lançamento de produção preservado"></span>` : ""}<span class="sugarbo-cal-dia-num">${String(d).padStart(2, "0")}</span>${tag ? `<span class="sugarbo-cal-dia-tag">${tag}</span>` : ""}`;
             btn.addEventListener("click", () => {
               _sugarboCalDataSelUI = iso;
@@ -13338,8 +13634,28 @@
           <div style="margin-top:7px; display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
             <input type="text" id="sugarboCalDescInput" value="${escaparHtmlSegura(excSel.descricao || "")}" placeholder="Descrição/motivo (opcional)..." style="flex:1; min-width:140px; padding:5px 7px; border:1px solid #cbd5e1; border-radius:5px; font-size:0.75rem;" />
             <button type="button" class="btn btn-cinza" id="btnSugarboSalvarDesc" style="padding:5px 9px; font-size:0.72rem;" ${!classifSel ? "disabled" : ""}>Salvar nota</button>
+            ${classifSel && !excSel.transferidoDe ? `<button type="button" class="cal-epi-btn-transf" id="btnSugarboTransferirDiaSel">↪ Transferir</button>` : ""}
             ${classifSel ? `<button type="button" class="btn btn-cinza" id="btnSugarboReverterDiaSel" style="padding:5px 9px; font-size:0.72rem; font-weight:700;">↩️ Reverter</button>` : ""}
           </div>
+          ${excSel.transferidoPara ? `
+            <div class="cal-epi-transf-box">
+              <strong>↪ Transferido para ${formatarDataBR(excSel.transferidoPara)}:</strong> ${escaparHtmlSegura(excSel.descricao || "Data oficial")} permanece como referência, mas hoje é <strong>trabalho normal</strong>.
+              <div class="cal-epi-transf-box-acoes">
+                <button type="button" class="cal-epi-btn-transf" id="btnSugarboVerDestTransf">📅 Ver ${formatarDataBR(excSel.transferidoPara)}</button>
+                <button type="button" class="cal-epi-btn-transf" id="btnSugarboAlterarTransf">↪ Alterar data</button>
+                <button type="button" class="cal-epi-btn-transf" id="btnSugarboDesfazerTransf">↩ Desfazer</button>
+              </div>
+            </div>
+          ` : ""}
+          ${excSel.transferidoDe ? `
+            <div class="cal-epi-transf-box">
+              <strong>↪ Transferido de ${formatarDataBR(excSel.transferidoDe)}:</strong> conta como ${escaparHtmlSegura(excSel.tipo)} no lugar da data original.
+              <div class="cal-epi-transf-box-acoes">
+                <button type="button" class="cal-epi-btn-transf" id="btnSugarboVerOrigTransf">📅 Ver ${formatarDataBR(excSel.transferidoDe)}</button>
+                <button type="button" class="cal-epi-btn-transf" id="btnSugarboDesfazerTransf">↩ Desfazer transferência</button>
+              </div>
+            </div>
+          ` : ""}
         `;
 
         editor.querySelectorAll("[data-cal-tipo]").forEach(b => {
@@ -13356,7 +13672,37 @@
           btnDesc.addEventListener("click", () => {
             if (estaModoLeitura() || !classifSel) return;
             const desc = document.getElementById("sugarboCalDescInput")?.value?.trim() || "";
-            definirExcecaoCalendarioData(isoSel, classifSel, { descricao: desc, origem: excSel.origem || "manual", forcarMesmoValor: true });
+            definirExcecaoCalendarioData(isoSel, classifSel, { descricao: desc, origem: excSel.origem || "manual", transferidoDe: excSel.transferidoDe || "", forcarMesmoValor: true });
+          });
+        }
+        const btnTransfSel = document.getElementById("btnSugarboTransferirDiaSel");
+        if (btnTransfSel) {
+          btnTransfSel.addEventListener("click", () => abrirModalTransferirFeriado(isoSel));
+        }
+        const btnAltTransfSel = document.getElementById("btnSugarboAlterarTransf");
+        if (btnAltTransfSel) {
+          btnAltTransfSel.addEventListener("click", () => abrirModalTransferirFeriado(isoSel));
+        }
+        const btnDesfTransfSel = document.getElementById("btnSugarboDesfazerTransf");
+        if (btnDesfTransfSel) {
+          btnDesfTransfSel.addEventListener("click", () => desfazerTransferenciaCalendario(isoSel));
+        }
+        const btnVerDest = document.getElementById("btnSugarboVerDestTransf");
+        if (btnVerDest && excSel.transferidoPara) {
+          btnVerDest.addEventListener("click", () => {
+            _sugarboCalAnoUI = anoDeISO(excSel.transferidoPara);
+            _sugarboCalMesUI = Number(excSel.transferidoPara.split("-")[1]) - 1;
+            _sugarboCalDataSelUI = excSel.transferidoPara;
+            renderizarCalendarioSugarbo();
+          });
+        }
+        const btnVerOrig = document.getElementById("btnSugarboVerOrigTransf");
+        if (btnVerOrig && excSel.transferidoDe) {
+          btnVerOrig.addEventListener("click", () => {
+            _sugarboCalAnoUI = anoDeISO(excSel.transferidoDe);
+            _sugarboCalMesUI = Number(excSel.transferidoDe.split("-")[1]) - 1;
+            _sugarboCalDataSelUI = excSel.transferidoDe;
+            renderizarCalendarioSugarbo();
           });
         }
         const btnRev = document.getElementById("btnSugarboReverterDiaSel");
@@ -13373,29 +13719,40 @@
           const listaAno = Object.keys(mapaExcs)
             .filter(iso => ehDataISOValida(iso) && anoDeISO(iso) === ano)
             .map(iso => ({ iso, ...normalizarExcecaoCalendarioReg(mapaExcs[iso]) }))
-            .filter(x => x.tipo === "Feriado" || x.tipo === "Ponto Facultativo")
+            .filter(x => x.tipo === "Feriado" || x.tipo === "Ponto Facultativo" || Boolean(x.transferidoPara))
             .sort((a, b) => a.iso.localeCompare(b.iso));
           const contEl = document.getElementById("sugarboCalContExcecoes");
-          if (contEl) contEl.textContent = String(listaAno.length);
+          if (contEl) contEl.textContent = String(listaAno.filter(x => x.tipo === "Feriado" || x.tipo === "Ponto Facultativo").length);
           listaExcEl.innerHTML = "";
           if (listaAno.length === 0) {
             listaExcEl.innerHTML = `<div style="font-size:0.76rem; color:#64748b; padding:8px; text-align:center; background:#f8fafc; border-radius:6px; border:1px dashed #cbd5e1;">Nenhum feriado ou ponto facultativo cadastrado para ${ano}.</div>`;
           } else {
             listaAno.forEach(item => {
               const row = document.createElement("div");
-              row.className = `sugarbo-excecao-item ${item.tipo === "Feriado" ? "feriado" : "pf"}`;
+              const ehTransfOrig = Boolean(item.transferidoPara);
+              row.className = `sugarbo-excecao-item ${ehTransfOrig ? "transferido" : (item.tipo === "Feriado" ? "feriado" : "pf")}`;
               const semSE = obterSemanaEpidemiologicaDeISO(item.iso);
               const temProdItem = Boolean(mapaProd[item.iso]);
+              const corTit = ehTransfOrig ? "#0369a1" : (item.tipo === "Feriado" ? "#991b1b" : "#92400e");
+              const rotuloTipo = ehTransfOrig
+                ? `TRF · Trabalho normal (→ ${formatarDataBR(item.transferidoPara)})`
+                : (item.tipo === "Feriado" ? "FER (Feriado)" : "PF (Ponto Fac.)");
+              const subDesc = ehTransfOrig
+                ? `${item.descricao || "Data oficial"} · transferido p/ ${formatarDataBR(item.transferidoPara)}`
+                : `${item.descricao ? item.descricao : "Sem descrição"}${item.transferidoDe ? ` · de ${formatarDataBR(item.transferidoDe)}` : ""}`;
+              const acoesHtml = ehTransfOrig
+                ? `<div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;"><button type="button" class="cal-epi-btn-transf" data-exc-acao="desfazer">↩ Desfazer</button></div>`
+                : `<div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">${!item.transferidoDe ? `<button type="button" class="cal-epi-btn-transf" data-exc-acao="transferir">↪ Transferir</button>` : `<button type="button" class="cal-epi-btn-transf" data-exc-acao="desfazer">↩ Desfazer</button>`}<button type="button" class="btn btn-cinza" data-exc-acao="reverter" style="padding:3px 8px; font-size:0.72rem; font-weight:700; white-space:nowrap;">↩️ Reverter</button></div>`;
               row.innerHTML = `
                 <div style="display:flex; flex-direction:column; gap:1px; cursor:pointer;" class="sugarbo-exc-info">
-                  <div style="font-weight:800; color:${item.tipo === "Feriado" ? "#991b1b" : "#92400e"}; font-variant-numeric:tabular-nums;">
-                    ${formatarDataBR(item.iso)} (${(diaSemanaDeISO(item.iso) || "").slice(0, 3)}) · SE ${pad2(semSE)} — ${item.tipo === "Feriado" ? "FER (Feriado)" : "PF (Ponto Fac.)"}
+                  <div style="font-weight:800; color:${corTit}; font-variant-numeric:tabular-nums;">
+                    ${formatarDataBR(item.iso)} (${(diaSemanaDeISO(item.iso) || "").slice(0, 3)}) · SE ${pad2(semSE)} — ${rotuloTipo}
                   </div>
                   <div style="font-size:0.72rem; color:#475569;">
-                    ${item.descricao ? escaparHtmlSegura(item.descricao) : "Sem descrição"}${temProdItem ? " · <strong>Com produção preservada</strong>" : ""}
+                    ${escaparHtmlSegura(subDesc)}${temProdItem ? " · <strong>Com produção preservada</strong>" : ""}
                   </div>
                 </div>
-                <button type="button" class="btn btn-cinza" style="padding:3px 8px; font-size:0.72rem; font-weight:700; white-space:nowrap;">↩️ Reverter</button>
+                ${acoesHtml}
               `;
               row.querySelector(".sugarbo-exc-info").addEventListener("click", () => {
                 _sugarboCalAnoUI = anoDeISO(item.iso);
@@ -13403,7 +13760,9 @@
                 _sugarboCalDataSelUI = item.iso;
                 renderizarCalendarioSugarbo();
               });
-              row.querySelector("button").addEventListener("click", () => {
+              row.querySelector('[data-exc-acao="transferir"]')?.addEventListener("click", () => abrirModalTransferirFeriado(item.iso));
+              row.querySelector('[data-exc-acao="desfazer"]')?.addEventListener("click", () => desfazerTransferenciaCalendario(item.iso));
+              row.querySelector('[data-exc-acao="reverter"]')?.addEventListener("click", () => {
                 if (estaModoLeitura()) return;
                 definirExcecaoCalendarioData(item.iso, "", { descricao: "", origem: "manual" });
               });
@@ -31617,6 +31976,26 @@
           const modalAjPE = document.getElementById("modalAjustarCicloPE");
           if (modalAjPE) modalAjPE.addEventListener("click", (ev) => {
             if (ev.target === modalAjPE) fecharModalAjustarCicloPE();
+          });
+          const modalTransfFer = document.getElementById("modalTransferirFeriado");
+          if (modalTransfFer) modalTransfFer.addEventListener("click", (ev) => {
+            if (ev.target === modalTransfFer) fecharModalTransferirFeriado();
+          });
+          const inpTransfDest = document.getElementById("transfFeriadoDataDestino");
+          if (inpTransfDest) inpTransfDest.addEventListener("change", () => {
+            const avisoEl = document.getElementById("transfFeriadoAviso");
+            if (!avisoEl) return;
+            const dVal = String(inpTransfDest.value || "").trim();
+            if (ehDataISOValida(dVal) && diaEhFimDeSemanaISO(dVal)) {
+              avisoEl.textContent = "Atenção: a data escolhida cai em um fim de semana.";
+              avisoEl.style.display = "block";
+              avisoEl.style.background = "#fffbeb";
+              avisoEl.style.color = "#92400e";
+              avisoEl.style.border = "1px solid #fcd34d";
+            } else {
+              avisoEl.style.display = "none";
+              avisoEl.textContent = "";
+            }
           });
           const btnAlertaPEVer = document.getElementById("btnAlertaPEVerCalendario");
           if (btnAlertaPEVer) btnAlertaPEVer.addEventListener("click", () => {
