@@ -959,7 +959,10 @@
       .badge-contagem-agentes { background: #f0fdf4; color: #14532d; border: 1px solid #86efac; border-radius: 9999px; padding: 4px 12px; font-size: 0.78rem; font-weight: 700; }
       .form-cadastro-agente { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
       .form-cadastro-agente input { flex: 1; min-width: 240px; padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; outline: none; }
+      .form-cadastro-agente input.input-matricula-novo-agente { flex: 0 1 180px; min-width: 140px; font-variant-numeric: tabular-nums; }
       .form-cadastro-agente input:focus { border-color: #16a34a; }
+      .input-matricula-ag-cfg { border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-weight: 600; width: 100%; max-width: 140px; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+      .input-matricula-ag-cfg:focus, .input-nome-ag-cfg:focus { border-color: #16a34a; outline: none; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15); }
       .btn-cadastrar-agente { background: #166534; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
       .tabela-agentes-config-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 6px; }
       .tabela-agentes-config { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
@@ -4556,6 +4559,7 @@
           width: 100%;
           min-height: 42px;
           font-size: 15px;
+          flex: 1 1 100%;
         }
         #aba-config-equipe .btn-cadastrar-agente {
           width: 100%;
@@ -5199,8 +5203,8 @@
         }
         #aba-config-equipe .tabela-agentes-config tbody tr {
           display: grid;
-          grid-template-columns: 42px minmax(0, 1fr);
-          gap: 8px 10px;
+          grid-template-columns: 40px minmax(0, 1fr) 110px;
+          gap: 8px 8px;
           align-items: center;
           width: 100%;
           box-sizing: border-box;
@@ -5251,30 +5255,42 @@
           box-sizing: border-box;
         }
         #aba-config-equipe .tabela-agentes-config tbody td:nth-child(3) {
+          grid-column: 3;
+          grid-row: 1;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(3) .input-matricula-ag-cfg {
+          width: 100% !important;
+          max-width: none !important;
+          min-height: 40px;
+          font-size: 14px !important;
+          padding: 7px 8px !important;
+          box-sizing: border-box;
+        }
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(4) {
           grid-column: 1 / -1;
           grid-row: 2;
           font-size: 0.8rem;
           line-height: 1.4;
           word-break: break-word;
         }
-        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(3) .cfg-status-cell {
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(4) .cfg-status-cell {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
           gap: 4px 8px;
         }
-        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(4) {
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(5) {
           grid-column: 1 / -1;
           grid-row: 3;
           padding-top: 8px;
           border-top: 1px dashed #e2e8f0;
         }
-        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(4) > div {
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(5) > div {
           justify-content: stretch !important;
           width: 100%;
           gap: 6px !important;
         }
-        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(4) .btn-acao-cfg {
+        #aba-config-equipe .tabela-agentes-config tbody td:nth-child(5) .btn-acao-cfg {
           flex: 1 1 auto;
           justify-content: center;
           min-height: 38px;
@@ -7519,8 +7535,10 @@
               <div class="config-grupo"><label for="cfgEstrato">📍 Estrato:</label><input type="text" id="cfgEstrato" /></div>
               <div class="config-grupo"><label for="cfgEquipe">👥 Equipe:</label><input type="text" id="cfgEquipe" /></div>
               <div class="config-grupo"><label for="cfgSupervisor">👔 Supervisor Titular:</label><input type="text" id="cfgSupervisor" /></div>
+              <div class="config-grupo"><label for="cfgSupervisorMatricula">🪪 Matrícula (Supervisor):</label><input type="text" id="cfgSupervisorMatricula" maxlength="40" placeholder="Nº da matrícula..." style="font-variant-numeric: tabular-nums;" /></div>
               <div class="config-grupo"><label for="cfgSupervisorStatus">📝 Status / Ocorrências do Supervisor:</label><input type="text" id="cfgSupervisorStatus" placeholder="Ex.: Ativo, Férias, Licença, Reunião..." /></div>
               <div class="config-grupo"><label for="cfgResponsavel">✍️ Responsável:</label><input type="text" id="cfgResponsavel" /></div>
+              <div class="config-grupo"><label for="cfgResponsavelMatricula">🪪 Matrícula (Responsável):</label><input type="text" id="cfgResponsavelMatricula" maxlength="40" placeholder="Nº da matrícula..." style="font-variant-numeric: tabular-nums;" /></div>
               <div class="config-grupo"><label for="cfgResponsavelStatus">📝 Status / Ocorrências do Responsável:</label><input type="text" id="cfgResponsavelStatus" placeholder="Ex.: Ativo, Férias, Licença, Reunião..." /></div>
             </div>
             <div id="bannerSubstituicaoSupervisorAtiva" class="sub-sup-banner" style="display:none;"></div>
@@ -7640,11 +7658,12 @@
             </div>
             <div class="form-cadastro-agente">
               <input type="text" id="inputNomeNovoAgente" placeholder="Nome completo do novo agente..." />
+              <input type="text" id="inputMatriculaNovoAgente" class="input-matricula-novo-agente" maxlength="40" placeholder="Matrícula (opcional)..." aria-label="Matrícula do novo agente" />
               <button type="button" class="btn btn-cadastrar-agente" id="btnCadastrarAgenteEquipe">➕ Cadastrar Agente</button>
             </div>
             <div class="tabela-agentes-config-wrap">
               <table class="tabela-agentes-config">
-                <thead><tr><th style="width: 50px;">#</th><th>Nome</th><th style="width: 240px;">Status / Motivo</th><th style="width: 260px;">Ações</th></tr></thead>
+                <thead><tr><th style="width: 50px;">#</th><th>Nome</th><th style="width: 145px;">Matrícula</th><th style="width: 240px;">Status / Motivo</th><th style="width: 250px;">Ações</th></tr></thead>
                 <tbody id="listaAgentesConfigTbody"></tbody>
               </table>
             </div>
@@ -16484,7 +16503,7 @@
         if (!d._semanasTombstones || typeof d._semanasTombstones !== "object") d._semanasTombstones = {};
         if (d.configEquipe && typeof d.configEquipe === "object") {
           if (!d.configEquipe._fieldTs || typeof d.configEquipe._fieldTs !== "object") d.configEquipe._fieldTs = {};
-          ["bairro", "estrato", "equipe", "supervisor", "responsavel"].forEach(fk => {
+          ["bairro", "estrato", "equipe", "supervisor", "supervisorMatricula", "responsavel", "responsavelMatricula"].forEach(fk => {
             if (String(d.configEquipe[fk] ?? "").trim() !== "") {
               if (!Number(d.configEquipe._fieldTs[fk])) d.configEquipe._fieldTs[fk] = agora;
             }
@@ -27283,9 +27302,9 @@
         const s = (estado?.semanaAtiva && repoAtivo()?.[estado.semanaAtiva]) || null; const cab = s ? s.cabecalho : {}; const rod = s ? s.rodape : {};
         let ini = []; const d = s?.dias ? (s.dias.segunda || Object.values(s.dias)[0]) : null;
         const agora = agoraSyncMs();
-        if (d?.agentes?.length > 0) ini = d.agentes.filter(a => a && !a._deleted).map(a => ({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", ativo: a.ativo !== false, atualizadoEm: a.atualizadoEm || agora }));
-        else ini = NOMES_AGENTES_PADRAO.map(nome => ({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome, ativo: true, atualizadoEm: agora }));
-        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", responsavel: rod?.responsavel || "", supervisorStatus: "", responsavelStatus: "", agentes: ini, substituicoesSupervisor: [], substituicoesResponsavel: [], _ts: 0, _fieldTs: {} };
+        if (d?.agentes?.length > 0) ini = d.agentes.filter(a => a && !a._deleted).map(a => ({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", matricula: String(a.matricula || "").trim(), ativo: a.ativo !== false, atualizadoEm: a.atualizadoEm || agora }));
+        else ini = NOMES_AGENTES_PADRAO.map(nome => ({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome, matricula: "", ativo: true, atualizadoEm: agora }));
+        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", supervisorMatricula: "", responsavel: rod?.responsavel || "", responsavelMatricula: "", supervisorStatus: "", responsavelStatus: "", agentes: ini, substituicoesSupervisor: [], substituicoesResponsavel: [], _ts: 0, _fieldTs: {} };
       }
       function obterTextoAgentesEquipe(sem) {
         if (estado.configEquipe?.agentes?.length > 0) { const a = estado.configEquipe.agentes.filter(x => x && !x._deleted && x.ativo !== false).map(x => String(x.nome || "").trim()).filter(Boolean); if (a.length > 0) return a.join(", "); }
@@ -29232,20 +29251,21 @@
           cont.appendChild(card);
         });
       }
-      function cadastrarAgenteConfig(nome) {
+      function cadastrarAgenteConfig(nome, matricula = "") {
         const n = (nome || "").trim(); if (!n) { alert("Informe o nome."); return; }
+        const mat = String(matricula || "").trim().slice(0, 40);
         if (!estado.configEquipe) estado.configEquipe = obterConfigEquipePadrao();
         if (!Array.isArray(estado.configEquipe.agentes)) estado.configEquipe.agentes = [];
         if (estado.configEquipe.agentes.some(a => a && !a._deleted && a.nome && a.nome.trim().toLowerCase() === n.toLowerCase())) { alert(`Agente "${n}" já existe.`); return; }
         const agora = agoraSyncMs();
-        estado.configEquipe.agentes.push({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome: n, ativo: true, inatividadeAtual: null, historicoInatividade: [], _deleted: false, atualizadoEm: agora });
+        estado.configEquipe.agentes.push({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome: n, matricula: mat, ativo: true, inatividadeAtual: null, historicoInatividade: [], _deleted: false, atualizadoEm: agora });
         estado.configEquipe._ts = agora;
         sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe();
       }
       function renderizarConfigEquipe() {
         if (!estado.configEquipe) estado.configEquipe = obterConfigEquipePadrao();
         const cfg = estado.configEquipe;
-        const ins = [["cfgBairro","bairro"],["cfgEstrato","estrato"],["cfgEquipe","equipe"],["cfgSupervisor","supervisor"],["cfgSupervisorStatus","supervisorStatus"],["cfgResponsavel","responsavel"],["cfgResponsavelStatus","responsavelStatus"]];
+        const ins = [["cfgBairro","bairro"],["cfgEstrato","estrato"],["cfgEquipe","equipe"],["cfgSupervisor","supervisor"],["cfgSupervisorMatricula","supervisorMatricula"],["cfgSupervisorStatus","supervisorStatus"],["cfgResponsavel","responsavel"],["cfgResponsavelMatricula","responsavelMatricula"],["cfgResponsavelStatus","responsavelStatus"]];
         ins.forEach(([id, k]) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = cfg[k] || ""; });
         renderizarSubstituicoesSupervisor();
         renderizarSubstituicoesResponsavel();
@@ -29253,19 +29273,22 @@
         const a = Array.isArray(cfg.agentes) ? cfg.agentes.filter(x => x && !x._deleted) : [];
         const tot = a.length; const at = a.filter(x => x.ativo !== false).length; const inat = tot - at;
         const bdg = document.getElementById("badgeTotalAgentesConfig"); if (bdg) bdg.innerHTML = `<strong>${tot}</strong> &bull; <span style="color:#166534">🟢 ${at}</span> &bull; <span style="color:#991b1b">🔒 ${inat}</span>`;
-        if (a.length === 0) { tb.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 20px; color: #64748b;">Nenhum agente.</td></tr>`; return; }
+        if (a.length === 0) { tb.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 20px; color: #64748b;">Nenhum agente.</td></tr>`; return; }
         const inputsAtuais = Array.from(tb.querySelectorAll(".input-nome-ag-cfg"));
-        const podeAtualizarCfgEmLugar = inputsAtuais.length === a.length && inputsAtuais.every((inp, idx) => inp.dataset.id === String(a[idx].id || ""));
+        const matsAtuais = Array.from(tb.querySelectorAll(".input-matricula-ag-cfg"));
+        const podeAtualizarCfgEmLugar = inputsAtuais.length === a.length && matsAtuais.length === a.length && inputsAtuais.every((inp, idx) => inp.dataset.id === String(a[idx].id || ""));
         if (podeAtualizarCfgEmLugar) {
           a.forEach((ag, i) => {
             const inp = inputsAtuais[i];
+            const inpMat = matsAtuais[i];
             const tr = inp.closest("tr");
             if (!tr) return;
             tr.className = ag.ativo !== false ? "" : "linha-inativo";
             if (tr.children[0]) tr.children[0].textContent = pad2(i + 1);
             if (document.activeElement !== inp) inp.value = ag.nome || "";
-            if (tr.children[2]) {
-              tr.children[2].innerHTML = gerarHtmlStatusAgenteConfig(ag);
+            if (inpMat && document.activeElement !== inpMat) inpMat.value = ag.matricula || "";
+            if (tr.children[3]) {
+              tr.children[3].innerHTML = gerarHtmlStatusAgenteConfig(ag);
             }
             const btnT = tr.querySelector('[data-acao="toggle"]');
             if (btnT) {
@@ -29280,10 +29303,27 @@
           const resolverAgCfg = () => (estado.configEquipe?.agentes || []).find(x => x && !x._deleted && x.id === ag.id) || ag;
           const tr = document.createElement("tr"); if (ag.ativo === false) tr.className = "linha-inativo";
           const ehAtivo = ag.ativo !== false;
-          tr.innerHTML = `<td style="font-weight: 700; color: #64748b; text-align: center;">${pad2(i+1)}</td><td><input type="text" class="input-nome-ag-cfg" data-id="${escaparHtmlSegura(ag.id)}" style="border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-weight: 600; width: 100%; max-width: 280px; font-size: 0.84rem;" /></td><td>${gerarHtmlStatusAgenteConfig(ag)}</td><td><div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">${ehAtivo ? `<button type="button" class="btn-acao-cfg inativar" data-acao="toggle" data-id="${escaparHtmlSegura(ag.id)}">⏸️ Inativar</button>` : `<button type="button" class="btn-acao-cfg reativar" data-acao="toggle" data-id="${escaparHtmlSegura(ag.id)}">▶️ Reativar</button>`}<button type="button" class="btn-acao-cfg historico" data-acao="historico" data-id="${escaparHtmlSegura(ag.id)}">📋 Histórico</button><button type="button" class="btn-acao-cfg excluir" data-acao="excluir" data-id="${escaparHtmlSegura(ag.id)}">🗑️ Excluir</button></div></td>`;
+          const agIdEsc = escaparHtmlSegura(ag.id);
+          const agNomeEsc = escaparHtmlSegura(ag.nome || "");
+          tr.innerHTML = `<td style="font-weight: 700; color: #64748b; text-align: center;">${pad2(i+1)}</td><td><input type="text" class="input-nome-ag-cfg" data-id="${agIdEsc}" aria-label="Nome de ${agNomeEsc}" style="border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-weight: 600; width: 100%; max-width: 280px; font-size: 0.84rem;" /></td><td><input type="text" class="input-matricula-ag-cfg" data-id="${agIdEsc}" maxlength="40" placeholder="Nº matrícula" aria-label="Matrícula de ${agNomeEsc}" /></td><td>${gerarHtmlStatusAgenteConfig(ag)}</td><td><div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">${ehAtivo ? `<button type="button" class="btn-acao-cfg inativar" data-acao="toggle" data-id="${agIdEsc}">⏸️ Inativar</button>` : `<button type="button" class="btn-acao-cfg reativar" data-acao="toggle" data-id="${agIdEsc}">▶️ Reativar</button>`}<button type="button" class="btn-acao-cfg historico" data-acao="historico" data-id="${agIdEsc}">📋 Histórico</button><button type="button" class="btn-acao-cfg excluir" data-acao="excluir" data-id="${agIdEsc}">🗑️ Excluir</button></div></td>`;
           const inpNomeEl = tr.querySelector(".input-nome-ag-cfg");
           if (inpNomeEl) inpNomeEl.value = ag.nome || "";
           inpNomeEl?.addEventListener("change", e => { const agAlvo = resolverAgCfg(); const nv = e.target.value.trim(); if (nv) { const agora = agoraSyncMs(agAlvo.atualizadoEm); agAlvo.nome = nv; agAlvo.atualizadoEm = agora; estado.configEquipe._ts = agora; sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe(); } });
+          const inpMatEl = tr.querySelector(".input-matricula-ag-cfg");
+          if (inpMatEl) inpMatEl.value = ag.matricula || "";
+          inpMatEl?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inpMatEl.blur(); } });
+          inpMatEl?.addEventListener("change", e => {
+            const agAlvo = resolverAgCfg();
+            const nv = e.target.value.trim().slice(0, 40);
+            const atual = String(agAlvo.matricula || "").trim();
+            if (nv === atual) return;
+            const agora = agoraSyncMs(agAlvo.atualizadoEm);
+            agAlvo.matricula = nv;
+            agAlvo.atualizadoEm = agora;
+            estado.configEquipe._ts = agora;
+            salvar("config_geral", { dirtyKeys: ["configEquipe"], imediato: true });
+            renderizarConfigEquipe();
+          });
           tr.querySelector('[data-acao="toggle"]')?.addEventListener("click", () => {
             const agAlvo = resolverAgCfg();
             if (agAlvo.ativo !== false) abrirModalInativarAgente(agAlvo.id, { origem: "config", dataSugerida: hojeISO() });
@@ -29370,7 +29410,7 @@
             salvar("tudo"); renderizarCabecalhoResumo(); renderizarRodape(); renderizarCiclo();
           });
         });
-        [["cfgSupervisorStatus","supervisorStatus"],["cfgResponsavelStatus","responsavelStatus"]].forEach(([id, prop]) => {
+        [["cfgSupervisorStatus","supervisorStatus"],["cfgResponsavelStatus","responsavelStatus"],["cfgSupervisorMatricula","supervisorMatricula"],["cfgResponsavelMatricula","responsavelMatricula"]].forEach(([id, prop]) => {
           const el = document.getElementById(id); if (!el) return;
           el.addEventListener("input", e => {
             const agora = agoraSyncMs();
@@ -29389,8 +29429,8 @@
         limparFormularioSubstituicaoResponsavel();
         document.getElementById("btnSalvarSubResp")?.addEventListener("click", salvarSubstituicaoResponsavel);
         document.getElementById("btnCancelarSubResp")?.addEventListener("click", limparFormularioSubstituicaoResponsavel);
-        const bAdd = document.getElementById("btnCadastrarAgenteEquipe"), inN = document.getElementById("inputNomeNovoAgente");
-        if (bAdd && inN) { const ex = () => { const n = inN.value.trim(); if (!n) { alert("Digite o nome."); inN.focus(); return; } cadastrarAgenteConfig(n); inN.value = ""; }; bAdd.addEventListener("click", ex); inN.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); }
+        const bAdd = document.getElementById("btnCadastrarAgenteEquipe"), inN = document.getElementById("inputNomeNovoAgente"), inM = document.getElementById("inputMatriculaNovoAgente");
+        if (bAdd && inN) { const ex = () => { const n = inN.value.trim(); if (!n) { alert("Digite o nome."); inN.focus(); return; } const m = inM ? inM.value.trim() : ""; cadastrarAgenteConfig(n, m); inN.value = ""; if (inM) inM.value = ""; }; bAdd.addEventListener("click", ex); inN.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); if (inM) inM.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); }
         const bS = document.getElementById("btnAplicarSemanaAtual");
         if (bS) bS.addEventListener("click", () => {
           const agora = agoraSyncMs();
