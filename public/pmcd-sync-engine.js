@@ -789,53 +789,69 @@
       }
     }
 
-    // 2. configEstrato
+    // 2. configEstrato e 2b. configEstratoLiraa (mesclando quarteiroesDetalhes por quarteirão)
+    const mergeQuarteiroesDetalhes = (detL, detR, fallbackL, fallbackR) => {
+      const out = {};
+      const srcR = (detR && typeof detR === 'object' && !Array.isArray(detR)) ? detR : {};
+      const srcL = (detL && typeof detL === 'object' && !Array.isArray(detL)) ? detL : {};
+      Object.keys(srcR).forEach((qk) => {
+        if (srcR[qk] && typeof srcR[qk] === 'object') out[qk] = cloneDeep(srcR[qk]);
+      });
+      Object.keys(srcL).forEach((qk) => {
+        const vL = srcL[qk];
+        if (!vL || typeof vL !== 'object') return;
+        const vR = out[qk];
+        if (!vR) {
+          out[qk] = cloneDeep(vL);
+          return;
+        }
+        const tL = toMs(vL._ts, fallbackL);
+        const tR = toMs(vR._ts, fallbackR);
+        if (tL > tR) {
+          out[qk] = cloneDeep(vL);
+        }
+      });
+      return out;
+    };
+    const mergeConfigEstrato = (esL, esR) => {
+      const esLTs = toMs(esL._ts, tsL);
+      const esRTs = toMs(esR._ts, tsR);
+      esR._fieldTs = { ...(esR._fieldTs || {}) };
+      Object.keys(esL).forEach((fk) => {
+        if (fk === '_ts' || fk === '_fieldTs') return;
+        if (fk === 'quarteiroesDetalhes') {
+          const fL = toMs(esL._fieldTs?.quarteiroesDetalhes, esLTs);
+          const fR = toMs(esR._fieldTs?.quarteiroesDetalhes, esRTs);
+          esR.quarteiroesDetalhes = mergeQuarteiroesDetalhes(esL.quarteiroesDetalhes, esR.quarteiroesDetalhes, fL, fR);
+          const maxTsDet = Math.max(fL, fR);
+          if (maxTsDet > 0) esR._fieldTs.quarteiroesDetalhes = maxTsDet;
+          return;
+        }
+        const fL = effectiveFieldTs(esL[fk], esL._fieldTs?.[fk], esLTs);
+        const fR = effectiveFieldTs(esR[fk], esR._fieldTs?.[fk], esRTs);
+        if (fL > fR || (fL === fR && hasNonEmptyValue(esL[fk]) && !hasNonEmptyValue(esR[fk]))) {
+          esR[fk] = esL[fk];
+          if (fL > 0) esR._fieldTs[fk] = fL;
+        } else if (fR > 0) {
+          esR._fieldTs[fk] = fR;
+        }
+      });
+      esR._ts = Math.max(esLTs, esRTs);
+    };
+
     if (localCfg.configEstrato) {
       if (!res.configEstrato) {
         res.configEstrato = cloneDeep(localCfg.configEstrato);
       } else {
-        const esL = localCfg.configEstrato;
-        const esR = res.configEstrato;
-        const esLTs = toMs(esL._ts, tsL);
-        const esRTs = toMs(esR._ts, tsR);
-        esR._fieldTs = { ...(esR._fieldTs || {}) };
-        Object.keys(esL).forEach((fk) => {
-          if (fk === '_ts' || fk === '_fieldTs') return;
-          const fL = effectiveFieldTs(esL[fk], esL._fieldTs?.[fk], esLTs);
-          const fR = effectiveFieldTs(esR[fk], esR._fieldTs?.[fk], esRTs);
-          if (fL > fR || (fL === fR && hasNonEmptyValue(esL[fk]) && !hasNonEmptyValue(esR[fk]))) {
-            esR[fk] = esL[fk];
-            if (fL > 0) esR._fieldTs[fk] = fL;
-          } else if (fR > 0) {
-            esR._fieldTs[fk] = fR;
-          }
-        });
-        esR._ts = Math.max(esLTs, esRTs);
+        mergeConfigEstrato(localCfg.configEstrato, res.configEstrato);
       }
     }
 
-    // 2b. configEstratoLiraa (isolado da atividade Ciclo de Visita)
     if (localCfg.configEstratoLiraa) {
       if (!res.configEstratoLiraa) {
         res.configEstratoLiraa = cloneDeep(localCfg.configEstratoLiraa);
       } else {
-        const esL = localCfg.configEstratoLiraa;
-        const esR = res.configEstratoLiraa;
-        const esLTs = toMs(esL._ts, tsL);
-        const esRTs = toMs(esR._ts, tsR);
-        esR._fieldTs = { ...(esR._fieldTs || {}) };
-        Object.keys(esL).forEach((fk) => {
-          if (fk === '_ts' || fk === '_fieldTs') return;
-          const fL = effectiveFieldTs(esL[fk], esL._fieldTs?.[fk], esLTs);
-          const fR = effectiveFieldTs(esR[fk], esR._fieldTs?.[fk], esRTs);
-          if (fL > fR || (fL === fR && hasNonEmptyValue(esL[fk]) && !hasNonEmptyValue(esR[fk]))) {
-            esR[fk] = esL[fk];
-            if (fL > 0) esR._fieldTs[fk] = fL;
-          } else if (fR > 0) {
-            esR._fieldTs[fk] = fR;
-          }
-        });
-        esR._ts = Math.max(esLTs, esRTs);
+        mergeConfigEstrato(localCfg.configEstratoLiraa, res.configEstratoLiraa);
       }
     }
 

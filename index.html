@@ -1499,6 +1499,63 @@
       .estrato-barra-seg.livres { background: #16a34a; }
       .estrato-barra-seg.parciais { background: #f59e0b; }
       .estrato-barra-seg.conflagrados { background: #dc2626; }
+      .estrato-quart-tabela-card { margin-top: 16px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+      .estrato-quart-tabela-topo { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+      .estrato-quart-tabela-titulo { margin: 0; font-size: 0.94rem; font-weight: 800; color: #0f172a; }
+      .estrato-quart-tabela-sub { margin: 2px 0 0; font-size: 0.76rem; color: #475569; }
+      .estrato-quart-tabela-badge { font-size: 0.74rem; font-weight: 700; color: #334155; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .estrato-quart-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+      .estrato-quart-tab { background: #f8fafc; color: #475569; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+      .estrato-quart-tab:hover { background: #f1f5f9; }
+      .estrato-quart-tab.ativa.livres { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+      .estrato-quart-tab.ativa.parciais { background: #fef3c7; border-color: #d97706; color: #92400e; }
+      .estrato-quart-tab.ativa.conflagrados { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+      .estrato-quart-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .estrato-quart-busca { flex: 1 1 190px; max-width: 260px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem; outline: none; background: #fff; }
+      .estrato-quart-busca:focus { border-color: #16a34a; }
+      .estrato-quart-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+      .estrato-quart-add-input { width: 112px; padding: 6px 8px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-align: center; outline: none; background: #fff; }
+      .estrato-quart-add-input:focus { border-color: #16a34a; }
+      .estrato-quart-table-wrap { border: 1px solid #cbd5e1; border-radius: 6px; overflow: auto; max-height: 440px; background: #fff; }
+      .capturando-pdf .estrato-quart-table-wrap { max-height: none; overflow: visible; }
+      .estrato-quart-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; min-width: 560px; }
+      .estrato-quart-table thead th { position: sticky; top: 0; z-index: 2; background: #f1f5f9; color: #1e293b; font-weight: 800; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.02em; padding: 8px 6px; border-bottom: 2px solid #cbd5e1; text-align: center; }
+      .estrato-quart-table thead th.col-num { text-align: left; padding-left: 12px; width: 112px; }
+      .estrato-quart-table thead th.col-total { background: #e2e8f0; color: #0f172a; width: 88px; }
+      .estrato-quart-table thead th.col-acao { width: 42px; }
+      .estrato-quart-table tbody td { border-bottom: 1px solid #e2e8f0; padding: 4px 5px; text-align: center; vertical-align: middle; }
+      .estrato-quart-table tbody tr:hover { background: #f8fafc; }
+      .estrato-quart-table tbody tr.linha-preenchida td.col-num { color: #14532d; }
+      .estrato-quart-table td.col-num { font-weight: 800; color: #0f172a; text-align: left; padding-left: 12px; white-space: nowrap; }
+      .estrato-quart-table td.col-total { font-weight: 800; color: #0f172a; background: #f8fafc; }
+      .estrato-quart-inp { width: 100%; min-width: 56px; max-width: 82px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; font-size: 0.8rem; font-weight: 600; color: #0f172a; background: #fff; outline: none; font-variant-numeric: tabular-nums; box-sizing: border-box; }
+      .estrato-quart-inp:focus { border-color: #16a34a; background: #fef9c3; }
+      .estrato-quart-btn-rm { background: transparent; border: none; color: #94a3b8; font-size: 0.9rem; font-weight: 800; cursor: pointer; padding: 3px 6px; border-radius: 4px; }
+      .estrato-quart-btn-rm:hover { background: #fee2e2; color: #dc2626; }
+      .estrato-quart-table tfoot td { position: sticky; bottom: 0; z-index: 2; background: #f0fdf4; border-top: 2px solid #86efac; padding: 8px 6px; font-weight: 800; color: #14532d; text-align: center; }
+      .estrato-quart-table tfoot td.col-num { text-align: left; padding-left: 12px; }
+      .estrato-quart-table.cat-parciais tfoot td { background: #fffbeb; border-top-color: #fcd34d; color: #92400e; }
+      .estrato-quart-table.cat-conflagrados tfoot td { background: #fef2f2; border-top-color: #fca5a5; color: #991b1b; }
+      .estrato-quart-resumo-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.77rem; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 10px; font-variant-numeric: tabular-nums; }
+      .estrato-quart-resumo-bar strong { color: #0f172a; }
+      .estrato-quart-link-tab { background: transparent; border: none; padding: 0; font-size: 0.72rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+      .estrato-quart-link-tab.livres { color: #166534; }
+      .estrato-quart-link-tab.parciais { color: #92400e; }
+      .estrato-quart-link-tab.conflagrados { color: #991b1b; }
+      .estrato-quart-vazio { text-align: center; padding: 20px 12px !important; color: #64748b; font-size: 0.8rem; }
+      .estrato-quart-tag-parcial { display: inline-block; margin-left: 5px; font-size: 0.64rem; font-weight: 800; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 4px; padding: 1px 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.02em; }
+      .estrato-quart-inp.origem-resumo { color: #1e3a8a; background: #f0f9ff; border-color: #bae6fd; }
+      .estrato-quart-totais-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+      .estrato-quart-tot-card { border-radius: 6px; padding: 8px 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.74rem; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 2px; }
+      .estrato-quart-tot-card.livres { background: #f0fdf4; border-color: #bbf7d0; color: #14532d; }
+      .estrato-quart-tot-card.parciais { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+      .estrato-quart-tot-card.conflagrados { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+      .estrato-quart-tot-card.geral { background: #f1f5f9; border-color: #94a3b8; color: #0f172a; }
+      .estrato-quart-tot-card-tit { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; opacity: 0.9; }
+      .estrato-quart-tot-card-val { font-size: 1rem; font-weight: 900; line-height: 1.2; }
+      .estrato-quart-tot-card-det { font-size: 0.69rem; opacity: 0.9; }
+      .estrato-quart-tag-parcial { display: inline-block; }
+      @media print { .estrato-quart-table-wrap { max-height: none; overflow: visible; } .estrato-quart-toolbar, .estrato-quart-table th.col-acao, .estrato-quart-table td.col-acao { display: none !important; } }
       @media print {
         body { background: #fff; }
         header, nav.barra-navegacao-abas, nav.barra-navegacao-dropdown, .faixa-programacao, .barra-semanas, .abas-dias, .barra-lancamento-dia, .modal-overlay, .banner-confirmacao, #bannerModoArquivoAnual, #bannerAlertaSemanaPE, .badge-aba-pe, .sugarbo-arq-painel, #telaAberturaAnimada, #telaLoginSistema, #telaEscolhaAtividade, #popoverTipoImovel, .popover-tipo-imovel, .badge-tipo-imovel.pendente, #aba-relatorio-campo .config-card, #aba-relatorio-campo > h2 { display: none !important; }
@@ -2068,7 +2125,13 @@
       body.modo-leitura-ativo .btn-sub-sup-acao,
       body.modo-leitura-ativo #btnCalEpiImportarOficiais,
       body.modo-leitura-ativo #calEpiEditorMarcacaoForm,
-      body.modo-leitura-ativo #calEpiEditorAcoesClassif {
+      body.modo-leitura-ativo #calEpiEditorAcoesClassif,
+      body.modo-leitura-ativo #estratoQuartAddWrap,
+      body.modo-leitura-ativo #btnAplicarTotaisQuartEstrato,
+      body.modo-leitura-ativo #btnSincronizarQuartAndamento,
+      body.modo-leitura-ativo .estrato-quart-btn-rm,
+      body.modo-leitura-ativo .estrato-quart-table th.col-acao,
+      body.modo-leitura-ativo .estrato-quart-table td.col-acao {
         display: none !important;
       }
       body.modo-leitura-ativo .chip-semana-ciclo {
@@ -4622,11 +4685,24 @@
         #aba-config-estrato #areaConfigEstrato:not(.capturando-pdf) {
           padding: 12px 10px !important;
         }
-        #aba-config-estrato input[type="text"],
+        #aba-config-estrato input[type="text"]:not(.estrato-quart-inp):not(.estrato-quart-add-input):not(.estrato-quart-busca),
         #aba-config-estrato input[type="date"],
         #aba-config-estrato textarea {
           font-size: 15px;
           min-height: 38px;
+        }
+        #aba-config-estrato .estrato-quart-tabela-card {
+          padding: 12px 10px;
+        }
+        #aba-config-estrato .estrato-quart-busca {
+          max-width: none;
+          min-height: 36px;
+          font-size: 14px;
+        }
+        #aba-config-estrato .estrato-quart-inp {
+          min-height: 34px;
+          font-size: 14px;
+          padding: 4px;
         }
         #aba-relatorio-campo .rc-campo-largo {
           grid-column: auto !important;
@@ -7915,7 +7991,10 @@
                     <input type="text" inputmode="numeric" id="estratoImoveisLivres" data-estrato="imoveisEstimadosLivres" placeholder="0" style="width: 110px; padding: 5px 8px; border: 1.5px solid #86efac; border-radius: 5px; font-weight: 800; text-align: center; font-size: 0.88rem; background: #fff;" />
                   </div>
                   <div>
-                    <label for="estratoQuartLivresLista" style="font-size: 0.75rem; font-weight: 700; color: #166534; display: block; margin-bottom: 3px;">Relação / Números dos Quarteirões:</label>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px;">
+                      <label for="estratoQuartLivresLista" style="font-size: 0.75rem; font-weight: 700; color: #166534;">Relação / Números dos Quarteirões:</label>
+                      <button type="button" class="estrato-quart-link-tab livres" data-ir-qcat="livres">Ver tabela</button>
+                    </div>
                     <textarea id="estratoQuartLivresLista" data-estrato="quarteiroesLivresLista" placeholder="Ex: 001, 002, 003, 005 a 015..." style="width: 100%; min-height: 110px; padding: 6px 8px; border: 1.5px solid #86efac; border-radius: 5px; font-size: 0.78rem; resize: vertical; outline: none; background: #fff; font-family: inherit;"></textarea>
                   </div>
                   <span style="font-size: 0.7rem; color: #15803d;">Quarteirões com livre acesso e circulação segura da equipe.</span>
@@ -7935,7 +8014,10 @@
                     <input type="text" inputmode="numeric" id="estratoImoveisParciais" data-estrato="imoveisEstimadosParciais" placeholder="0" style="width: 110px; padding: 5px 8px; border: 1.5px solid #fde68a; border-radius: 5px; font-weight: 800; text-align: center; font-size: 0.88rem; background: #fff;" />
                   </div>
                   <div>
-                    <label for="estratoQuartParciaisLista" style="font-size: 0.75rem; font-weight: 700; color: #92400e; display: block; margin-bottom: 3px;">Relação / Números dos Quarteirões:</label>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px;">
+                      <label for="estratoQuartParciaisLista" style="font-size: 0.75rem; font-weight: 700; color: #92400e;">Relação / Números dos Quarteirões:</label>
+                      <button type="button" class="estrato-quart-link-tab parciais" data-ir-qcat="parciais">Ver tabela</button>
+                    </div>
                     <textarea id="estratoQuartParciaisLista" data-estrato="quarteiroesParciaisLista" placeholder="Ex: 016, 017, 020, 021..." style="width: 100%; min-height: 70px; padding: 6px 8px; border: 1.5px solid #fde68a; border-radius: 5px; font-size: 0.78rem; resize: vertical; outline: none; background: #fff; font-family: inherit;"></textarea>
                   </div>
                   <span style="font-size: 0.7rem; color: #b45309;">Acesso com atenção, exigindo horários específicos ou acompanhamento.</span>
@@ -7955,11 +8037,60 @@
                     <input type="text" inputmode="numeric" id="estratoImoveisConflagrados" data-estrato="imoveisEstimadosConflagrados" placeholder="0" style="width: 110px; padding: 5px 8px; border: 1.5px solid #fca5a5; border-radius: 5px; font-weight: 800; text-align: center; font-size: 0.88rem; background: #fff;" />
                   </div>
                   <div>
-                    <label for="estratoQuartConflagradosLista" style="font-size: 0.75rem; font-weight: 700; color: #991b1b; display: block; margin-bottom: 3px;">Relação / Números dos Quarteirões:</label>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px;">
+                      <label for="estratoQuartConflagradosLista" style="font-size: 0.75rem; font-weight: 700; color: #991b1b;">Relação / Números dos Quarteirões:</label>
+                      <button type="button" class="estrato-quart-link-tab conflagrados" data-ir-qcat="conflagrados">Ver tabela</button>
+                    </div>
                     <textarea id="estratoQuartConflagradosLista" data-estrato="quarteiroesConflagradosLista" placeholder="Ex: 025, 026, 028, 032..." style="width: 100%; min-height: 90px; padding: 6px 8px; border: 1.5px solid #fca5a5; border-radius: 5px; font-size: 0.78rem; resize: vertical; outline: none; background: #fff; font-family: inherit;"></textarea>
                   </div>
                   <span style="font-size: 0.7rem; color: #dc2626;">Áreas de risco crítico, conflagração ou impossibilidade temporária de trabalho.</span>
                 </div>
+              </div>
+
+              <div class="estrato-quart-tabela-card" id="painelTabelaQuartEstrato">
+                <div class="estrato-quart-tabela-topo">
+                  <div>
+                    <h4 class="estrato-quart-tabela-titulo">Imóveis por Quarteirão (R, C, Tb, Pe, O, TOTAL)</h4>
+                    <p class="estrato-quart-tabela-sub">Os totais acompanham a aba <strong>Andamento dos Quarteirões → Resumos</strong> (Livres, Parciais e Conflagrados). Quarteirões <strong>parcialmente conflagrados</strong> também aparecem em <strong>Conflagrados</strong> para lançar a parte conflagrada separadamente.</p>
+                  </div>
+                  <span class="estrato-quart-tabela-badge" id="badgeQuartPreenchidos">0/0 preenchidos</span>
+                </div>
+                <div class="estrato-quart-totais-resumo" id="cardsTotaisQuartEstrato"></div>
+                <div class="estrato-quart-tabs" role="tablist" aria-label="Categoria de quarteirões">
+                  <button type="button" class="estrato-quart-tab livres ativa" role="tab" aria-selected="true" id="tabQuartEstratoLivres" data-qcat="livres">🟢 Livres (<span id="countTabQuartLivres">0</span>)</button>
+                  <button type="button" class="estrato-quart-tab parciais" role="tab" aria-selected="false" id="tabQuartEstratoParciais" data-qcat="parciais">🟡 Parciais (<span id="countTabQuartParciais">0</span>)</button>
+                  <button type="button" class="estrato-quart-tab conflagrados" role="tab" aria-selected="false" id="tabQuartEstratoConflagrados" data-qcat="conflagrados">🔴 Conflagrados (<span id="countTabQuartConflagrados">0</span>)</button>
+                </div>
+                <div class="estrato-quart-toolbar">
+                  <input type="text" id="buscaQuartTabelaEstrato" class="estrato-quart-busca filtro-livre" placeholder="Buscar nº do quarteirão..." />
+                  <div class="estrato-quart-acoes">
+                    <div id="estratoQuartAddWrap" style="display: flex; align-items: center; gap: 5px;">
+                      <input type="text" id="inputNovoQuartEstrato" class="estrato-quart-add-input" placeholder="Ex: 369" title="Digite o número do quarteirão para incluir na categoria ativa" />
+                      <button type="button" class="btn btn-verde" id="btnAddQuartEstrato" style="padding: 6px 10px; font-size: 0.78rem;">+ Adicionar</button>
+                    </div>
+                    <button type="button" class="btn btn-cinza" id="btnSincronizarQuartAndamento" style="padding: 6px 10px; font-size: 0.78rem;" title="Atualiza a tabela com os valores da aba Andamento dos Quarteirões → Resumos">🔄 Puxar de Resumos</button>
+                    <button type="button" class="btn btn-mini" id="btnAplicarTotaisQuartEstrato" style="padding: 6px 10px; font-size: 0.78rem;" title="Copia os totais de imóveis da tabela para o card da categoria acima">⚡ Aplicar totais acima</button>
+                  </div>
+                </div>
+                <div class="estrato-quart-table-wrap">
+                  <table class="estrato-quart-table cat-livres" id="tabelaQuartEstrato">
+                    <thead>
+                      <tr>
+                        <th class="col-num">Quarteirão</th>
+                        <th title="Residencial">R</th>
+                        <th title="Comércio">C</th>
+                        <th title="Terreno Baldio">Tb</th>
+                        <th title="Ponto Estratégico">Pe</th>
+                        <th title="Outros">O</th>
+                        <th class="col-total">TOTAL</th>
+                        <th class="col-acao" aria-label="Remover"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyQuartEstrato"></tbody>
+                    <tfoot id="tfootQuartEstrato"></tfoot>
+                  </table>
+                </div>
+                <div class="estrato-quart-resumo-bar" id="resumoTabelaQuartEstrato"></div>
               </div>
             </div>
 
@@ -9640,6 +9771,8 @@
         const toggleDisp = (id, visivel) => { const el = document.getElementById(id); if (el) el.style.display = visivel ? "" : "none"; };
         toggleDisp("cardEstratoParciais", !ehLiraa);
         toggleDisp("cardEstratoConflagrados", !ehLiraa);
+        toggleDisp("tabQuartEstratoParciais", !ehLiraa);
+        toggleDisp("tabQuartEstratoConflagrados", !ehLiraa);
         toggleDisp("estratoDistribuicaoWrap", !ehLiraa);
         toggleDisp("btnAutoSomarQuart", !ehLiraa);
         toggleDisp("txtSomaCategorias", !ehLiraa);
@@ -16669,6 +16802,12 @@
             if (!d[chaveEst]._fieldTs || typeof d[chaveEst]._fieldTs !== "object") d[chaveEst]._fieldTs = {};
             Object.keys(d[chaveEst]).forEach(fk => {
               if (fk === "_ts" || fk === "_fieldTs") return;
+              if (fk === "quarteiroesDetalhes") {
+                if (d[chaveEst][fk] && typeof d[chaveEst][fk] === "object" && Object.keys(d[chaveEst][fk]).length > 0 && !Number(d[chaveEst]._fieldTs[fk])) {
+                  d[chaveEst]._fieldTs[fk] = agora;
+                }
+                return;
+              }
               if (String(d[chaveEst][fk] ?? "").trim() !== "") {
                 if (!Number(d[chaveEst]._fieldTs[fk])) d[chaveEst]._fieldTs[fk] = agora;
               }
@@ -22697,8 +22836,8 @@
       }
       function criarSeparador() { const s = document.createElement("div"); s.className = "separador-bloco"; return s; }
       function aplicarColgroupBloco(t) { const cg = document.createElement("colgroup"); const c0 = document.createElement("col"); c0.style.width = "84px"; cg.appendChild(c0); for (let i = 1; i <= 8; i++) cg.appendChild(document.createElement("col")); t.insertBefore(cg, t.firstChild); }
-      function normalizarQuarteirao(q) { if (q === undefined || q === null) return ""; const t = String(q).trim().replace(/[()]/g, "").trim(); if (!t) return ""; if (/^\d+$/.test(t)) return String(parseInt(t, 10)); return t.toUpperCase(); }
-      function extrairQuarteiroesDeTexto(txt) { if (txt === undefined || txt === null) return []; const s = String(txt).trim().replace(/[()]/g, " "); if (!s || s === "-" || s === "—") return []; const p = s.split(/[,;\/\n\r]+|\s+e\s+/i); const r = []; p.forEach(x => { const l = x.trim(); if (!l || l === "-" || l === "—") return; const sp = l.split(/\s+/); if (sp.length > 1 && sp.every(z => /^[0-9A-Za-z_-]+$/.test(z))) sp.forEach(z => { if (z && z !== "-" && z !== "—") r.push(z); }); else r.push(l); }); return r; }
+      function normalizarQuarteirao(q) { if (q === undefined || q === null) return ""; const t = String(q).trim().replace(/^quarteir[aã]o\s*/i, "").replace(/[*()]/g, "").trim(); if (!t) return ""; if (/^\d+$/.test(t)) return String(parseInt(t, 10)); return t.toUpperCase(); }
+      function extrairQuarteiroesDeTexto(txt) { if (txt === undefined || txt === null) return []; const s = String(txt).trim().replace(/[*()]/g, " "); if (!s || s === "-" || s === "—") return []; const p = s.split(/[,;\/\n\r]+|\s+e\s+/i); const r = []; p.forEach(x => { const l = x.trim(); if (!l || l === "-" || l === "—") return; const sp = l.split(/\s+/); if (sp.length > 1 && sp.every(z => /^[0-9A-Za-z_-]+$/.test(z))) sp.forEach(z => { if (z && z !== "-" && z !== "—") r.push(z); }); else r.push(l); }); return r; }
       function extrairListaQuarteiroesEstrato(txt) {
         if (txt === undefined || txt === null) return [];
         const str = String(txt).trim();
@@ -29797,12 +29936,498 @@
           quarteiroesParciaisLista: alvo === "ciclo" ? QUARTEIROES_PARCIAIS_PADRAO_CICLO : "",
           quarteiroesConflagradosQtd: "",
           quarteiroesConflagradosLista: alvo === "ciclo" ? QUARTEIROES_CONFLAGRADOS_PADRAO_CICLO : "",
+          quarteiroesDetalhes: {},
           observacoes: "",
           responsavel: cEq.responsavel || cEq.supervisor || "",
           dataAtualizacao: hojeISO(),
           _ts: 0,
           _fieldTs: {}
         };
+      }
+      const ESTRATO_QUART_CATEGORIAS = {
+        livres: { label: "Livres", listaKey: "quarteiroesLivresLista", qtdKey: "quarteiroesLivresQtd", imoveisKey: "imoveisEstimadosLivres" },
+        parciais: { label: "Parciais", listaKey: "quarteiroesParciaisLista", qtdKey: "quarteiroesParciaisQtd", imoveisKey: "imoveisEstimadosParciais" },
+        conflagrados: { label: "Conflagrados", listaKey: "quarteiroesConflagradosLista", qtdKey: "quarteiroesConflagradosQtd", imoveisKey: "imoveisEstimadosConflagrados" }
+      };
+      const ESTRATO_QUART_COLS = ["r", "c", "tb", "pe", "o"];
+      let _estratoQuartCatAtiva = "livres";
+      let _estratoQuartBuscaUI = "";
+      let _timerSyncTabelaQuartEstrato = null;
+      function garantirDetalhesQuartEstrato(est) {
+        if (!est.quarteiroesDetalhes || typeof est.quarteiroesDetalhes !== "object" || Array.isArray(est.quarteiroesDetalhes)) {
+          est.quarteiroesDetalhes = {};
+        }
+        return est.quarteiroesDetalhes;
+      }
+      function ordenarNumerosQuartEstrato(lista) {
+        const unicos = Array.from(new Set(lista.map(normalizarQuarteirao).filter(Boolean)));
+        return unicos.sort((a, b) => {
+          const na = /^\d+$/.test(a) ? parseInt(a, 10) : NaN;
+          const nb = /^\d+$/.test(b) ? parseInt(b, 10) : NaN;
+          if (!isNaN(na) && !isNaN(nb)) return na - nb;
+          return a.localeCompare(b, "pt-BR", { numeric: true });
+        });
+      }
+      function obterListaQuartCategoriaEstrato(est, cat) {
+        const cfg = ESTRATO_QUART_CATEGORIAS[cat] || ESTRATO_QUART_CATEGORIAS.livres;
+        const base = ordenarNumerosQuartEstrato(extrairListaQuarteiroesEstrato(est?.[cfg.listaKey] || ""));
+        if (cat === "livres") {
+          const parSet = new Set(ordenarNumerosQuartEstrato(extrairListaQuarteiroesEstrato(est?.quarteiroesParciaisLista || "")));
+          return base.filter(q => !parSet.has(q));
+        }
+        return base;
+      }
+      function chaveDetalheQuartEstrato(cat, qNum) {
+        const norm = normalizarQuarteirao(qNum);
+        return norm ? `${cat}::${norm}` : "";
+      }
+      function lerResumoEstratoAndamentoLocalStorage(est) {
+        const vazio = () => ({ porQuart: {}, totais: { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 }, qtd: 0 });
+        try {
+          const rawSems = localStorage.getItem(getStorageKeyContexto("diario_producao_v1"));
+          const statusQ = lerObjetoJsonLocalStorageSeguro(getStorageKeyContexto("diario_status_quarteiroes_v1")) || {};
+          const forms = lerObjetoJsonLocalStorageSeguro(getStorageKeyContexto("diario_formularios_novos_v1")) || {};
+          const sems = rawSems ? JSON.parse(rawSems) : [];
+          const livSet = new Set(extrairListaQuarteiroesEstrato(est?.quarteiroesLivresLista || ""));
+          const parSet = new Set(extrairListaQuarteiroesEstrato(est?.quarteiroesParciaisLista || ""));
+
+          const estaConcluido = (qStr) => {
+            const s = String(qStr || "").trim();
+            if (!s || s === "_legacy") return false;
+            if (statusQ[s] === "concluido") return true;
+            const norm = normalizarQuarteirao(s);
+            if (!norm) return false;
+            return Object.keys(statusQ).some(k => statusQ[k] === "concluido" && normalizarQuarteirao(k) === norm);
+          };
+
+          const mapaDiario = {};
+          const todosDiarioNorm = new Set();
+          (Array.isArray(sems) ? sems : []).forEach(sem => {
+            const vals = sem?.valores;
+            if (!vals || typeof vals !== "object") return;
+            Object.keys(vals).forEach(id => {
+              if (!id.startsWith("q-")) return;
+              const qRaw = String(vals[id] || "").trim();
+              if (!qRaw) return;
+              const norm = normalizarQuarteirao(qRaw);
+              if (norm) todosDiarioNorm.add(norm);
+              if (!estaConcluido(qRaw)) return;
+              const sufixo = id.slice(2);
+              if (!mapaDiario[norm]) mapaDiario[norm] = { r: 0, c: 0, tb: 0, pe: 0, o: 0 };
+              ESTRATO_QUART_COLS.forEach(col => {
+                const v = parseInt(String(vals[`${col}-${sufixo}`] || "").replace(/\D/g, ""), 10) || 0;
+                mapaDiario[norm][col] += v;
+              });
+            });
+          });
+
+          const resumosB = {};
+          const pQ = forms?.boletins?.porQuarteirao || {};
+          Object.keys(pQ).forEach(q => {
+            const f = pQ[q];
+            if (!f || f._deleted || q === "_legacy" || !estaConcluido(q)) return;
+            const norm = normalizarQuarteirao(q);
+            if (!norm) return;
+            const counts = { r: 0, c: 0, tb: 0, pe: 0, o: 0 };
+            Object.values(f.imoveis || {}).forEach(l => {
+              const t = String(l?.tipo || "").trim().toUpperCase();
+              if (t === "R") counts.r++;
+              else if (t === "C") counts.c++;
+              else if (t === "TB") counts.tb++;
+              else if (t === "PE") counts.pe++;
+              else if (t === "O") counts.o++;
+            });
+            const totB = counts.r + counts.c + counts.tb + counts.pe + counts.o;
+            if (totB > 0) resumosB[norm] = counts;
+          });
+
+          const montarSecaoConcluidos = (tipo) => {
+            const baseSet = tipo === "livres" ? livSet : parSet;
+            const porQuart = {};
+            const pertence = (norm) => {
+              if (!norm || !baseSet.has(norm)) return false;
+              if (tipo === "livres" && parSet.has(norm)) return false;
+              return true;
+            };
+            Object.keys(mapaDiario).forEach(norm => {
+              if (!pertence(norm)) return;
+              porQuart[norm] = { ...mapaDiario[norm] };
+            });
+            Object.keys(resumosB).forEach(norm => {
+              if (!pertence(norm)) return;
+              const ex = porQuart[norm];
+              const totEx = ex ? (ex.r + ex.c + ex.tb + ex.pe + ex.o) : 0;
+              if (!ex || totEx === 0) porQuart[norm] = { ...resumosB[norm] };
+            });
+            const regLeg = forms?.[tipo] || {};
+            Object.keys(regLeg).forEach(rk => {
+              const l = regLeg[rk];
+              if (!l || l._deleted) return;
+              const norm = normalizarQuarteirao(l.q);
+              if (!norm || porQuart[norm]) return;
+              if (todosDiarioNorm.has(norm) && !estaConcluido(l.q)) return;
+              porQuart[norm] = {
+                r: parseInt(String(l.r || "").replace(/\D/g, ""), 10) || 0,
+                c: parseInt(String(l.c || "").replace(/\D/g, ""), 10) || 0,
+                tb: parseInt(String(l.tb || "").replace(/\D/g, ""), 10) || 0,
+                pe: parseInt(String(l.pe || "").replace(/\D/g, ""), 10) || 0,
+                o: parseInt(String(l.o || "").replace(/\D/g, ""), 10) || 0
+              };
+            });
+            const totais = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+            Object.values(porQuart).forEach(d => {
+              totais.R += d.r; totais.C += d.c; totais.TB += d.tb; totais.PE += d.pe; totais.O += d.o;
+            });
+            totais.total = totais.R + totais.C + totais.TB + totais.PE + totais.O;
+            return { porQuart, totais, qtd: Object.keys(porQuart).length };
+          };
+
+          const cofPorQuart = {};
+          const regCof = forms?.coflagrados || {};
+          Object.keys(regCof).forEach(rk => {
+            const l = regCof[rk];
+            if (!l || l._deleted) return;
+            const norm = normalizarQuarteirao(l.q);
+            if (!norm) return;
+            if (!cofPorQuart[norm]) cofPorQuart[norm] = { r: 0, c: 0, tb: 0, pe: 0, o: 0 };
+            ESTRATO_QUART_COLS.forEach(col => {
+              cofPorQuart[norm][col] += parseInt(String(l[col] || "").replace(/\D/g, ""), 10) || 0;
+            });
+          });
+          const cofTotais = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+          Object.values(cofPorQuart).forEach(d => {
+            cofTotais.R += d.r; cofTotais.C += d.c; cofTotais.TB += d.tb; cofTotais.PE += d.pe; cofTotais.O += d.o;
+          });
+          cofTotais.total = cofTotais.R + cofTotais.C + cofTotais.TB + cofTotais.PE + cofTotais.O;
+
+          return {
+            livres: montarSecaoConcluidos("livres"),
+            parciais: montarSecaoConcluidos("parciais"),
+            conflagrados: { porQuart: cofPorQuart, totais: cofTotais, qtd: Object.keys(cofPorQuart).length }
+          };
+        } catch (e) {
+          return { livres: vazio(), parciais: vazio(), conflagrados: vazio() };
+        }
+      }
+      function obterResumoEstratoAndamentoAtivo(est) {
+        const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
+        if (ehLiraa) {
+          const vazio = { porQuart: {}, totais: { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 }, qtd: 0 };
+          return { livres: vazio, parciais: vazio, conflagrados: vazio };
+        }
+        try {
+          const ifr = document.getElementById("iframeAndamentoQuarteiroes");
+          if (ifr?.dataset?.modoCarregado !== "liraa" && typeof ifr?.contentWindow?.obterResumoEstratoPorCategoria === "function") {
+            const dados = ifr.contentWindow.obterResumoEstratoPorCategoria();
+            if (dados && dados.livres && dados.parciais && dados.conflagrados) {
+              const normSecao = (sec) => {
+                const porQuart = {};
+                const totais = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+                Object.entries(sec?.porQuart || {}).forEach(([k, v]) => {
+                  const qn = normalizarQuarteirao(k);
+                  if (!qn || !v || typeof v !== "object") return;
+                  if (!porQuart[qn]) porQuart[qn] = { r: 0, c: 0, tb: 0, pe: 0, o: 0 };
+                  ESTRATO_QUART_COLS.forEach(col => {
+                    porQuart[qn][col] += parseInt(v[col], 10) || 0;
+                  });
+                });
+                Object.values(porQuart).forEach(d => {
+                  totais.R += d.r; totais.C += d.c; totais.TB += d.tb; totais.PE += d.pe; totais.O += d.o;
+                });
+                totais.total = totais.R + totais.C + totais.TB + totais.PE + totais.O;
+                return { porQuart, totais, qtd: Object.keys(porQuart).length };
+              };
+              return {
+                livres: normSecao(dados.livres),
+                parciais: normSecao(dados.parciais),
+                conflagrados: normSecao(dados.conflagrados)
+              };
+            }
+          }
+        } catch (e) {}
+        return lerResumoEstratoAndamentoLocalStorage(est);
+      }
+      function obterLinhasTabelaQuartEstrato(est, cat, resumoAndamento = null) {
+        const base = obterListaQuartCategoriaEstrato(est, cat);
+        const andCat = resumoAndamento?.[cat]?.porQuart || {};
+        if (cat === "conflagrados") {
+          const parSet = new Set(obterListaQuartCategoriaEstrato(est, "parciais"));
+          const cofSet = new Set(base);
+          const uniao = ordenarNumerosQuartEstrato([...base, ...Array.from(parSet), ...Object.keys(andCat)]);
+          return uniao.map(qNum => ({
+            qNum,
+            ehParcialNoConflagrado: parSet.has(qNum) && !cofSet.has(qNum),
+            ehOrigemParcial: parSet.has(qNum)
+          }));
+        }
+        const uniao = ordenarNumerosQuartEstrato([...base, ...Object.keys(andCat)]);
+        return uniao.map(qNum => ({ qNum, ehParcialNoConflagrado: false, ehOrigemParcial: false }));
+      }
+      function lerDetalheEfetivoQuartEstrato(est, cat, qNum, resumoAndamento = null) {
+        const dets = garantirDetalhesQuartEstrato(est);
+        const chCat = chaveDetalheQuartEstrato(cat, qNum);
+        const manual = (chCat && dets[chCat] && typeof dets[chCat] === "object")
+          ? dets[chCat]
+          : (cat !== "conflagrados" && dets[qNum] && typeof dets[qNum] === "object" ? dets[qNum] : null);
+        const andRow = resumoAndamento?.[cat]?.porQuart?.[qNum] || null;
+        if (manual) {
+          const temManualPreenchido = ESTRATO_QUART_COLS.some(col => lerValorImovelQuartEstrato(manual, col) !== "");
+          if (temManualPreenchido) return { valores: manual, origemResumo: false };
+        }
+        if (andRow) {
+          const temAnd = ESTRATO_QUART_COLS.some(col => (parseInt(andRow[col], 10) || 0) > 0);
+          if (temAnd) return { valores: andRow, origemResumo: true };
+        }
+        return { valores: manual || {}, origemResumo: false };
+      }
+      function lerValorImovelQuartEstrato(det, col) {
+        const raw = det?.[col];
+        if (raw === undefined || raw === null || String(raw).trim() === "") return "";
+        const limpo = String(raw).replace(/\D/g, "");
+        return limpo === "" ? "" : String(parseInt(limpo, 10));
+      }
+      function calcularTotaisQuartCategoriaEstrato(est, cat, resumoAndamento = null) {
+        const linhas = obterLinhasTabelaQuartEstrato(est, cat, resumoAndamento);
+        const tot = { r: 0, c: 0, tb: 0, pe: 0, o: 0, total: 0, preenchidos: 0, qtdLinhas: linhas.length };
+        linhas.forEach(({ qNum }) => {
+          const { valores } = lerDetalheEfetivoQuartEstrato(est, cat, qNum, resumoAndamento);
+          let temAlgum = false;
+          let somaLinha = 0;
+          ESTRATO_QUART_COLS.forEach(col => {
+            const valStr = lerValorImovelQuartEstrato(valores, col);
+            if (valStr !== "") {
+              const n = parseInt(valStr, 10) || 0;
+              tot[col] += n;
+              somaLinha += n;
+              temAlgum = true;
+            }
+          });
+          tot.total += somaLinha;
+          if (temAlgum) tot.preenchidos++;
+        });
+        return tot;
+      }
+      function atualizarRodapeResumoTabelaQuartEstrato(est, cat, ehLiraa, resumoAndamento = null) {
+        const resumoAnd = resumoAndamento || obterResumoEstratoAndamentoAtivo(est);
+        const totLiv = calcularTotaisQuartCategoriaEstrato(est, "livres", resumoAnd);
+        const totPar = ehLiraa ? { r: 0, c: 0, tb: 0, pe: 0, o: 0, total: 0, preenchidos: 0, qtdLinhas: 0 } : calcularTotaisQuartCategoriaEstrato(est, "parciais", resumoAnd);
+        const totCon = ehLiraa ? { r: 0, c: 0, tb: 0, pe: 0, o: 0, total: 0, preenchidos: 0, qtdLinhas: 0 } : calcularTotaisQuartCategoriaEstrato(est, "conflagrados", resumoAnd);
+        const totCat = cat === "parciais" ? totPar : (cat === "conflagrados" ? totCon : totLiv);
+        const tfoot = document.getElementById("tfootQuartEstrato");
+        if (tfoot) {
+          const lblCat = ESTRATO_QUART_CATEGORIAS[cat]?.label || "Livres";
+          tfoot.innerHTML = `<tr><td class="col-num">Subtotal (${escaparHtmlSegura(lblCat)})</td><td>${formatarNumeroMilhar(totCat.r)}</td><td>${formatarNumeroMilhar(totCat.c)}</td><td>${formatarNumeroMilhar(totCat.tb)}</td><td>${formatarNumeroMilhar(totCat.pe)}</td><td>${formatarNumeroMilhar(totCat.o)}</td><td class="col-total">${formatarNumeroMilhar(totCat.total)}</td><td class="col-acao"></td></tr>`;
+        }
+        const badge = document.getElementById("badgeQuartPreenchidos");
+        if (badge) {
+          badge.textContent = `${formatarNumeroMilhar(totCat.preenchidos)}/${formatarNumeroMilhar(totCat.qtdLinhas)} preenchidos`;
+        }
+        const cardsWrap = document.getElementById("cardsTotaisQuartEstrato");
+        if (cardsWrap) {
+          const cardHtml = (cls, tit, t) => `<div class="estrato-quart-tot-card ${cls}"><span class="estrato-quart-tot-card-tit">${tit}</span><span class="estrato-quart-tot-card-val">${formatarNumeroMilhar(t.total)} imóveis</span><span class="estrato-quart-tot-card-det">R: ${formatarNumeroMilhar(t.r)} • C: ${formatarNumeroMilhar(t.c)} • Tb: ${formatarNumeroMilhar(t.tb)} • Pe: ${formatarNumeroMilhar(t.pe)} • O: ${formatarNumeroMilhar(t.o)}</span></div>`;
+          if (ehLiraa) {
+            cardsWrap.innerHTML = cardHtml("livres", "🟢 Livres (LIRAa)", totLiv);
+          } else {
+            const totGeral = {
+              r: totLiv.r + totPar.r + totCon.r,
+              c: totLiv.c + totPar.c + totCon.c,
+              tb: totLiv.tb + totPar.tb + totCon.tb,
+              pe: totLiv.pe + totPar.pe + totCon.pe,
+              o: totLiv.o + totPar.o + totCon.o,
+              total: totLiv.total + totPar.total + totCon.total
+            };
+            cardsWrap.innerHTML = [
+              cardHtml("livres", "🟢 Quarteirões Livres", totLiv),
+              cardHtml("parciais", "🟡 Parcialmente Conflagrados", totPar),
+              cardHtml("conflagrados", "🔴 Quarteirões Conflagrados", totCon),
+              cardHtml("geral", "Total Geral do Estrato", totGeral)
+            ].join("");
+          }
+        }
+        const resumo = document.getElementById("resumoTabelaQuartEstrato");
+        if (resumo) {
+          const cfg = ESTRATO_QUART_CATEGORIAS[cat] || ESTRATO_QUART_CATEGORIAS.livres;
+          const cardImv = num(est[cfg.imoveisKey]);
+          const difImv = cardImv > 0 && totCat.total !== cardImv
+            ? ` <span style="color:#b45309; font-weight:700;">(card acima: ${formatarNumeroMilhar(cardImv)})</span>`
+            : "";
+          const notaRes = ehLiraa
+            ? ""
+            : `<span>Andamento → Resumos (${escaparHtmlSegura(cfg.label)}): <strong>${formatarNumeroMilhar(resumoAnd[cat]?.totais?.total || 0)}</strong> imóveis</span>`;
+          resumo.innerHTML = `<span>Subtotal <strong>${escaparHtmlSegura(cfg.label)}</strong>: <strong>${formatarNumeroMilhar(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> linhas.${difImv}</span>${notaRes}`;
+        }
+      }
+      function renderizarTabelaQuartEstrato() {
+        const tbody = document.getElementById("tbodyQuartEstrato");
+        const tabela = document.getElementById("tabelaQuartEstrato");
+        if (!tbody || !tabela) return;
+        const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
+        const est = estratoAtivo();
+        garantirDetalhesQuartEstrato(est);
+        const resumoAnd = obterResumoEstratoAndamentoAtivo(est);
+        if (ehLiraa && _estratoQuartCatAtiva !== "livres") _estratoQuartCatAtiva = "livres";
+        const cat = _estratoQuartCatAtiva;
+        const linhasPorCat = {
+          livres: obterLinhasTabelaQuartEstrato(est, "livres", resumoAnd),
+          parciais: obterLinhasTabelaQuartEstrato(est, "parciais", resumoAnd),
+          conflagrados: obterLinhasTabelaQuartEstrato(est, "conflagrados", resumoAnd)
+        };
+        const setCnt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+        setCnt("countTabQuartLivres", linhasPorCat.livres.length);
+        setCnt("countTabQuartParciais", linhasPorCat.parciais.length);
+        setCnt("countTabQuartConflagrados", linhasPorCat.conflagrados.length);
+        document.querySelectorAll(".estrato-quart-tab").forEach(btn => {
+          const ativa = btn.dataset.qcat === cat;
+          btn.classList.toggle("ativa", ativa);
+          btn.setAttribute("aria-selected", ativa ? "true" : "false");
+        });
+        tabela.className = `estrato-quart-table cat-${cat}`;
+
+        const listaCompleta = linhasPorCat[cat] || [];
+        const termo = String(_estratoQuartBuscaUI || "").trim().toLowerCase();
+        const listaVisivel = termo
+          ? listaCompleta.filter(it => it.qNum.toLowerCase().includes(termo))
+          : listaCompleta;
+
+        const modoLeitura = estaModoLeitura();
+        tbody.innerHTML = "";
+        if (listaVisivel.length === 0) {
+          const trV = document.createElement("tr");
+          const msg = listaCompleta.length === 0
+            ? `Nenhum quarteirão listado em ${ESTRATO_QUART_CATEGORIAS[cat].label}. Digite os números acima ou use "+ Adicionar".`
+            : `Nenhum quarteirão encontrado para "${termo}".`;
+          trV.innerHTML = `<td colspan="8" class="estrato-quart-vazio">${escaparHtmlSegura(msg)}</td>`;
+          tbody.appendChild(trV);
+        } else {
+          const frag = document.createDocumentFragment();
+          listaVisivel.forEach((itemLinha, rowIdx) => {
+            const { qNum, ehParcialNoConflagrado, ehOrigemParcial } = itemLinha;
+            const { valores: d, origemResumo } = lerDetalheEfetivoQuartEstrato(est, cat, qNum, resumoAnd);
+            let totalLinha = 0;
+            let temAlgum = false;
+            ESTRATO_QUART_COLS.forEach(col => {
+              const vs = lerValorImovelQuartEstrato(d, col);
+              if (vs !== "") { totalLinha += parseInt(vs, 10); temAlgum = true; }
+            });
+            const tr = document.createElement("tr");
+            tr.dataset.qnum = qNum;
+            if (temAlgum) tr.className = "linha-preenchida";
+            const tdNum = document.createElement("td");
+            tdNum.className = "col-num";
+            tdNum.textContent = qNum;
+            if (ehOrigemParcial) {
+              const tagP = document.createElement("span");
+              tagP.className = "estrato-quart-tag-parcial";
+              tagP.textContent = "Parcial";
+              tagP.title = "Parte conflagrada de quarteirão parcialmente conflagrado";
+              tdNum.appendChild(tagP);
+            }
+            tr.appendChild(tdNum);
+            ESTRATO_QUART_COLS.forEach(col => {
+              const td = document.createElement("td");
+              const inp = document.createElement("input");
+              inp.type = "text";
+              inp.inputMode = "numeric";
+              inp.className = "estrato-quart-inp" + (origemResumo ? " origem-resumo" : "");
+              inp.dataset.qnum = qNum;
+              inp.dataset.qcol = col;
+              inp.placeholder = "0";
+              inp.value = lerValorImovelQuartEstrato(d, col);
+              if (origemResumo) inp.title = "Valor vindo de Andamento dos Quarteirões → Resumos (edite se quiser ajustar manualmente)";
+              inp.setAttribute("aria-label", `Quarteirão ${qNum} - ${col.toUpperCase()}`);
+              if (modoLeitura) inp.readOnly = true;
+              inp.addEventListener("input", () => {
+                if (estaModoLeitura()) return;
+                const limpo = inp.value.replace(/\D/g, "");
+                if (inp.value !== limpo) inp.value = limpo;
+                const estAtual = estratoAtivo();
+                const mapaDets = garantirDetalhesQuartEstrato(estAtual);
+                const chCat = chaveDetalheQuartEstrato(cat, qNum);
+                const agora = agoraSyncMs();
+                const baseObj = (mapaDets[chCat] && typeof mapaDets[chCat] === "object")
+                  ? { ...mapaDets[chCat] }
+                  : (origemResumo ? { r: d.r || "", c: d.c || "", tb: d.tb || "", pe: d.pe || "", o: d.o || "", _ts: 0 } : { r: "", c: "", tb: "", pe: "", o: "", _ts: 0 });
+                baseObj[col] = limpo === "" ? "" : parseInt(limpo, 10);
+                baseObj._ts = agora;
+                mapaDets[chCat] = baseObj;
+                if (!estAtual._fieldTs) estAtual._fieldTs = {};
+                estAtual._fieldTs.quarteiroesDetalhes = agora;
+                estAtual._ts = agora;
+                tr.querySelectorAll(".estrato-quart-inp").forEach(el => el.classList.remove("origem-resumo"));
+                let somaL = 0;
+                let preench = false;
+                ESTRATO_QUART_COLS.forEach(cKey => {
+                  const s = lerValorImovelQuartEstrato(baseObj, cKey);
+                  if (s !== "") { somaL += parseInt(s, 10); preench = true; }
+                });
+                tr.classList.toggle("linha-preenchida", preench);
+                tdTot.textContent = preench ? formatarNumeroMilhar(somaL) : "—";
+                atualizarRodapeResumoTabelaQuartEstrato(estAtual, cat, (estado?.atividadeAtiva || "ciclo") === "liraa", obterResumoEstratoAndamentoAtivo(estAtual));
+                salvar("config_geral", { dirtyKeys: [chaveEstratoAtivo()] });
+              });
+              inp.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  const delta = e.key === "ArrowUp" ? -1 : 1;
+                  const nextRow = tbody.rows[rowIdx + delta];
+                  const nextInp = nextRow?.querySelector(`input[data-qcol="${col}"]`);
+                  if (nextInp) { nextInp.focus(); nextInp.select(); }
+                }
+              });
+              td.appendChild(inp);
+              tr.appendChild(td);
+            });
+            const tdTot = document.createElement("td");
+            tdTot.className = "col-total";
+            tdTot.textContent = temAlgum ? formatarNumeroMilhar(totalLinha) : "—";
+            tr.appendChild(tdTot);
+            const tdAc = document.createElement("td");
+            tdAc.className = "col-acao";
+            if (!ehParcialNoConflagrado) {
+              const btnRm = document.createElement("button");
+              btnRm.type = "button";
+              btnRm.className = "estrato-quart-btn-rm";
+              btnRm.title = `Remover quarteirão ${qNum} de ${ESTRATO_QUART_CATEGORIAS[cat].label} (os valores digitados ficam preservados caso readicione)`;
+              btnRm.textContent = "×";
+              btnRm.addEventListener("click", () => {
+                if (estaModoLeitura()) return;
+                const estAtual = estratoAtivo();
+                const cfg = ESTRATO_QUART_CATEGORIAS[cat];
+                const novaLista = ordenarNumerosQuartEstrato(extrairListaQuarteiroesEstrato(estAtual?.[cfg.listaKey] || "")).filter(x => x !== qNum);
+                const agora = agoraSyncMs();
+                estAtual[cfg.listaKey] = novaLista.join(", ");
+                if (!estAtual._fieldTs) estAtual._fieldTs = {};
+                estAtual._fieldTs[cfg.listaKey] = agora;
+                estAtual._ts = agora;
+                const ta = document.querySelector(`[data-estrato="${cfg.listaKey}"]`);
+                if (ta && document.activeElement !== ta) ta.value = estAtual[cfg.listaKey];
+                salvar("config_geral", { dirtyKeys: [chaveEstratoAtivo()] });
+                renderizarTabelaQuartEstrato();
+                if (cat !== "conflagrados" && typeof renderizarQuarteiroesDesignados === "function" && abaEstaAtiva("quarteiroes-designados")) {
+                  renderizarQuarteiroesDesignados();
+                }
+                try {
+                  document.getElementById("iframeAndamentoQuarteiroes")?.contentWindow?.atualizarDestaquesParciaisEstrato?.();
+                } catch (e) {}
+              });
+              tdAc.appendChild(btnRm);
+            } else {
+              tdAc.title = "Incluído automaticamente porque é parcialmente conflagrado. Remova na aba Parciais se necessário.";
+            }
+            tr.appendChild(tdAc);
+            frag.appendChild(tr);
+          });
+          tbody.appendChild(frag);
+        }
+        atualizarRodapeResumoTabelaQuartEstrato(est, cat, ehLiraa, resumoAnd);
+      }
+      function selecionarCategoriaTabelaQuartEstrato(cat, rolar = false) {
+        const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
+        _estratoQuartCatAtiva = (!ehLiraa && ESTRATO_QUART_CATEGORIAS[cat]) ? cat : "livres";
+        renderizarTabelaQuartEstrato();
+        if (rolar) {
+          document.getElementById("painelTabelaQuartEstrato")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
       function recalcularIndicadoresEstrato() {
         const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
@@ -29915,6 +30540,7 @@
           inImvTotal.value = totalImov > 0 ? formatarNumeroMilhar(totalImov) : "";
         }
         recalcularIndicadoresEstrato();
+        renderizarTabelaQuartEstrato();
         if (!ehLiraa) {
           try {
             document.getElementById("iframeAndamentoQuarteiroes")?.contentWindow?.atualizarDestaquesParciaisEstrato?.();
@@ -29954,6 +30580,10 @@
             }
             recalcularIndicadoresEstrato();
             if (abaEstaAtiva("dashboard")) renderizarDashboard();
+            if (k === "quarteiroesLivresLista" || k === "quarteiroesParciaisLista" || k === "quarteiroesConflagradosLista") {
+              clearTimeout(_timerSyncTabelaQuartEstrato);
+              _timerSyncTabelaQuartEstrato = setTimeout(() => { renderizarTabelaQuartEstrato(); }, 180);
+            }
             if (!ehLiraa && (k === "quarteiroesLivresLista" || k === "quarteiroesParciaisLista" || k === "quarteiroesLivresQtd" || k === "quarteiroesParciaisQtd")) {
               if (abaEstaAtiva("indices-ciclo") && typeof atualizarPainelConcluidosCiclo === "function") atualizarPainelConcluidosCiclo(false, true);
               if (abaEstaAtiva("quarteiroes-designados") && typeof renderizarQuarteiroesDesignados === "function") renderizarQuarteiroesDesignados();
@@ -29966,6 +30596,10 @@
                   } catch (e) {}
                 }, 250);
               }
+            }
+            if (k === "imoveisEstimadosLivres" || k === "imoveisEstimadosParciais" || k === "imoveisEstimadosConflagrados") {
+              const estAt = estratoAtivo();
+              atualizarRodapeResumoTabelaQuartEstrato(estAt, _estratoQuartCatAtiva, ehLiraa, obterResumoEstratoAndamentoAtivo(estAt));
             }
           };
           inp.addEventListener("input", handler);
@@ -29988,6 +30622,12 @@
             if (!est._fieldTs) est._fieldTs = {};
             Object.keys(est).forEach(fk => {
               if (fk === "_ts" || fk === "_fieldTs") return;
+              if (fk === "quarteiroesDetalhes") {
+                if (est[fk] && typeof est[fk] === "object" && Object.keys(est[fk]).length > 0 && !Number(est._fieldTs[fk])) {
+                  est._fieldTs[fk] = agora;
+                }
+                return;
+              }
               if (String(est[fk] ?? "").trim() !== "" && !Number(est._fieldTs[fk])) {
                 est._fieldTs[fk] = agora;
               }
@@ -30091,6 +30731,127 @@
             const suf = ehLiraa ? "_LIRAa" : "";
             gerarPDF("areaConfigEstrato", `PMCD_Configuracao${suf}${eNum}_${hojeISO()}.pdf`, { orientacao: "portrait" })
               .catch(e => alert("❌ " + (e?.message || e)));
+          });
+        }
+        document.querySelectorAll(".estrato-quart-tab").forEach(btn => {
+          btn.addEventListener("click", () => selecionarCategoriaTabelaQuartEstrato(btn.dataset.qcat, false));
+        });
+        document.querySelectorAll("[data-ir-qcat]").forEach(btn => {
+          btn.addEventListener("click", () => selecionarCategoriaTabelaQuartEstrato(btn.dataset.irQcat, true));
+        });
+        const inpBuscaQ = document.getElementById("buscaQuartTabelaEstrato");
+        if (inpBuscaQ) {
+          inpBuscaQ.addEventListener("input", () => {
+            _estratoQuartBuscaUI = inpBuscaQ.value;
+            renderizarTabelaQuartEstrato();
+          });
+        }
+        const adicionarQuartNaTabela = () => {
+          if (estaModoLeitura()) return;
+          const inpAdd = document.getElementById("inputNovoQuartEstrato");
+          if (!inpAdd) return;
+          const novos = extrairListaQuarteiroesEstrato(inpAdd.value);
+          if (novos.length === 0) return;
+          const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
+          const cat = (!ehLiraa && ESTRATO_QUART_CATEGORIAS[_estratoQuartCatAtiva]) ? _estratoQuartCatAtiva : "livres";
+          const cfg = ESTRATO_QUART_CATEGORIAS[cat];
+          const est = estratoAtivo();
+          const listaAtual = obterListaQuartCategoriaEstrato(est, cat);
+          const mesclada = ordenarNumerosQuartEstrato([...listaAtual, ...novos]);
+          const agora = agoraSyncMs();
+          est[cfg.listaKey] = mesclada.join(", ");
+          if (!est._fieldTs) est._fieldTs = {};
+          est._fieldTs[cfg.listaKey] = agora;
+          est._ts = agora;
+          const ta = document.querySelector(`[data-estrato="${cfg.listaKey}"]`);
+          if (ta) ta.value = est[cfg.listaKey];
+          inpAdd.value = "";
+          _estratoQuartBuscaUI = "";
+          if (inpBuscaQ) inpBuscaQ.value = "";
+          salvar("config_geral", { dirtyKeys: [chaveEstratoAtivo()] });
+          renderizarTabelaQuartEstrato();
+          try {
+            document.getElementById("iframeAndamentoQuarteiroes")?.contentWindow?.atualizarDestaquesParciaisEstrato?.();
+          } catch (e) {}
+          if (novos.length === 1) {
+            setTimeout(() => {
+              const firstInp = document.querySelector(`#tbodyQuartEstrato input[data-qnum="${novos[0]}"][data-qcol="r"]`);
+              if (firstInp) { firstInp.scrollIntoView({ behavior: "smooth", block: "center" }); firstInp.focus(); }
+            }, 40);
+          }
+        };
+        const btnAddQ = document.getElementById("btnAddQuartEstrato");
+        if (btnAddQ) btnAddQ.addEventListener("click", adicionarQuartNaTabela);
+        const inpNovoQ = document.getElementById("inputNovoQuartEstrato");
+        if (inpNovoQ) inpNovoQ.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); adicionarQuartNaTabela(); } });
+        const btnSincAndQ = document.getElementById("btnSincronizarQuartAndamento");
+        if (btnSincAndQ) {
+          btnSincAndQ.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
+            if (ehLiraa) return;
+            const est = estratoAtivo();
+            const resumoAnd = obterResumoEstratoAndamentoAtivo(est);
+            const mapaDets = garantirDetalhesQuartEstrato(est);
+            const agora = agoraSyncMs();
+            let atualizados = 0;
+            ["livres", "parciais", "conflagrados"].forEach(catKey => {
+              const pq = resumoAnd[catKey]?.porQuart || {};
+              Object.keys(pq).forEach(qNum => {
+                const row = pq[qNum];
+                const ch = chaveDetalheQuartEstrato(catKey, qNum);
+                if (!ch) return;
+                mapaDets[ch] = {
+                  r: parseInt(row.r, 10) || 0,
+                  c: parseInt(row.c, 10) || 0,
+                  tb: parseInt(row.tb, 10) || 0,
+                  pe: parseInt(row.pe, 10) || 0,
+                  o: parseInt(row.o, 10) || 0,
+                  _ts: agora
+                };
+                atualizados++;
+              });
+            });
+            if (!est._fieldTs) est._fieldTs = {};
+            est._fieldTs.quarteiroesDetalhes = agora;
+            est._ts = agora;
+            salvar("config_geral", { dirtyKeys: [chaveEstratoAtivo()] });
+            renderizarTabelaQuartEstrato();
+            const bdg = document.getElementById("badgeEstratoStatus");
+            if (bdg) {
+              bdg.textContent = atualizados > 0
+                ? `🔄 ${atualizados} quarteirões atualizados de Resumos!`
+                : "ℹ️ Nenhum dado encontrado em Andamento → Resumos.";
+              setTimeout(() => { bdg.textContent = "💾 Salvo automaticamente"; }, 2800);
+            }
+          });
+        }
+        const btnAplicarTot = document.getElementById("btnAplicarTotaisQuartEstrato");
+        if (btnAplicarTot) {
+          btnAplicarTot.addEventListener("click", () => {
+            if (estaModoLeitura()) return;
+            const ehLiraa = (estado?.atividadeAtiva || "ciclo") === "liraa";
+            const cat = (!ehLiraa && ESTRATO_QUART_CATEGORIAS[_estratoQuartCatAtiva]) ? _estratoQuartCatAtiva : "livres";
+            const cfg = ESTRATO_QUART_CATEGORIAS[cat];
+            const est = estratoAtivo();
+            const resumoAnd = obterResumoEstratoAndamentoAtivo(est);
+            const totCat = calcularTotaisQuartCategoriaEstrato(est, cat, resumoAnd);
+            const listaBaseCard = obterListaQuartCategoriaEstrato(est, cat);
+            const agora = agoraSyncMs();
+            est[cfg.qtdKey] = String(listaBaseCard.length);
+            est[cfg.imoveisKey] = String(totCat.total);
+            if (!est._fieldTs) est._fieldTs = {};
+            est._fieldTs[cfg.qtdKey] = agora;
+            est._fieldTs[cfg.imoveisKey] = agora;
+            est._ts = agora;
+            salvar("config_geral", { dirtyKeys: [chaveEstratoAtivo()] });
+            renderizarConfigEstrato();
+            if (abaEstaAtiva("dashboard")) renderizarDashboard();
+            const bdg = document.getElementById("badgeEstratoStatus");
+            if (bdg) {
+              bdg.textContent = `✅ Totais de ${cfg.label} aplicados!`;
+              setTimeout(() => { bdg.textContent = "💾 Salvo automaticamente"; }, 2500);
+            }
           });
         }
       }
@@ -30956,6 +31717,9 @@
               _resumoRecSyncPendente = false;
               try { sincronizarEspelhoResumoComAndamentoLocal({ forcar: true, renderizar: true }); } catch (e) {}
             }, 250);
+          }
+          if (document.getElementById("aba-config-estrato")?.classList.contains("ativo") && typeof renderizarTabelaQuartEstrato === "function") {
+            setTimeout(() => { try { renderizarTabelaQuartEstrato(); } catch (e) {} }, 250);
           }
         } catch (e) {}
       };

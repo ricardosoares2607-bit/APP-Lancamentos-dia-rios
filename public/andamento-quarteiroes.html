@@ -10393,6 +10393,55 @@
     renderizarSecaoManualQuarteiroes("coflagrados");
   }
 
+  window.obterResumoEstratoPorCategoria = function() {
+    const mapLinhas = (linhas) => {
+      const porQuart = {};
+      const totais = { R: 0, C: 0, TB: 0, PE: 0, O: 0, total: 0 };
+      (linhas || []).forEach(l => {
+        const qNorm = normalizarQuarteiraoEstrato(l.q);
+        if (!qNorm) return;
+        const r = parseInt(l.R, 10) || 0;
+        const c = parseInt(l.C, 10) || 0;
+        const tb = parseInt(l.TB, 10) || 0;
+        const pe = parseInt(l.PE, 10) || 0;
+        const o = parseInt(l.O, 10) || 0;
+        if (!porQuart[qNorm]) porQuart[qNorm] = { r: 0, c: 0, tb: 0, pe: 0, o: 0 };
+        porQuart[qNorm].r += r;
+        porQuart[qNorm].c += c;
+        porQuart[qNorm].tb += tb;
+        porQuart[qNorm].pe += pe;
+        porQuart[qNorm].o += o;
+        totais.R += r;
+        totais.C += c;
+        totais.TB += tb;
+        totais.PE += pe;
+        totais.O += o;
+      });
+      totais.total = totais.R + totais.C + totais.TB + totais.PE + totais.O;
+      return { porQuart, totais, qtd: Object.keys(porQuart).length };
+    };
+    const livres = mapLinhas(coletarLinhasSecaoEstratoConcluidos("livres").todasLinhas);
+    const parciais = mapLinhas(coletarLinhasSecaoEstratoConcluidos("parciais").todasLinhas);
+    const cofLinhas = [];
+    const regCof = (dadosFormularios && dadosFormularios.coflagrados) || {};
+    Object.keys(regCof).forEach(k => {
+      const l = regCof[k] || {};
+      if (l._deleted) return;
+      const q = String(l.q || "").trim();
+      if (!q) return;
+      cofLinhas.push({
+        q,
+        R: parseInt(String(l.r || "").replace(/\D/g, ""), 10) || 0,
+        C: parseInt(String(l.c || "").replace(/\D/g, ""), 10) || 0,
+        TB: parseInt(String(l.tb || "").replace(/\D/g, ""), 10) || 0,
+        PE: parseInt(String(l.pe || "").replace(/\D/g, ""), 10) || 0,
+        O: parseInt(String(l.o || "").replace(/\D/g, ""), 10) || 0
+      });
+    });
+    const conflagrados = mapLinhas(cofLinhas);
+    return { livres, parciais, conflagrados };
+  };
+
   function garantirEstruturaBoletins() {
     if (!dadosFormularios.boletins) dadosFormularios.boletins = {};
 
