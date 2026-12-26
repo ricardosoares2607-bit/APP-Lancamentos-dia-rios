@@ -693,10 +693,14 @@
       .lic-edit-inline input[type="date"] { padding: 3px 6px; border: 1px solid #93c5fd; border-radius: 4px; font-size: 0.74rem; font-weight: 700; background: #fff; color: #0f172a; }
       .lic-edit-inline-check { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 5px; color: #991b1b !important; cursor: pointer; padding-bottom: 4px; }
       .prod-celula-calendario { background: #fffbeb !important; color: #92400e !important; font-weight: 700; font-size: 0.7rem !important; white-space: normal !important; word-break: break-word; line-height: 1.15; padding: 4px 3px !important; }
+      .prod-celula-equipe { background: #eff6ff !important; color: #1e40af !important; font-weight: 700; font-size: 0.7rem !important; white-space: normal !important; word-break: break-word; line-height: 1.15; padding: 4px 3px !important; }
+      .prod-celula-equipe .prod-cel-dia-data { color: #1e40af; border-bottom-color: rgba(30, 64, 175, 0.22); }
       .prod-celula-ocorrencia { background: #f0fdf4 !important; color: #166534 !important; font-weight: 700; font-size: 0.68rem !important; white-space: normal !important; word-break: break-word; line-height: 1.18; padding: 4px 3px !important; }
       .prod-celula-subocorr { display: block; margin-top: 2px; font-size: 0.62rem; font-weight: 700; color: #166534; background: #dcfce7; border: 1px solid #86efac; border-radius: 3px; padding: 1px 3px; white-space: normal; word-break: break-word; line-height: 1.15; }
       .prod-obs-ocorrencia-item.calendario { background: #fffbeb; border-color: #fde68a; color: #92400e; }
       .prod-obs-ocorrencia-item.calendario .prod-obs-data { color: #b45309; }
+      .prod-obs-ocorrencia-item.equipe { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+      .prod-obs-ocorrencia-item.equipe .prod-obs-data { color: #1d4ed8; }
       .prod-obs-ocorrencia-item.licenca { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
       .prod-obs-ocorrencia-item.licenca .prod-obs-data { color: #1d4ed8; }
       .sublabel-dia-calendario { display: block; font-size: 0.65rem; font-weight: 800; color: #b45309; }
@@ -26953,7 +26957,7 @@
                 corpoAg.push(spOcorr);
               }
             } else if (ocorrCalDia) {
-              td.classList.add("prod-celula-calendario");
+              td.classList.add(ehOcorrenciaCalendarioOficial(ocorrCalDia) ? "prod-celula-calendario" : "prod-celula-equipe");
               const baseCal = obterRotuloCurtoOcorrenciaDia(d, ocorrCalDia);
               const spCal = document.createElement("span");
               spCal.className = "prod-cel-status";
@@ -26995,7 +26999,7 @@
             listaEl.className = "prod-obs-ocorrencias";
             ocorrDiaLista.forEach(reg => {
               const itemEl = document.createElement("div");
-              const extraCls = reg.tipo === "calendario" ? " calendario" : (reg.tipo === "licenca" ? " licenca" : "");
+              const extraCls = reg.tipo === "calendario" ? " calendario" : (reg.tipo === "equipe" ? " equipe" : (reg.tipo === "licenca" ? " licenca" : ""));
               itemEl.className = "prod-obs-ocorrencia-item" + extraCls;
               const spPref = document.createElement("span");
               spPref.className = "prod-obs-data";
