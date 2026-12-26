@@ -943,27 +943,53 @@
       .campo { display: flex; align-items: center; gap: 5px; font-size: 0.76rem; }
       .campo label { font-weight: 700; color: #14532d; white-space: nowrap; }
       .campo input { flex: 1; min-width: 35px; border: none; border-bottom: 1px solid #94a3b8; background: transparent; padding: 2px; font-size: 0.76rem; outline: none; }
-      .config-equipe-container { display: flex; flex-direction: column; gap: 16px; max-width: 1050px; margin: 0 auto; }
-      .config-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-      .config-card-header { margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
-      .config-card-header h3 { font-size: 1.05rem; font-weight: 800; color: #14532d; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-      .config-card-header p { font-size: 0.82rem; color: #64748b; margin: 0; line-height: 1.4; }
-      .config-grid-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 16px; margin-bottom: 14px; }
-      .config-grupo { display: flex; flex-direction: column; gap: 4px; }
-      .config-grupo label { font-size: 0.78rem; font-weight: 700; color: #1e293b; }
-      .config-grupo input { width: 100%; padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; outline: none; background: #f8fafc; }
-      .config-grupo input:focus { border-color: #16a34a; background: #fff; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); }
-      .config-acoes-barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 10px; border-top: 1px dashed #e2e8f0; }
-      .status-config-msg { font-size: 0.78rem; color: #166534; font-weight: 600; }
-      .btn-aplicar-semana { background: #f0fdf4; color: #166534; border: 1.5px solid #16a34a; padding: 6px 14px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-      .badge-contagem-agentes { background: #f0fdf4; color: #14532d; border: 1px solid #86efac; border-radius: 9999px; padding: 4px 12px; font-size: 0.78rem; font-weight: 700; }
-      .form-cadastro-agente { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-      .form-cadastro-agente input { flex: 1; min-width: 240px; padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; outline: none; }
+      .config-equipe-container { display: flex; flex-direction: column; gap: 18px; max-width: 1080px; margin: 0 auto; }
+      .config-page-bar { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; padding: 2px 2px 10px; border-bottom: 1px solid #cbd5e1; }
+      .config-page-title { font-size: 1.2rem; font-weight: 700; color: #0f172a; margin: 0; line-height: 1.25; }
+      .config-page-subtitle { font-size: 0.82rem; color: #64748b; margin: 3px 0 0; line-height: 1.4; }
+      .config-page-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .config-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+      .config-card-header { margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+      .config-card-header-texto { flex: 1 1 260px; min-width: 0; }
+      .config-card-header h3 { font-size: 1rem; font-weight: 700; color: #14532d; margin: 0 0 3px; line-height: 1.3; }
+      .config-card-header p { font-size: 0.8rem; color: #64748b; margin: 0; line-height: 1.4; }
+      .config-card-header-acoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .config-secao-bloco { padding: 14px 0; }
+      .config-secao-bloco:first-of-type { padding-top: 2px; }
+      .config-secao-bloco:last-of-type { padding-bottom: 2px; }
+      .config-secao-bloco + .config-secao-bloco { border-top: 1px solid #e2e8f0; }
+      .config-secao-titulo { font-size: 0.78rem; font-weight: 700; color: #475569; margin: 0 0 10px; letter-spacing: 0.01em; }
+      .config-grid-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+      .config-grid-pessoa { display: grid; grid-template-columns: minmax(0, 2fr) minmax(130px, 0.9fr) minmax(0, 1.5fr); gap: 12px 16px; }
+      .config-grupo { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+      .config-grupo label { font-size: 0.78rem; font-weight: 600; color: #334155; }
+      .config-grupo input { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.86rem; outline: none; background: #fff; color: #0f172a; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+      .config-grupo input:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12); }
+      .config-grupo input.input-tabular { font-variant-numeric: tabular-nums; }
+      .config-acoes-barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+      .status-config-msg { font-size: 0.78rem; color: #475569; font-weight: 500; }
+      .btn-aplicar-semana { background: #166534; color: #fff; border: 1px solid #166534; padding: 8px 16px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease; }
+      .btn-aplicar-semana:hover { background: #14532d; }
+      .badge-contagem-agentes { background: transparent; color: #475569; border: none; border-radius: 0; padding: 0; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .form-cadastro-agente { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: stretch; }
+      .form-cadastro-agente input { flex: 1; min-width: 220px; min-height: 40px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; outline: none; background: #fff; color: #0f172a; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
       .form-cadastro-agente input.input-matricula-novo-agente { flex: 0 1 180px; min-width: 140px; font-variant-numeric: tabular-nums; }
-      .form-cadastro-agente input:focus { border-color: #16a34a; }
-      .input-matricula-ag-cfg { border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-weight: 600; width: 100%; max-width: 140px; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
-      .input-matricula-ag-cfg:focus, .input-nome-ag-cfg:focus { border-color: #16a34a; outline: none; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15); }
-      .btn-cadastrar-agente { background: #166534; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+      .form-cadastro-agente input:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12); }
+      .input-matricula-ag-cfg { border: 1px solid #cbd5e1; border-radius: 5px; padding: 6px 8px; font-weight: 600; width: 100%; max-width: 140px; font-size: 0.84rem; font-variant-numeric: tabular-nums; color: #0f172a; background: #fff; }
+      .input-matricula-ag-cfg:focus, .input-nome-ag-cfg:focus { border-color: #16a34a; outline: none; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.14); }
+      .btn-cadastrar-agente { background: #166534; color: #fff; border: none; min-height: 40px; padding: 8px 16px; border-radius: 6px; font-size: 0.83rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease; }
+      .btn-cadastrar-agente:hover { background: #14532d; }
+      .config-sub-tabs { display: inline-flex; align-items: center; gap: 4px; padding: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; }
+      .config-sub-tab-btn { border: none; background: transparent; color: #475569; padding: 7px 14px; border-radius: 6px; font-size: 0.81rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; font-variant-numeric: tabular-nums; }
+      .config-sub-tab-btn:hover { color: #0f172a; }
+      .config-sub-tab-btn.ativo { background: #fff; color: #14532d; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+      .sub-sup-panel { display: none; }
+      .sub-sup-panel.ativo { display: block; }
+      .sub-sup-divisor { border: 0; border-top: 1px solid #e2e8f0; margin: 16px 0 14px; }
+      .sub-sup-lista-titulo { font-size: 0.78rem; font-weight: 700; color: #475569; margin: 0 0 10px; }
+      .config-card-compacto { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: 16px 22px; }
+      .config-card-compacto h3 { font-size: 0.96rem; font-weight: 700; color: #14532d; margin: 0 0 2px; }
+      .config-card-compacto p { font-size: 0.8rem; color: #64748b; margin: 0; line-height: 1.4; }
       .tabela-agentes-config-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 6px; }
       .tabela-agentes-config { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
       .tabela-agentes-config th { background: #f8fafc; color: #475569; font-weight: 700; padding: 10px 12px; border-bottom: 1.5px solid #cbd5e1; }
@@ -1148,26 +1174,27 @@
       .sugarbo-ciclo-cal-dia.fora-periodo.dia-selecionado { opacity: 1; }
       .sugarbo-ciclo-cal-painel-dir { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 9px 10px; display: flex; flex-direction: column; gap: 8px; }
       .sugarbo-ciclo-cal-exc-wrap { border-top: 1px solid #e2e8f0; padding-top: 8px; }
-      .sub-sup-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; padding: 10px 12px; background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706; border-radius: 6px; }
-      .sub-sup-banner-info { font-size: 0.82rem; color: #78350f; line-height: 1.45; font-variant-numeric: tabular-nums; }
+      .sub-sup-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; padding: 10px 14px; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; }
+      .sub-sup-banner-info { font-size: 0.81rem; color: #78350f; line-height: 1.45; font-variant-numeric: tabular-nums; }
       .sub-sup-banner-info strong { color: #92400e; }
       .sub-sup-banner-acoes { display: flex; gap: 6px; flex-wrap: wrap; }
-      .sub-sup-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px 12px; margin-bottom: 10px; }
-      .sub-sup-campo { display: flex; flex-direction: column; gap: 4px; }
-      .sub-sup-campo label { font-size: 0.76rem; font-weight: 700; color: #1e293b; }
-      .sub-sup-campo input, .sub-sup-campo select { width: 100%; min-height: 40px; padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; background: #f8fafc; color: #0f172a; outline: none; }
-      .sub-sup-campo input:focus, .sub-sup-campo select:focus { border-color: #16a34a; background: #fff; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14); }
-      .sub-sup-check { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.8rem; color: #334155; font-weight: 600; margin-bottom: 10px; cursor: pointer; }
-      .sub-sup-check input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: #166534; flex-shrink: 0; }
-      .sub-sup-acoes-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-      .sub-sup-erro { display: none; padding: 8px 10px; margin-bottom: 10px; border-radius: 6px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 0.8rem; font-weight: 700; }
+      .sub-sup-form-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(150px, 1fr) minmax(0, 1.4fr); gap: 10px 14px; margin-bottom: 10px; }
+      .sub-sup-form-grid-datas { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) minmax(0, 2.2fr); gap: 10px 14px; align-items: end; margin-bottom: 12px; }
+      .sub-sup-campo { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+      .sub-sup-campo label { font-size: 0.77rem; font-weight: 600; color: #334155; }
+      .sub-sup-campo input, .sub-sup-campo select { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; background: #fff; color: #0f172a; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+      .sub-sup-campo input:focus, .sub-sup-campo select:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12); }
+      .sub-sup-check { display: flex; align-items: flex-start; gap: 8px; min-height: 38px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.78rem; color: #334155; font-weight: 500; cursor: pointer; line-height: 1.35; }
+      .sub-sup-check input[type="checkbox"] { width: 16px; height: 16px; margin-top: 1px; accent-color: #166534; flex-shrink: 0; }
+      .sub-sup-acoes-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .sub-sup-erro { display: none; padding: 8px 10px; margin-bottom: 10px; border-radius: 6px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 0.8rem; font-weight: 600; }
       .sub-sup-lista { display: flex; flex-direction: column; gap: 8px; }
-      .sub-sup-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; background: #fff; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-      .sub-sup-card.ativa { border-left: 4px solid #d97706; background: #fffbeb; }
-      .sub-sup-card.futura { border-left: 4px solid #2563eb; background: #f8fafc; }
-      .sub-sup-card.encerrada { border-left: 4px solid #64748b; background: #f8fafc; }
-      .sub-sup-card-titulo { font-size: 0.85rem; font-weight: 800; color: #0f172a; }
-      .sub-sup-card-meta { font-size: 0.77rem; color: #334155; margin-top: 3px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+      .sub-sup-card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 11px 14px; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .sub-sup-card.ativa { border-color: #fcd34d; background: #fffbeb; }
+      .sub-sup-card.futura { border-color: #bfdbfe; background: #f8fafc; }
+      .sub-sup-card.encerrada { border-color: #e2e8f0; background: #f8fafc; }
+      .sub-sup-card-titulo { font-size: 0.85rem; font-weight: 700; color: #0f172a; }
+      .sub-sup-card-meta { font-size: 0.78rem; color: #475569; margin-top: 2px; line-height: 1.45; font-variant-numeric: tabular-nums; }
       .sub-sup-card-acoes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
       .painel-semanas-inativas { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
       .painel-semanas-inativas-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
@@ -2026,6 +2053,7 @@
       body.modo-leitura-ativo .sugarbo-ciclo-cal-controles,
       body.modo-leitura-ativo .sugarbo-ciclo-exc-rev,
       body.modo-leitura-ativo #formSubstituicaoSupervisorWrap,
+      body.modo-leitura-ativo #formSubstituicaoResponsavelWrap,
       body.modo-leitura-ativo .btn-sub-sup-acao,
       body.modo-leitura-ativo #btnCalEpiImportarOficiais,
       body.modo-leitura-ativo #calEpiEditorMarcacaoForm,
@@ -5118,21 +5146,45 @@
           padding-right: 8px;
         }
         #aba-config-equipe .config-equipe-container {
-          gap: 12px;
+          gap: 14px;
           width: 100%;
           max-width: 100%;
         }
+        #aba-config-equipe .config-page-bar {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+        #aba-config-equipe .config-page-actions {
+          justify-content: space-between;
+          width: 100%;
+        }
+        #aba-config-equipe .config-page-actions .btn {
+          flex: 1 1 auto;
+          justify-content: center;
+          min-height: 40px;
+        }
         #aba-config-equipe .config-card {
-          padding: 12px;
+          padding: 14px;
           overflow: hidden;
         }
-        #aba-config-equipe .config-card-header h3 {
-          font-size: 0.98rem;
-          flex-wrap: wrap;
-        }
-        #aba-config-equipe .config-card-header > div {
+        #aba-config-equipe .config-card-header {
           flex-direction: column;
-          align-items: flex-start !important;
+          align-items: stretch;
+          gap: 10px;
+        }
+        #aba-config-equipe .config-card-header-acoes {
+          width: 100%;
+          justify-content: space-between;
+        }
+        #aba-config-equipe .config-sub-tabs {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+        }
+        #aba-config-equipe .config-sub-tab-btn {
+          text-align: center;
+          min-height: 38px;
         }
         #aba-config-equipe #btnAbrirConsultaAfastamentos,
         #aba-config-equipe #btnGerenciarAcessoConfig {
@@ -5140,10 +5192,23 @@
           justify-content: center;
           min-height: 40px;
         }
+        #aba-config-equipe .config-card-compacto {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 14px;
+        }
         #aba-config-equipe .config-grid-campos,
-        #aba-config-equipe .sub-sup-form-grid {
+        #aba-config-equipe .sub-sup-form-grid,
+        #aba-config-equipe .sub-sup-form-grid-datas {
           grid-template-columns: 1fr;
           gap: 10px;
+        }
+        #aba-config-equipe .config-grid-pessoa {
+          grid-template-columns: minmax(0, 1fr) 118px;
+          gap: 10px;
+        }
+        #aba-config-equipe .config-grid-pessoa .config-grupo-status {
+          grid-column: 1 / -1;
         }
         #aba-config-equipe .config-grupo input,
         #aba-config-equipe .sub-sup-campo input,
@@ -7526,156 +7591,198 @@
           <button type="button" class="sugarbo-subtab" role="tab" aria-selected="false" aria-controls="aba-config-estrato" data-config-tab="estrato">Do Estrato</button>
         </nav>
         <div id="aba-config-equipe" class="config-subpanel ativo" role="tabpanel">
-        <h2>⚙️ Configuração da Equipe</h2>
         <div class="config-equipe-container">
+          <div class="config-page-bar">
+            <div>
+              <h3 class="config-page-title">Dados da Equipe</h3>
+              <p class="config-page-subtitle">Organize território, liderança, agentes de campo, substituições e acesso.</p>
+            </div>
+            <div class="config-page-actions">
+              <span id="statusSalvarConfig" class="status-config-msg">Salvo automaticamente</span>
+              <button type="button" class="btn btn-aplicar-semana" id="btnAplicarSemanaAtual">Sincronizar semana</button>
+            </div>
+          </div>
+
           <div class="config-card">
-            <div class="config-card-header"><h3>📋 Informações Gerais</h3><p>Dados que preenchem e sincronizam cabeçalhos das semanas, ciclo e relatório de campo.</p></div>
+            <div class="config-card-header">
+              <div class="config-card-header-texto">
+                <h3>Identificação da Equipe</h3>
+                <p>Preenche automaticamente os cabeçalhos das semanas, consolidações e relatórios.</p>
+              </div>
+            </div>
             <div class="config-grid-campos">
-              <div class="config-grupo"><label for="cfgBairro">🏡 Bairro:</label><input type="text" id="cfgBairro" /></div>
-              <div class="config-grupo"><label for="cfgEstrato">📍 Estrato:</label><input type="text" id="cfgEstrato" /></div>
-              <div class="config-grupo"><label for="cfgEquipe">👥 Equipe:</label><input type="text" id="cfgEquipe" /></div>
-              <div class="config-grupo"><label for="cfgSupervisor">👔 Supervisor Titular:</label><input type="text" id="cfgSupervisor" /></div>
-              <div class="config-grupo"><label for="cfgSupervisorMatricula">🪪 Matrícula (Supervisor):</label><input type="text" id="cfgSupervisorMatricula" maxlength="40" placeholder="Nº da matrícula..." style="font-variant-numeric: tabular-nums;" /></div>
-              <div class="config-grupo"><label for="cfgSupervisorStatus">📝 Status / Ocorrências do Supervisor:</label><input type="text" id="cfgSupervisorStatus" placeholder="Ex.: Ativo, Férias, Licença, Reunião..." /></div>
-              <div class="config-grupo"><label for="cfgResponsavel">✍️ Responsável:</label><input type="text" id="cfgResponsavel" /></div>
-              <div class="config-grupo"><label for="cfgResponsavelMatricula">🪪 Matrícula (Responsável):</label><input type="text" id="cfgResponsavelMatricula" maxlength="40" placeholder="Nº da matrícula..." style="font-variant-numeric: tabular-nums;" /></div>
-              <div class="config-grupo"><label for="cfgResponsavelStatus">📝 Status / Ocorrências do Responsável:</label><input type="text" id="cfgResponsavelStatus" placeholder="Ex.: Ativo, Férias, Licença, Reunião..." /></div>
-            </div>
-            <div id="bannerSubstituicaoSupervisorAtiva" class="sub-sup-banner" style="display:none;"></div>
-            <div id="bannerSubstituicaoResponsavelAtiva" class="sub-sup-banner" style="display:none;"></div>
-            <div class="config-acoes-barra">
-              <span id="statusSalvarConfig" class="status-config-msg">💾 Salvo automaticamente</span>
-              <button type="button" class="btn btn-aplicar-semana" id="btnAplicarSemanaAtual">🔄 Sincronizar</button>
+              <div class="config-grupo"><label for="cfgBairro">Bairro</label><input type="text" id="cfgBairro" placeholder="Nome do bairro" /></div>
+              <div class="config-grupo"><label for="cfgEstrato">Estrato</label><input type="text" id="cfgEstrato" placeholder="Código do estrato" /></div>
+              <div class="config-grupo"><label for="cfgEquipe">Equipe</label><input type="text" id="cfgEquipe" placeholder="Identificação da equipe" /></div>
             </div>
           </div>
-          <div class="config-card" id="cardSubstituicaoSupervisor">
-            <div class="config-card-header">
-              <h3>🏖️ Substituição / Férias do Supervisor</h3>
-              <p>Registre férias ou afastamentos do supervisor titular. Durante o período informado, o substituto assume automaticamente os cabeçalhos das semanas, consolidações e relatórios sem apagar o titular.</p>
-            </div>
-            <div id="formSubstituicaoSupervisorWrap">
-              <input type="hidden" id="inputSubSupEditId" value="" />
-              <div class="sub-sup-form-grid">
-                <div class="sub-sup-campo">
-                  <label for="inputSubSupSubstituto">👤 Substituto(a) (quem vai assumir):</label>
-                  <input type="text" id="inputSubSupSubstituto" list="listaSugestoesSubstitutoSup" placeholder="Ex.: Augusta Rocha (não o titular)" />
-                  <datalist id="listaSugestoesSubstitutoSup"></datalist>
-                </div>
-                <div class="sub-sup-campo">
-                  <label for="selectSubSupMotivo">📋 Motivo:</label>
-                  <select id="selectSubSupMotivo">
-                    <option value="Férias">Férias</option>
-                    <option value="Licença">Licença</option>
-                    <option value="Licença Médica">Licença Médica</option>
-                    <option value="Licença-prêmio">Licença-prêmio</option>
-                    <option value="Afastamento">Afastamento</option>
-                    <option value="Outros motivos">Outros motivos</option>
-                  </select>
-                </div>
-                <div class="sub-sup-campo">
-                  <label for="inputSubSupDescricao">📝 Observação (opcional):</label>
-                  <input type="text" id="inputSubSupDescricao" placeholder="Ex.: Férias do supervisor titular" />
-                </div>
-                <div class="sub-sup-campo">
-                  <label for="inputSubSupInicio">📅 Início:</label>
-                  <input type="date" id="inputSubSupInicio" />
-                </div>
-                <div class="sub-sup-campo">
-                  <label for="inputSubSupFim">📅 Último dia (opcional):</label>
-                  <input type="date" id="inputSubSupFim" />
-                </div>
-              </div>
-              <label class="sub-sup-check" for="chkSubSupInativarAgente">
-                <input type="checkbox" id="chkSubSupInativarAgente" />
-                <span>Afastar substituto(a) da produção de campo durante o período (deixe desmarcado se também for a campo produzir enquanto responde pela supervisão).</span>
-              </label>
-              <div id="erroSubSupForm" class="sub-sup-erro"></div>
-              <div class="sub-sup-acoes-form">
-                <button type="button" class="btn btn-cadastrar-agente" id="btnSalvarSubSup">💾 Salvar Substituição</button>
-                <button type="button" class="btn btn-cinza" id="btnCancelarSubSup" style="display:none;">✖ Cancelar Edição</button>
-              </div>
-            </div>
-            <div id="listaSubstituicoesSupervisor" class="sub-sup-lista"></div>
-          </div>
-          <div class="config-card" id="cardSubstituicaoResponsavel">
-            <div class="config-card-header">
-              <h3>🏖️ Substituição / Férias do Responsável</h3>
-              <p>Registre férias ou afastamentos do responsável titular. Durante o período informado, o substituto assume automaticamente os rodapés das semanas, consolidações, aba Produção e relatórios sem apagar o titular.</p>
-            </div>
-            <div id="formSubstituicaoResponsavelWrap">
-              <input type="hidden" id="inputSubRespEditId" value="" />
-              <div class="sub-sup-form-grid">
-                <div class="sub-sup-campo">
-                  <label for="inputSubRespSubstituto">👤 Substituto(a) (quem vai assumir):</label>
-                  <input type="text" id="inputSubRespSubstituto" list="listaSugestoesSubstitutoResp" placeholder="Ex.: Nome do substituto (não o titular)" />
-                  <datalist id="listaSugestoesSubstitutoResp"></datalist>
-                </div>
-                <div class="sub-sup-campo">
-                  <label for="selectSubRespMotivo">📋 Motivo:</label>
-                  <select id="selectSubRespMotivo">
-                    <option value="Férias">Férias</option>
-                    <option value="Licença">Licença</option>
-                    <option value="Licença Médica">Licença Médica</option>
-                    <option value="Licença-prêmio">Licença-prêmio</option>
-                    <option value="Afastamento">Afastamento</option>
-                    <option value="Outros motivos">Outros motivos</option>
-                  </select>
-                </div>
-                <div class="sub-sup-campo">
-                  <label for="inputSubRespDescricao">📝 Observação (opcional):</label>
-                  <input type="text" id="inputSubRespDescricao" placeholder="Ex.: Férias do responsável titular" />
-                </div>
-                <div class="sub-sup-campo">
-                  <label for="inputSubRespInicio">📅 Início:</label>
-                  <input type="date" id="inputSubRespInicio" />
-                </div>
-                <div class="sub-sup-campo">
-                  <label for="inputSubRespFim">📅 Último dia (opcional):</label>
-                  <input type="date" id="inputSubRespFim" />
-                </div>
-              </div>
-              <label class="sub-sup-check" for="chkSubRespInativarAgente">
-                <input type="checkbox" id="chkSubRespInativarAgente" />
-                <span>Afastar substituto(a) da produção de campo durante o período (deixe desmarcado se também for a campo produzir enquanto responde como responsável).</span>
-              </label>
-              <div id="erroSubRespForm" class="sub-sup-erro"></div>
-              <div class="sub-sup-acoes-form">
-                <button type="button" class="btn btn-cadastrar-agente" id="btnSalvarSubResp">💾 Salvar Substituição</button>
-                <button type="button" class="btn btn-cinza" id="btnCancelarSubResp" style="display:none;">✖ Cancelar Edição</button>
-              </div>
-            </div>
-            <div id="listaSubstituicoesResponsavel" class="sub-sup-lista"></div>
-          </div>
+
           <div class="config-card">
             <div class="config-card-header">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                <div><h3>🧑‍⚕️ Agentes da Equipe</h3><p>Cadastre, inative com justificativa, reative, consulte histórico ou exclua agentes.</p></div>
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-cinza" id="btnAbrirConsultaAfastamentos" style="font-size:0.78rem; padding:6px 11px;">📋 Consultar Afastamentos &amp; Licenças</button>
-                  <div id="badgeTotalAgentesConfig" class="badge-contagem-agentes">—</div>
-                </div>
+              <div class="config-card-header-texto">
+                <h3>Agentes da Equipe</h3>
+                <p id="badgeTotalAgentesConfig" class="badge-contagem-agentes">—</p>
+              </div>
+              <div class="config-card-header-acoes">
+                <button type="button" class="btn btn-cinza" id="btnAbrirConsultaAfastamentos" style="font-size:0.8rem; padding:7px 12px;">Consultar afastamentos</button>
               </div>
             </div>
-            <div class="form-cadastro-agente">
-              <input type="text" id="inputNomeNovoAgente" placeholder="Nome completo do novo agente..." />
-              <input type="text" id="inputMatriculaNovoAgente" class="input-matricula-novo-agente" maxlength="40" placeholder="Matrícula (opcional)..." aria-label="Matrícula do novo agente" />
-              <button type="button" class="btn btn-cadastrar-agente" id="btnCadastrarAgenteEquipe">➕ Cadastrar Agente</button>
+
+            <div class="config-secao-bloco">
+              <div class="config-secao-titulo">Supervisor titular</div>
+              <div class="config-grid-pessoa">
+                <div class="config-grupo"><label for="cfgSupervisor">Nome completo</label><input type="text" id="cfgSupervisor" placeholder="Nome do supervisor titular" /></div>
+                <div class="config-grupo"><label for="cfgSupervisorMatricula">Matrícula</label><input type="text" id="cfgSupervisorMatricula" class="input-tabular" maxlength="40" placeholder="Nº da matrícula" /></div>
+                <div class="config-grupo config-grupo-status"><label for="cfgSupervisorStatus">Status / ocorrências</label><input type="text" id="cfgSupervisorStatus" placeholder="Ex.: Ativo, férias, licença..." /></div>
+              </div>
+              <div id="bannerSubstituicaoSupervisorAtiva" class="sub-sup-banner" style="display:none;"></div>
             </div>
-            <div class="tabela-agentes-config-wrap">
-              <table class="tabela-agentes-config">
-                <thead><tr><th style="width: 50px;">#</th><th>Nome</th><th style="width: 145px;">Matrícula</th><th style="width: 240px;">Status / Motivo</th><th style="width: 250px;">Ações</th></tr></thead>
-                <tbody id="listaAgentesConfigTbody"></tbody>
-              </table>
+
+            <div class="config-secao-bloco">
+              <div class="config-secao-titulo">Apoio/responsável</div>
+              <div class="config-grid-pessoa">
+                <div class="config-grupo"><label for="cfgResponsavel">Nome completo</label><input type="text" id="cfgResponsavel" placeholder="Nome do apoio/responsável" /></div>
+                <div class="config-grupo"><label for="cfgResponsavelMatricula">Matrícula</label><input type="text" id="cfgResponsavelMatricula" class="input-tabular" maxlength="40" placeholder="Nº da matrícula" /></div>
+                <div class="config-grupo config-grupo-status"><label for="cfgResponsavelStatus">Status / ocorrências</label><input type="text" id="cfgResponsavelStatus" placeholder="Ex.: Ativo, férias, licença..." /></div>
+              </div>
+              <div id="bannerSubstituicaoResponsavelAtiva" class="sub-sup-banner" style="display:none;"></div>
+            </div>
+
+            <div class="config-secao-bloco">
+              <div class="config-secao-titulo">Agentes de campo</div>
+              <div class="form-cadastro-agente">
+                <input type="text" id="inputNomeNovoAgente" placeholder="Nome completo do novo agente" aria-label="Nome completo do novo agente" />
+                <input type="text" id="inputMatriculaNovoAgente" class="input-matricula-novo-agente" maxlength="40" placeholder="Matrícula (opcional)" aria-label="Matrícula do novo agente" />
+                <button type="button" class="btn btn-cadastrar-agente" id="btnCadastrarAgenteEquipe">Adicionar agente</button>
+              </div>
+              <div class="tabela-agentes-config-wrap">
+                <table class="tabela-agentes-config">
+                  <thead><tr><th style="width: 50px;">#</th><th>Nome</th><th style="width: 150px;">Matrícula</th><th style="width: 240px;">Status / Motivo</th><th style="width: 245px; text-align:center;">Ações</th></tr></thead>
+                  <tbody id="listaAgentesConfigTbody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
-          <div class="config-card">
+
+          <div class="config-card" id="cardSubstituicoesUnificado">
             <div class="config-card-header">
-              <h3>🔒 Compartilhamento & Acesso</h3>
-              <p>Gerencie o link de somente leitura (para visualizadores externos) e a senha/PIN de administrador.</p>
+              <div class="config-card-header-texto">
+                <h3>Substituições e Férias</h3>
+                <p>Defina substitutos temporários para férias ou afastamentos sem apagar os titulares.</p>
+              </div>
+              <div class="config-sub-tabs" role="tablist" aria-label="Tipo de substituição">
+                <button type="button" class="config-sub-tab-btn ativo" id="tabSubSupervisorBtn" role="tab" aria-selected="true" aria-controls="cardSubstituicaoSupervisor" data-sub-tab="supervisor">Supervisor</button>
+                <button type="button" class="config-sub-tab-btn" id="tabSubResponsavelBtn" role="tab" aria-selected="false" aria-controls="cardSubstituicaoResponsavel" data-sub-tab="responsavel">Apoio/responsável</button>
+              </div>
             </div>
-            <div style="padding: 12px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-              <button type="button" class="btn btn-verde" id="btnGerenciarAcessoConfig" style="font-size: 0.8rem; font-weight: 700;">👥 Compartilhar Acesso ao Aplicativo</button>
+
+            <div id="cardSubstituicaoSupervisor" class="sub-sup-panel ativo" role="tabpanel">
+              <div id="formSubstituicaoSupervisorWrap">
+                <input type="hidden" id="inputSubSupEditId" value="" />
+                <div class="sub-sup-form-grid">
+                  <div class="sub-sup-campo">
+                    <label for="inputSubSupSubstituto">Substituto(a)</label>
+                    <input type="text" id="inputSubSupSubstituto" list="listaSugestoesSubstitutoSup" placeholder="Quem vai assumir (não o titular)" />
+                    <datalist id="listaSugestoesSubstitutoSup"></datalist>
+                  </div>
+                  <div class="sub-sup-campo">
+                    <label for="selectSubSupMotivo">Motivo</label>
+                    <select id="selectSubSupMotivo">
+                      <option value="Férias">Férias</option>
+                      <option value="Licença">Licença</option>
+                      <option value="Licença Médica">Licença Médica</option>
+                      <option value="Licença-prêmio">Licença-prêmio</option>
+                      <option value="Afastamento">Afastamento</option>
+                      <option value="Outros motivos">Outros motivos</option>
+                    </select>
+                  </div>
+                  <div class="sub-sup-campo">
+                    <label for="inputSubSupDescricao">Observação (opcional)</label>
+                    <input type="text" id="inputSubSupDescricao" placeholder="Ex.: Férias do supervisor titular" />
+                  </div>
+                </div>
+                <div class="sub-sup-form-grid-datas">
+                  <div class="sub-sup-campo">
+                    <label for="inputSubSupInicio">Início</label>
+                    <input type="date" id="inputSubSupInicio" />
+                  </div>
+                  <div class="sub-sup-campo">
+                    <label for="inputSubSupFim">Último dia (opcional)</label>
+                    <input type="date" id="inputSubSupFim" />
+                  </div>
+                  <label class="sub-sup-check" for="chkSubSupInativarAgente">
+                    <input type="checkbox" id="chkSubSupInativarAgente" />
+                    <span>Afastar substituto(a) da produção de campo durante o período</span>
+                  </label>
+                </div>
+                <div id="erroSubSupForm" class="sub-sup-erro"></div>
+                <div class="sub-sup-acoes-form">
+                  <button type="button" class="btn btn-cadastrar-agente" id="btnSalvarSubSup">Salvar substituição</button>
+                  <button type="button" class="btn btn-cinza" id="btnCancelarSubSup" style="display:none;">Cancelar edição</button>
+                </div>
+              </div>
+              <hr class="sub-sup-divisor" />
+              <div class="sub-sup-lista-titulo">Registros de substituição do supervisor</div>
+              <div id="listaSubstituicoesSupervisor" class="sub-sup-lista"></div>
             </div>
+
+            <div id="cardSubstituicaoResponsavel" class="sub-sup-panel" role="tabpanel">
+              <div id="formSubstituicaoResponsavelWrap">
+                <input type="hidden" id="inputSubRespEditId" value="" />
+                <div class="sub-sup-form-grid">
+                  <div class="sub-sup-campo">
+                    <label for="inputSubRespSubstituto">Substituto(a)</label>
+                    <input type="text" id="inputSubRespSubstituto" list="listaSugestoesSubstitutoResp" placeholder="Quem vai assumir (não o titular)" />
+                    <datalist id="listaSugestoesSubstitutoResp"></datalist>
+                  </div>
+                  <div class="sub-sup-campo">
+                    <label for="selectSubRespMotivo">Motivo</label>
+                    <select id="selectSubRespMotivo">
+                      <option value="Férias">Férias</option>
+                      <option value="Licença">Licença</option>
+                      <option value="Licença Médica">Licença Médica</option>
+                      <option value="Licença-prêmio">Licença-prêmio</option>
+                      <option value="Afastamento">Afastamento</option>
+                      <option value="Outros motivos">Outros motivos</option>
+                    </select>
+                  </div>
+                  <div class="sub-sup-campo">
+                    <label for="inputSubRespDescricao">Observação (opcional)</label>
+                    <input type="text" id="inputSubRespDescricao" placeholder="Ex.: Férias do apoio/responsável" />
+                  </div>
+                </div>
+                <div class="sub-sup-form-grid-datas">
+                  <div class="sub-sup-campo">
+                    <label for="inputSubRespInicio">Início</label>
+                    <input type="date" id="inputSubRespInicio" />
+                  </div>
+                  <div class="sub-sup-campo">
+                    <label for="inputSubRespFim">Último dia (opcional)</label>
+                    <input type="date" id="inputSubRespFim" />
+                  </div>
+                  <label class="sub-sup-check" for="chkSubRespInativarAgente">
+                    <input type="checkbox" id="chkSubRespInativarAgente" />
+                    <span>Afastar substituto(a) da produção de campo durante o período</span>
+                  </label>
+                </div>
+                <div id="erroSubRespForm" class="sub-sup-erro"></div>
+                <div class="sub-sup-acoes-form">
+                  <button type="button" class="btn btn-cadastrar-agente" id="btnSalvarSubResp">Salvar substituição</button>
+                  <button type="button" class="btn btn-cinza" id="btnCancelarSubResp" style="display:none;">Cancelar edição</button>
+                </div>
+              </div>
+              <hr class="sub-sup-divisor" />
+              <div class="sub-sup-lista-titulo">Registros de substituição do apoio/responsável</div>
+              <div id="listaSubstituicoesResponsavel" class="sub-sup-lista"></div>
+            </div>
+          </div>
+
+          <div class="config-card config-card-compacto">
+            <div>
+              <h3>Compartilhamento e Acesso</h3>
+              <p>Gerencie o link de somente leitura para visualizadores e o PIN de administrador.</p>
+            </div>
+            <button type="button" class="btn btn-verde" id="btnGerenciarAcessoConfig" style="font-size: 0.82rem; font-weight: 600; white-space: nowrap;">Compartilhar acesso</button>
           </div>
         </div>
         </div>
@@ -8187,7 +8294,7 @@
     </div>
     <div class="modal-overlay" id="modalConfirmarExclusaoSubResp">
       <div class="modal-conteudo" style="max-width: 440px;">
-        <div class="modal-header"><h3 style="color: #b91c1c;">🗑️ Excluir Substituição do Responsável</h3><button type="button" class="btn-fechar-modal" onclick="fecharModalExclusaoSubResp()">&times;</button></div>
+        <div class="modal-header"><h3 style="color: #b91c1c;">🗑️ Excluir Substituição do Apoio/responsável</h3><button type="button" class="btn-fechar-modal" onclick="fecharModalExclusaoSubResp()">&times;</button></div>
         <p style="font-weight: 600; margin-bottom: 8px;">Tem certeza de que deseja excluir esta substituição?</p>
         <div id="detalhesExclusaoSubResp" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 10px; font-size: 0.82rem; color: #991b1b;"></div>
         <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;"><button type="button" class="btn btn-cinza" onclick="fecharModalExclusaoSubResp()">Cancelar</button><button type="button" class="btn btn-pdf" onclick="executarExclusaoSubRespConfirmada()" style="background: #dc2626;">🗑️ Sim, Excluir</button></div>
@@ -27553,14 +27660,43 @@
         if (inpIni) inpIni.value = hojeISO();
         if (inpFim) inpFim.value = "";
         if (chkAg) chkAg.checked = false;
-        if (btnSav) btnSav.textContent = "💾 Salvar Substituição";
+        if (btnSav) btnSav.textContent = "Salvar substituição";
         if (btnCan) btnCan.style.display = "none";
         if (err) { err.style.display = "none"; err.textContent = ""; }
+      }
+      function alternarAbaSubstituicaoEquipe(tipo = "supervisor", rolar = false) {
+        const alvo = tipo === "responsavel" ? "responsavel" : "supervisor";
+        const btnSup = document.getElementById("tabSubSupervisorBtn");
+        const btnResp = document.getElementById("tabSubResponsavelBtn");
+        const pnlSup = document.getElementById("cardSubstituicaoSupervisor");
+        const pnlResp = document.getElementById("cardSubstituicaoResponsavel");
+        if (btnSup) {
+          btnSup.classList.toggle("ativo", alvo === "supervisor");
+          btnSup.setAttribute("aria-selected", alvo === "supervisor" ? "true" : "false");
+        }
+        if (btnResp) {
+          btnResp.classList.toggle("ativo", alvo === "responsavel");
+          btnResp.setAttribute("aria-selected", alvo === "responsavel" ? "true" : "false");
+        }
+        if (pnlSup) pnlSup.classList.toggle("ativo", alvo === "supervisor");
+        if (pnlResp) pnlResp.classList.toggle("ativo", alvo === "responsavel");
+        if (rolar) {
+          document.getElementById("cardSubstituicoesUnificado")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      function atualizarContagemTabsSubstituicao() {
+        const nSup = listarSubstituicoesSupervisor(false).length;
+        const nResp = listarSubstituicoesResponsavel(false).length;
+        const btnSup = document.getElementById("tabSubSupervisorBtn");
+        const btnResp = document.getElementById("tabSubResponsavelBtn");
+        if (btnSup) btnSup.textContent = nSup > 0 ? `Supervisor (${nSup})` : "Supervisor";
+        if (btnResp) btnResp.textContent = nResp > 0 ? `Apoio/responsável (${nResp})` : "Apoio/responsável";
       }
       function preencherFormularioEdicaoSubSup(subId) {
         if (estaModoLeitura()) return;
         const sub = listarSubstituicoesSupervisor(false).find(x => x.id === subId);
         if (!sub) return;
+        alternarAbaSubstituicaoEquipe("supervisor", true);
         const inpId = document.getElementById("inputSubSupEditId");
         const inpSub = document.getElementById("inputSubSupSubstituto");
         const selMot = document.getElementById("selectSubSupMotivo");
@@ -27578,7 +27714,7 @@
         if (inpIni) inpIni.value = sub.dataInicio || hojeISO();
         if (inpFim) inpFim.value = sub.dataFim || "";
         if (chkAg) chkAg.checked = Boolean(sub.inativarComoAgente);
-        if (btnSav) btnSav.textContent = "💾 Atualizar Substituição";
+        if (btnSav) btnSav.textContent = "Atualizar substituição";
         if (btnCan) btnCan.style.display = "inline-flex";
         if (err) { err.style.display = "none"; err.textContent = ""; }
         inpSub?.focus();
@@ -27786,6 +27922,7 @@
         const hj = hojeISO();
         const lista = listarSubstituicoesSupervisor(false);
         const ativaHoje = obterSubstituicaoSupervisorNaData(hj);
+        if (typeof atualizarContagemTabsSubstituicao === "function") atualizarContagemTabsSubstituicao();
         const banner = document.getElementById("bannerSubstituicaoSupervisorAtiva");
         if (banner) {
           if (ativaHoje) {
@@ -27950,7 +28087,7 @@
         const inatId = "inat_sub_resp_" + sub.id;
         const hj = hojeISO();
         const encerrouNoPassado = Boolean(sub.dataFim && sub.dataFim < hj);
-        const motDesc = `Substituindo responsável (${sub.motivo || "Férias"})`;
+        const motDesc = `Substituindo apoio/responsável (${sub.motivo || "Férias"})`;
         if (!Array.isArray(ag.historicoInatividade)) ag.historicoInatividade = [];
         let hist = ag.historicoInatividade.find(h => h && h.id === inatId);
         if (!hist) {
@@ -28014,7 +28151,7 @@
         if (inpIni) inpIni.value = hojeISO();
         if (inpFim) inpFim.value = "";
         if (chkAg) chkAg.checked = false;
-        if (btnSav) btnSav.textContent = "💾 Salvar Substituição";
+        if (btnSav) btnSav.textContent = "Salvar substituição";
         if (btnCan) btnCan.style.display = "none";
         if (err) { err.style.display = "none"; err.textContent = ""; }
       }
@@ -28022,6 +28159,7 @@
         if (estaModoLeitura()) return;
         const sub = listarSubstituicoesResponsavel(false).find(x => x.id === subId);
         if (!sub) return;
+        alternarAbaSubstituicaoEquipe("responsavel", true);
         const inpId = document.getElementById("inputSubRespEditId");
         const inpSub = document.getElementById("inputSubRespSubstituto");
         const selMot = document.getElementById("selectSubRespMotivo");
@@ -28039,7 +28177,7 @@
         if (inpIni) inpIni.value = sub.dataInicio || hojeISO();
         if (inpFim) inpFim.value = sub.dataFim || "";
         if (chkAg) chkAg.checked = Boolean(sub.inativarComoAgente);
-        if (btnSav) btnSav.textContent = "💾 Atualizar Substituição";
+        if (btnSav) btnSav.textContent = "Atualizar substituição";
         if (btnCan) btnCan.style.display = "inline-flex";
         if (err) { err.style.display = "none"; err.textContent = ""; }
         inpSub?.focus();
@@ -28120,7 +28258,7 @@
         const agora = agoraSyncMs(Number(estado.configEquipe?._ts) || 0);
         const titularAtual = String(estado.configEquipe.responsavel || "").trim();
         if (titularAtual && substituto.toLowerCase() === titularAtual.toLowerCase()) {
-          mostrarErro(`"${substituto}" já é o responsável titular. Informe o nome de quem vai substituí-lo neste período.`);
+          mostrarErro(`"${substituto}" já é o apoio/responsável titular. Informe o nome de quem vai substituí-lo neste período.`);
           document.getElementById("inputSubRespSubstituto")?.focus();
           return;
         }
@@ -28244,10 +28382,11 @@
         const hj = hojeISO();
         const lista = listarSubstituicoesResponsavel(false);
         const ativaHoje = obterSubstituicaoResponsavelNaData(hj);
+        if (typeof atualizarContagemTabsSubstituicao === "function") atualizarContagemTabsSubstituicao();
         const banner = document.getElementById("bannerSubstituicaoResponsavelAtiva");
         if (banner) {
           if (ativaHoje) {
-            const titularExib = String(estado.configEquipe?.responsavel || ativaHoje.titular || "Responsável Titular").trim();
+            const titularExib = String(estado.configEquipe?.responsavel || ativaHoje.titular || "Apoio/responsável").trim();
             const periodoTxt = ativaHoje.dataFim
               ? `${formatarDataBR(ativaHoje.dataInicio)} até ${formatarDataBR(ativaHoje.dataFim)}`
               : `desde ${formatarDataBR(ativaHoje.dataInicio)} (em aberto)`;
@@ -28256,7 +28395,7 @@
               ? `<br><span>Atuação dupla: permanece ativa como agente de campo nos dias em que também produzir.</span>`
               : "";
             banner.style.display = "flex";
-            banner.innerHTML = `<div class="sub-sup-banner-info"><strong>🏖️ Substituição de responsável ativa no período (${escaparHtmlSegura(ativaHoje.motivo || "Férias")}):</strong> <strong>${escaparHtmlSegura(ativaHoje.substituto)}</strong> está respondendo como responsável no lugar de <strong>${escaparHtmlSegura(titularExib)}</strong> (${escaparHtmlSegura(periodoTxt)}).${notaCampoAtivo}</div><div class="sub-sup-banner-acoes"><button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" id="btnBannerEditarSubResp">✏️ Editar</button><button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" id="btnBannerRetornoSubResp">✅ Registrar Retorno</button></div>`;
+            banner.innerHTML = `<div class="sub-sup-banner-info"><strong>🏖️ Substituição de apoio/responsável ativa no período (${escaparHtmlSegura(ativaHoje.motivo || "Férias")}):</strong> <strong>${escaparHtmlSegura(ativaHoje.substituto)}</strong> está respondendo como apoio/responsável no lugar de <strong>${escaparHtmlSegura(titularExib)}</strong> (${escaparHtmlSegura(periodoTxt)}).${notaCampoAtivo}</div><div class="sub-sup-banner-acoes"><button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" id="btnBannerEditarSubResp">✏️ Editar</button><button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" id="btnBannerRetornoSubResp">✅ Registrar Retorno</button></div>`;
             banner.querySelector("#btnBannerEditarSubResp")?.addEventListener("click", () => preencherFormularioEdicaoSubResp(ativaHoje.id));
             banner.querySelector("#btnBannerRetornoSubResp")?.addEventListener("click", () => encerrarSubstituicaoResponsavel(ativaHoje.id));
           } else {
@@ -28284,7 +28423,7 @@
           const agMatchCard = encontrarAgenteConfigSubstitutoSupervisor(sub.agenteId, sub.substituto);
           const agTxt = sub.inativarComoAgente
             ? " · Afastado(a) da produção de campo no período"
-            : (agMatchCard ? " · Responsável + produção em campo ativa" : "");
+            : (agMatchCard ? " · Apoio/responsável + produção em campo ativa" : "");
           const card = document.createElement("div");
           card.className = `sub-sup-card ${classeCard}`;
           card.innerHTML = `<div><div class="sub-sup-card-titulo">✍️ ${escaparHtmlSegura(sub.substituto)} (${escaparHtmlSegura(rotuloStatus)})</div><div class="sub-sup-card-meta">${escaparHtmlSegura(sub.motivo || "Férias")}${escaparHtmlSegura(descTxt)}<br>Titular: ${escaparHtmlSegura(sub.titular || estado.configEquipe?.responsavel || "—")} · Período: ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}${escaparHtmlSegura(diasTxt)}${escaparHtmlSegura(agTxt)}</div></div><div class="sub-sup-card-acoes">${!sub.dataFim || sub.dataFim >= hj ? `<button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" data-sub-acao="retorno">✅ Retorno</button>` : ""}<button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" data-sub-acao="editar">✏️ Editar</button><button type="button" class="btn-acao-cfg excluir btn-sub-sup-acao" data-sub-acao="excluir">🗑️ Excluir</button></div>`;
@@ -29269,11 +29408,13 @@
         ins.forEach(([id, k]) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = cfg[k] || ""; });
         renderizarSubstituicoesSupervisor();
         renderizarSubstituicoesResponsavel();
+        atualizarContagemTabsSubstituicao();
         const tb = document.getElementById("listaAgentesConfigTbody"); if (!tb) return;
         const a = Array.isArray(cfg.agentes) ? cfg.agentes.filter(x => x && !x._deleted) : [];
         const tot = a.length; const at = a.filter(x => x.ativo !== false).length; const inat = tot - at;
-        const bdg = document.getElementById("badgeTotalAgentesConfig"); if (bdg) bdg.innerHTML = `<strong>${tot}</strong> &bull; <span style="color:#166534">🟢 ${at}</span> &bull; <span style="color:#991b1b">🔒 ${inat}</span>`;
-        if (a.length === 0) { tb.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 20px; color: #64748b;">Nenhum agente.</td></tr>`; return; }
+        const bdg = document.getElementById("badgeTotalAgentesConfig");
+        if (bdg) bdg.innerHTML = `${tot} ${tot === 1 ? "agente" : "agentes"} &middot; <span style="color:#166534">${at} ${at === 1 ? "ativo" : "ativos"}</span> &middot; <span style="color:${inat > 0 ? "#991b1b" : "#64748b"}">${inat} ${inat === 1 ? "inativo" : "inativos"}</span>`;
+        if (a.length === 0) { tb.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 20px; color: #64748b;">Nenhum agente cadastrado.</td></tr>`; return; }
         const inputsAtuais = Array.from(tb.querySelectorAll(".input-nome-ag-cfg"));
         const matsAtuais = Array.from(tb.querySelectorAll(".input-matricula-ag-cfg"));
         const podeAtualizarCfgEmLugar = inputsAtuais.length === a.length && matsAtuais.length === a.length && inputsAtuais.every((inp, idx) => inp.dataset.id === String(a[idx].id || ""));
@@ -29429,6 +29570,10 @@
         limparFormularioSubstituicaoResponsavel();
         document.getElementById("btnSalvarSubResp")?.addEventListener("click", salvarSubstituicaoResponsavel);
         document.getElementById("btnCancelarSubResp")?.addEventListener("click", limparFormularioSubstituicaoResponsavel);
+        document.querySelectorAll("#cardSubstituicoesUnificado [data-sub-tab]").forEach(btn => {
+          btn.addEventListener("click", () => alternarAbaSubstituicaoEquipe(btn.dataset.subTab, false));
+        });
+        atualizarContagemTabsSubstituicao();
         const bAdd = document.getElementById("btnCadastrarAgenteEquipe"), inN = document.getElementById("inputNomeNovoAgente"), inM = document.getElementById("inputMatriculaNovoAgente");
         if (bAdd && inN) { const ex = () => { const n = inN.value.trim(); if (!n) { alert("Digite o nome."); inN.focus(); return; } const m = inM ? inM.value.trim() : ""; cadastrarAgenteConfig(n, m); inN.value = ""; if (inM) inM.value = ""; }; bAdd.addEventListener("click", ex); inN.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); if (inM) inM.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); }
         const bS = document.getElementById("btnAplicarSemanaAtual");
@@ -29457,7 +29602,7 @@
           }
           salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe();
           const st = document.getElementById("statusSalvarConfig");
-          if (st) { st.textContent = "✅ Sincronizado!"; setTimeout(() => { st.textContent = "💾 Salvo automaticamente"; }, 3000); }
+          if (st) { st.textContent = "Sincronizado com a semana ativa"; setTimeout(() => { st.textContent = "Salvo automaticamente"; }, 3000); }
         });
       }
       function obterConfigEstratoPadrao(at = null) {
