@@ -639,7 +639,12 @@
       .grupo-calendario-dia.tem-ocorrencia { background: #fffbeb; border: 1.5px solid #f59e0b; }
       .grupo-calendario-dia.tem-ocorrencia label { color: #92400e; }
       .grupo-calendario-dia.tem-ocorrencia select { color: #92400e; border-color: #fbbf24; background: #ffffff; font-weight: 700; }
+      .grupo-calendario-dia.tem-ocorrencia.tipo-equipe { background: #eff6ff; border-color: #3b82f6; }
+      .grupo-calendario-dia.tem-ocorrencia.tipo-equipe label { color: #1e40af; }
+      .grupo-calendario-dia.tem-ocorrencia.tipo-equipe select { color: #1e40af; border-color: #93c5fd; }
+      #ocorrenciaCalendarioDiaDesc { min-width: 170px; max-width: 240px; padding: 3px 7px; font-size: 0.78rem; border: 1px solid #93c5fd; border-radius: 5px; background: #ffffff; color: #1e293b; }
       .banner-calendario-dia { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #fffbeb; border: 1px solid #f59e0b; border-left: 4px solid #d97706; border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; font-size: 0.82rem; color: #78350f; line-height: 1.4; }
+      .banner-calendario-dia.tipo-equipe { background: #eff6ff; border-color: #60a5fa; border-left-color: #2563eb; color: #1e3a8a; }
       .banner-calendario-dia.ativo { display: flex; }
       .ocorrencias-calendario-aviso { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; padding: 7px 10px; border-radius: 6px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; font-size: 0.76rem; font-weight: 700; }
       .ocorrencias-calendario-aviso.visivel { display: flex; }
@@ -1263,8 +1268,10 @@
       .sugarbo-sem-dist-table th { background: #f1f5f9; font-weight: 800; color: #334155; font-size: 0.68rem; text-transform: uppercase; }
       .aba-dia.tem-ocorrencia-cal { border-bottom: 3px solid #d97706 !important; }
       .aba-dia.tem-ocorrencia-cal.tipo-feriado { border-bottom-color: #dc2626 !important; }
+      .aba-dia.tem-ocorrencia-cal.tipo-equipe { border-bottom-color: #2563eb !important; }
       .aba-dia-feriado { display: block; max-width: 100%; font-size: 0.65rem; font-weight: 700; line-height: 1.15; color: #92400e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .aba-dia.tipo-feriado .aba-dia-feriado { color: #991b1b; }
+      .aba-dia.tipo-equipe .aba-dia-feriado { color: #1e40af; }
       .aba-dia.ativa .aba-dia-feriado { color: #fef3c7; }
       /* Aba Calendário Epidemiológico Anual */
       .cal-epi-container { display: flex; flex-direction: column; gap: 12px; }
@@ -4547,6 +4554,12 @@
           min-height: 38px;
           font-size: 14px;
         }
+        #ocorrenciaCalendarioDiaDesc {
+          width: 100%;
+          max-width: none;
+          min-height: 36px;
+          font-size: 14px;
+        }
         #btnAdicionarAgente {
           width: 100%;
           min-height: 42px;
@@ -6491,9 +6504,22 @@
               <label for="ocorrenciaCalendarioDia">📆 Ocorrência:</label>
               <select id="ocorrenciaCalendarioDia" title="Aplicar ocorrência do dia a toda a equipe nesta data">
                 <option value="">Dia normal (expediente)</option>
-                <option value="Feriado">Feriado</option>
-                <option value="Ponto Facultativo">Ponto Facultativo</option>
+                <optgroup label="Calendário oficial">
+                  <option value="Feriado">Feriado</option>
+                  <option value="Ponto Facultativo">Ponto Facultativo</option>
+                </optgroup>
+                <optgroup label="Ocorrências da equipe (sem produção)">
+                  <option value="Chuva">Chuva</option>
+                  <option value="Capacitação da Equipe">Capacitação da Equipe</option>
+                  <option value="Mutirão">Mutirão</option>
+                  <option value="Assembleia da Categoria">Assembleia da Categoria</option>
+                  <option value="Ação Educativa">Ação Educativa</option>
+                  <option value="Paralisação">Paralisação</option>
+                  <option value="Greve da Categoria">Greve da Categoria</option>
+                  <option value="Outros">Outros</option>
+                </optgroup>
               </select>
+              <input type="text" id="ocorrenciaCalendarioDiaDesc" placeholder="Especificar ocorrência (opcional)..." maxlength="120" style="display: none;" title="Descreva a ocorrência aplicada a toda a equipe nesta data" />
             </div>
           </div>
           <button id="btnAdicionarAgente" class="btn btn-verde">+ Adicionar agente</button>
@@ -11811,11 +11837,18 @@
           if (!hasExplicitCentral) return;
           const tsCentral = Number(exc.atualizadoEm) || 0;
           const tsDia = Number(dObj._fieldTs?.ocorrenciaDiaGeral || dObj._ts) || 0;
+          const ocGeralAtual = normalizarOcorrenciaDiaGeral(dObj.ocorrenciaDiaGeral);
+          const ehOperacionalAtual = Boolean(ocGeralAtual) && !ehOcorrenciaCalendarioOficial(ocGeralAtual);
+          if (!exc.tipo && ehOperacionalAtual && !opcoes.forcar) return;
           const ocDia = normalizarOcorrenciaCalendarioDia(dObj.ocorrenciaDiaGeral);
-          if ((opcoes.forcar || tsCentral >= tsDia) && ocDia !== exc.tipo) {
+          if ((opcoes.forcar || tsCentral >= tsDia) && (ocDia !== exc.tipo || (ehOperacionalAtual && exc.tipo))) {
             dObj.ocorrenciaDiaGeral = exc.tipo;
             if (!dObj._fieldTs) dObj._fieldTs = {};
             dObj._fieldTs.ocorrenciaDiaGeral = Math.max(tsCentral, agoraSyncMs(tsDia));
+            if (dObj.ocorrenciaDiaGeralDesc) {
+              dObj.ocorrenciaDiaGeralDesc = "";
+              dObj._fieldTs.ocorrenciaDiaGeralDesc = dObj._fieldTs.ocorrenciaDiaGeral;
+            }
             dObj._ts = Math.max(Number(dObj._ts) || 0, dObj._fieldTs.ocorrenciaDiaGeral);
             alterado = true;
           }
@@ -11935,9 +11968,16 @@
             const aplicarNoDia = (dObj) => {
               if (!dObj || dObj._deleted || !datasAlteradas.has(dObj.data)) return;
               const reg = obterExcecaoCalendarioData(dObj.data);
+              const ocAtualDia = normalizarOcorrenciaDiaGeral(dObj.ocorrenciaDiaGeral);
+              const ehOperacionalDia = Boolean(ocAtualDia) && !ehOcorrenciaCalendarioOficial(ocAtualDia);
+              if (!reg.tipo && ehOperacionalDia) return;
               dObj.ocorrenciaDiaGeral = reg.tipo;
               if (!dObj._fieldTs) dObj._fieldTs = {};
               dObj._fieldTs.ocorrenciaDiaGeral = reg.atualizadoEm;
+              if (reg.tipo && dObj.ocorrenciaDiaGeralDesc) {
+                dObj.ocorrenciaDiaGeralDesc = "";
+                dObj._fieldTs.ocorrenciaDiaGeralDesc = reg.atualizadoEm;
+              }
               dObj._ts = Math.max(Number(dObj._ts) || 0, reg.atualizadoEm);
               semAlterada = true;
             };
@@ -14789,7 +14829,7 @@
         const agora = agoraSyncMs();
         if (!rd[ns]) rd[ns] = criarSemana(nd, ns, na, nc);
         const sd = rd[ns];
-        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", ocorrenciaDiaGeral: "", agentes: [] }; const fTs = { ...(sd.dias[d]._fieldTs || {}), data: agora }; if (so?.dias?.[d]) { const orig = so.dias[d]; sd.dias[d].programados = orig.programados; if (orig.programados !== undefined && String(orig.programados ?? "").trim() !== "") fTs.programados = agora; if (Array.isArray(orig.programadosAgentes)) { sd.dias[d].programadosAgentes = orig.programadosAgentes.slice(); if (orig.programadosAgentes.length > 0 || Number(orig._fieldTs?.programadosAgentes) > 0) fTs.programadosAgentes = agora; } if (Array.isArray(orig.trabalhadosAgentes)) { sd.dias[d].trabalhadosAgentes = orig.trabalhadosAgentes.slice(); if (orig.trabalhadosAgentes.length > 0 || Number(orig._fieldTs?.trabalhadosAgentes) > 0) fTs.trabalhadosAgentes = agora; } if (orig.ocorrenciaDiaGeral !== undefined) { sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaCalendarioDia(orig.ocorrenciaDiaGeral); if (sd.dias[d].ocorrenciaDiaGeral || Number(orig._fieldTs?.ocorrenciaDiaGeral) > 0) fTs.ocorrenciaDiaGeral = agora; } sd.dias[d].agentes = JSON.parse(JSON.stringify(orig.agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = fTs; });
+        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", ocorrenciaDiaGeral: "", agentes: [] }; const fTs = { ...(sd.dias[d]._fieldTs || {}), data: agora }; if (so?.dias?.[d]) { const orig = so.dias[d]; sd.dias[d].programados = orig.programados; if (orig.programados !== undefined && String(orig.programados ?? "").trim() !== "") fTs.programados = agora; if (Array.isArray(orig.programadosAgentes)) { sd.dias[d].programadosAgentes = orig.programadosAgentes.slice(); if (orig.programadosAgentes.length > 0 || Number(orig._fieldTs?.programadosAgentes) > 0) fTs.programadosAgentes = agora; } if (Array.isArray(orig.trabalhadosAgentes)) { sd.dias[d].trabalhadosAgentes = orig.trabalhadosAgentes.slice(); if (orig.trabalhadosAgentes.length > 0 || Number(orig._fieldTs?.trabalhadosAgentes) > 0) fTs.trabalhadosAgentes = agora; } if (orig.ocorrenciaDiaGeral !== undefined) { sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaDiaGeral(orig.ocorrenciaDiaGeral); if (sd.dias[d].ocorrenciaDiaGeral || Number(orig._fieldTs?.ocorrenciaDiaGeral) > 0) fTs.ocorrenciaDiaGeral = agora; } if (orig.ocorrenciaDiaGeralDesc !== undefined) { sd.dias[d].ocorrenciaDiaGeralDesc = String(orig.ocorrenciaDiaGeralDesc || "").trim(); if (sd.dias[d].ocorrenciaDiaGeralDesc || Number(orig._fieldTs?.ocorrenciaDiaGeralDesc) > 0) fTs.ocorrenciaDiaGeralDesc = agora; } sd.dias[d].agentes = JSON.parse(JSON.stringify(orig.agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = fTs; });
         if (so?.diasExtras && typeof so.diasExtras === "object" && Object.keys(so.diasExtras).length > 0) {
           if (!sd.diasExtras) sd.diasExtras = {};
           Object.keys(so.diasExtras).forEach(ek => {
@@ -18548,17 +18588,82 @@
         if (t === "ponto facultativo") return "Ponto Facultativo";
         return "";
       }
+      function ehOcorrenciaCalendarioOficial(v) {
+        return Boolean(normalizarOcorrenciaCalendarioDia(v));
+      }
+      function normalizarOcorrenciaDiaGeral(v) {
+        const oficial = normalizarOcorrenciaCalendarioDia(v);
+        if (oficial) return oficial;
+        const t = String(v || "").trim().toLowerCase();
+        if (!t) return "";
+        if (t === "chuva") return "Chuva";
+        if (t === "capacitação da equipe" || t === "capacitacao da equipe") return "Capacitação da Equipe";
+        if (t === "mutirão" || t === "mutirao") return "Mutirão";
+        if (t === "assembleia da categoria" || t === "assembléia da categoria") return "Assembleia da Categoria";
+        if (t === "ação educativa" || t === "acao educativa") return "Ação Educativa";
+        if (t === "paralisação" || t === "paralisacao") return "Paralisação";
+        if (t === "greve da categoria") return "Greve da Categoria";
+        if (t === "outros" || t === "outro") return "Outros";
+        return "";
+      }
+      function obterSiglaOcorrenciaDia(oc) {
+        const norm = normalizarOcorrenciaDiaGeral(oc);
+        if (!norm) return "";
+        const mapa = {
+          "Feriado": "FER",
+          "Ponto Facultativo": "PF",
+          "Chuva": "CHU",
+          "Capacitação da Equipe": "CAP",
+          "Mutirão": "MUT",
+          "Assembleia da Categoria": "ASS",
+          "Ação Educativa": "EDU",
+          "Paralisação": "PAR",
+          "Greve da Categoria": "GRV",
+          "Outros": "OUT"
+        };
+        return mapa[norm] || "";
+      }
+      function obterRotuloOcorrenciaDia(dia, ocOpcional = null) {
+        const oc = ocOpcional !== null ? normalizarOcorrenciaDiaGeral(ocOpcional) : obterOcorrenciaCalendarioDia(dia);
+        if (!oc) return "";
+        if (oc === "Outros") {
+          const desc = String(dia?.ocorrenciaDiaGeralDesc || "").trim();
+          return desc ? `Outros — ${desc}` : "Outros";
+        }
+        return oc;
+      }
+      function obterRotuloCurtoOcorrenciaDia(dia, ocOpcional = null) {
+        const oc = ocOpcional !== null ? normalizarOcorrenciaDiaGeral(ocOpcional) : obterOcorrenciaCalendarioDia(dia);
+        if (!oc) return "";
+        if (oc === "Ponto Facultativo") return "Ponto Fac.";
+        if (oc === "Capacitação da Equipe") return "Capacitação";
+        if (oc === "Assembleia da Categoria") return "Assembleia";
+        if (oc === "Greve da Categoria") return "Greve";
+        if (oc === "Outros") {
+          const desc = String(dia?.ocorrenciaDiaGeralDesc || "").trim();
+          return desc ? `Outros: ${desc}` : "Outros";
+        }
+        return oc;
+      }
       function obterOcorrenciaCalendarioDia(dia) {
         if (!dia || typeof dia !== "object") return "";
         const excCentral = ehDataISOValida(dia.data) ? obterExcecaoCalendarioData(dia.data) : { tipo: "", atualizadoEm: 0 };
         const hasCentral = ehDataISOValida(dia.data) && Boolean(estado?.calendarioExcecoes && Object.prototype.hasOwnProperty.call(estado.calendarioExcecoes, dia.data));
         const tsCentral = Number(excCentral.atualizadoEm) || 0;
         const tsDia = Number(dia._fieldTs?.ocorrenciaDiaGeral || dia._ts) || 0;
-        if (hasCentral && (dia.ocorrenciaDiaGeral === undefined || tsCentral >= tsDia)) {
-          return excCentral.tipo;
+        const ocDiaGeral = dia.ocorrenciaDiaGeral !== undefined ? normalizarOcorrenciaDiaGeral(dia.ocorrenciaDiaGeral) : "";
+        const ehOperacionalDia = Boolean(ocDiaGeral) && !ehOcorrenciaCalendarioOficial(ocDiaGeral);
+        if (hasCentral) {
+          if (excCentral.tipo) {
+            if (dia.ocorrenciaDiaGeral === undefined || tsCentral >= tsDia) {
+              return excCentral.tipo;
+            }
+          } else if (!ehOperacionalDia && (dia.ocorrenciaDiaGeral === undefined || tsCentral >= tsDia)) {
+            return "";
+          }
         }
         if (dia.ocorrenciaDiaGeral !== undefined) {
-          return normalizarOcorrenciaCalendarioDia(dia.ocorrenciaDiaGeral);
+          return ocDiaGeral;
         }
         if (Array.isArray(dia.agentes)) {
           for (const a of dia.agentes) {
@@ -18586,20 +18691,40 @@
       function atualizarBannerCalendarioDia() {
         const d = diaAtual();
         const sel = document.getElementById("ocorrenciaCalendarioDia");
+        const inpDesc = document.getElementById("ocorrenciaCalendarioDiaDesc");
         const grp = document.getElementById("grupoCalendarioDia");
         const banner = document.getElementById("bannerCalendarioDia");
         const val = obterOcorrenciaCalendarioDia(d);
+        const ehOficial = ehOcorrenciaCalendarioOficial(val);
+        const ehEquipe = Boolean(val) && !ehOficial;
         if (sel && document.activeElement !== sel) sel.value = val;
-        if (grp) grp.classList.toggle("tem-ocorrencia", Boolean(val));
+        if (inpDesc) {
+          const mostrarDesc = val === "Outros";
+          inpDesc.style.display = mostrarDesc ? "" : "none";
+          inpDesc.readOnly = estaModoLeitura();
+          if (document.activeElement !== inpDesc) {
+            inpDesc.value = mostrarDesc ? String(d?.ocorrenciaDiaGeralDesc || "") : "";
+          }
+        }
+        if (grp) {
+          grp.classList.toggle("tem-ocorrencia", Boolean(val));
+          grp.classList.toggle("tipo-equipe", ehEquipe);
+        }
         if (banner) {
+          banner.classList.toggle("tipo-equipe", ehEquipe);
           if (val && d) {
             const dBR = formatarDataBR(d.data || "");
-            const descFeriado = obterDescricaoFeriadoData(d.data);
-            const descTxt = descFeriado ? ` — ${escaparHtmlSegura(descFeriado)}` : "";
             const notaProd = temDadosProducaoReais(d)
               ? ' <span style="color:#475569; font-weight:600;">(Os lançamentos existentes nesta data foram preservados.)</span>'
               : "";
-            banner.innerHTML = `<div><strong>📆 ${escaparHtmlSegura(val)}${descTxt}</strong> registrado para <strong>${escaparHtmlSegura(dBR || "esta data")}</strong> e sincronizado com a Programação Anual (SUGARBO).${notaProd}</div>`;
+            if (ehOficial) {
+              const descFeriado = obterDescricaoFeriadoData(d.data);
+              const descTxt = descFeriado ? ` — ${escaparHtmlSegura(descFeriado)}` : "";
+              banner.innerHTML = `<div><strong>📆 ${escaparHtmlSegura(val)}${descTxt}</strong> registrado para <strong>${escaparHtmlSegura(dBR || "esta data")}</strong> e sincronizado com a Programação Anual (SUGARBO).${notaProd}</div>`;
+            } else {
+              const rotuloOc = obterRotuloOcorrenciaDia(d, val);
+              banner.innerHTML = `<div><strong>📆 ${escaparHtmlSegura(rotuloOc)}</strong> registrado para <strong>${escaparHtmlSegura(dBR || "esta data")}</strong> (aplicado a toda a equipe nesta data, sem alterar o calendário oficial de feriados).${notaProd}</div>`;
+            }
             banner.classList.add("ativo");
           } else {
             banner.innerHTML = "";
@@ -18611,18 +18736,23 @@
         if (estaModoLeitura()) return;
         const d = diaAtual();
         if (!d) return;
-        const norm = normalizarOcorrenciaCalendarioDia(valor);
+        const norm = normalizarOcorrenciaDiaGeral(valor);
+        const ehOficial = ehOcorrenciaCalendarioOficial(norm);
         const agora = agoraSyncMs(Number(d._ts) || 0);
         d.ocorrenciaDiaGeral = norm;
         if (!d._fieldTs) d._fieldTs = {};
         d._fieldTs.ocorrenciaDiaGeral = agora;
+        if (norm !== "Outros" && d.ocorrenciaDiaGeralDesc) {
+          d.ocorrenciaDiaGeralDesc = "";
+          d._fieldTs.ocorrenciaDiaGeralDesc = agora;
+        }
         d._ts = agora;
-        if (ehDataISOValida(d.data) && typeof definirExcecaoCalendarioData === "function") {
-          const excAtual = obterExcecaoCalendarioData(d.data);
-          definirExcecaoCalendarioData(d.data, norm, {
-            descricao: norm ? excAtual.descricao : "",
+        const excAtual = ehDataISOValida(d.data) ? obterExcecaoCalendarioData(d.data) : { tipo: "", descricao: "" };
+        if (ehDataISOValida(d.data) && typeof definirExcecaoCalendarioData === "function" && (ehOficial || Boolean(excAtual.tipo))) {
+          definirExcecaoCalendarioData(d.data, ehOficial ? norm : "", {
+            descricao: ehOficial ? excAtual.descricao : "",
             origem: "manual",
-            forcarMesmoValor: true,
+            forcarMesmoValor: ehOficial,
             naoRenderizar: true
           });
         } else {
@@ -18630,6 +18760,35 @@
           salvar("semana");
         }
         atualizarInterfaceAposMudancaCalendario();
+        if (norm === "Outros") {
+          setTimeout(() => {
+            const inpDesc = document.getElementById("ocorrenciaCalendarioDiaDesc");
+            if (inpDesc && !estaModoLeitura()) inpDesc.focus();
+          }, 20);
+        }
+      }
+      function definirDescricaoOcorrenciaDiaGeral(valor, salvarAgora = true) {
+        if (estaModoLeitura()) return;
+        const d = diaAtual();
+        if (!d) return;
+        const limpo = String(valor || "").replace(/\s+/g, " ").trim().slice(0, 120);
+        if (String(d.ocorrenciaDiaGeralDesc || "") === limpo) return;
+        const agora = agoraSyncMs(Number(d._ts) || 0);
+        d.ocorrenciaDiaGeralDesc = limpo;
+        if (!d._fieldTs) d._fieldTs = {};
+        d._fieldTs.ocorrenciaDiaGeralDesc = agora;
+        d._ts = agora;
+        atualizarObservacaoSupervisaoSemana();
+        if (salvarAgora) {
+          _estadoMutacaoSeq++;
+          _lancamentosDomDirty = true;
+          delete _tabRenderSig.resumo;
+          salvar("semana");
+          atualizarBannerCalendarioDia();
+          try { renderizar(); atualizarTotais(); } catch(e) {}
+          try { if (abaEstaAtiva("resumo")) { renderizarRodape(); renderizarResumo(); } } catch(e) {}
+          try { if (abaEstaAtiva("producao-individual")) renderizarProducaoIndividual(); } catch(e) {}
+        }
       }
       function diaTemOcorrenciaSemExpediente(dia) {
         return Boolean(obterOcorrenciaCalendarioDia(dia));
@@ -18917,10 +19076,11 @@
         const ocurrSemExp = obterOcorrenciaCalendarioDia(d);
         const semExp = !ok && !temDadosProducaoReais(d) && Boolean(ocurrSemExp);
         if (semExp) {
+          const rotuloSemExp = obterRotuloOcorrenciaDia(d, ocurrSemExp);
           grp.classList.remove("campo-preenchido", "campo-invalido");
-          grp.title = `Dia marcado como ${ocurrSemExp} (sem expediente)`;
+          grp.title = `Dia marcado como ${rotuloSemExp} (sem expediente)`;
           if (aviso) {
-            aviso.innerHTML = `ℹ️ Dia marcado como <strong>${escaparHtmlSegura(ocurrSemExp)}</strong> (sem expediente). Não é obrigatório selecionar agentes em 👥 Programados quando não há produção.`;
+            aviso.innerHTML = `ℹ️ Dia marcado como <strong>${escaparHtmlSegura(rotuloSemExp)}</strong> (sem expediente). Não é obrigatório selecionar agentes em 👥 Programados quando não há produção.`;
             aviso.classList.add("ativo");
           }
         } else if (!dataConf) {
@@ -21026,15 +21186,16 @@
             const btn = document.createElement("button");
             btn.type = "button";
             const ocExtra = dia ? obterOcorrenciaCalendarioDia(dia) : "";
-            const descExtra = ocExtra ? obterDescricaoFeriadoData(dia?.data || "") : "";
             const ehFerExtra = ocExtra === "Feriado";
-            const sigOcExtra = ehFerExtra ? " (FER)" : (ocExtra === "Ponto Facultativo" ? " (PF)" : "");
-            btn.className = "aba-dia extra" + (estado.diaAtivo === key ? " ativa" : "") + (ocExtra ? ` tem-ocorrencia-cal${ehFerExtra ? " tipo-feriado" : ""}` : "");
+            const ehEqExtra = Boolean(ocExtra) && !ehOcorrenciaCalendarioOficial(ocExtra);
+            const descExtra = ocExtra ? (ehEqExtra ? String(dia?.ocorrenciaDiaGeralDesc || ocExtra) : obterDescricaoFeriadoData(dia?.data || "")) : "";
+            const sigOcExtra = ocExtra ? ` (${obterSiglaOcorrenciaDia(ocExtra)})` : "";
+            btn.className = "aba-dia extra" + (estado.diaAtivo === key ? " ativa" : "") + (ocExtra ? ` tem-ocorrencia-cal${ehFerExtra ? " tipo-feriado" : (ehEqExtra ? " tipo-equipe" : "")}` : "");
             btn.dataset.dia = key;
             const brFull = dia?.data ? formatarDataBR(dia.data) : "";
             btn.innerHTML = `<span class="aba-dia-nome">📌 ${escaparHtmlSegura(obterAbrevDia(dia?.data) + sigOcExtra)}</span>${brFull ? `<span class="aba-dia-data">${escaparHtmlSegura(brFull)}</span>` : ""}${ocExtra && descExtra ? `<span class="aba-dia-feriado">${escaparHtmlSegura(descExtra)}</span>` : ""}`;
             btn.title = ocExtra
-              ? `Dia extra pós-LIRAa: ${obterRotuloDiaSimples(dia, key)} · ${ocExtra}${descExtra ? ` — ${descExtra}` : ""}`
+              ? `Dia extra pós-LIRAa: ${obterRotuloDiaSimples(dia, key)} · ${obterRotuloOcorrenciaDia(dia, ocExtra)}${!ehEqExtra && descExtra ? ` — ${descExtra}` : ""}`
               : `Dia extra pós-LIRAa: ${obterRotuloDiaSimples(dia, key)}`;
             btn.addEventListener("click", () => {
               estado.diaAtivo = key;
@@ -21053,15 +21214,18 @@
           const dObj = s?.dias?.[dk] || null;
           const isoDia = dObj?.data || (perSem?.inicioISO ? adicionarDiasISO(perSem.inicioISO, offDias[dk] || 0) : "");
           const ocDia = dObj ? obterOcorrenciaCalendarioDia(dObj) : (isoDia ? obterExcecaoCalendarioData(isoDia).tipo : "");
-          const descOcDia = ocDia ? obterDescricaoFeriadoData(isoDia) : "";
           const ehFeriado = ocDia === "Feriado";
-          btn.className = "aba-dia" + (estado.diaAtivo === dk ? " ativa" : "") + (ocDia ? ` tem-ocorrencia-cal${ehFeriado ? " tipo-feriado" : ""}` : "");
+          const ehEquipeDia = Boolean(ocDia) && !ehOcorrenciaCalendarioOficial(ocDia);
+          const descOcDia = ocDia ? (ehEquipeDia ? String(dObj?.ocorrenciaDiaGeralDesc || ocDia) : obterDescricaoFeriadoData(isoDia)) : "";
+          btn.className = "aba-dia" + (estado.diaAtivo === dk ? " ativa" : "") + (ocDia ? ` tem-ocorrencia-cal${ehFeriado ? " tipo-feriado" : (ehEquipeDia ? " tipo-equipe" : "")}` : "");
           btn.dataset.dia = dk;
-          const sigOc = ehFeriado ? " (FER)" : (ocDia === "Ponto Facultativo" ? " (PF)" : "");
+          const sigOc = ocDia ? ` (${obterSiglaOcorrenciaDia(ocDia)})` : "";
           const dataDiaBR = isoDia ? formatarDataBR(isoDia) : "";
           btn.innerHTML = `<span class="aba-dia-nome">${escaparHtmlSegura((rotulosCurto[dk] || dk) + sigOc)}</span>${dataDiaBR ? `<span class="aba-dia-data">${escaparHtmlSegura(dataDiaBR)}</span>` : ""}${ocDia && descOcDia ? `<span class="aba-dia-feriado">${escaparHtmlSegura(descOcDia)}</span>` : ""}`;
           if (ocDia) {
-            btn.title = `${rotulosCurto[dk] || dk}: ${ocDia}${descOcDia ? ` — ${descOcDia}` : ""} (Programação Anual SUGARBO)`;
+            btn.title = ehEquipeDia
+              ? `${rotulosCurto[dk] || dk}: ${obterRotuloOcorrenciaDia(dObj, ocDia)} (equipe toda)`
+              : `${rotulosCurto[dk] || dk}: ${ocDia}${descOcDia ? ` — ${descOcDia}` : ""} (Programação Anual SUGARBO)`;
           }
           btn.addEventListener("click", () => {
             estado.diaAtivo = dk;
@@ -21556,6 +21720,7 @@
         "Capacitação da Equipe",
         "Reunião Administrativa",
         "Paralisação",
+        "Greve da Categoria",
         "Greve de Ônibus",
         "Equipamento Indisponível",
         OCORRENCIA_PE_LABEL,
@@ -21866,10 +22031,11 @@
 
           const ocorrCalendario = obterOcorrenciaCalendarioDia(d);
           if (ocorrCalendario) {
+            const rotuloCal = obterRotuloOcorrenciaDia(d, ocorrCalendario);
             const chCal = `${dk}::${dataISO}::${ocorrCalendario.toLowerCase()}`;
             if (!chavesVistas.has(chCal)) {
               chavesVistas.add(chCal);
-              registros.push({ diaKey: dk, dataISO, dataBR, diaSemana: diaSemanaNome, dataExibida, descricao: ocorrCalendario, tipo: "calendario" });
+              registros.push({ diaKey: dk, dataISO, dataBR, diaSemana: diaSemanaNome, dataExibida, descricao: rotuloCal, tipo: ehOcorrenciaCalendarioOficial(ocorrCalendario) ? "calendario" : "equipe" });
             }
           }
 
@@ -21892,7 +22058,7 @@
           const lista = lerOcorrenciasAgenteDia(aD);
           lista.forEach(desc => {
             const chLower = desc.toLowerCase();
-            if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCalendario && chLower === ocorrCalendario.toLowerCase()) return;
+            if (ocorrCalendario && chLower === ocorrCalendario.toLowerCase()) return;
             let descFinal = desc;
             if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
               const qtdPE = lerQtdOcorrenciaPEAgenteDia(aD);
@@ -21954,7 +22120,7 @@
         const avisoCalendario = document.createElement("div");
         avisoCalendario.className = "ocorrencias-calendario-aviso" + (ocorrCalendario ? " visivel" : "");
         if (ocorrCalendario) {
-          avisoCalendario.innerHTML = `<span>📆 Aplicado pela data: <strong>${escaparHtmlSegura(ocorrCalendario)}</strong> (equipe toda)</span>`;
+          avisoCalendario.innerHTML = `<span>📆 Aplicado pela data: <strong>${escaparHtmlSegura(obterRotuloOcorrenciaDia(diaRef, ocorrCalendario))}</strong> (equipe toda)</span>`;
         }
 
         const grid = document.createElement("div");
@@ -22193,7 +22359,7 @@
           const vistosRes = new Set();
           if (ocorrCalendario) {
             vistosRes.add(ocorrCalendario.toLowerCase());
-            itensResumo.push(ocorrCalendario);
+            itensResumo.push(obterRotuloOcorrenciaDia(diaRef, ocorrCalendario));
           }
           lista.forEach(o => {
             const cl = o.toLowerCase();
@@ -22277,7 +22443,8 @@
         const checkboxes = [];
         obterOpcoesOcorrenciasDia().forEach(opcao => {
           const ehCalendarioOp = opcao === "Feriado" || opcao === "Ponto Facultativo";
-          const controladoPorData = ehCalendarioOp && Boolean(ocorrCalendario);
+          const ehEquipeOp = Boolean(normalizarOcorrenciaDiaGeral(opcao));
+          const controladoPorData = (ehCalendarioOp && ehOcorrenciaCalendarioOficial(ocorrCalendario)) || (ehEquipeOp && ocorrCalendario === opcao);
           const marcadoPorData = controladoPorData && ocorrCalendario === opcao;
           const marcadoPorLic = (opcao === "Licença Médica") && Boolean(licAtiva && !licAtiva._deleted);
           const marcado = marcadoPorData || (!controladoPorData && selecionadas.includes(opcao)) || marcadoPorLic;
@@ -24376,7 +24543,7 @@
       const REGEX_LINHA_SUPERVISAO = /^Dia\s+\d{2}\/\d{2}\/\d{4},\s+[^,]+,\s+fo(?:i|ram)\s+realizada/i;
       const REGEX_LINHA_PE = /^N[ao]\s+[^,]+,\s+dia\s+\d{2}\/\d{2}\/\d{4},\s+fo(?:i|ram)\s+realizada/i;
       const REGEX_LINHA_DIAS_EXTRAS = /^Inclui trabalhos de Ciclo de Visita realizados após conclusão antecipada do LIRAa/i;
-      const REGEX_LINHA_CALENDARIO = /^Dia\s+\d{2}\/\d{2}\/\d{4},\s+[^:]+:\s+(?:Feriado|Ponto Facultativo)\b/i;
+      const REGEX_LINHA_CALENDARIO = /^Dia\s+\d{2}\/\d{2}\/\d{4},\s+[^:]+:\s+(?:Feriado|Ponto Facultativo|Chuva|Capacitação da Equipe|Mutirão|Assembleia da Categoria|Ação Educativa|Paralisação|Greve da Categoria|Outros)\b/i;
       function formatarFraseDiasExtrasSemana(extras) {
         if (!Array.isArray(extras) || extras.length === 0) return "";
         const itens = extras
@@ -24449,8 +24616,9 @@
 
           const ocorrCal = obterOcorrenciaCalendarioDia(dia);
           if (ocorrCal) {
+            const rotuloCal = obterRotuloOcorrenciaDia(dia, ocorrCal);
             const sufExp = temDadosProducaoReais(dia) ? "(com produção)" : "(sem expediente)";
-            novasFrases.push(`Dia ${dataBR}, ${nomeDia}: ${ocorrCal} ${sufExp}.`);
+            novasFrases.push(`Dia ${dataBR}, ${nomeDia}: ${rotuloCal} ${sufExp}.`);
           }
 
           const qtdOcorrenciaPE = ehCicloSem ? obterQtdOcorrenciaPEDia(dia) : 0;
@@ -24560,7 +24728,7 @@
           const dS = diaObj?.data || ""; const nd = (nomeDiaExibido(dS, d) || "").toLowerCase(); const tx = dS ? `${formatarDataBR(dS)} (${nd})` : (nd ? `— (${nd})` : "—");
           const subExtra = isExtra ? `<span class="sublabel-dia-extra">(Pós-LIRAa)</span>` : "";
           const ocorrCalDia = obterOcorrenciaCalendarioDia(diaObj);
-          const subCal = ocorrCalDia ? `<span class="sublabel-dia-calendario">📆 ${escaparHtmlSegura(ocorrCalDia)}</span>` : "";
+          const subCal = ocorrCalDia ? `<span class="sublabel-dia-calendario">📆 ${escaparHtmlSegura(obterRotuloOcorrenciaDia(diaObj, ocorrCalDia))}</span>` : "";
           const colsPendFec = ehLiraa
             ? `<td>${fmtIntCell(s?.TRATADOS_REAIS || 0)}</td><td class="col-calculada">${fmtIntCell(s?.INFORMADOS || 0)}</td><td class="col-calculada">${s ? fmtRendimento(s.RENDIMENTO) : "—"}</td>`
             : `<td>${fmtIntCell(s?.TRATADOS_REAIS || 0)}</td><td>${fmtIntCell(s?.FECHADOS || 0)}</td><td>${fmtIntCell(s?.RECUPERADOS || 0)}</td><td>${fmtIntCell(s?.RECUSADOS || 0)}</td><td>${fmtIntCell(s?.ABANDONADOS || 0)}</td><td class="col-calculada">${fmtIntCell(s?.INFORMADOS || 0)}</td><td class="col-calculada">${fmtIntCell(s?.PENDENCIAS || 0)}</td><td class="col-calculada">${s ? fmtPct(s.IP) : "0,0%"}</td><td class="col-calculada">${s ? fmtRendimento(s.RENDIMENTO) : "—"}</td>`;
@@ -26673,7 +26841,8 @@
           const dataISO = colDia.dataISO || d?.data || "";
           const ocorrCalendario = obterOcorrenciaCalendarioDia(d);
           if (ocorrCalendario) {
-            registros.push({ prefixo: "Calendário", descricao: ocorrCalendario, tipo: "calendario" });
+            const ehOficialProd = ehOcorrenciaCalendarioOficial(ocorrCalendario);
+            registros.push({ prefixo: ehOficialProd ? "Calendário" : "Equipe", descricao: obterRotuloOcorrenciaDia(d, ocorrCalendario), tipo: ehOficialProd ? "calendario" : "equipe" });
           }
           ags.forEach(ag => {
             const licDia = obterLicencaMedicaAgenteNaData(ag, dataISO);
@@ -26693,7 +26862,7 @@
             if (!aD) return;
             lerOcorrenciasAgenteDia(aD).forEach(desc => {
               const chLower = desc.toLowerCase();
-              if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCalendario && chLower === ocorrCalendario.toLowerCase()) return;
+              if (ocorrCalendario && chLower === ocorrCalendario.toLowerCase()) return;
               if (chLower === "licença médica" && licDia) return;
               let descFinal = desc;
               if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
@@ -26743,7 +26912,7 @@
             if (aD) {
               lerOcorrenciasAgenteDia(aD).forEach(desc => {
                 const chLower = desc.toLowerCase();
-                if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCalDia && chLower === ocorrCalDia.toLowerCase()) return;
+                if (ocorrCalDia && chLower === ocorrCalDia.toLowerCase()) return;
                 if (chLower === "licença médica" && licDia) return;
                 let descCel = desc;
                 if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
@@ -26761,7 +26930,7 @@
             const td = document.createElement("td");
             td.style.textAlign = "center";
             const partesTitle = [];
-            if (ocorrCalDia) partesTitle.push(`${ocorrCalDia} (${formatarDataBR(colDia.dataISO)})`);
+            if (ocorrCalDia) partesTitle.push(`${obterRotuloOcorrenciaDia(d, ocorrCalDia)} (${formatarDataBR(colDia.dataISO)})`);
             if (licDia) partesTitle.push(`Licença Médica (${formatarDataBR(licDia.dataInicio)} a ${formatarDataBR(licDia.dataFim)})`);
             if (ocorrsAgente.length > 0) partesTitle.push(ocorrsAgente.join(" · "));
             if (partesTitle.length > 0) td.title = partesTitle.join(" | ");
@@ -26775,7 +26944,7 @@
               corpoAg.push(spNum);
               if (ocorrsAgente.length > 0 || licDia || ocorrCalDia) {
                 const extrasTxt = [];
-                if (ocorrCalDia) extrasTxt.push(ocorrCalDia === "Ponto Facultativo" ? "Ponto Fac." : ocorrCalDia);
+                if (ocorrCalDia) extrasTxt.push(obterRotuloCurtoOcorrenciaDia(d, ocorrCalDia));
                 if (licDia) extrasTxt.push("Lic. Méd.");
                 ocorrsAgente.forEach(txt => extrasTxt.push(txt));
                 const spOcorr = document.createElement("span");
@@ -26785,7 +26954,7 @@
               }
             } else if (ocorrCalDia) {
               td.classList.add("prod-celula-calendario");
-              const baseCal = ocorrCalDia === "Ponto Facultativo" ? "Ponto Fac." : ocorrCalDia;
+              const baseCal = obterRotuloCurtoOcorrenciaDia(d, ocorrCalDia);
               const spCal = document.createElement("span");
               spCal.className = "prod-cel-status";
               spCal.textContent = ocorrsAgente.length > 0 ? `${baseCal} · ${ocorrsAgente.join(" · ")}` : baseCal;
@@ -32271,6 +32440,7 @@
           const eSF2 = document.getElementById("semanaDataTermino"); if (eSF2) eSF2.addEventListener("change", e => { const s = semana(); if (s?.cabecalho) { const agora = agoraSyncMs(); s.cabecalho.semanaTermino = formatarDataBR(e.target.value); if (!s._cabTs) s._cabTs = {}; s._cabTs.semanaTermino = agora; s._ts = agora; } salvar("semana"); renderizarCabecalhoResumo(); });
           const eDD = document.getElementById("dataDia"); if (eDD) eDD.addEventListener("change", e => { const d = diaAtual(); if (!d) return; const s = semana(); const novaData = String(e.target.value || "").trim(); if (ehChaveDiaExtra(estado.diaAtivo)) { const v = validarDataDiaExtraNaSemana(s, novaData, estado.diaAtivo); if (!v.ok) { alert("⚠️ " + v.msg); e.target.value = d.data || ""; return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; sincronizarCalendarioNaSemanaObj(s); atualizarObservacaoSupervisaoSemana(); salvar("semana"); renderizar(); atualizarTotais(); return; } const agora = agoraSyncMs(); d.data = novaData; if (!d._fieldTs) d._fieldTs = {}; d._fieldTs.data = agora; d._ts = agora; sincronizarCalendarioNaSemanaObj(s); atualizarObservacaoSupervisaoSemana(); if (!autoDetectarProgramacaoPorData(novaData, true)) { salvar("semana"); renderizar(); atualizarTotais(); } });
           const sOC = document.getElementById("ocorrenciaCalendarioDia"); if (sOC) sOC.addEventListener("change", e => { if (estaModoLeitura()) { e.target.value = obterOcorrenciaCalendarioDia(diaAtual()); return; } definirOcorrenciaCalendarioDia(e.target.value); });
+          const iOCD = document.getElementById("ocorrenciaCalendarioDiaDesc"); if (iOCD) { iOCD.addEventListener("input", e => { if (estaModoLeitura()) return; definirDescricaoOcorrenciaDiaGeral(e.target.value, false); }); iOCD.addEventListener("change", e => { if (estaModoLeitura()) { e.target.value = String(diaAtual()?.ocorrenciaDiaGeralDesc || ""); return; } definirDescricaoOcorrenciaDiaGeral(e.target.value, true); }); }
 
           const bAD = document.getElementById("btnAutoPreencherSemana"); if (bAD) bAD.addEventListener("click", autoPreencherDatasSemana);
           const bAA = document.getElementById("btnAdicionarAgente"); if (bAA) bAA.addEventListener("click", adicionarAgente);
@@ -32616,12 +32786,15 @@
                     const inatPrevalece = Boolean(inatDia && !trabalhou);
 
                     if (ocorrCal && !inatPrevalece) {
-                      const labelCal = descFeriado ? `${ocorrCal} — ${descFeriado}` : ocorrCal;
+                      const ehOficialOcorr = ehOcorrenciaCalendarioOficial(ocorrCal);
+                      const labelCal = ehOficialOcorr
+                        ? (descFeriado ? `${ocorrCal} — ${descFeriado}` : ocorrCal)
+                        : obterRotuloOcorrenciaDia(d, ocorrCal);
                       itens.push({
                         base: ocorrCal,
                         label: labelCal,
                         classe: classificarTagOcorrencia(ocorrCal),
-                        origem: "calendario"
+                        origem: ehOficialOcorr ? "calendario" : "equipe"
                       });
                       categorias.add(ocorrCal.toLowerCase());
                     }
@@ -32659,7 +32832,7 @@
                     listaOcorrAg.forEach(desc => {
                       const chLower = desc.toLowerCase();
                       if (inatPrevalece && (chLower === "feriado" || chLower === "ponto facultativo")) return;
-                      if ((chLower === "feriado" || chLower === "ponto facultativo") && ocorrCal && chLower === ocorrCal.toLowerCase()) return;
+                      if (ocorrCal && chLower === ocorrCal.toLowerCase()) return;
                       if (chLower === "licença médica" && licDia) return;
                       let labelFinal = desc;
                       if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
@@ -32710,7 +32883,7 @@
 
                     const temFeriadoOuPF = inatPrevalece
                       ? false
-                      : Boolean(ocorrCal || categorias.has("feriado") || categorias.has("ponto facultativo"));
+                      : Boolean(ehOcorrenciaCalendarioOficial(ocorrCal) || categorias.has("feriado") || categorias.has("ponto facultativo"));
                     const semExpediente = !trabalhou;
                     const atividadeExibida = semExpediente ? "Sem atividade" : obterNomeAtividadeOcorr(at);
 

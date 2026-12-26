@@ -542,7 +542,7 @@
         delete out._deletedAtMs;
       }
       out._fieldTs = { ...(out._fieldTs || {}) };
-      ['data', 'programados', 'programadosAgentes', 'trabalhadosAgentes', '_dataConfirmada', 'origem', 'ocorrenciaDiaGeral'].forEach((fk) => {
+      ['data', 'programados', 'programadosAgentes', 'trabalhadosAgentes', '_dataConfirmada', 'origem', 'ocorrenciaDiaGeral', 'ocorrenciaDiaGeralDesc'].forEach((fk) => {
         if (dL[fk] === undefined) return;
         const tL = effectiveFieldTs(dL[fk], dL._fieldTs?.[fk], dLBase);
         const hasR = out[fk] !== undefined || out._fieldTs?.[fk] !== undefined;
