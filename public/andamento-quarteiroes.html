@@ -10439,7 +10439,39 @@
       });
     });
     const conflagrados = mapLinhas(cofLinhas);
-    return { livres, parciais, conflagrados };
+    const basesBoletins = typeof coletarBasesBoletins === "function" ? coletarBasesBoletins() : {};
+    const quarteiroesB = Object.keys(basesBoletins).filter(q => q && q !== "_legacy");
+    const setQ = new Set(quarteiroesB);
+    const setQNorm = new Set(quarteiroesB.map(q => normalizarChaveQuarteirao(q)).filter(Boolean));
+    const basesLinhas = [];
+    quarteiroesB.forEach(q => {
+      const d = basesBoletins[q];
+      if (!d) return;
+      basesLinhas.push({ q, R: d.R, C: d.C, TB: d.TB, PE: d.PE, O: d.O });
+    });
+    const seenBases = new Set();
+    const regBases = (dadosFormularios && dadosFormularios.bases) || {};
+    Object.keys(regBases).forEach(rowKey => {
+      const l = regBases[rowKey] || {};
+      if (l._deleted) return;
+      const q = String(l.q || "").trim();
+      const qNorm = normalizarChaveQuarteirao(q);
+      if (!q) return;
+      if (setQ.has(q) || (qNorm && setQNorm.has(qNorm))) return;
+      if (typeof quarteiraoLegacyBloqueadoPorAndamento === "function" && quarteiraoLegacyBloqueadoPorAndamento(q)) return;
+      if (seenBases.has(qNorm || q)) return;
+      seenBases.add(qNorm || q);
+      basesLinhas.push({
+        q,
+        R: parseInt(l.r, 10) || 0,
+        C: parseInt(l.c, 10) || 0,
+        TB: parseInt(l.tb, 10) || 0,
+        PE: parseInt(l.pe, 10) || 0,
+        O: parseInt(l.o, 10) || 0
+      });
+    });
+    const bases = mapLinhas(basesLinhas);
+    return { livres, parciais, conflagrados, bases };
   };
 
   function garantirEstruturaBoletins() {
