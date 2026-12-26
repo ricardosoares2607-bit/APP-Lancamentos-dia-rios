@@ -785,6 +785,16 @@
         } else if (!Array.isArray(eqR.substituicoesResponsavel) && Array.isArray(eqL.substituicoesResponsavel)) {
           eqR.substituicoesResponsavel = [];
         }
+        const origObsL = Array.isArray(eqL.observacoesMembros) ? eqL.observacoesMembros : [];
+        const origObsR = Array.isArray(eqR.observacoesMembros) ? eqR.observacoesMembros : [];
+        if (origObsL.length > 0 || origObsR.length > 0) {
+          eqR.observacoesMembros = mergeArrayByIdWithTombstones(origObsL, origObsR, {
+            idField: 'id',
+            tsField: 'atualizadoEm'
+          });
+        } else if (!Array.isArray(eqR.observacoesMembros) && Array.isArray(eqL.observacoesMembros)) {
+          eqR.observacoesMembros = [];
+        }
         eqR._ts = Math.max(eqLTs, eqRTs);
       }
     }

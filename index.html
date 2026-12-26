@@ -1205,6 +1205,49 @@
       .sub-sup-card-titulo { font-size: 0.85rem; font-weight: 700; color: #0f172a; }
       .sub-sup-card-meta { font-size: 0.78rem; color: #475569; margin-top: 2px; line-height: 1.45; font-variant-numeric: tabular-nums; }
       .sub-sup-card-acoes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      .obs-eq-form-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(150px, 1fr) minmax(135px, 0.85fr) minmax(135px, 0.85fr); gap: 10px 12px; }
+      .obs-eq-form-texto { margin-top: 10px; }
+      .obs-eq-campo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .obs-eq-campo label { font-size: 0.78rem; font-weight: 600; color: #334155; }
+      .obs-eq-campo select,
+      .obs-eq-campo input,
+      .obs-eq-campo textarea { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; font-family: inherit; color: #0f172a; background: #fff; outline: none; box-sizing: border-box; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+      .obs-eq-campo select,
+      .obs-eq-campo input { min-height: 38px; }
+      .obs-eq-campo textarea { min-height: 58px; resize: vertical; line-height: 1.4; }
+      .obs-eq-campo select:focus,
+      .obs-eq-campo input:focus,
+      .obs-eq-campo textarea:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12); }
+      .obs-eq-filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+      .obs-eq-filtros select { min-height: 34px; padding: 5px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: #334155; background: #f8fafc; min-width: 170px; }
+      .obs-eq-lista { display: flex; flex-direction: column; gap: 8px; }
+      .obs-eq-card { border: 1px solid #e2e8f0; border-left: 4px solid #64748b; border-radius: 6px; padding: 11px 14px; background: #fff; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+      .obs-eq-card.tipo-ferias { border-left-color: #d97706; background: #fffdf5; }
+      .obs-eq-card.tipo-licenca-premio { border-left-color: #7c3aed; background: #fcfaff; }
+      .obs-eq-card.tipo-folga { border-left-color: #0284c7; background: #f8fcff; }
+      .obs-eq-card.tipo-licenca-medica { border-left-color: #dc2626; background: #fffafa; }
+      .obs-eq-card.tipo-afastamento { border-left-color: #ea580c; background: #fffaf5; }
+      .obs-eq-card.tipo-outros { border-left-color: #475569; background: #f8fafc; }
+      .obs-eq-card-body { flex: 1 1 280px; min-width: 0; }
+      .obs-eq-card-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+      .obs-eq-membro { font-size: 0.86rem; font-weight: 700; color: #0f172a; }
+      .obs-eq-tipo-lbl { font-size: 0.72rem; font-weight: 700; color: #334155; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 7px; }
+      .obs-eq-card.tipo-ferias .obs-eq-tipo-lbl { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+      .obs-eq-card.tipo-licenca-premio .obs-eq-tipo-lbl { background: #ede9fe; border-color: #c4b5fd; color: #5b21b6; }
+      .obs-eq-card.tipo-folga .obs-eq-tipo-lbl { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
+      .obs-eq-card.tipo-licenca-medica .obs-eq-tipo-lbl { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+      .obs-eq-card.tipo-afastamento .obs-eq-tipo-lbl { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+      .obs-eq-periodo { font-size: 0.76rem; font-weight: 600; color: #475569; font-variant-numeric: tabular-nums; margin-bottom: 3px; }
+      .obs-eq-texto { font-size: 0.83rem; color: #1e293b; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+      .obs-eq-vazio { text-align: center; padding: 18px 12px; color: #64748b; font-size: 0.82rem; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; }
+      .obs-eq-card-acoes { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      @media (max-width: 780px) {
+        .obs-eq-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 520px) {
+        .obs-eq-form-grid { grid-template-columns: minmax(0, 1fr); }
+        .obs-eq-filtros select { width: 100%; min-width: 0; }
+      }
       .painel-semanas-inativas { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
       .painel-semanas-inativas-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
       .linha-semana-gerenciar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; flex-wrap: wrap; }
@@ -2122,7 +2165,9 @@
       body.modo-leitura-ativo .sugarbo-ciclo-exc-rev,
       body.modo-leitura-ativo #formSubstituicaoSupervisorWrap,
       body.modo-leitura-ativo #formSubstituicaoResponsavelWrap,
+      body.modo-leitura-ativo #formObsEquipeWrap,
       body.modo-leitura-ativo .btn-sub-sup-acao,
+      body.modo-leitura-ativo .btn-obs-eq-acao,
       body.modo-leitura-ativo #btnCalEpiImportarOficiais,
       body.modo-leitura-ativo #calEpiEditorMarcacaoForm,
       body.modo-leitura-ativo #calEpiEditorAcoesClassif,
@@ -7768,6 +7813,73 @@
                 </table>
               </div>
             </div>
+          </div>
+
+          <div class="config-card" id="cardObservacoesEquipe">
+            <div class="config-card-header">
+              <div class="config-card-header-texto">
+                <h3>Observações da Equipe</h3>
+                <p>Registre previsões de férias, licença-prêmio, folgas e outros combinados dos integrantes.</p>
+              </div>
+              <div class="config-card-header-acoes">
+                <span id="badgeTotalObsEquipe" class="badge-contagem-agentes">0 observações</span>
+              </div>
+            </div>
+
+            <div id="formObsEquipeWrap">
+              <input type="hidden" id="inputObsEqEditId" value="" />
+              <div class="obs-eq-form-grid">
+                <div class="obs-eq-campo">
+                  <label for="selectObsEqMembro">Integrante</label>
+                  <select id="selectObsEqMembro"></select>
+                </div>
+                <div class="obs-eq-campo">
+                  <label for="selectObsEqTipo">Tipo</label>
+                  <select id="selectObsEqTipo">
+                    <option value="Férias">Férias</option>
+                    <option value="Licença-prêmio">Licença-prêmio</option>
+                    <option value="Folga">Folga</option>
+                    <option value="Licença Médica">Licença Médica</option>
+                    <option value="Afastamento">Afastamento</option>
+                    <option value="Outros">Outros</option>
+                  </select>
+                </div>
+                <div class="obs-eq-campo">
+                  <label for="inputObsEqInicio">Início (opcional)</label>
+                  <input type="date" id="inputObsEqInicio" />
+                </div>
+                <div class="obs-eq-campo">
+                  <label for="inputObsEqFim">Fim (opcional)</label>
+                  <input type="date" id="inputObsEqFim" />
+                </div>
+              </div>
+              <div class="obs-eq-campo obs-eq-form-texto">
+                <label for="inputObsEqTexto">Observação</label>
+                <textarea id="inputObsEqTexto" rows="2" maxlength="600" placeholder="Ex.: Previsão de férias em julho, licença-prêmio agendada, folga combinada para sexta..."></textarea>
+              </div>
+              <div id="erroObsEqForm" class="sub-sup-erro"></div>
+              <div class="sub-sup-acoes-form">
+                <button type="button" class="btn btn-cadastrar-agente" id="btnSalvarObsEquipe">Salvar observação</button>
+                <button type="button" class="btn btn-cinza" id="btnCancelarObsEquipe" style="display:none;">Cancelar edição</button>
+              </div>
+            </div>
+
+            <hr class="sub-sup-divisor" />
+            <div class="obs-eq-filtros">
+              <select id="filtroObsEqMembro" aria-label="Filtrar observações por integrante">
+                <option value="">Todos os integrantes</option>
+              </select>
+              <select id="filtroObsEqTipo" aria-label="Filtrar observações por tipo">
+                <option value="">Todos os tipos</option>
+                <option value="Férias">Férias</option>
+                <option value="Licença-prêmio">Licença-prêmio</option>
+                <option value="Folga">Folga</option>
+                <option value="Licença Médica">Licença Médica</option>
+                <option value="Afastamento">Afastamento</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+            <div id="listaObservacoesEquipe" class="obs-eq-lista"></div>
           </div>
 
           <div class="config-card" id="cardSubstituicoesUnificado">
@@ -27723,7 +27835,7 @@
         const agora = agoraSyncMs();
         if (d?.agentes?.length > 0) ini = d.agentes.filter(a => a && !a._deleted).map(a => ({ id: a.id || ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6)), nome: a.nome || "Agente", matricula: String(a.matricula || "").trim(), ativo: a.ativo !== false, atualizadoEm: a.atualizadoEm || agora }));
         else ini = NOMES_AGENTES_PADRAO.map(nome => ({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome, matricula: "", ativo: true, atualizadoEm: agora }));
-        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", supervisorMatricula: "", responsavel: rod?.responsavel || "", responsavelMatricula: "", supervisorStatus: "", responsavelStatus: "", agentes: ini, substituicoesSupervisor: [], substituicoesResponsavel: [], _ts: 0, _fieldTs: {} };
+        return { bairro: cab?.bairro || "", estrato: cab?.estrato || "", equipe: cab?.equipe || "", supervisor: cab?.supervisor || "", supervisorMatricula: "", responsavel: rod?.responsavel || "", responsavelMatricula: "", supervisorStatus: "", responsavelStatus: "", agentes: ini, substituicoesSupervisor: [], substituicoesResponsavel: [], observacoesMembros: [], _ts: 0, _fieldTs: {} };
       }
       function obterTextoAgentesEquipe(sem) {
         if (estado.configEquipe?.agentes?.length > 0) { const a = estado.configEquipe.agentes.filter(x => x && !x._deleted && x.ativo !== false).map(x => String(x.nome || "").trim()).filter(Boolean); if (a.length > 0) return a.join(", "); }
@@ -29713,6 +29825,259 @@
         estado.configEquipe._ts = agora;
         sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe();
       }
+      function classeTipoObsEquipe(tipo) {
+        const t = String(tipo || "").toLowerCase();
+        if (t.includes("férias") || t.includes("ferias")) return "tipo-ferias";
+        if (t.includes("prêmio") || t.includes("premio")) return "tipo-licenca-premio";
+        if (t.includes("folga")) return "tipo-folga";
+        if (t.includes("médica") || t.includes("medica")) return "tipo-licenca-medica";
+        if (t.includes("afastamento")) return "tipo-afastamento";
+        return "tipo-outros";
+      }
+      function formatarPeriodoObsEquipe(ini, fim) {
+        const fmt = (iso) => {
+          const p = String(iso || "").split("-");
+          return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(iso || "");
+        };
+        if (ini && fim) return `${fmt(ini)} a ${fmt(fim)}`;
+        if (ini) return `A partir de ${fmt(ini)}`;
+        if (fim) return `Até ${fmt(fim)}`;
+        return "";
+      }
+      function obterOpcoesMembrosObsEquipe() {
+        const cfg = estado.configEquipe || {};
+        const opcoes = [];
+        const vistos = new Set();
+        const add = (nome, papel) => {
+          const n = String(nome || "").trim();
+          if (!n) return;
+          const k = `${n.toLowerCase()}__${papel}`;
+          if (vistos.has(k)) return;
+          vistos.add(k);
+          opcoes.push({ valor: n, rotulo: papel ? `${n} (${papel})` : n });
+        };
+        if (cfg.supervisor) add(cfg.supervisor, "Supervisor");
+        if (cfg.responsavel) add(cfg.responsavel, "Apoio/responsável");
+        (Array.isArray(cfg.agentes) ? cfg.agentes : []).forEach(ag => {
+          if (!ag || ag._deleted || !ag.nome) return;
+          add(ag.nome, ag.ativo === false ? "Inativo" : "");
+        });
+        (Array.isArray(cfg.observacoesMembros) ? cfg.observacoesMembros : []).forEach(obs => {
+          if (!obs || obs._deleted || !obs.membro || obs.membro === "Equipe geral") return;
+          if (!opcoes.some(o => o.valor.toLowerCase() === String(obs.membro).trim().toLowerCase())) {
+            add(obs.membro, "");
+          }
+        });
+        return opcoes;
+      }
+      function popularSelectsMembrosObsEquipe() {
+        const opcoes = obterOpcoesMembrosObsEquipe();
+        const selForm = document.getElementById("selectObsEqMembro");
+        if (selForm) {
+          const valAtual = selForm.value;
+          const frag = document.createDocumentFragment();
+          const optGeral = document.createElement("option");
+          optGeral.value = "Equipe geral";
+          optGeral.textContent = "Equipe geral";
+          frag.appendChild(optGeral);
+          opcoes.forEach(o => {
+            const opt = document.createElement("option");
+            opt.value = o.valor;
+            opt.textContent = o.rotulo;
+            frag.appendChild(opt);
+          });
+          selForm.innerHTML = "";
+          selForm.appendChild(frag);
+          if (valAtual && Array.from(selForm.options).some(o => o.value === valAtual)) {
+            selForm.value = valAtual;
+          }
+        }
+        const selFiltro = document.getElementById("filtroObsEqMembro");
+        if (selFiltro) {
+          const valAtual = selFiltro.value;
+          const frag = document.createDocumentFragment();
+          const optTodos = document.createElement("option");
+          optTodos.value = "";
+          optTodos.textContent = "Todos os integrantes";
+          frag.appendChild(optTodos);
+          const optGeral = document.createElement("option");
+          optGeral.value = "Equipe geral";
+          optGeral.textContent = "Equipe geral";
+          frag.appendChild(optGeral);
+          const nomesUnicos = new Set();
+          opcoes.forEach(o => {
+            const k = o.valor.toLowerCase();
+            if (nomesUnicos.has(k)) return;
+            nomesUnicos.add(k);
+            const opt = document.createElement("option");
+            opt.value = o.valor;
+            opt.textContent = o.valor;
+            frag.appendChild(opt);
+          });
+          selFiltro.innerHTML = "";
+          selFiltro.appendChild(frag);
+          if (valAtual && Array.from(selFiltro.options).some(o => o.value === valAtual)) {
+            selFiltro.value = valAtual;
+          }
+        }
+      }
+      function limparFormularioObsEquipe() {
+        const hid = document.getElementById("inputObsEqEditId");
+        const selM = document.getElementById("selectObsEqMembro");
+        const selT = document.getElementById("selectObsEqTipo");
+        const inIni = document.getElementById("inputObsEqInicio");
+        const inFim = document.getElementById("inputObsEqFim");
+        const inTxt = document.getElementById("inputObsEqTexto");
+        const err = document.getElementById("erroObsEqForm");
+        const btnSav = document.getElementById("btnSalvarObsEquipe");
+        const btnCan = document.getElementById("btnCancelarObsEquipe");
+        if (hid) hid.value = "";
+        if (selT) selT.value = "Férias";
+        if (inIni) inIni.value = "";
+        if (inFim) inFim.value = "";
+        if (inTxt) inTxt.value = "";
+        if (err) { err.textContent = ""; err.style.display = "none"; }
+        if (btnSav) btnSav.textContent = "Salvar observação";
+        if (btnCan) btnCan.style.display = "none";
+        popularSelectsMembrosObsEquipe();
+        if (selM && selM.options.length > 0 && !selM.value) selM.selectedIndex = 0;
+      }
+      function salvarObsEquipe() {
+        if (estaModoLeitura()) return;
+        if (!estado.configEquipe) estado.configEquipe = obterConfigEquipePadrao();
+        if (!Array.isArray(estado.configEquipe.observacoesMembros)) estado.configEquipe.observacoesMembros = [];
+        const editId = String(document.getElementById("inputObsEqEditId")?.value || "").trim();
+        const membro = String(document.getElementById("selectObsEqMembro")?.value || "").trim();
+        const tipo = String(document.getElementById("selectObsEqTipo")?.value || "Outros").trim();
+        const dataInicio = String(document.getElementById("inputObsEqInicio")?.value || "").trim();
+        const dataFim = String(document.getElementById("inputObsEqFim")?.value || "").trim();
+        const texto = String(document.getElementById("inputObsEqTexto")?.value || "").trim().slice(0, 600);
+        const err = document.getElementById("erroObsEqForm");
+        const mostrarErro = (msg) => { if (err) { err.textContent = msg; err.style.display = "block"; } };
+        if (!membro) { mostrarErro("Selecione o integrante ou Equipe geral."); return; }
+        if (!texto && !dataInicio && !dataFim) { mostrarErro("Digite uma observação ou informe ao menos uma data."); return; }
+        if (dataInicio && dataFim && dataFim < dataInicio) { mostrarErro("A data final não pode ser anterior à data de início."); return; }
+        if (err) { err.textContent = ""; err.style.display = "none"; }
+        const agora = agoraSyncMs();
+        let reg = editId ? estado.configEquipe.observacoesMembros.find(x => x && x.id === editId) : null;
+        if (reg) {
+          reg.membro = membro;
+          reg.tipo = tipo;
+          reg.dataInicio = dataInicio;
+          reg.dataFim = dataFim;
+          reg.texto = texto;
+          reg._deleted = false;
+          reg.atualizadoEm = agora;
+        } else {
+          reg = {
+            id: "obs_eq_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            membro,
+            tipo,
+            dataInicio,
+            dataFim,
+            texto,
+            _deleted: false,
+            criadoEm: agora,
+            atualizadoEm: agora
+          };
+          estado.configEquipe.observacoesMembros.push(reg);
+        }
+        estado.configEquipe._ts = agora;
+        salvar("config_geral", { dirtyKeys: ["configEquipe"], imediato: true });
+        limparFormularioObsEquipe();
+        renderizarObservacoesEquipe();
+      }
+      function editarObsEquipe(obsId) {
+        if (estaModoLeitura()) return;
+        const reg = (estado.configEquipe?.observacoesMembros || []).find(x => x && !x._deleted && x.id === obsId);
+        if (!reg) return;
+        popularSelectsMembrosObsEquipe();
+        const hid = document.getElementById("inputObsEqEditId");
+        const selM = document.getElementById("selectObsEqMembro");
+        const selT = document.getElementById("selectObsEqTipo");
+        const inIni = document.getElementById("inputObsEqInicio");
+        const inFim = document.getElementById("inputObsEqFim");
+        const inTxt = document.getElementById("inputObsEqTexto");
+        const btnSav = document.getElementById("btnSalvarObsEquipe");
+        const btnCan = document.getElementById("btnCancelarObsEquipe");
+        if (hid) hid.value = reg.id;
+        if (selM) selM.value = reg.membro || "Equipe geral";
+        if (selT) selT.value = reg.tipo || "Outros";
+        if (inIni) inIni.value = reg.dataInicio || "";
+        if (inFim) inFim.value = reg.dataFim || "";
+        if (inTxt) inTxt.value = reg.texto || "";
+        if (btnSav) btnSav.textContent = "Atualizar observação";
+        if (btnCan) btnCan.style.display = "inline-flex";
+        document.getElementById("cardObservacoesEquipe")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        inTxt?.focus();
+      }
+      function excluirObsEquipe(obsId) {
+        if (estaModoLeitura() || !Array.isArray(estado.configEquipe?.observacoesMembros)) return;
+        const reg = estado.configEquipe.observacoesMembros.find(x => x && !x._deleted && x.id === obsId);
+        if (!reg) return;
+        if (!confirm(`Excluir a observação de "${reg.membro}"?`)) return;
+        const agora = agoraSyncMs(Math.max(Number(reg.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0));
+        reg._deleted = true;
+        reg._deletedAtMs = agora;
+        reg.atualizadoEm = agora;
+        estado.configEquipe._ts = agora;
+        if (document.getElementById("inputObsEqEditId")?.value === obsId) limparFormularioObsEquipe();
+        salvar("config_geral", { dirtyKeys: ["configEquipe"], imediato: true });
+        renderizarObservacoesEquipe();
+      }
+      function renderizarObservacoesEquipe() {
+        popularSelectsMembrosObsEquipe();
+        const cont = document.getElementById("listaObservacoesEquipe");
+        const bdg = document.getElementById("badgeTotalObsEquipe");
+        const todas = (Array.isArray(estado.configEquipe?.observacoesMembros) ? estado.configEquipe.observacoesMembros : [])
+          .filter(x => x && !x._deleted);
+        if (bdg) {
+          bdg.textContent = `${todas.length} ${todas.length === 1 ? "observação" : "observações"}`;
+        }
+        if (!cont) return;
+        const fMembro = String(document.getElementById("filtroObsEqMembro")?.value || "").trim().toLowerCase();
+        const fTipo = String(document.getElementById("filtroObsEqTipo")?.value || "").trim().toLowerCase();
+        const filtradas = todas.filter(obs => {
+          if (fMembro && String(obs.membro || "").trim().toLowerCase() !== fMembro) return false;
+          if (fTipo && String(obs.tipo || "").trim().toLowerCase() !== fTipo) return false;
+          return true;
+        }).sort((a, b) => {
+          const da = a.dataInicio || a.dataFim || "9999-99-99";
+          const db = b.dataInicio || b.dataFim || "9999-99-99";
+          if (da !== db) return da.localeCompare(db);
+          return String(a.membro || "").localeCompare(String(b.membro || ""), "pt-BR");
+        });
+        if (filtradas.length === 0) {
+          cont.innerHTML = `<div class="obs-eq-vazio">${todas.length === 0 ? "Nenhuma observação registrada ainda. Use o formulário acima para anotar férias, licença-prêmio, folgas ou outros combinados." : "Nenhuma observação encontrada para o filtro selecionado."}</div>`;
+          return;
+        }
+        cont.innerHTML = "";
+        filtradas.forEach(obs => {
+          const card = document.createElement("div");
+          card.className = `obs-eq-card ${classeTipoObsEquipe(obs.tipo)}`;
+          const periodoTxt = formatarPeriodoObsEquipe(obs.dataInicio, obs.dataFim);
+          const body = document.createElement("div");
+          body.className = "obs-eq-card-body";
+          body.innerHTML = `<div class="obs-eq-card-topo"><span class="obs-eq-membro">${escaparHtmlSegura(obs.membro || "Equipe geral")}</span><span class="obs-eq-tipo-lbl">${escaparHtmlSegura(obs.tipo || "Outros")}</span></div>${periodoTxt ? `<div class="obs-eq-periodo">${escaparHtmlSegura(periodoTxt)}</div>` : ""}${obs.texto ? `<div class="obs-eq-texto">${escaparHtmlSegura(obs.texto)}</div>` : ""}`;
+          const acoes = document.createElement("div");
+          acoes.className = "obs-eq-card-acoes";
+          const btnEd = document.createElement("button");
+          btnEd.type = "button";
+          btnEd.className = "btn-acao-cfg historico btn-obs-eq-acao";
+          btnEd.textContent = "Editar";
+          btnEd.addEventListener("click", () => editarObsEquipe(obs.id));
+          const btnEx = document.createElement("button");
+          btnEx.type = "button";
+          btnEx.className = "btn-acao-cfg excluir btn-obs-eq-acao";
+          btnEx.textContent = "Excluir";
+          btnEx.addEventListener("click", () => excluirObsEquipe(obs.id));
+          acoes.appendChild(btnEd);
+          acoes.appendChild(btnEx);
+          card.appendChild(body);
+          card.appendChild(acoes);
+          cont.appendChild(card);
+        });
+      }
       function renderizarConfigEquipe() {
         if (!estado.configEquipe) estado.configEquipe = obterConfigEquipePadrao();
         const cfg = estado.configEquipe;
@@ -29721,6 +30086,7 @@
         renderizarSubstituicoesSupervisor();
         renderizarSubstituicoesResponsavel();
         atualizarContagemTabsSubstituicao();
+        renderizarObservacoesEquipe();
         const tb = document.getElementById("listaAgentesConfigTbody"); if (!tb) return;
         const a = Array.isArray(cfg.agentes) ? cfg.agentes.filter(x => x && !x._deleted) : [];
         const tot = a.length; const at = a.filter(x => x.ativo !== false).length; const inat = tot - at;
@@ -29886,6 +30252,14 @@
           btn.addEventListener("click", () => alternarAbaSubstituicaoEquipe(btn.dataset.subTab, false));
         });
         atualizarContagemTabsSubstituicao();
+        limparFormularioObsEquipe();
+        document.getElementById("btnSalvarObsEquipe")?.addEventListener("click", salvarObsEquipe);
+        document.getElementById("btnCancelarObsEquipe")?.addEventListener("click", limparFormularioObsEquipe);
+        document.getElementById("filtroObsEqMembro")?.addEventListener("change", renderizarObservacoesEquipe);
+        document.getElementById("filtroObsEqTipo")?.addEventListener("change", renderizarObservacoesEquipe);
+        document.getElementById("inputObsEqTexto")?.addEventListener("keydown", e => {
+          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); salvarObsEquipe(); }
+        });
         const bAdd = document.getElementById("btnCadastrarAgenteEquipe"), inN = document.getElementById("inputNomeNovoAgente"), inM = document.getElementById("inputMatriculaNovoAgente");
         if (bAdd && inN) { const ex = () => { const n = inN.value.trim(); if (!n) { alert("Digite o nome."); inN.focus(); return; } const m = inM ? inM.value.trim() : ""; cadastrarAgenteConfig(n, m); inN.value = ""; if (inM) inM.value = ""; }; bAdd.addEventListener("click", ex); inN.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); if (inM) inM.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ex(); } }); }
         const bS = document.getElementById("btnAplicarSemanaAtual");
