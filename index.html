@@ -8227,9 +8227,9 @@
                         <th title="Residencial">R</th>
                         <th title="Comércio">C</th>
                         <th title="Terreno Baldio">Tb</th>
-                        <th title="Ponto Estratégico">Pe</th>
+                        <th title="Ponto Estratégico (não entra no TOTAL)">Pe</th>
                         <th title="Outros">O</th>
-                        <th class="col-total">TOTAL</th>
+                        <th class="col-total" title="Soma de R + C + Tb + O (Pe não entra no TOTAL)">TOTAL</th>
                         <th class="col-acao" aria-label="Remover"></th>
                       </tr>
                     </thead>
@@ -30495,7 +30495,7 @@
             Object.values(porQuart).forEach(d => {
               totais.R += d.r; totais.C += d.c; totais.TB += d.tb; totais.PE += d.pe; totais.O += d.o;
             });
-            totais.total = totais.R + totais.C + totais.TB + totais.PE + totais.O;
+            totais.total = totais.R + totais.C + totais.TB + totais.O;
             return { porQuart, totais, qtd: Object.keys(porQuart).length };
           };
 
@@ -30515,7 +30515,7 @@
           Object.values(cofPorQuart).forEach(d => {
             cofTotais.R += d.r; cofTotais.C += d.c; cofTotais.TB += d.tb; cofTotais.PE += d.pe; cofTotais.O += d.o;
           });
-          cofTotais.total = cofTotais.R + cofTotais.C + cofTotais.TB + cofTotais.PE + cofTotais.O;
+          cofTotais.total = cofTotais.R + cofTotais.C + cofTotais.TB + cofTotais.O;
 
           const basesPorQuart = {};
           Object.keys(basesB).forEach(norm => {
@@ -30540,7 +30540,7 @@
           Object.values(basesPorQuart).forEach(d => {
             basesTotais.R += d.r; basesTotais.C += d.c; basesTotais.TB += d.tb; basesTotais.PE += d.pe; basesTotais.O += d.o;
           });
-          basesTotais.total = basesTotais.R + basesTotais.C + basesTotais.TB + basesTotais.PE + basesTotais.O;
+          basesTotais.total = basesTotais.R + basesTotais.C + basesTotais.TB + basesTotais.O;
 
           return {
             livres: montarSecaoConcluidos("livres"),
@@ -30577,7 +30577,7 @@
                 Object.values(porQuart).forEach(d => {
                   totais.R += d.r; totais.C += d.c; totais.TB += d.tb; totais.PE += d.pe; totais.O += d.o;
                 });
-                totais.total = totais.R + totais.C + totais.TB + totais.PE + totais.O;
+                totais.total = totais.R + totais.C + totais.TB + totais.O;
                 return { porQuart, totais, qtd: Object.keys(porQuart).length };
               };
               const basesFallback = !dados.bases ? lerResumoEstratoAndamentoLocalStorage(est).bases : normSecao(dados.bases);
@@ -30637,6 +30637,12 @@
         const limpo = String(raw).replace(/\D/g, "");
         return limpo === "" ? "" : String(parseInt(limpo, 10));
       }
+      function formatarInteiro2DigitosQuartEstrato(valor) {
+        if (valor === undefined || valor === null || String(valor).trim() === "") return "00";
+        const n = parseInt(String(valor).replace(/\D/g, ""), 10);
+        if (isNaN(n) || n === 0) return "00";
+        return String(n).padStart(2, "0");
+      }
       function calcularTotaisQuartCategoriaEstrato(est, cat, resumoAndamento = null) {
         const linhas = obterLinhasTabelaQuartEstrato(est, cat, resumoAndamento);
         const tot = { r: 0, c: 0, tb: 0, pe: 0, o: 0, total: 0, preenchidos: 0, qtdLinhas: linhas.length };
@@ -30649,7 +30655,7 @@
             if (valStr !== "") {
               const n = parseInt(valStr, 10) || 0;
               tot[col] += n;
-              somaLinha += n;
+              if (col !== "pe") somaLinha += n;
               temAlgum = true;
             }
           });
@@ -30687,7 +30693,7 @@
               if (vs !== "") {
                 const n = parseInt(vs, 10) || 0;
                 item[col] += n;
-                somaParte += n;
+                if (col !== "pe") somaParte += n;
                 temParte = true;
               }
             });
@@ -30699,7 +30705,7 @@
               item.total += somaParte;
               if (origemResumo) item.origemResumo = true;
               const lbl = catKey === "parciais" ? "Parcial" : (catKey === "conflagrados" ? "Conflagrado" : "Livre");
-              item.partes.push(`${lbl}: ${somaParte}`);
+              item.partes.push(`${lbl}: ${formatarInteiro2DigitosQuartEstrato(somaParte)}`);
             }
           });
         });
@@ -30747,7 +30753,7 @@
               : (cat === "bases"
                 ? "Subtotal (Bases)"
                 : `Subtotal (${ESTRATO_QUART_CATEGORIAS[cat]?.label || "Livres"})`));
-          tfoot.innerHTML = `<tr><td class="col-num">${escaparHtmlSegura(lblCat)}</td><td>${formatarNumeroMilhar(totCat.r)}</td><td>${formatarNumeroMilhar(totCat.c)}</td><td>${formatarNumeroMilhar(totCat.tb)}</td><td>${formatarNumeroMilhar(totCat.pe)}</td><td>${formatarNumeroMilhar(totCat.o)}</td><td class="col-total">${formatarNumeroMilhar(totCat.total)}</td><td class="col-acao"></td></tr>`;
+          tfoot.innerHTML = `<tr><td class="col-num">${escaparHtmlSegura(lblCat)}</td><td>${formatarInteiro2DigitosQuartEstrato(totCat.r)}</td><td>${formatarInteiro2DigitosQuartEstrato(totCat.c)}</td><td>${formatarInteiro2DigitosQuartEstrato(totCat.tb)}</td><td>${formatarInteiro2DigitosQuartEstrato(totCat.pe)}</td><td>${formatarInteiro2DigitosQuartEstrato(totCat.o)}</td><td class="col-total">${formatarInteiro2DigitosQuartEstrato(totCat.total)}</td><td class="col-acao"></td></tr>`;
         }
         const badge = document.getElementById("badgeQuartPreenchidos");
         if (badge) {
@@ -30755,7 +30761,7 @@
         }
         const cardsWrap = document.getElementById("cardsTotaisQuartEstrato");
         if (cardsWrap) {
-          const cardHtml = (cls, tit, t) => `<div class="estrato-quart-tot-card ${cls}"><span class="estrato-quart-tot-card-tit">${tit}</span><span class="estrato-quart-tot-card-val">${formatarNumeroMilhar(t.total)} imóveis</span><span class="estrato-quart-tot-card-det">R: ${formatarNumeroMilhar(t.r)} • C: ${formatarNumeroMilhar(t.c)} • Tb: ${formatarNumeroMilhar(t.tb)} • Pe: ${formatarNumeroMilhar(t.pe)} • O: ${formatarNumeroMilhar(t.o)}</span></div>`;
+          const cardHtml = (cls, tit, t) => `<div class="estrato-quart-tot-card ${cls}"><span class="estrato-quart-tot-card-tit">${tit}</span><span class="estrato-quart-tot-card-val">${formatarInteiro2DigitosQuartEstrato(t.total)} imóveis</span><span class="estrato-quart-tot-card-det">R: ${formatarInteiro2DigitosQuartEstrato(t.r)} • C: ${formatarInteiro2DigitosQuartEstrato(t.c)} • Tb: ${formatarInteiro2DigitosQuartEstrato(t.tb)} • Pe: ${formatarInteiro2DigitosQuartEstrato(t.pe)} • O: ${formatarInteiro2DigitosQuartEstrato(t.o)}</span></div>`;
           if (ehLiraa) {
             cardsWrap.innerHTML = cardHtml("livres", "🟢 Livres (LIRAa)", totLiv);
           } else {
@@ -30779,28 +30785,28 @@
         if (resumo) {
           if (cat === "todos") {
             const somaRes = (resumoAnd.livres?.totais?.total || 0) + (resumoAnd.parciais?.totais?.total || 0) + (resumoAnd.conflagrados?.totais?.total || 0);
-            resumo.innerHTML = `<span>Total consolidado <strong>Todos</strong>: <strong>${formatarNumeroMilhar(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> quarteirões únicos (parciais somam parte acessível + conflagrada).</span><span>Andamento → Resumos (Total): <strong>${formatarNumeroMilhar(somaRes)}</strong> imóveis</span>`;
+            resumo.innerHTML = `<span>Total consolidado <strong>Todos</strong>: <strong>${formatarInteiro2DigitosQuartEstrato(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> quarteirões únicos (Pe não entra no TOTAL; parciais somam parte acessível + conflagrada).</span><span>Andamento → Resumos (Total): <strong>${formatarInteiro2DigitosQuartEstrato(somaRes)}</strong> imóveis</span>`;
           } else if (cat === "livres-parciais") {
             const somaLP = (resumoAnd.livres?.totais?.total || 0) + (resumoAnd.parciais?.totais?.total || 0);
-            resumo.innerHTML = `<span>Consolidado <strong>Livres+Parciais</strong>: <strong>${formatarNumeroMilhar(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> quarteirões únicos.</span><span>Andamento → Resumos (Livres+Parciais): <strong>${formatarNumeroMilhar(somaLP)}</strong> imóveis</span>`;
+            resumo.innerHTML = `<span>Consolidado <strong>Livres+Parciais</strong>: <strong>${formatarInteiro2DigitosQuartEstrato(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> quarteirões únicos (Pe não entra no TOTAL).</span><span>Andamento → Resumos (Livres+Parciais): <strong>${formatarInteiro2DigitosQuartEstrato(somaLP)}</strong> imóveis</span>`;
           } else if (cat === "bases") {
             const livParSet = new Set(obterLinhasTabelaQuartEstrato(est, "bases", resumoAnd).map(x => x.qNum));
             let somaBasesRes = 0;
             Object.entries(resumoAnd.bases?.porQuart || {}).forEach(([q, d]) => {
               if (!livParSet.has(q) || !d) return;
-              somaBasesRes += (parseInt(d.r, 10) || 0) + (parseInt(d.c, 10) || 0) + (parseInt(d.tb, 10) || 0) + (parseInt(d.pe, 10) || 0) + (parseInt(d.o, 10) || 0);
+              somaBasesRes += (parseInt(d.r, 10) || 0) + (parseInt(d.c, 10) || 0) + (parseInt(d.tb, 10) || 0) + (parseInt(d.o, 10) || 0);
             });
-            resumo.innerHTML = `<span>Subtotal <strong>Bases</strong> (somente imóveis sem complemento): <strong>${formatarNumeroMilhar(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> quarteirões (espelha Livres+Parciais).</span><span>Andamento → Resumos (Bases): <strong>${formatarNumeroMilhar(somaBasesRes)}</strong> imóveis</span>`;
+            resumo.innerHTML = `<span>Subtotal <strong>Bases</strong> (sem complemento; Pe não entra no TOTAL): <strong>${formatarInteiro2DigitosQuartEstrato(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> quarteirões (espelha Livres+Parciais).</span><span>Andamento → Resumos (Bases): <strong>${formatarInteiro2DigitosQuartEstrato(somaBasesRes)}</strong> imóveis</span>`;
           } else {
             const cfg = ESTRATO_QUART_CATEGORIAS[cat] || ESTRATO_QUART_CATEGORIAS.livres;
             const cardImv = num(est[cfg.imoveisKey]);
             const difImv = cardImv > 0 && totCat.total !== cardImv
-              ? ` <span style="color:#b45309; font-weight:700;">(card acima: ${formatarNumeroMilhar(cardImv)})</span>`
+              ? ` <span style="color:#b45309; font-weight:700;">(card acima: ${formatarInteiro2DigitosQuartEstrato(cardImv)})</span>`
               : "";
             const notaRes = ehLiraa
               ? ""
-              : `<span>Andamento → Resumos (${escaparHtmlSegura(cfg.label)}): <strong>${formatarNumeroMilhar(resumoAnd[cat]?.totais?.total || 0)}</strong> imóveis</span>`;
-            resumo.innerHTML = `<span>Subtotal <strong>${escaparHtmlSegura(cfg.label)}</strong>: <strong>${formatarNumeroMilhar(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> linhas.${difImv}</span>${notaRes}`;
+              : `<span>Andamento → Resumos (${escaparHtmlSegura(cfg.label)}): <strong>${formatarInteiro2DigitosQuartEstrato(resumoAnd[cat]?.totais?.total || 0)}</strong> imóveis</span>`;
+            resumo.innerHTML = `<span>Subtotal <strong>${escaparHtmlSegura(cfg.label)}</strong>: <strong>${formatarInteiro2DigitosQuartEstrato(totCat.total)}</strong> imóveis em <strong>${formatarNumeroMilhar(totCat.qtdLinhas)}</strong> linhas (Pe não entra no TOTAL).${difImv}</span>${notaRes}`;
           }
         }
       }
@@ -30897,15 +30903,15 @@
               const sp = document.createElement("span");
               const val = it[col] || 0;
               sp.className = "estrato-quart-val-ro" + (!it.preenchido ? " vazio" : (it.origemResumo ? " origem-resumo" : ""));
-              sp.textContent = it.preenchido ? formatarNumeroMilhar(val) : "—";
-              if (it.partes.length > 1) sp.title = `${it.partes.join(" + ")} = ${it.total}`;
+              sp.textContent = it.preenchido ? formatarInteiro2DigitosQuartEstrato(val) : "—";
+              if (it.partes.length > 1) sp.title = `${it.partes.join(" + ")} = ${formatarInteiro2DigitosQuartEstrato(it.total)}`;
               td.appendChild(sp);
               tr.appendChild(td);
             });
             const tdTot = document.createElement("td");
             tdTot.className = "col-total";
-            tdTot.textContent = it.preenchido ? formatarNumeroMilhar(it.total) : "—";
-            if (it.partes.length > 1) tdTot.title = `${it.partes.join(" + ")} = ${it.total}`;
+            tdTot.textContent = it.preenchido ? formatarInteiro2DigitosQuartEstrato(it.total) : "—";
+            if (it.partes.length > 1) tdTot.title = `${it.partes.join(" + ")} = ${formatarInteiro2DigitosQuartEstrato(it.total)}`;
             tr.appendChild(tdTot);
             const tdAc = document.createElement("td");
             tdAc.className = "col-acao";
@@ -30922,7 +30928,7 @@
             let temAlgum = false;
             ESTRATO_QUART_COLS.forEach(col => {
               const vs = lerValorImovelQuartEstrato(d, col);
-              if (vs !== "") { totalLinha += parseInt(vs, 10); temAlgum = true; }
+              if (vs !== "") { if (col !== "pe") totalLinha += parseInt(vs, 10); temAlgum = true; }
             });
             const tr = document.createElement("tr");
             tr.dataset.qnum = qNum;
@@ -30946,8 +30952,9 @@
               inp.className = "estrato-quart-inp" + (origemResumo ? " origem-resumo" : "");
               inp.dataset.qnum = qNum;
               inp.dataset.qcol = col;
-              inp.placeholder = "0";
-              inp.value = lerValorImovelQuartEstrato(d, col);
+              inp.placeholder = "00";
+              const vsIni = lerValorImovelQuartEstrato(d, col);
+              inp.value = vsIni === "" ? "" : formatarInteiro2DigitosQuartEstrato(vsIni);
               if (origemResumo) inp.title = cat === "bases"
                 ? "Valor vindo de Andamento dos Quarteirões → Resumos → Bases (imóveis sem complemento; edite se quiser ajustar manualmente)"
                 : "Valor vindo de Andamento dos Quarteirões → Resumos (edite se quiser ajustar manualmente)";
@@ -30975,12 +30982,15 @@
                 let preench = false;
                 ESTRATO_QUART_COLS.forEach(cKey => {
                   const s = lerValorImovelQuartEstrato(baseObj, cKey);
-                  if (s !== "") { somaL += parseInt(s, 10); preench = true; }
+                  if (s !== "") { if (cKey !== "pe") somaL += parseInt(s, 10); preench = true; }
                 });
                 tr.classList.toggle("linha-preenchida", preench);
-                tdTot.textContent = preench ? formatarNumeroMilhar(somaL) : "—";
+                tdTot.textContent = preench ? formatarInteiro2DigitosQuartEstrato(somaL) : "—";
                 atualizarRodapeResumoTabelaQuartEstrato(estAtual, cat, (estado?.atividadeAtiva || "ciclo") === "liraa", obterResumoEstratoAndamentoAtivo(estAtual));
                 salvar("config_geral", { dirtyKeys: [chaveEstratoAtivo()] });
+              });
+              inp.addEventListener("blur", () => {
+                if (inp.value !== "") inp.value = formatarInteiro2DigitosQuartEstrato(inp.value);
               });
               inp.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -30996,7 +31006,7 @@
             });
             const tdTot = document.createElement("td");
             tdTot.className = "col-total";
-            tdTot.textContent = temAlgum ? formatarNumeroMilhar(totalLinha) : "—";
+            tdTot.textContent = temAlgum ? formatarInteiro2DigitosQuartEstrato(totalLinha) : "—";
             tr.appendChild(tdTot);
             const tdAc = document.createElement("td");
             tdAc.className = "col-acao";
@@ -31550,7 +31560,7 @@
                 if (vs !== "") {
                   const n = parseInt(vs, 10) || 0;
                   vals[col] = n;
-                  soma += n;
+                  if (col !== "pe") soma += n;
                   tem = true;
                 }
               });
@@ -31608,82 +31618,140 @@
           document.getElementById("pmcdPrintQuartEstratoArea")?.remove();
           document.getElementById("pmcdPrintQuartEstratoStyle")?.remove();
 
+          const LINHAS_POR_TAB = 32;
+          const LINHAS_POR_PAG = LINHAS_POR_TAB * 2;
+          const numPaginas = Math.max(1, Math.ceil(dados.linhas.length / LINHAS_POR_PAG));
+          const calcularSub = (slice) => {
+            const sub = { r: 0, c: 0, tb: 0, pe: 0, o: 0, total: 0, temDados: slice.length > 0 };
+            slice.forEach(l => {
+              ESTRATO_QUART_COLS.forEach(col => { sub[col] += l[col] || 0; });
+            });
+            sub.total = sub.r + sub.c + sub.tb + sub.o;
+            return sub;
+          };
+          const renderTabelaHtml = (slice) => {
+            const sub = calcularSub(slice);
+            let rowsHtml = "";
+            for (let i = 0; i < LINHAS_POR_TAB; i++) {
+              const l = slice[i];
+              if (!l) {
+                rowsHtml += `<tr class="pq-blank"><td class="pq-left">&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+              } else {
+                const fv = (n) => l.preenchido ? formatarInteiro2DigitosQuartEstrato(n) : "—";
+                rowsHtml += `<tr><td class="pq-left pq-q">${escaparHtmlSegura(l.qNum)}</td><td>${fv(l.r)}</td><td>${fv(l.c)}</td><td>${fv(l.tb)}</td><td>${fv(l.pe)}</td><td>${fv(l.o)}</td><td class="pq-tot-col">${fv(l.total)}</td></tr>`;
+              }
+            }
+            const ftVal = (n) => sub.temDados ? formatarInteiro2DigitosQuartEstrato(n) : "—";
+            return `
+              <table>
+                <thead>
+                  <tr>
+                    <th class="pq-left pq-col-q">Quarteirão</th>
+                    <th class="pq-col-n">R</th>
+                    <th class="pq-col-n">C</th>
+                    <th class="pq-col-n">Tb</th>
+                    <th class="pq-col-n">Pe</th>
+                    <th class="pq-col-n">O</th>
+                    <th class="pq-col-t">TOTAL</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pq-left">TOTAL</td>
+                    <td>${ftVal(sub.r)}</td>
+                    <td>${ftVal(sub.c)}</td>
+                    <td>${ftVal(sub.tb)}</td>
+                    <td>${ftVal(sub.pe)}</td>
+                    <td>${ftVal(sub.o)}</td>
+                    <td>${ftVal(sub.total)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            `;
+          };
+
           const style = document.createElement("style");
           style.id = "pmcdPrintQuartEstratoStyle";
           style.textContent = `
             @media print {
-              @page { size: A4 portrait; margin: 10mm; }
+              @page { size: A4 portrait; margin: 9mm 10mm 9mm 10mm; }
               body > *:not(#pmcdPrintQuartEstratoArea) { display: none !important; }
               #pmcdPrintQuartEstratoArea { display: block !important; background: #fff !important; color: #0f172a !important; font-family: Arial, Helvetica, sans-serif; width: 100%; }
-              #pmcdPrintQuartEstratoArea .pq-hdr { border-bottom: 2.5px solid ${dados.cor.bg}; padding-bottom: 8px; margin-bottom: 10px; }
-              #pmcdPrintQuartEstratoArea .pq-tit { font-size: 14pt; font-weight: 800; color: ${dados.cor.text}; margin: 0 0 2px; }
-              #pmcdPrintQuartEstratoArea .pq-sub { font-size: 8.5pt; color: #475569; margin: 0 0 6px; }
-              #pmcdPrintQuartEstratoArea .pq-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 8.5pt; color: #1e293b; }
-              #pmcdPrintQuartEstratoArea table { width: 100%; border-collapse: collapse; font-size: 8.5pt; font-variant-numeric: tabular-nums; }
-              #pmcdPrintQuartEstratoArea thead { display: table-header-group; }
-              #pmcdPrintQuartEstratoArea tfoot { display: table-row-group; }
-              #pmcdPrintQuartEstratoArea th { background: ${dados.cor.bg}; color: #fff; font-weight: 700; padding: 6px 5px; border: 1px solid ${dados.cor.bg}; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-              #pmcdPrintQuartEstratoArea th.pq-left, #pmcdPrintQuartEstratoArea td.pq-left { text-align: left; padding-left: 8px; }
-              #pmcdPrintQuartEstratoArea td { padding: 4px 5px; border: 1px solid #cbd5e1; text-align: center; color: #0f172a; }
+              #pmcdPrintQuartEstratoArea .pq-page { page-break-after: always; break-after: page; display: flex; flex-direction: column; min-height: 277mm; box-sizing: border-box; }
+              #pmcdPrintQuartEstratoArea .pq-page:last-child { page-break-after: auto; break-after: auto; }
+              #pmcdPrintQuartEstratoArea .pq-hdr { background: ${dados.cor.bg}; color: #fff; padding: 2.2mm 3mm; margin-bottom: 2.2mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+              #pmcdPrintQuartEstratoArea .pq-tit { font-size: 10.5pt; font-weight: 800; color: #fff; margin: 0; }
+              #pmcdPrintQuartEstratoArea .pq-meta-wrap { margin-bottom: 2.4mm; font-size: 7.4pt; color: #1e293b; line-height: 1.35; }
+              #pmcdPrintQuartEstratoArea .pq-meta-sub { font-size: 6.9pt; color: #475569; margin-top: 1mm; }
+              #pmcdPrintQuartEstratoArea .pq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
+              #pmcdPrintQuartEstratoArea table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7.2pt; font-variant-numeric: tabular-nums; }
+              #pmcdPrintQuartEstratoArea th { background: ${dados.cor.bg}; color: #fff; font-weight: 700; height: 6.4mm; padding: 0 1mm; border: 0.25mm solid ${dados.cor.bg}; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+              #pmcdPrintQuartEstratoArea th.pq-col-q { width: 22.6%; }
+              #pmcdPrintQuartEstratoArea th.pq-col-n { width: 11.8%; }
+              #pmcdPrintQuartEstratoArea th.pq-col-t { width: 18.4%; }
+              #pmcdPrintQuartEstratoArea th.pq-left, #pmcdPrintQuartEstratoArea td.pq-left { text-align: left; padding-left: 1.8mm; }
+              #pmcdPrintQuartEstratoArea td { height: 5.95mm; line-height: 5.95mm; padding: 0 0.8mm; border: 0.2mm solid #cbd5e1; text-align: center; color: #0f172a; box-sizing: border-box; overflow: hidden; white-space: nowrap; }
+              #pmcdPrintQuartEstratoArea td.pq-q { font-weight: 700; }
+              #pmcdPrintQuartEstratoArea td.pq-tot-col { font-weight: 700; background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
               #pmcdPrintQuartEstratoArea tbody tr:nth-child(even) td { background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
               #pmcdPrintQuartEstratoArea tr { break-inside: avoid; page-break-inside: avoid; }
-              #pmcdPrintQuartEstratoArea tfoot td { background: ${dados.cor.soft}; border: 1px solid ${dados.cor.border}; border-top: 2px solid ${dados.cor.bg}; font-weight: 800; color: ${dados.cor.text}; padding: 6px 5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-              #pmcdPrintQuartEstratoArea .pq-foot { margin-top: 8px; font-size: 7.5pt; color: #64748b; display: flex; justify-content: space-between; }
+              #pmcdPrintQuartEstratoArea tfoot td { background: ${dados.cor.soft}; border: 0.25mm solid ${dados.cor.border}; border-top: 0.5mm solid ${dados.cor.bg}; font-weight: 800; color: ${dados.cor.text}; height: 6.4mm; line-height: 6.4mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+              #pmcdPrintQuartEstratoArea .pq-grand { margin-top: 3mm; background: ${dados.cor.soft}; border: 0.35mm solid ${dados.cor.bg}; padding: 1.9mm 3mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.8pt; font-weight: 800; color: ${dados.cor.text}; font-variant-numeric: tabular-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+              #pmcdPrintQuartEstratoArea .pq-grand-vals { display: flex; gap: 3.5mm; flex-wrap: wrap; }
+              #pmcdPrintQuartEstratoArea .pq-foot { margin-top: auto; padding-top: 2mm; font-size: 6.9pt; color: #64748b; display: flex; justify-content: space-between; }
             }
           `;
           document.head.appendChild(style);
 
           const area = document.createElement("div");
           area.id = "pmcdPrintQuartEstratoArea";
-          const colCatHeader = dados.ehConflagrados ? `<th class="pq-left" style="width:76px;">Origem</th>` : "";
-          const rowsHtml = dados.linhas.map(l => {
-            const colCatTd = dados.ehConflagrados
-              ? `<td class="pq-left" style="font-size:7.6pt;color:#475569;">${escaparHtmlSegura(l.categoria || "—")}</td>`
-              : "";
-            const fv = (n) => l.preenchido ? formatarNumeroMilhar(n) : "—";
-            return `<tr><td class="pq-left" style="font-weight:700;">${escaparHtmlSegura(l.qNum)}</td>${colCatTd}<td>${fv(l.r)}</td><td>${fv(l.c)}</td><td>${fv(l.tb)}</td><td>${fv(l.pe)}</td><td>${fv(l.o)}</td><td style="font-weight:700;">${fv(l.total)}</td></tr>`;
-          }).join("");
-          const colSpanTot = dados.ehConflagrados ? 2 : 1;
-          area.innerHTML = `
-            <div class="pq-hdr">
-              <div class="pq-tit">${escaparHtmlSegura(dados.titulo)}</div>
-              ${dados.subtitulo ? `<div class="pq-sub">${escaparHtmlSegura(dados.subtitulo)}</div>` : ""}
-              <div class="pq-meta">
-                <span><strong>Bairro:</strong> ${escaparHtmlSegura(dados.bairro)}</span>
-                <span><strong>Estrato:</strong> ${escaparHtmlSegura(dados.estratoCod)}</span>
-                <span><strong>Equipe:</strong> ${escaparHtmlSegura(dados.equipe)}</span>
-                <span><strong>Atividade:</strong> ${escaparHtmlSegura(dados.atividadeLbl)}</span>
-                <span><strong>Supervisor:</strong> ${escaparHtmlSegura(dados.supervisor)}</span>
-                <span><strong>Responsável:</strong> ${escaparHtmlSegura(dados.responsavel)}</span>
-                <span><strong>Data:</strong> ${escaparHtmlSegura(dados.dataBr)}</span>
+          let pagesHtml = "";
+          for (let p = 0; p < numPaginas; p++) {
+            const start = p * LINHAS_POR_PAG;
+            const leftSlice = dados.linhas.slice(start, start + LINHAS_POR_TAB);
+            const rightSlice = dados.linhas.slice(start + LINHAS_POR_TAB, start + LINHAS_POR_PAG);
+            const ehPrimeira = p === 0;
+            const ehUltima = p === numPaginas - 1;
+            const metaHtml = ehPrimeira ? `
+              <div class="pq-meta-wrap">
+                <div><strong>Bairro:</strong> ${escaparHtmlSegura(dados.bairro)} &nbsp;|&nbsp; <strong>Estrato:</strong> ${escaparHtmlSegura(dados.estratoCod)} &nbsp;|&nbsp; <strong>Equipe:</strong> ${escaparHtmlSegura(dados.equipe)} &nbsp;|&nbsp; <strong>Atividade:</strong> ${escaparHtmlSegura(dados.atividadeLbl)}</div>
+                <div><strong>Supervisor:</strong> ${escaparHtmlSegura(dados.supervisor)} &nbsp;|&nbsp; <strong>Responsável:</strong> ${escaparHtmlSegura(dados.responsavel)} &nbsp;|&nbsp; <strong>Data:</strong> ${escaparHtmlSegura(dados.dataBr)}</div>
+                ${dados.subtitulo ? `<div class="pq-meta-sub">${escaparHtmlSegura(dados.subtitulo)}</div>` : ""}
               </div>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th class="pq-left" style="width:82px;">Quarteirão</th>
-                  ${colCatHeader}
-                  <th>R</th><th>C</th><th>Tb</th><th>Pe</th><th>O</th><th>TOTAL</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-              <tfoot>
-                <tr>
-                  <td class="pq-left" colspan="${colSpanTot}">TOTAL (${formatarNumeroMilhar(dados.linhas.length)} ${dados.linhas.length === 1 ? "quarteirão" : "quarteirões"})</td>
-                  <td>${formatarNumeroMilhar(dados.totais.r)}</td>
-                  <td>${formatarNumeroMilhar(dados.totais.c)}</td>
-                  <td>${formatarNumeroMilhar(dados.totais.tb)}</td>
-                  <td>${formatarNumeroMilhar(dados.totais.pe)}</td>
-                  <td>${formatarNumeroMilhar(dados.totais.o)}</td>
-                  <td>${formatarNumeroMilhar(dados.totais.total)}</td>
-                </tr>
-              </tfoot>
-            </table>
-            <div class="pq-foot">
-              <span>${formatarNumeroMilhar(dados.preenchidos)}/${formatarNumeroMilhar(dados.linhas.length)} preenchidos</span>
-              <span>Emitido em ${escaparHtmlSegura(dados.dataBr)}</span>
-            </div>
-          `;
+            ` : "";
+            const grandHtml = ehUltima ? `
+              <div class="pq-grand">
+                <span>TOTAL GERAL (${formatarNumeroMilhar(dados.linhas.length)} ${dados.linhas.length === 1 ? "quarteirão" : "quarteirões"})</span>
+                <span class="pq-grand-vals">
+                  <span>R: ${formatarInteiro2DigitosQuartEstrato(dados.totais.r)}</span>
+                  <span>C: ${formatarInteiro2DigitosQuartEstrato(dados.totais.c)}</span>
+                  <span>Tb: ${formatarInteiro2DigitosQuartEstrato(dados.totais.tb)}</span>
+                  <span>Pe: ${formatarInteiro2DigitosQuartEstrato(dados.totais.pe)}</span>
+                  <span>O: ${formatarInteiro2DigitosQuartEstrato(dados.totais.o)}</span>
+                  <span>TOTAL: ${formatarInteiro2DigitosQuartEstrato(dados.totais.total)}</span>
+                </span>
+              </div>
+            ` : "";
+            pagesHtml += `
+              <section class="pq-page">
+                <div class="pq-hdr">
+                  <div class="pq-tit">${escaparHtmlSegura(dados.titulo)}</div>
+                </div>
+                ${metaHtml}
+                <div class="pq-grid">
+                  ${renderTabelaHtml(leftSlice)}
+                  ${renderTabelaHtml(rightSlice)}
+                </div>
+                ${grandHtml}
+                <div class="pq-foot">
+                  <span>${formatarNumeroMilhar(dados.preenchidos)}/${formatarNumeroMilhar(dados.linhas.length)} preenchidos &nbsp;•&nbsp; Emitido em ${escaparHtmlSegura(dados.dataBr)}</span>
+                  <span>Página ${p + 1} de ${numPaginas}</span>
+                </div>
+              </section>
+            `;
+          }
+          area.innerHTML = pagesHtml;
           document.body.appendChild(area);
 
           let limpo = false;
@@ -31720,13 +31788,14 @@
               ? ["Quarteirão", "Origem", "R", "C", "Tb", "Pe", "O", "TOTAL", "Observação"]
               : ["Quarteirão", "R", "C", "Tb", "Pe", "O", "TOTAL"]);
           const bodyRows = dados.linhas.map(l => {
-            const vals = l.preenchido ? [l.r, l.c, l.tb, l.pe, l.o, l.total] : ["", "", "", "", "", ""];
+            const vals = l.preenchido ? [l.r, l.c, l.tb, l.pe, l.o, l.total].map(formatarInteiro2DigitosQuartEstrato) : ["", "", "", "", "", ""];
             if (dados.ehTodos || dados.ehConflagrados) return [l.qNum, l.categoria || "", ...vals, l.obs || ""];
             return [l.qNum, ...vals];
           });
+          const f2 = formatarInteiro2DigitosQuartEstrato;
           const totRow = (dados.ehTodos || dados.ehConflagrados)
-            ? [`TOTAL (${dados.linhas.length})`, "", dados.totais.r, dados.totais.c, dados.totais.tb, dados.totais.pe, dados.totais.o, dados.totais.total, ""]
-            : [`TOTAL (${dados.linhas.length})`, dados.totais.r, dados.totais.c, dados.totais.tb, dados.totais.pe, dados.totais.o, dados.totais.total];
+            ? [`TOTAL (${dados.linhas.length})`, "", f2(dados.totais.r), f2(dados.totais.c), f2(dados.totais.tb), f2(dados.totais.pe), f2(dados.totais.o), f2(dados.totais.total), ""]
+            : [`TOTAL (${dados.linhas.length})`, f2(dados.totais.r), f2(dados.totais.c), f2(dados.totais.tb), f2(dados.totais.pe), f2(dados.totais.o), f2(dados.totais.total)];
           const csv = "\uFEFF" + [...metaRows, cab, ...bodyRows, totRow].map(row => row.map(escCsv).join(";")).join("\r\n");
           const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
           const url = URL.createObjectURL(blob);
@@ -31761,158 +31830,183 @@
             const pageH = 297;
             const marginX = 10;
             const usableW = pageW - marginX * 2;
-            const bottomLimit = pageH - 12;
+            const gapX = 4;
+            const tableW = (usableW - gapX) / 2;
+            const LINHAS_POR_TAB = 32;
+            const LINHAS_POR_PAG = LINHAS_POR_TAB * 2;
+            const numPaginas = Math.max(1, Math.ceil(dados.linhas.length / LINHAS_POR_PAG));
             const [rC, gC, bC] = dados.cor.rgb;
 
-            const cols = dados.ehConflagrados
-              ? [
-                  { k: "qNum", lbl: "Quarteirão", w: 28, align: "left" },
-                  { k: "categoria", lbl: "Origem", w: 24, align: "left" },
-                  { k: "r", lbl: "R", w: 22, align: "center" },
-                  { k: "c", lbl: "C", w: 22, align: "center" },
-                  { k: "tb", lbl: "Tb", w: 22, align: "center" },
-                  { k: "pe", lbl: "Pe", w: 22, align: "center" },
-                  { k: "o", lbl: "O", w: 22, align: "center" },
-                  { k: "total", lbl: "TOTAL", w: 28, align: "center" }
-                ]
-              : [
-                  { k: "qNum", lbl: "Quarteirão", w: 36, align: "left" },
-                  { k: "r", lbl: "R", w: 25, align: "center" },
-                  { k: "c", lbl: "C", w: 25, align: "center" },
-                  { k: "tb", lbl: "Tb", w: 25, align: "center" },
-                  { k: "pe", lbl: "Pe", w: 25, align: "center" },
-                  { k: "o", lbl: "O", w: 25, align: "center" },
-                  { k: "total", lbl: "TOTAL", w: 29, align: "center" }
-                ];
+            const hexParaRgb = (hex) => {
+              const h = String(hex || "#f1f5f9").replace("#", "");
+              if (h.length !== 6) return [241, 245, 249];
+              return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+            };
+            const [rSoft, gSoft, bSoft] = hexParaRgb(dados.cor.soft);
+            const [rTxt, gTxt, bTxt] = hexParaRgb(dados.cor.text);
+
+            const cols = [
+              { k: "qNum", lbl: "Quarteirão", w: 21, align: "left" },
+              { k: "r", lbl: "R", w: 11, align: "center" },
+              { k: "c", lbl: "C", w: 11, align: "center" },
+              { k: "tb", lbl: "Tb", w: 11, align: "center" },
+              { k: "pe", lbl: "Pe", w: 11, align: "center" },
+              { k: "o", lbl: "O", w: 11, align: "center" },
+              { k: "total", lbl: "TOTAL", w: 17, align: "center" }
+            ];
 
             const drawPageHeader = (primeira) => {
-              let y = 10;
+              let y = 9;
               pdf.setFillColor(rC, gC, bC);
-              pdf.rect(marginX, y, usableW, primeira ? 10 : 7.5, "F");
+              pdf.rect(marginX, y, usableW, primeira ? 8.5 : 7, "F");
               pdf.setTextColor(255, 255, 255);
               pdf.setFont("helvetica", "bold");
-              pdf.setFontSize(primeira ? 11.5 : 9.5);
-              pdf.text(dados.titulo, marginX + 3, y + (primeira ? 6.6 : 5.1));
-              y += primeira ? 13 : 9.5;
+              pdf.setFontSize(primeira ? 10.5 : 9);
+              pdf.text(dados.titulo, marginX + 3, y + (primeira ? 5.8 : 4.8));
+              y += primeira ? 11.2 : 9.4;
               if (primeira) {
                 pdf.setTextColor(30, 41, 59);
                 pdf.setFont("helvetica", "normal");
-                pdf.setFontSize(8.2);
-                const linha1 = `Bairro: ${dados.bairro}   |   Estrato: ${dados.estratoCod}   |   Equipe: ${dados.equipe}   |   Atividade: ${dados.atividadeLbl}`;
-                const linha2 = `Supervisor: ${dados.supervisor}   |   Responsável: ${dados.responsavel}   |   Data: ${dados.dataBr}`;
-                pdf.text(linha1, marginX, y);
-                y += 4.2;
-                pdf.text(linha2, marginX, y);
+                pdf.setFontSize(7.6);
+                pdf.text(`Bairro: ${dados.bairro}   |   Estrato: ${dados.estratoCod}   |   Equipe: ${dados.equipe}   |   Atividade: ${dados.atividadeLbl}`, marginX, y);
+                y += 3.8;
+                pdf.text(`Supervisor: ${dados.supervisor}   |   Responsável: ${dados.responsavel}   |   Data: ${dados.dataBr}`, marginX, y);
                 if (dados.subtitulo) {
-                  y += 4.1;
+                  y += 3.6;
                   pdf.setTextColor(71, 85, 105);
-                  pdf.setFontSize(7.6);
+                  pdf.setFontSize(7);
                   pdf.text(dados.subtitulo, marginX, y);
                 }
-                y += 3.5;
+                y += 3.2;
               }
               return y;
             };
 
-            const drawTableHead = (y) => {
-              const h = 6.8;
-              let x = marginX;
+            const drawSingleTable = (startX, startY, slice) => {
+              const headH = 6.5;
+              const rowH = 6.3;
+              const totH = 6.5;
+              let y = startY;
+
               pdf.setFillColor(rC, gC, bC);
-              pdf.rect(marginX, y, usableW, h, "F");
+              pdf.rect(startX, y, tableW, headH, "F");
               pdf.setDrawColor(rC, gC, bC);
+              pdf.setLineWidth(0.2);
               pdf.setTextColor(255, 255, 255);
               pdf.setFont("helvetica", "bold");
-              pdf.setFontSize(8);
+              pdf.setFontSize(7);
+              let x = startX;
               cols.forEach(c => {
-                const tx = c.align === "left" ? x + 2 : x + c.w / 2;
-                pdf.text(c.lbl, tx, y + 4.6, { align: c.align === "left" ? "left" : "center" });
+                pdf.rect(x, y, c.w, headH);
+                const tx = c.align === "left" ? x + 1.6 : x + c.w / 2;
+                pdf.text(c.lbl, tx, y + 4.4, { align: c.align === "left" ? "left" : "center" });
                 x += c.w;
               });
-              return y + h;
+              y += headH;
+
+              const sub = { r: 0, c: 0, tb: 0, pe: 0, o: 0, total: 0, temDados: slice.length > 0 };
+              for (let i = 0; i < LINHAS_POR_TAB; i++) {
+                const l = slice[i];
+                if (i % 2 === 1) {
+                  pdf.setFillColor(248, 250, 252);
+                  pdf.rect(startX, y, tableW, rowH, "F");
+                }
+                pdf.setDrawColor(203, 213, 225);
+                pdf.setLineWidth(0.15);
+                x = startX;
+                if (l) {
+                  ESTRATO_QUART_COLS.forEach(col => { sub[col] += l[col] || 0; });
+                  sub.total = sub.r + sub.c + sub.tb + sub.o;
+                }
+                cols.forEach(c => {
+                  pdf.rect(x, y, c.w, rowH);
+                  if (l) {
+                    let txt = "";
+                    if (c.k === "qNum") {
+                      txt = String(l.qNum);
+                      pdf.setFont("helvetica", "bold");
+                      pdf.setTextColor(15, 23, 42);
+                      pdf.setFontSize(7.2);
+                    } else if (c.k === "total") {
+                      txt = l.preenchido ? formatarInteiro2DigitosQuartEstrato(l.total) : "—";
+                      pdf.setFont("helvetica", "bold");
+                      pdf.setTextColor(15, 23, 42);
+                      pdf.setFontSize(7.2);
+                    } else {
+                      txt = l.preenchido ? formatarInteiro2DigitosQuartEstrato(l[c.k]) : "—";
+                      pdf.setFont("helvetica", "normal");
+                      pdf.setTextColor(30, 41, 59);
+                      pdf.setFontSize(7.2);
+                    }
+                    const tx = c.align === "left" ? x + 1.6 : x + c.w / 2;
+                    pdf.text(txt, tx, y + 4.2, { align: c.align === "left" ? "left" : "center" });
+                  }
+                  x += c.w;
+                });
+                y += rowH;
+              }
+
+              pdf.setFillColor(rSoft, gSoft, bSoft);
+              pdf.rect(startX, y, tableW, totH, "F");
+              pdf.setDrawColor(rC, gC, bC);
+              pdf.setLineWidth(0.3);
+              pdf.line(startX, y, startX + tableW, y);
+              pdf.line(startX, y + totH, startX + tableW, y + totH);
+              pdf.setFont("helvetica", "bold");
+              pdf.setFontSize(7.2);
+              pdf.setTextColor(rTxt, gTxt, bTxt);
+              x = startX;
+              cols.forEach(c => {
+                pdf.setDrawColor(203, 213, 225);
+                pdf.setLineWidth(0.15);
+                pdf.line(x, y, x, y + totH);
+                if (c.k === "qNum") {
+                  pdf.text("TOTAL", x + 1.6, y + 4.4, { align: "left" });
+                } else {
+                  const valTxt = sub.temDados ? formatarInteiro2DigitosQuartEstrato(sub[c.k]) : "—";
+                  pdf.text(valTxt, x + c.w / 2, y + 4.4, { align: "center" });
+                }
+                x += c.w;
+              });
+              pdf.line(startX + tableW, y, startX + tableW, y + totH);
+              return y + totH;
             };
 
-            let y = drawTableHead(drawPageHeader(true));
-            const rowH = 5.6;
+            for (let p = 0; p < numPaginas; p++) {
+              if (p > 0) pdf.addPage();
+              const startY = drawPageHeader(p === 0);
+              const startIdx = p * LINHAS_POR_PAG;
+              const leftSlice = dados.linhas.slice(startIdx, startIdx + LINHAS_POR_TAB);
+              const rightSlice = dados.linhas.slice(startIdx + LINHAS_POR_TAB, startIdx + LINHAS_POR_PAG);
+              const endLeftY = drawSingleTable(marginX, startY, leftSlice);
+              drawSingleTable(marginX + tableW + gapX, startY, rightSlice);
 
-            dados.linhas.forEach((l, idx) => {
-              if (y + rowH > bottomLimit) {
-                pdf.addPage();
-                y = drawTableHead(drawPageHeader(false));
+              if (p === numPaginas - 1) {
+                const gy = endLeftY + 3.2;
+                const gh = 7.4;
+                pdf.setFillColor(rSoft, gSoft, bSoft);
+                pdf.rect(marginX, gy, usableW, gh, "F");
+                pdf.setDrawColor(rC, gC, bC);
+                pdf.setLineWidth(0.35);
+                pdf.rect(marginX, gy, usableW, gh);
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(7.8);
+                pdf.setTextColor(rTxt, gTxt, bTxt);
+                const lblG = `TOTAL GERAL (${formatarNumeroMilhar(dados.linhas.length)} ${dados.linhas.length === 1 ? "quarteirão" : "quarteirões"})`;
+                pdf.text(lblG, marginX + 2.5, gy + 4.9, { align: "left" });
+                const valsG = `R: ${formatarInteiro2DigitosQuartEstrato(dados.totais.r)}   •   C: ${formatarInteiro2DigitosQuartEstrato(dados.totais.c)}   •   Tb: ${formatarInteiro2DigitosQuartEstrato(dados.totais.tb)}   •   Pe: ${formatarInteiro2DigitosQuartEstrato(dados.totais.pe)}   •   O: ${formatarInteiro2DigitosQuartEstrato(dados.totais.o)}   •   TOTAL: ${formatarInteiro2DigitosQuartEstrato(dados.totais.total)}`;
+                pdf.text(valsG, marginX + usableW - 2.5, gy + 4.9, { align: "right" });
               }
-              if (idx % 2 === 1) {
-                pdf.setFillColor(248, 250, 252);
-                pdf.rect(marginX, y, usableW, rowH, "F");
-              }
-              pdf.setDrawColor(203, 213, 225);
-              pdf.setLineWidth(0.15);
-              let x = marginX;
-              cols.forEach(c => {
-                pdf.rect(x, y, c.w, rowH);
-                let txt = "";
-                if (c.k === "qNum") {
-                  txt = String(l.qNum);
-                  pdf.setFont("helvetica", "bold");
-                  pdf.setTextColor(15, 23, 42);
-                  pdf.setFontSize(8);
-                } else if (c.k === "categoria") {
-                  txt = l.categoria || "—";
-                  pdf.setFont("helvetica", "normal");
-                  pdf.setTextColor(71, 85, 105);
-                  pdf.setFontSize(7.1);
-                } else if (c.k === "total") {
-                  txt = l.preenchido ? formatarNumeroMilhar(l.total) : "—";
-                  pdf.setFont("helvetica", "bold");
-                  pdf.setTextColor(15, 23, 42);
-                  pdf.setFontSize(8);
-                } else {
-                  txt = l.preenchido ? formatarNumeroMilhar(l[c.k]) : "—";
-                  pdf.setFont("helvetica", "normal");
-                  pdf.setTextColor(30, 41, 59);
-                  pdf.setFontSize(8);
-                }
-                const tx = c.align === "left" ? x + 2 : x + c.w / 2;
-                pdf.text(txt, tx, y + 3.9, { align: c.align === "left" ? "left" : "center" });
-                x += c.w;
-              });
-              y += rowH;
-            });
 
-            if (y + 7.2 > bottomLimit) {
-              pdf.addPage();
-              y = drawTableHead(drawPageHeader(false));
-            }
-            const totH = 6.8;
-            pdf.setFillColor(241, 245, 249);
-            pdf.rect(marginX, y, usableW, totH, "F");
-            pdf.setDrawColor(rC, gC, bC);
-            pdf.setLineWidth(0.35);
-            pdf.line(marginX, y, marginX + usableW, y);
-            pdf.line(marginX, y + totH, marginX + usableW, y + totH);
-            pdf.setFont("helvetica", "bold");
-            pdf.setFontSize(8);
-            pdf.setTextColor(15, 23, 42);
-            const spanW = dados.ehConflagrados ? (cols[0].w + cols[1].w) : cols[0].w;
-            pdf.text(`TOTAL (${formatarNumeroMilhar(dados.linhas.length)} q.)`, marginX + 2, y + 4.6, { align: "left" });
-            let xTot = marginX + spanW;
-            const startIdx = dados.ehConflagrados ? 2 : 1;
-            for (let i = startIdx; i < cols.length; i++) {
-              const c = cols[i];
-              pdf.text(formatarNumeroMilhar(dados.totais[c.k]), xTot + c.w / 2, y + 4.6, { align: "center" });
-              xTot += c.w;
-            }
-
-            const totalPaginas = pdf.internal.getNumberOfPages();
-            for (let p = 1; p <= totalPaginas; p++) {
-              pdf.setPage(p);
               pdf.setFont("helvetica", "normal");
-              pdf.setFontSize(7.2);
+              pdf.setFontSize(7);
               pdf.setTextColor(100, 116, 139);
               pdf.text(`${dados.preenchidos}/${dados.linhas.length} preenchidos  •  Emitido em ${dados.dataBr}`, marginX, pageH - 5.5);
-              pdf.text(`Página ${p} de ${totalPaginas}`, pageW - marginX, pageH - 5.5, { align: "right" });
+              pdf.text(`Página ${p + 1} de ${numPaginas}`, pageW - marginX, pageH - 5.5, { align: "right" });
             }
 
             pdf.save(`${dados.nomeArqBase}.pdf`);
-            notificarStatusExportacaoQuart(`📄 PDF gerado (${dados.linhas.length} quarteirões)!`);
+            notificarStatusExportacaoQuart(`📄 PDF gerado (${dados.linhas.length} quarteirões • ${numPaginas} ${numPaginas === 1 ? "folha" : "folhas"})!`);
           } catch (err) {
             console.error("[PMCD PDF Estrato]:", err);
             notificarStatusExportacaoQuart("🖨️ Falha ao gerar PDF; abrindo impressão.");
