@@ -19619,6 +19619,51 @@
 
       // ============ QUARTEIRÕES: MAPEAMENTO E STATUS ============
       function chaveQuarteiraoConcluido(q) { return `ciclo_${estado.atividadeAtiva}_${q}`; }
+      function construirPoolAndamentoPorDiaAgente(at) {
+        if ((at || "ciclo") === "liraa") return null;
+        let sems = null;
+        try {
+          const chaveCtx = typeof getStorageKeyContexto === "function" ? getStorageKeyContexto("diario_producao_v1") : "diario_producao_v1";
+          const raw = localStorage.getItem(chaveCtx) || localStorage.getItem("diario_producao_v1");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) sems = parsed;
+          }
+        } catch (e) {}
+        if (!Array.isArray(sems) || sems.length === 0) return null;
+        const normAg = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+        const primAg = (s) => { const n = normAg(s); return n ? n.split(/\s+/)[0] : ""; };
+        const byDayAgQ = new Map();
+        const byDayPrimAgQ = new Map();
+        const byDayQ = new Map();
+        const somaMapa = (m, k, v) => { if (k && v > 0) m.set(k, (m.get(k) || 0) + v); };
+        sems.forEach(sem => {
+          const vals = sem?.valores;
+          const datas = Array.isArray(sem?.datas) ? sem.datas : [];
+          if (!vals || typeof vals !== "object") return;
+          Object.keys(vals).forEach(k => {
+            const m = /^q-(\d+)-(\d+)-(\d+)$/.exec(k);
+            if (!m) return;
+            const [, sid, di, sl] = m;
+            const q = normalizarQuarteirao(vals[k]);
+            if (!q) return;
+            const dt = String(datas[Number(di)] || "").trim();
+            if (!dt) return;
+            const tot = (parseInt(String(vals[`r-${sid}-${di}-${sl}`] || "").replace(/\D/g, ""), 10) || 0)
+              + (parseInt(String(vals[`c-${sid}-${di}-${sl}`] || "").replace(/\D/g, ""), 10) || 0)
+              + (parseInt(String(vals[`tb-${sid}-${di}-${sl}`] || "").replace(/\D/g, ""), 10) || 0)
+              + (parseInt(String(vals[`o-${sid}-${di}-${sl}`] || "").replace(/\D/g, ""), 10) || 0);
+            if (tot <= 0) return;
+            const agRaw = vals[`ag-${sid}-${di}-${sl}`];
+            const agFull = normAg(agRaw);
+            const agPrim = primAg(agRaw);
+            if (agFull) somaMapa(byDayAgQ, `${dt}|${agFull}|${q}`, tot);
+            if (agPrim) somaMapa(byDayPrimAgQ, `${dt}|${agPrim}|${q}`, tot);
+            somaMapa(byDayQ, `${dt}|${q}`, tot);
+          });
+        });
+        return { byDayAgQ, byDayPrimAgQ, byDayQ, normAg, primAg };
+      }
       function extrairQuarteiroesCiclo(ctxParam = null) {
         const mapa = new Map();
         const ctx = ctxParam || obterContextoCicloVigente();
@@ -19627,10 +19672,47 @@
         const dc = obterDatasCicloEfetivas(ctx.ano, ctx.ciclo, at);
         const iniCiclo = dc.inicio || "";
         const fimCiclo = dc.termino || "";
+        const poolAnd = construirPoolAndamentoPorDiaAgente(at);
         const temSemanasFiltro = Array.isArray(ctxParam?.semanasFiltro) && ctxParam.semanasFiltro.length > 0;
         const chavesSemanas = temSemanasFiltro
           ? ctxParam.semanasFiltro.map(s => String(s)).filter(sk => repo[sk])
           : Object.keys(repo);
+        const registrarMeta = (q, nome, iso, sk, estaConcluido) => {
+          const atual = mapa.get(q);
+          if (!atual) {
+            mapa.set(q, {
+              quarteirao: q,
+              agentes: new Set([nome]),
+              primeira: iso,
+              ultima: iso,
+              ultimaSemana: String(sk),
+              temConcluido: estaConcluido,
+              ultimaConclusao: estaConcluido ? iso : "",
+              ultimaConclusaoSemana: estaConcluido ? String(sk) : "",
+              ocorrenciasDatas: [iso],
+              informados: 0,
+              temColunaCompartilhada: false,
+              temCompartilhadaPendente: false,
+              colunasCompartilhadasPendentes: []
+            });
+          } else {
+            atual.agentes.add(nome);
+            if (iso < atual.primeira) atual.primeira = iso;
+            if (iso > atual.ultima) {
+              atual.ultima = iso;
+              atual.ultimaSemana = String(sk);
+            }
+            if (estaConcluido) {
+              atual.temConcluido = true;
+              if (!atual.ultimaConclusao || iso >= atual.ultimaConclusao) {
+                atual.ultimaConclusao = iso;
+                atual.ultimaConclusaoSemana = String(sk);
+              }
+            }
+            atual.ocorrenciasDatas.push(iso);
+          }
+          return mapa.get(q);
+        };
         chavesSemanas.forEach(sk => {
           const sem = repo[sk]; if (!sem || sem._deleted) return;
           const sCiclo = normalizarNumeroCiclo(sem.cabecalho?.ciclo || "1");
@@ -19650,7 +19732,21 @@
             }
             const agentes = (dia.agentes || []).filter(a => a && !a._deleted && a.ativo !== false && a.nome);
             agentes.forEach(ag => {
+              const nome = (ag.nome || "").trim();
+              if (!nome) return;
               const v = ag.valores || {};
+              const agFull = poolAnd ? poolAnd.normAg(nome) : "";
+              const agPrim = poolAnd ? poolAnd.primAg(nome) : "";
+              const decrementarPool = (q, amt) => {
+                if (!poolAnd || amt <= 0) return;
+                const k1 = `${iso}|${agFull}|${q}`;
+                const k2 = `${iso}|${agPrim}|${q}`;
+                const k3 = `${iso}|${q}`;
+                if (poolAnd.byDayAgQ.has(k1)) poolAnd.byDayAgQ.set(k1, Math.max(0, poolAnd.byDayAgQ.get(k1) - amt));
+                if (poolAnd.byDayPrimAgQ.has(k2)) poolAnd.byDayPrimAgQ.set(k2, Math.max(0, poolAnd.byDayPrimAgQ.get(k2) - amt));
+                if (poolAnd.byDayQ.has(k3)) poolAnd.byDayQ.set(k3, Math.max(0, poolAnd.byDayQ.get(k3) - amt));
+              };
+              const colsValidas = [];
               for (let c = 1; c <= 7; c++) {
                 const rawQ = v[`b1-r0-c${c}`];
                 if (rawQ === undefined || rawQ === null) continue;
@@ -19658,8 +19754,7 @@
                 const pe = num(v[`b1-r5-c${c}`]);
                 const isColPE = (pe > 0 && r === 0 && cc === 0 && tb === 0 && o === 0) || /\bPE\b|^PE[-_\s0-9]/i.test(String(rawQ).trim());
                 if (isColPE) continue;
-                const concluidosLista = extrairQuarteiroesConcluidosColuna(rawQ, v[`b1-r1-c${c}`]);
-                const concluidosSet = new Set(concluidosLista);
+                const concluidosSet = new Set(extrairQuarteiroesConcluidosColuna(rawQ, v[`b1-r1-c${c}`]));
                 const informadosCol = typeof calcularInformadoColuna === "function"
                   ? calcularInformadoColuna(v, c, at)
                   : (r + cc + tb + o + (at === "liraa" ? 0 : (num(v[`b2-r0-c${c}`]) + num(v[`b2-r2-c${c}`]) + num(v[`b2-r3-c${c}`]) - num(v[`b2-r1-c${c}`]))));
@@ -19669,50 +19764,53 @@
                     .map(normalizarQuarteirao)
                     .filter(Boolean)
                 ));
-                const qtdQsCol = qsColNorm.length;
-                const ehCompartilhada = qtdQsCol > 1;
-                const informadosBase = qtdQsCol > 0 ? Math.trunc(informadosCol / qtdQsCol) : 0;
-                const informadosResto = qtdQsCol > 0 ? (informadosCol - informadosBase * qtdQsCol) : 0;
-                const nome = (ag.nome || "").trim();
-                if (!nome) continue;
-                qsColNorm.forEach((q, idxQ) => {
-                  const estaConcluido = concluidosSet.has(q);
-                  const infParcela = informadosBase + (idxQ < Math.abs(informadosResto) ? (informadosResto >= 0 ? 1 : -1) : 0);
-                  const atual = mapa.get(q);
-                  if (!atual) {
-                    mapa.set(q, {
-                      quarteirao: q,
-                      agentes: new Set([nome]),
-                      primeira: iso,
-                      ultima: iso,
-                      ultimaSemana: String(sk),
-                      temConcluido: estaConcluido,
-                      ultimaConclusao: estaConcluido ? iso : "",
-                      ultimaConclusaoSemana: estaConcluido ? String(sk) : "",
-                      ocorrenciasDatas: [iso],
-                      informados: infParcela,
-                      temColunaCompartilhada: ehCompartilhada
-                    });
-                  } else {
-                    atual.agentes.add(nome);
-                    if (iso < atual.primeira) atual.primeira = iso;
-                    if (iso > atual.ultima) {
-                      atual.ultima = iso;
-                      atual.ultimaSemana = String(sk);
-                    }
-                    if (estaConcluido) {
-                      atual.temConcluido = true;
-                      if (!atual.ultimaConclusao || iso >= atual.ultimaConclusao) {
-                        atual.ultimaConclusao = iso;
-                        atual.ultimaConclusaoSemana = String(sk);
-                      }
-                    }
-                    atual.ocorrenciasDatas.push(iso);
-                    atual.informados = (Number(atual.informados) || 0) + infParcela;
-                    if (ehCompartilhada) atual.temColunaCompartilhada = true;
-                  }
-                });
+                if (qsColNorm.length === 0) continue;
+                colsValidas.push({ rawQ: String(rawQ).trim(), qsColNorm, informadosCol, concluidosSet });
               }
+              // Passo 1: colunas de um único quarteirão (atribuição 100% exata)
+              colsValidas.filter(col => col.qsColNorm.length === 1).forEach(col => {
+                const q = col.qsColNorm[0];
+                const atual = registrarMeta(q, nome, iso, sk, col.concluidosSet.has(q));
+                atual.informados = (Number(atual.informados) || 0) + col.informadosCol;
+                decrementarPool(q, col.informadosCol);
+              });
+              // Passo 2: colunas compartilhadas (usa saldo real do Andamento dos Quarteirões; nunca rateia igualmente)
+              colsValidas.filter(col => col.qsColNorm.length > 1).forEach(col => {
+                const registros = col.qsColNorm.map(q => {
+                  const atual = registrarMeta(q, nome, iso, sk, col.concluidosSet.has(q));
+                  atual.temColunaCompartilhada = true;
+                  return { q, atual };
+                });
+                let rem = col.informadosCol;
+                if (rem === 0) return;
+                if (rem > 0 && poolAnd) {
+                  const usarFull = col.qsColNorm.some(q => poolAnd.byDayAgQ.has(`${iso}|${agFull}|${q}`));
+                  const usarPrim = !usarFull && col.qsColNorm.some(q => poolAnd.byDayPrimAgQ.has(`${iso}|${agPrim}|${q}`));
+                  const lerPool = (q) => {
+                    if (usarFull) return poolAnd.byDayAgQ.get(`${iso}|${agFull}|${q}`) || 0;
+                    if (usarPrim) return poolAnd.byDayPrimAgQ.get(`${iso}|${agPrim}|${q}`) || 0;
+                    return poolAnd.byDayQ.get(`${iso}|${q}`) || 0;
+                  };
+                  registros.forEach(({ q, atual }) => {
+                    if (rem <= 0) return;
+                    const take = Math.min(rem, lerPool(q));
+                    if (take > 0) {
+                      atual.informados = (Number(atual.informados) || 0) + take;
+                      decrementarPool(q, take);
+                      rem -= take;
+                    }
+                  });
+                }
+                if (rem !== 0) {
+                  const descCol = `${formatarDataBR(iso)}: "${col.rawQ}"`;
+                  registros.forEach(({ atual }) => {
+                    atual.temCompartilhadaPendente = true;
+                    if (!atual.colunasCompartilhadasPendentes.includes(descCol)) {
+                      atual.colunasCompartilhadasPendentes.push(descCol);
+                    }
+                  });
+                }
+              });
             });
           });
         });
@@ -19799,7 +19897,9 @@
             regularizado,
             auto: marcadoAuto,
             informados: Number(info.informados) || 0,
-            temColunaCompartilhada: Boolean(info.temColunaCompartilhada)
+            temColunaCompartilhada: Boolean(info.temColunaCompartilhada),
+            temCompartilhadaPendente: Boolean(info.temCompartilhadaPendente),
+            colunasCompartilhadasPendentes: Array.isArray(info.colunasCompartilhadasPendentes) ? info.colunasCompartilhadasPendentes : []
           });
         });
         const restantes = Math.max(0, programados - concluidos - emAndamento);
@@ -28026,12 +28126,19 @@
             return String(a.quarteirao).localeCompare(String(b.quarteirao));
           });
           const parciaisQdSet = ctx.atividade === "liraa" ? new Set() : obterSetQuarteiroesParciais("ciclo");
+          const ehCicloFechamento = (ctx.atividade !== "liraa") && Number(ctx.ano) === 2026 && String(ctx.ciclo) === "4";
           st.detalhes.forEach(l => {
             const qNorm = normalizarQuarteirao(l.quarteirao);
             const estItem = estimativaPorQuart.get(qNorm);
-            const temEstimativa = Boolean(estItem && estItem.preenchido && estItem.total > 0);
-            const estimativaVal = temEstimativa ? Number(estItem.total) : null;
-            const infVal = Number(l.informados) || 0;
+            const temEstimativaBase = Boolean(estItem && estItem.preenchido && estItem.total > 0);
+            const estimativaBaseVal = temEstimativaBase ? Number(estItem.total) : null;
+            const infBaseVal = Number(l.informados) || 0;
+            const equalizarConcluido = Boolean(ehCicloFechamento && l.concluido && (temEstimativaBase || infBaseVal > 0));
+            const temEstimativa = equalizarConcluido ? true : temEstimativaBase;
+            const estimativaVal = equalizarConcluido
+              ? (temEstimativaBase ? estimativaBaseVal : infBaseVal)
+              : estimativaBaseVal;
+            const infVal = equalizarConcluido ? estimativaVal : infBaseVal;
 
             const tr = document.createElement("tr");
             if (l.concluido && l.revisao) tr.className = "qd-linha-revisao";
@@ -28063,7 +28170,13 @@
             if (temEstimativa) {
               tdEst.style.color = "#0284c7";
               tdEst.textContent = formatarNumeroMilhar(estimativaVal);
-              tdEst.title = `R: ${estItem.r} • C: ${estItem.c} • Tb: ${estItem.tb} • O: ${estItem.o}${estItem.pe > 0 ? ` (Pe: ${estItem.pe}, não somado)` : ""}`;
+              if (equalizarConcluido) {
+                tdEst.title = temEstimativaBase
+                  ? `R: ${estItem.r} • C: ${estItem.c} • Tb: ${estItem.tb} • O: ${estItem.o}${estItem.pe > 0 ? ` (Pe: ${estItem.pe}, não somado)` : ""} — mantida igual a Informados neste ciclo em encerramento`
+                  : "Estimativa igualada aos imóveis informados para fechamento do Ciclo 4/2026";
+              } else {
+                tdEst.title = `R: ${estItem.r} • C: ${estItem.c} • Tb: ${estItem.tb} • O: ${estItem.o}${estItem.pe > 0 ? ` (Pe: ${estItem.pe}, não somado)` : ""}`;
+              }
             } else {
               tdEst.style.color = "#94a3b8";
               tdEst.textContent = "—";
@@ -28103,12 +28216,17 @@
             tdInf.className = "qd-num-cell";
             tdInf.style.color = "#0f172a";
             tdInf.textContent = formatarNumeroMilhar(infVal);
-            if (l.temColunaCompartilhada) {
+            if (equalizarConcluido) {
+              tdInf.title = "Mantido igual à estimativa de imóveis para fechamento do Ciclo 4/2026";
+            } else if (l.temCompartilhadaPendente) {
               const mark = document.createElement("span");
               mark.className = "qd-shared-mark";
               mark.textContent = "*";
-              mark.title = "Parte dos imóveis foi lançada em coluna compartilhada com outro(s) quarteirão(ões) (rateado igualmente).";
+              const listaCols = (l.colunasCompartilhadasPendentes || []).join("; ");
+              mark.title = `Há lançamento em coluna compartilhada sem detalhamento correspondente no Andamento dos Quarteirões (${listaCols}). Não foi rateado automaticamente para evitar valores incorretos.`;
               tdInf.appendChild(mark);
+            } else if (l.temColunaCompartilhada) {
+              tdInf.title = `Total de imóveis informados neste quarteirão durante o ciclo vigente (inclui parcela exata de coluna compartilhada obtida do Andamento dos Quarteirões)`;
             } else {
               tdInf.title = `Total de imóveis informados neste quarteirão durante o ciclo vigente`;
             }
@@ -28138,6 +28256,14 @@
               tdRest.style.color = "#94a3b8";
               tdRest.textContent = "—";
               tdRest.title = "Cadastre a estimativa de imóveis deste quarteirão no Estrato para calcular o restante";
+            } else if (equalizarConcluido) {
+              tdRest.style.color = "#166534";
+              tdRest.textContent = "0";
+              tdRest.title = "Ciclo 4/2026 em encerramento: estimativa e informados mantidos iguais para quarteirão concluído";
+            } else if (l.temCompartilhadaPendente) {
+              tdRest.style.color = "#b45309";
+              tdRest.textContent = "—";
+              tdRest.title = "Cálculo pendente: há coluna compartilhada nos Lançamentos Diários ainda sem detalhamento correspondente no Andamento dos Quarteirões";
             } else {
               const restamVal = estimativaVal - infVal;
               if (restamVal < 0) {
@@ -28177,6 +28303,12 @@
           w.appendChild(avisoRev);
         }
         w.appendChild(t);
+        if (ctx.atividade !== "liraa" && Number(ctx.ano) === 2026 && String(ctx.ciclo) === "4") {
+          const notaCiclo = document.createElement("div");
+          notaCiclo.style.cssText = "font-size:0.72rem;color:#64748b;margin-top:6px;text-align:right;font-style:italic;";
+          notaCiclo.textContent = "Ciclo 4/2026 em encerramento: quarteirões concluídos exibem Estimativa e Informados iguais (Restam = 0). No próximo ciclo, a comparação será feita automaticamente.";
+          w.appendChild(notaCiclo);
+        }
 
         const restEl = document.getElementById("qdRestantesBloco");
         if (restEl) {
