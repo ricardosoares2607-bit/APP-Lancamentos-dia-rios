@@ -12733,7 +12733,7 @@
         if (dow === 0) {
           diasUteisRestantes = Number(ciclo.diasUteis) || 0;
         } else {
-          for (let ts = cursor; ts <= fimUtc; ts += DIA_MS_UTC) {
+          for (let ts = cursor; ts <= fimUtc; ts += 86400000) {
             const dt = new Date(ts);
             const dw = dt.getUTCDay();
             if (dw < 1 || dw > 5) continue;
