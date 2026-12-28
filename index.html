@@ -1894,6 +1894,20 @@
       .dash-prazo-metrica-valor.critico { color: #b91c1c; }
       .dash-prazo-metrica-detalhe { font-size: 0.75rem; color: #475569; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
       @media (max-width: 720px) { .dash-prazo-svg-wrap svg { min-width: 640px; } }
+      .dash-agentes-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+      @media (max-width: 640px) { .dash-agentes-media-grid { grid-template-columns: 1fr; } }
+      .dash-agente-media-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .dash-agente-media-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #e2e8f0; padding-bottom: 7px; }
+      .dash-agente-media-nome-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
+      .dash-agente-media-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+      .dash-agente-media-nome { font-size: 0.9rem; font-weight: 800; color: #0f172a; line-height: 1.2; word-break: break-word; }
+      .dash-agente-media-resumo { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-variant-numeric: tabular-nums; }
+      .dash-agente-media-valor { font-size: 0.8rem; font-weight: 800; color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+      .dash-agente-media-sub { font-size: 0.72rem; font-weight: 600; color: #64748b; white-space: nowrap; }
+      .dash-agente-media-rodape { border-top: 1px dashed #cbd5e1; padding-top: 7px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.72rem; font-weight: 600; color: #475569; font-variant-numeric: tabular-nums; }
+      .dash-agente-media-rodape-item { white-space: nowrap; }
+      .dash-agente-media-rodape-item b { color: #0f172a; }
+      .dash-agente-media-vazio { grid-column: 1 / -1; padding: 36px 16px; text-align: center; color: #64748b; font-weight: 600; font-size: 0.88rem; }
       .dash-pizza-container { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 220px; }
       .dash-legenda-pizza-2d { display: flex; justify-content: center; align-items: stretch; gap: 12px; flex-wrap: wrap; width: 100%; margin-top: 8px; }
       .legenda-item-2d { display: flex; flex-direction: column; gap: 6px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; min-width: 170px; flex: 1; max-width: 290px; }
@@ -5060,11 +5074,29 @@
       .btn-voltar-base-ativa:hover {
         background: #78350f;
       }
+      @keyframes pmcdAlertaPEPiscar {
+        0%, 100% {
+          background: #ede9fe;
+          border-bottom-color: #a78bfa;
+          border-left-color: #7c3aed;
+          box-shadow: inset 0 0 0 0 rgba(124, 58, 237, 0);
+        }
+        50% {
+          background: #fef08a;
+          border-bottom-color: #eab308;
+          border-left-color: #b45309;
+          box-shadow: inset 0 0 0 1px rgba(234, 179, 8, 0.55);
+        }
+      }
+      @keyframes pmcdBadgePEPiscar {
+        0%, 100% { background: #7c3aed; color: #ffffff; }
+        50% { background: #eab308; color: #422006; }
+      }
       .banner-alerta-pe {
-        background: #f5f3ff;
+        background: #ede9fe;
         color: #4c1d95;
-        border-bottom: 1px solid #c4b5fd;
-        border-left: 4px solid #7c3aed;
+        border-bottom: 1.5px solid #a78bfa;
+        border-left: 5px solid #7c3aed;
         padding: 7px 16px;
         display: flex;
         justify-content: space-between;
@@ -5073,6 +5105,13 @@
         font-size: 0.79rem;
         position: relative;
         z-index: 95;
+        animation: pmcdAlertaPEPiscar 1.1s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .banner-alerta-pe,
+        .badge-aba-pe {
+          animation: none !important;
+        }
       }
       .banner-alerta-pe .banner-conteudo {
         display: flex;
@@ -5150,6 +5189,7 @@
         line-height: 1.25;
         vertical-align: middle;
         border: 1px solid rgba(255, 255, 255, 0.45);
+        animation: pmcdBadgePEPiscar 1.1s ease-in-out infinite;
       }
       .sugarbo-arq-painel {
         margin-top: 14px;
@@ -6207,7 +6247,6 @@
       </div>
       <div class="banner-acoes">
         <button type="button" class="btn-alerta-pe-ver" id="btnAlertaPEVerCalendario">📅 Ver no Calendário</button>
-        <button type="button" class="btn-alerta-pe-dispensar" id="btnAlertaPEDispensar" title="Ocultar este alerta apenas durante esta semana">✕ Dispensar esta semana</button>
       </div>
     </div>
     <div id="pmcdPullRefreshIndicator" class="pmcd-pull-refresh-ind" aria-live="polite"></div>
@@ -6284,6 +6323,15 @@
               </div>
               <div class="dash-pizza-container" id="dashGraficoPizzaQuarteiroes"></div>
             </div>
+          </div>
+
+          <!-- Gráficos de Linha: Média de Produção Semanal por Agente -->
+          <div class="dash-painel" id="dashPanelMediaAgentesWrap">
+            <div class="dash-painel-header">
+              <h3 id="dashPanelMediaAgentesTitulo">👤 Média de Produção por Semana por Agente</h3>
+              <span id="dashPanelMediaAgentesBadge" class="dash-painel-badge azul">Imóveis / dia trabalhado</span>
+            </div>
+            <div class="dash-agentes-media-grid" id="dashGraficosMediaAgentes"></div>
           </div>
 
           <!-- Tabela Resumo por Semana com Quarteirões Concluídos -->
@@ -12719,6 +12767,47 @@
         }
         return { chave, ciclo, titulo, detalhe, dow, diasUteisRestantes, hojeEhDiaUtil };
       }
+      function verificarPERealizadoNaSemana(ciclo) {
+        if (!ciclo || !estado || !estado.semanas || typeof estado.semanas !== "object") return false;
+        const anoAlvo = Number(ciclo.ano) || 0;
+        const seAlvo = Number(ciclo.se) || 0;
+        if (!anoAlvo || !seAlvo) return false;
+        const peLower = (typeof OCORRENCIA_PE_LABEL === "string" ? OCORRENCIA_PE_LABEL : "Ponto Estratégico (PE)").toLowerCase();
+        const agenteTemPE = (ag) => {
+          if (!ag || ag._deleted || ag.ativo === false) return false;
+          const lista = (typeof lerOcorrenciasAgenteDia === "function")
+            ? lerOcorrenciasAgenteDia(ag)
+            : (Array.isArray(ag?.valores?.ocorrenciasDia) ? ag.valores.ocorrenciasDia : []);
+          return lista.some(o => String(o || "").trim().toLowerCase() === peLower);
+        };
+        const semanasKeys = Object.keys(estado.semanas);
+        for (let i = 0; i < semanasKeys.length; i++) {
+          const sem = estado.semanas[semanasKeys[i]];
+          if (!sem || sem._deleted || typeof sem !== "object") continue;
+          const semSe = Number(sem.se || sem.semana || sem.cabecalho?.se || 0);
+          const semAnoRaw = Number(sem.ano || sem.cabecalho?.ano || 0);
+          const dias = (typeof obterTodosDiasSemanaOrdenados === "function")
+            ? obterTodosDiasSemanaOrdenados(sem).map(x => x.dia).filter(Boolean)
+            : Object.values(sem.dias || {}).filter(Boolean);
+          for (let j = 0; j < dias.length; j++) {
+            const dia = dias[j];
+            if (!dia || dia._deleted || !Array.isArray(dia.agentes)) continue;
+            let pertence = false;
+            const dIso = String(dia.data || "").trim();
+            if (dIso && typeof ehDataISOValida === "function" && ehDataISOValida(dIso)) {
+              const info = obterInfoSemanaEpidemiologicaDeISO(dIso);
+              if (info && Number(info.ano) === anoAlvo && Number(info.se) === seAlvo) {
+                pertence = true;
+              }
+            } else if (semSe === seAlvo && (!semAnoRaw || semAnoRaw === anoAlvo)) {
+              pertence = true;
+            }
+            if (!pertence) continue;
+            if (dia.agentes.some(agenteTemPE)) return true;
+          }
+        }
+        return false;
+      }
       function atualizarAlertaSemanaPE() {
         const banner = document.getElementById("bannerAlertaSemanaPE");
         const tituloEl = document.getElementById("bannerAlertaPETitulo");
@@ -12727,19 +12816,21 @@
         const alerta = obterAlertaSemanaPEAtual();
         _alertaSemanaPEAtualCache = alerta;
         const emArquivo = (typeof estaEmArquivoAnual === "function") ? estaEmArquivoAnual() : false;
+        const peFeito = alerta ? verificarPERealizadoNaSemana(alerta.ciclo) : false;
+        const exibir = Boolean(alerta && !emArquivo && !peFeito);
         if (badgeAba) {
-          badgeAba.style.display = (alerta && !emArquivo) ? "inline-flex" : "none";
-          if (alerta) {
+          badgeAba.style.display = exibir ? "inline-flex" : "none";
+          if (exibir) {
             badgeAba.title = `${alerta.titulo} — ${alerta.detalhe}`;
           }
         }
         if (!banner) return;
-        if (!alerta || emArquivo || alertaSemanaPEDispensado(alerta.chave)) {
+        if (!exibir) {
           banner.style.display = "none";
           return;
         }
         if (tituloEl) tituloEl.textContent = alerta.titulo + ":";
-        if (detalheEl) detalheEl.textContent = alerta.detalhe;
+        if (detalheEl) detalheEl.textContent = `${alerta.detalhe} · Este alerta só sai quando um agente registrar "Ponto Estratégico (PE)" nas ocorrências do dia.`;
         banner.style.display = "flex";
       }
       function salvarConfigProgramacaoPE(ano, dados = {}) {
@@ -20048,16 +20139,55 @@
             badgeBorda: "#0284c7",
             badgeTexto: "#075985",
             badgeFundo: "#ffffff"
+          },
+          roxo: {
+            linha: "#7c3aed",
+            gradTopo: "#a78bfa",
+            gradBase: "#ede9fe",
+            ponto: "#6d28d9",
+            badgeBorda: "#7c3aed",
+            badgeTexto: "#4c1d95",
+            badgeFundo: "#ffffff"
+          },
+          ambar: {
+            linha: "#d97706",
+            gradTopo: "#fbbf24",
+            gradBase: "#fef3c7",
+            ponto: "#b45309",
+            badgeBorda: "#d97706",
+            badgeTexto: "#78350f",
+            badgeFundo: "#ffffff"
+          },
+          teal: {
+            linha: "#0d9488",
+            gradTopo: "#2dd4bf",
+            gradBase: "#ccfbf1",
+            ponto: "#0f766e",
+            badgeBorda: "#0d9488",
+            badgeTexto: "#115e59",
+            badgeFundo: "#ffffff"
+          },
+          rosa: {
+            linha: "#db2777",
+            gradTopo: "#f472b6",
+            gradBase: "#fce7f3",
+            ponto: "#be185d",
+            badgeBorda: "#db2777",
+            badgeTexto: "#831843",
+            badgeFundo: "#ffffff"
           }
         };
         const pal = paletas[corTema] || paletas.verde;
+        const formatarValor = typeof opcoes.formatarValor === "function" ? opcoes.formatarValor : formatarNumeroMilhar;
         const n = dados.length;
         if (!n) {
           return `<div style="padding:48px 16px;text-align:center;color:#64748b;font-weight:600;font-size:0.88rem;">📊 Sem dados registrados no ciclo.</div>`;
         }
-        const maxVal = Math.max(1, ...dados.map(d => Number(d.valor) || 0));
-        const largura = Math.max(540, n * 70 + 80);
-        const altura = 230;
+        const maxBruto = Math.max(1, ...dados.map(d => Number(d.valor) || 0));
+        const maxVal = maxBruto;
+        const larguraMin = Number(opcoes.larguraMinima) > 0 ? Number(opcoes.larguraMinima) : 540;
+        const largura = Math.max(larguraMin, n * (Number(opcoes.passoX) || 70) + 80);
+        const altura = Number(opcoes.altura) > 0 ? Number(opcoes.altura) : 230;
         const padL = 50, padR = 28, padT = 28, padB = 40;
         const innerW = largura - padL - padR;
         const innerH = altura - padT - padB;
@@ -20078,12 +20208,16 @@
         </defs>`;
 
         // Linhas de grade horizontais e valores do eixo Y
+        const eixoYDecimal = Boolean(opcoes.eixoYDecimal) && maxVal < 4;
         for (let i = 0; i <= 4; i++) {
           const frac = i / 4;
           const y = padT + innerH * frac;
-          const v = Math.round(maxVal * (1 - frac));
+          const vRaw = maxVal * (1 - frac);
+          const vLabel = eixoYDecimal
+            ? vRaw.toFixed(1).replace(".", ",")
+            : formatarNumeroMilhar(Math.round(vRaw));
           svg += `<line x1="${padL}" y1="${y}" x2="${largura - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>`;
-          svg += `<text x="${padL - 10}" y="${y + 4}" font-size="11" fill="#64748b" text-anchor="end" font-weight="700">${formatarNumeroMilhar(v)}</text>`;
+          svg += `<text x="${padL - 10}" y="${y + 4}" font-size="11" fill="#64748b" text-anchor="end" font-weight="700">${vLabel}</text>`;
         }
 
         // Linha base do eixo X
@@ -20109,8 +20243,9 @@
         // Pontos 2D e badges de valor
         dados.forEach((d, i) => {
           const cx = xAt(i), cy = yAt(d.valor);
-          const txtVal = formatarNumeroMilhar(d.valor);
-          svg += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${pal.linha}" stroke="#ffffff" stroke-width="2.2" filter="url(#${uid}_drop)"><title>${d.rotulo}: ${txtVal}</title></circle>`;
+          const txtVal = formatarValor(d.valor);
+          const tooltipTxt = escaparHtmlSegura(d.tooltip || `${d.rotulo}: ${txtVal}`);
+          svg += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${pal.linha}" stroke="#ffffff" stroke-width="2.2" filter="url(#${uid}_drop)"><title>${tooltipTxt}</title></circle>`;
 
           const badgeY = cy - 18 < padT ? cy + 18 : cy - 15;
           const badgeW = Math.max(30, txtVal.length * 8 + 12);
@@ -20868,6 +21003,177 @@
         container.innerHTML = `<div class="dash-svg-wrap dash-prazo-svg-wrap">${svg}</div>${legendaHtml}${resumoHtml}`;
       }
 
+      function dashFmtMediaAgente(v) {
+        const n = Number(v);
+        if (!isFinite(n)) return "—";
+        const arred1 = Math.round(n * 10) / 10;
+        if (Math.abs(arred1 - Math.round(arred1)) < 1e-9) {
+          return formatarNumeroMilhar(Math.round(arred1));
+        }
+        const partes = arred1.toFixed(1).split(".");
+        return partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + partes[1];
+      }
+
+      function dashCalcularMediaSemanalPorAgente(ano, ciclo, atParam = null) {
+        const at = atParam || (estado && estado.atividadeAtiva) || "ciclo";
+        const col = repoAtivo(at);
+        const semanas = dashSemanasDoCiclo(ano, ciclo);
+        const mapaAgentes = new Map();
+
+        semanas.forEach(sk => {
+          const s = col?.[sk];
+          if (!s || s._deleted) return;
+          obterTodosDiasSemanaOrdenados(s).forEach(({ key: dk, dia: d }) => {
+            if (!d || d._deleted || !Array.isArray(d.agentes)) return;
+            d.agentes.forEach(ag => {
+              if (!ag || ag._deleted || ag.ativo === false) return;
+              const nome = String(ag.nome || "Agente").trim();
+              if (!nome) return;
+              const chave = nome.toLowerCase();
+              const prodDia = calcularProducaoAgenteDia(ag);
+              if (prodDia <= 0) return;
+
+              if (!mapaAgentes.has(chave)) {
+                mapaAgentes.set(chave, { id: ag.id || "", nome, porSemana: new Map() });
+              }
+              const regAg = mapaAgentes.get(chave);
+              if (!regAg.id && ag.id) regAg.id = ag.id;
+              if (!regAg.porSemana.has(String(sk))) {
+                regAg.porSemana.set(String(sk), { semana: String(sk), prodPorDia: new Map() });
+              }
+              const regSem = regAg.porSemana.get(String(sk));
+              const diaChave = String(dk || d.data || "dia");
+              regSem.prodPorDia.set(diaChave, (regSem.prodPorDia.get(diaChave) || 0) + prodDia);
+            });
+          });
+        });
+
+        const temas = ["verde", "azul", "roxo", "ambar", "teal", "rosa", "vermelho"];
+        const coresHex = {
+          verde: "#16a34a",
+          azul: "#0284c7",
+          roxo: "#7c3aed",
+          ambar: "#d97706",
+          teal: "#0d9488",
+          rosa: "#db2777",
+          vermelho: "#dc2626"
+        };
+
+        const ordenados = [];
+        const usados = new Set();
+        if (Array.isArray(estado?.configEquipe?.agentes)) {
+          estado.configEquipe.agentes.forEach(cfgAg => {
+            if (!cfgAg || cfgAg._deleted) return;
+            const nomeCfg = String(cfgAg.nome || "").trim();
+            const chaveCfg = nomeCfg.toLowerCase();
+            let reg = chaveCfg ? mapaAgentes.get(chaveCfg) : null;
+            if (!reg && cfgAg.id) {
+              for (const [k, v] of mapaAgentes.entries()) {
+                if (!usados.has(k) && v.id && v.id === cfgAg.id) { reg = v; break; }
+              }
+            }
+            if (reg) {
+              const kAchada = reg.nome.toLowerCase();
+              if (!usados.has(kAchada)) {
+                ordenados.push(reg);
+                usados.add(kAchada);
+              }
+            }
+          });
+        }
+
+        Array.from(mapaAgentes.entries())
+          .filter(([k]) => !usados.has(k))
+          .sort((a, b) => a[1].nome.localeCompare(b[1].nome, "pt-BR"))
+          .forEach(([k, v]) => {
+            ordenados.push(v);
+            usados.add(k);
+          });
+
+        return ordenados.map((reg, idx) => {
+          const pontos = Array.from(reg.porSemana.values())
+            .sort((a, b) => Number(a.semana) - Number(b.semana))
+            .map(sem => {
+              let producao = 0;
+              let dias = 0;
+              sem.prodPorDia.forEach(valDia => {
+                if (valDia > 0) {
+                  producao += valDia;
+                  dias += 1;
+                }
+              });
+              const media = dias > 0 ? Math.round((producao / dias) * 10) / 10 : 0;
+              return {
+                semana: sem.semana,
+                rotulo: "SE " + pad2(sem.semana),
+                valor: media,
+                producao,
+                dias,
+                tooltip: `SE ${pad2(sem.semana)}: ${dashFmtMediaAgente(media)} imóveis/dia (${formatarNumeroMilhar(producao)} imóveis em ${dias} ${dias === 1 ? "dia" : "dias"})`
+              };
+            })
+            .filter(p => p.dias > 0);
+
+          const totalProducao = pontos.reduce((acc, p) => acc + p.producao, 0);
+          const totalDias = pontos.reduce((acc, p) => acc + p.dias, 0);
+          const mediaGeral = totalDias > 0 ? Math.round((totalProducao / totalDias) * 10) / 10 : 0;
+          const corTema = temas[idx % temas.length];
+
+          return {
+            nome: reg.nome,
+            corTema,
+            corHex: coresHex[corTema] || "#16a34a",
+            pontos,
+            totalProducao,
+            totalDias,
+            mediaGeral
+          };
+        }).filter(a => a.pontos.length > 0);
+      }
+
+      function dashRenderizarGraficosMediaAgentes(ano, ciclo, atParam = null) {
+        const container = document.getElementById("dashGraficosMediaAgentes");
+        if (!container) return;
+        const at = atParam || (estado && estado.atividadeAtiva) || "ciclo";
+        const ehLiraa = at === "liraa";
+        const badgeEl = document.getElementById("dashPanelMediaAgentesBadge");
+        if (badgeEl) {
+          badgeEl.textContent = ehLiraa ? "Imóveis / dia trabalhado (LIRAa)" : "Imóveis / dia trabalhado";
+        }
+        const lista = dashCalcularMediaSemanalPorAgente(ano, ciclo, at);
+        if (!lista.length) {
+          container.innerHTML = `<div class="dash-agente-media-vazio">👤 Sem produção por agente registrada ${ehLiraa ? "no LIRAa" : "no ciclo"}.</div>`;
+          return;
+        }
+        container.innerHTML = lista.map(ag => {
+          const svg = dashGraficoLinhas2D(ag.pontos, {
+            corTema: ag.corTema,
+            formatarValor: dashFmtMediaAgente,
+            altura: 195,
+            larguraMinima: 420,
+            passoX: 62,
+            eixoYDecimal: true
+          });
+          const rodapeHtml = ag.pontos.map(p =>
+            `<span class="dash-agente-media-rodape-item" title="${escaparHtmlSegura(p.tooltip)}"><b>${p.rotulo}:</b> ${dashFmtMediaAgente(p.valor)} <span style="color:#64748b;">(${formatarNumeroMilhar(p.producao)}÷${p.dias}d)</span></span>`
+          ).join("");
+          return `<div class="dash-agente-media-card" data-agente-media="${escaparHtmlSegura(ag.nome.toLowerCase())}">
+            <div class="dash-agente-media-topo">
+              <div class="dash-agente-media-nome-wrap">
+                <span class="dash-agente-media-dot" style="background:${ag.corHex};"></span>
+                <span class="dash-agente-media-nome">${escaparHtmlSegura(ag.nome)}</span>
+              </div>
+              <div class="dash-agente-media-resumo">
+                <span class="dash-agente-media-valor">Média geral: ${dashFmtMediaAgente(ag.mediaGeral)}/dia</span>
+                <span class="dash-agente-media-sub">${formatarNumeroMilhar(ag.totalProducao)} imóveis • ${ag.totalDias} ${ag.totalDias === 1 ? "dia" : "dias"}</span>
+              </div>
+            </div>
+            <div class="dash-svg-wrap">${svg}</div>
+            <div class="dash-agente-media-rodape">${rodapeHtml}</div>
+          </div>`;
+        }).join("");
+      }
+
       function renderizarDashboard() {
         const at = (estado && estado.atividadeAtiva) || "ciclo";
         const ehLiraa = at === "liraa";
@@ -21112,6 +21418,8 @@
               }
             }
           }
+
+          dashRenderizarGraficosMediaAgentes(ano, ciclo, at);
 
           if (statusEl) {
             const pend = semanasComProgPendente(repoAtivo(at));
@@ -22181,6 +22489,7 @@
         if (document.getElementById("aba-ocorrencias")?.classList.contains("ativo")) {
           try { if (typeof renderizarAbaOcorrencias === "function") renderizarAbaOcorrencias(true); } catch (e) {}
         }
+        try { if (typeof atualizarAlertaSemanaPE === "function") atualizarAlertaSemanaPE(); } catch (e) {}
         return norm;
       }
       function salvarQtdPEOcorrenciaAgenteDia(ag, rawQtd) {
@@ -22201,6 +22510,7 @@
         if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) {
           try { renderizarProducaoIndividual(); } catch (e) {}
         }
+        try { if (typeof atualizarAlertaSemanaPE === "function") atualizarAlertaSemanaPE(); } catch (e) {}
         return valFinal;
       }
       function salvarDescOutrosOcorrenciaAgenteDia(ag, rawDesc) {
