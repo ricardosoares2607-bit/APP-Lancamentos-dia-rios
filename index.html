@@ -12808,12 +12808,72 @@
         }
         return false;
       }
+      function obterAlertaSemanaAtivaPE(estObj = null) {
+        const alvoEst = estObj || estado;
+        if (!alvoEst) return null;
+        const at = (typeof normalizarAtividade === "function")
+          ? normalizarAtividade(alvoEst.atividadeAtiva)
+          : (alvoEst.atividadeAtiva || "ciclo");
+        const repo = (at === "liraa") ? alvoEst.semanasLiraa : (at === "bloqueio" ? alvoEst.semanasBloqueio : alvoEst.semanas);
+        const semKey = String(alvoEst.semanaAtiva || "").trim();
+        const semObj = (repo && typeof repo === "object" && semKey) ? repo[semKey] : null;
+        let ano = 0;
+        let se = 0;
+        if (semObj && !semObj._deleted) {
+          const dSeg = semObj.dias?.segunda?.data;
+          if (dSeg && ehDataISOValida(dSeg)) {
+            const info = obterInfoSemanaEpidemiologicaDeISO(dSeg);
+            if (info && info.ano && info.se) {
+              ano = Number(info.ano);
+              se = Number(info.se);
+            }
+          }
+          if (!ano || !se) {
+            const dias = (typeof obterTodosDiasSemanaOrdenados === "function")
+              ? obterTodosDiasSemanaOrdenados(semObj).map(x => x.dia).filter(Boolean)
+              : Object.values(semObj.dias || {}).filter(Boolean);
+            for (let i = 0; i < dias.length; i++) {
+              const dIso = String(dias[i]?.data || "").trim();
+              if (dIso && ehDataISOValida(dIso)) {
+                const info = obterInfoSemanaEpidemiologicaDeISO(dIso);
+                if (info && info.ano && info.se) {
+                  ano = Number(info.ano);
+                  se = Number(info.se);
+                  break;
+                }
+              }
+            }
+          }
+          if (!ano) {
+            ano = (typeof obterAnoSemana === "function")
+              ? Number(obterAnoSemana(semObj))
+              : Number(semObj.ano || semObj.cabecalho?.ano || new Date().getFullYear());
+          }
+          if (!se) {
+            se = Number(semObj.se || semObj.semana || semObj.cabecalho?.se || semKey || 0);
+          }
+        } else {
+          se = Number(semKey || 0);
+          ano = Number(document.getElementById("anoLancamento")?.value) || new Date().getFullYear();
+        }
+        if (!ano || !se) return null;
+        const ciclos = gerarCiclosPEAno(ano, alvoEst);
+        const ciclo = ciclos.find(c => c.se === se) || null;
+        if (!ciclo) return null;
+        const chave = `${ciclo.ano}-SE${String(ciclo.se).padStart(2, "0")}`;
+        const seTxt = String(ciclo.se).padStart(2, "0");
+        const basePeriodo = `${ciclo.ciclo}º ciclo PE · SE ${seTxt}/${ciclo.ano} · ${ciclo.inicioBR} a ${ciclo.terminoBR}`;
+        const titulo = `Semana de Ponto Estratégico (PE) — SE ${seTxt}/${ciclo.ano}`;
+        const detalhe = `${basePeriodo} · ${ciclo.diasUteis} dias úteis${ciclo.obs ? ` · Obs: ${ciclo.obs}` : ""}`;
+        return { chave, ciclo, titulo, detalhe };
+      }
       function atualizarAlertaSemanaPE() {
         const banner = document.getElementById("bannerAlertaSemanaPE");
-        const tituloEl = document.getElementById("bannerAlertaPETitulo");
-        const detalheEl = document.getElementById("bannerAlertaPEDetalhe");
         const badgeAba = document.getElementById("badgeAbaPE");
-        const alerta = obterAlertaSemanaPEAtual();
+        if (banner) {
+          banner.style.display = "none";
+        }
+        const alerta = obterAlertaSemanaAtivaPE();
         _alertaSemanaPEAtualCache = alerta;
         const emArquivo = (typeof estaEmArquivoAnual === "function") ? estaEmArquivoAnual() : false;
         const peFeito = alerta ? verificarPERealizadoNaSemana(alerta.ciclo) : false;
@@ -12822,16 +12882,10 @@
           badgeAba.style.display = exibir ? "inline-flex" : "none";
           if (exibir) {
             badgeAba.title = `${alerta.titulo} — ${alerta.detalhe}`;
+          } else {
+            badgeAba.title = "Semana de inspeção aos Pontos Estratégicos (PE)";
           }
         }
-        if (!banner) return;
-        if (!exibir) {
-          banner.style.display = "none";
-          return;
-        }
-        if (tituloEl) tituloEl.textContent = alerta.titulo + ":";
-        if (detalheEl) detalheEl.textContent = `${alerta.detalhe} · Este alerta só sai quando um agente registrar "Ponto Estratégico (PE)" nas ocorrências do dia.`;
-        banner.style.display = "flex";
       }
       function salvarConfigProgramacaoPE(ano, dados = {}) {
         if (estaModoLeitura()) return false;
@@ -22100,6 +22154,7 @@
           }
         }
         verificarEAtualizarBadgeAtividade(); atualizarEstadoBotoesSemana(); atualizarBannerConfirmacao();
+        try { if (typeof atualizarAlertaSemanaPE === "function") atualizarAlertaSemanaPE(); } catch (e) {}
         if (abaEstaAtiva("resumo")) { renderizarCabecalhoResumo(); renderizarRodape(); renderizarResumo(); }
         if (abaEstaAtiva("ciclo")) renderizarCiclo();
         if (abaEstaAtiva("config-equipe")) renderizarConfigEquipe();
