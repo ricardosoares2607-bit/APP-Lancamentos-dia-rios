@@ -1733,7 +1733,7 @@
       #areaConfigEstrato.capturando-pdf { padding: 22px 24px !important; min-height: 1500px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; }
       #areaImpressao.capturando-pdf { padding: 24px 22px 28px !important; display: block !important; }
       #areaImpressaoCiclo.capturando-pdf { padding: 24px 22px 28px !important; display: block !important; }
-      #qdWrapper .resumo-tabela { min-width: 780px; width: 100%; table-layout: fixed; }
+      #qdWrapper .resumo-tabela { min-width: 960px; width: 100%; table-layout: fixed; }
       #qdWrapper .resumo-tabela th, #qdWrapper .resumo-tabela td { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; word-break: normal; line-height: 1.25; vertical-align: middle; padding: 6px 4px; }
       #areaQuarteiroesDesignados.capturando-pdf, .qd-pdf-page.capturando-pdf { padding: 12px 16px 14px !important; display: block !important; overflow: visible !important; border: none !important; border-radius: 0 !important; box-sizing: border-box !important; background: #ffffff !important; }
       #areaQuarteiroesDesignados.capturando-pdf .resumo-wrapper, .qd-pdf-page.capturando-pdf .resumo-wrapper { overflow: visible !important; margin: 6px 0 8px !important; }
@@ -1744,8 +1744,8 @@
       #areaQuarteiroesDesignados.capturando-pdf .cabecalho-resumo, .qd-pdf-page.capturando-pdf .cabecalho-resumo { margin-bottom: 8px !important; padding-bottom: 6px !important; }
       #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela, .qd-pdf-page.capturando-pdf .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
       #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela th, #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela td,
-      .qd-pdf-page.capturando-pdf .resumo-tabela th, .qd-pdf-page.capturando-pdf .resumo-tabela td { padding: 6px 4px !important; font-size: 0.74rem !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word !important; word-break: normal !important; line-height: 1.25 !important; vertical-align: middle !important; }
-      #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela th, .qd-pdf-page.capturando-pdf .resumo-tabela th { padding: 7px 4px !important; font-size: 0.75rem !important; }
+      .qd-pdf-page.capturando-pdf .resumo-tabela th, .qd-pdf-page.capturando-pdf .resumo-tabela td { padding: 5px 3px !important; font-size: 0.68rem !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word !important; word-break: normal !important; line-height: 1.22 !important; vertical-align: middle !important; }
+      #areaQuarteiroesDesignados.capturando-pdf .resumo-tabela th, .qd-pdf-page.capturando-pdf .resumo-tabela th { padding: 6px 3px !important; font-size: 0.69rem !important; }
       .cal-epi-print-cab { display: none; }
       #areaCalendarioImpressao.capturando-pdf { padding: 6px 8px !important; gap: 5px !important; background: #ffffff !important; border: none !important; }
       #areaCalendarioImpressao.capturando-pdf .cal-epi-toolbar,
@@ -1956,6 +1956,11 @@
       .qd-pdf-page.capturando-pdf .resumo-tabela td.qd-celula-parcial { background: #fffbeb !important; color: #92400e !important; box-shadow: inset 3px 0 0 #f59e0b; }
       .quart-parcial-inline { color: #b45309; font-weight: 700; background: #fffbeb; padding: 0 4px; border-radius: 4px; border: 1px solid #fde68a; display: inline-block; line-height: 1.35; }
       .qd-restantes-vazio { font-size: 0.82rem; font-weight: 600; color: #64748b; }
+      .qd-num-cell { font-variant-numeric: tabular-nums; font-weight: 700; }
+      .qd-restam-sub { display: block; font-size: 0.64rem; font-weight: 700; line-height: 1.15; margin-top: 2px; }
+      .qd-restam-sub.aumento { color: #b91c1c; }
+      .qd-restam-sub.reducao { color: #0369a1; }
+      .qd-shared-mark { color: #b45309; font-weight: 900; margin-left: 1px; cursor: help; }
       /* Resumo de Reconhecimento (Espelho exato de Andamento dos Quarteirões) */
       .reconhecimento-consolidado-card { background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #86efac; border-radius: 8px; padding: 10px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
       .reconhecimento-consolidado-titulo { font-size: 0.85rem; font-weight: 800; color: #14532d; display: flex; align-items: center; gap: 6px; }
@@ -19655,11 +19660,24 @@
                 if (isColPE) continue;
                 const concluidosLista = extrairQuarteiroesConcluidosColuna(rawQ, v[`b1-r1-c${c}`]);
                 const concluidosSet = new Set(concluidosLista);
-                extrairQuarteiroesDeTexto(rawQ).forEach(qRaw => {
-                  if (/\bPE\b|^PE[-_\s0-9]/i.test(String(qRaw).trim())) return;
-                  const q = normalizarQuarteirao(qRaw); if (!q) return;
-                  const nome = (ag.nome || "").trim(); if (!nome) return;
+                const informadosCol = typeof calcularInformadoColuna === "function"
+                  ? calcularInformadoColuna(v, c, at)
+                  : (r + cc + tb + o + (at === "liraa" ? 0 : (num(v[`b2-r0-c${c}`]) + num(v[`b2-r2-c${c}`]) + num(v[`b2-r3-c${c}`]) - num(v[`b2-r1-c${c}`]))));
+                const qsColNorm = Array.from(new Set(
+                  extrairQuarteiroesDeTexto(rawQ)
+                    .filter(qRaw => !/\bPE\b|^PE[-_\s0-9]/i.test(String(qRaw).trim()))
+                    .map(normalizarQuarteirao)
+                    .filter(Boolean)
+                ));
+                const qtdQsCol = qsColNorm.length;
+                const ehCompartilhada = qtdQsCol > 1;
+                const informadosBase = qtdQsCol > 0 ? Math.trunc(informadosCol / qtdQsCol) : 0;
+                const informadosResto = qtdQsCol > 0 ? (informadosCol - informadosBase * qtdQsCol) : 0;
+                const nome = (ag.nome || "").trim();
+                if (!nome) continue;
+                qsColNorm.forEach((q, idxQ) => {
                   const estaConcluido = concluidosSet.has(q);
+                  const infParcela = informadosBase + (idxQ < Math.abs(informadosResto) ? (informadosResto >= 0 ? 1 : -1) : 0);
                   const atual = mapa.get(q);
                   if (!atual) {
                     mapa.set(q, {
@@ -19671,7 +19689,9 @@
                       temConcluido: estaConcluido,
                       ultimaConclusao: estaConcluido ? iso : "",
                       ultimaConclusaoSemana: estaConcluido ? String(sk) : "",
-                      ocorrenciasDatas: [iso]
+                      ocorrenciasDatas: [iso],
+                      informados: infParcela,
+                      temColunaCompartilhada: ehCompartilhada
                     });
                   } else {
                     atual.agentes.add(nome);
@@ -19688,6 +19708,8 @@
                       }
                     }
                     atual.ocorrenciasDatas.push(iso);
+                    atual.informados = (Number(atual.informados) || 0) + infParcela;
+                    if (ehCompartilhada) atual.temColunaCompartilhada = true;
                   }
                 });
               }
@@ -19775,7 +19797,9 @@
             concluido,
             revisao,
             regularizado,
-            auto: marcadoAuto
+            auto: marcadoAuto,
+            informados: Number(info.informados) || 0,
+            temColunaCompartilhada: Boolean(info.temColunaCompartilhada)
           });
         });
         const restantes = Math.max(0, programados - concluidos - emAndamento);
@@ -27964,21 +27988,36 @@
             </div>
           `;
         }
+        const estimativaPorQuart = new Map();
+        try {
+          if (typeof obterLinhasConsolidadasLivresParciaisQuartEstrato === "function") {
+            const resumoAndQd = typeof obterResumoEstratoAndamentoAtivo === "function"
+              ? obterResumoEstratoAndamentoAtivo(estAtivo)
+              : null;
+            const consQd = ctx.atividade === "liraa"
+              ? obterLinhasConsolidadasTodosQuartEstrato(estAtivo, resumoAndQd, true)
+              : obterLinhasConsolidadasLivresParciaisQuartEstrato(estAtivo, resumoAndQd);
+            (consQd?.linhas || []).forEach(it => {
+              const qn = normalizarQuarteirao(it?.qNum);
+              if (qn) estimativaPorQuart.set(qn, it);
+            });
+          }
+        } catch (e) {}
         const t = document.createElement("table");
         t.className = "resumo-tabela";
-        t.style.minWidth = "760px";
+        t.style.minWidth = "960px";
         t.style.width = "100%";
         t.style.tableLayout = "fixed";
         const cg = document.createElement("colgroup");
-        ["5%","10%","25%","14%","14%","14%","18%"].forEach(x => { const c = document.createElement("col"); c.style.width = x; cg.appendChild(c); });
+        ["4%","8%","10%","19%","10%","10%","10%","8%","13%","8%"].forEach(x => { const c = document.createElement("col"); c.style.width = x; cg.appendChild(c); });
         t.appendChild(cg);
         const th = document.createElement("thead");
         const trH = document.createElement("tr");
-        ["✓","Quarteirão","Agente(s)","Data do Primeiro Lançamento","Data de Conclusão","Data do Último Lançamento","Status"].forEach(x => { const e = document.createElement("th"); e.className = "cabecalho-titulo"; e.textContent = x; trH.appendChild(e); });
+        ["✓","Quarteirão","Estimativa de imóveis","Agente(s)","Data do Primeiro Lançamento","Data de Conclusão","Data do Último Lançamento","Informados","Status","Restam"].forEach(x => { const e = document.createElement("th"); e.className = "cabecalho-titulo"; e.textContent = x; trH.appendChild(e); });
         th.appendChild(trH); t.appendChild(th);
         const tb = document.createElement("tbody");
         if (st.detalhes.length === 0) {
-          tb.innerHTML = `<tr><td colspan="7" style="padding:18px;color:#64748b;font-weight:600;text-align:center;">Nenhum quarteirão designado no ciclo vigente com os lançamentos atuais.</td></tr>`;
+          tb.innerHTML = `<tr><td colspan="10" style="padding:18px;color:#64748b;font-weight:600;text-align:center;">Nenhum quarteirão designado no ciclo vigente com os lançamentos atuais.</td></tr>`;
         } else {
           st.detalhes.sort((a, b) => {
             const qa = isNaN(Number(a.quarteirao)) ? Infinity : Number(a.quarteirao);
@@ -27986,7 +28025,14 @@
             if (qa !== qb) return qa - qb;
             return String(a.quarteirao).localeCompare(String(b.quarteirao));
           });
+          const parciaisQdSet = ctx.atividade === "liraa" ? new Set() : obterSetQuarteiroesParciais("ciclo");
           st.detalhes.forEach(l => {
+            const qNorm = normalizarQuarteirao(l.quarteirao);
+            const estItem = estimativaPorQuart.get(qNorm);
+            const temEstimativa = Boolean(estItem && estItem.preenchido && estItem.total > 0);
+            const estimativaVal = temEstimativa ? Number(estItem.total) : null;
+            const infVal = Number(l.informados) || 0;
+
             const tr = document.createElement("tr");
             if (l.concluido && l.revisao) tr.className = "qd-linha-revisao";
             else if (l.concluido) tr.className = "qd-linha-concluida";
@@ -28003,8 +28049,7 @@
 
             const tdQ = document.createElement("td");
             tdQ.style.fontWeight = "800";
-            const parciaisQdSet = ctx.atividade === "liraa" ? new Set() : obterSetQuarteiroesParciais("ciclo");
-            if (parciaisQdSet.has(normalizarQuarteirao(l.quarteirao))) {
+            if (parciaisQdSet.has(qNorm)) {
               tdQ.className = "qd-celula-parcial";
               tdQ.title = "Quarteirão parcialmente conflagrado";
             } else {
@@ -28012,6 +28057,19 @@
             }
             tdQ.textContent = l.quarteirao;
             tr.appendChild(tdQ);
+
+            const tdEst = document.createElement("td");
+            tdEst.className = "qd-num-cell";
+            if (temEstimativa) {
+              tdEst.style.color = "#0284c7";
+              tdEst.textContent = formatarNumeroMilhar(estimativaVal);
+              tdEst.title = `R: ${estItem.r} • C: ${estItem.c} • Tb: ${estItem.tb} • O: ${estItem.o}${estItem.pe > 0 ? ` (Pe: ${estItem.pe}, não somado)` : ""}`;
+            } else {
+              tdEst.style.color = "#94a3b8";
+              tdEst.textContent = "—";
+              tdEst.title = "Estimativa de imóveis não cadastrada no Estrato para este quarteirão";
+            }
+            tr.appendChild(tdEst);
 
             const tdA = document.createElement("td");
             tdA.style.textAlign = "left";
@@ -28041,6 +28099,21 @@
             tdU.textContent = formatarDataBR(l.ultima);
             tr.appendChild(tdU);
 
+            const tdInf = document.createElement("td");
+            tdInf.className = "qd-num-cell";
+            tdInf.style.color = "#0f172a";
+            tdInf.textContent = formatarNumeroMilhar(infVal);
+            if (l.temColunaCompartilhada) {
+              const mark = document.createElement("span");
+              mark.className = "qd-shared-mark";
+              mark.textContent = "*";
+              mark.title = "Parte dos imóveis foi lançada em coluna compartilhada com outro(s) quarteirão(ões) (rateado igualmente).";
+              tdInf.appendChild(mark);
+            } else {
+              tdInf.title = `Total de imóveis informados neste quarteirão durante o ciclo vigente`;
+            }
+            tr.appendChild(tdInf);
+
             const tdSt = document.createElement("td");
             if (l.concluido && l.revisao) {
               tdSt.innerHTML = `<span style="color:#92400e; font-weight:800;">⚠️ Revisar</span><span class="qd-badge-revisao">nova ocorrência</span>`;
@@ -28058,6 +28131,39 @@
               tdSt.innerHTML = `<span style="color:#b45309; font-weight:700;">⏳ Em andamento</span>`;
             }
             tr.appendChild(tdSt);
+
+            const tdRest = document.createElement("td");
+            tdRest.className = "qd-num-cell";
+            if (!temEstimativa) {
+              tdRest.style.color = "#94a3b8";
+              tdRest.textContent = "—";
+              tdRest.title = "Cadastre a estimativa de imóveis deste quarteirão no Estrato para calcular o restante";
+            } else {
+              const restamVal = estimativaVal - infVal;
+              if (restamVal < 0) {
+                const dif = formatarNumeroMilhar(Math.abs(restamVal));
+                tdRest.style.color = "#b91c1c";
+                tdRest.innerHTML = `${formatarNumeroMilhar(restamVal)}<span class="qd-restam-sub aumento">▲ aumento (+${dif})</span>`;
+                tdRest.title = `Houve aumento de ${dif} imóvel(is) em relação à estimativa (Informados: ${formatarNumeroMilhar(infVal)} > Estimativa: ${formatarNumeroMilhar(estimativaVal)})`;
+              } else if (restamVal === 0) {
+                tdRest.style.color = "#166534";
+                tdRest.textContent = "0";
+                tdRest.title = `Quantidade informada igual à estimativa (${formatarNumeroMilhar(estimativaVal)})`;
+              } else if (l.concluido) {
+                const dif = formatarNumeroMilhar(restamVal);
+                tdRest.style.color = "#0369a1";
+                tdRest.innerHTML = `${dif}<span class="qd-restam-sub reducao">▼ redução (-${dif})</span>`;
+                tdRest.title = `Quarteirão concluído com redução de ${dif} imóvel(is) em relação à estimativa (Informados: ${formatarNumeroMilhar(infVal)} < Estimativa: ${formatarNumeroMilhar(estimativaVal)})`;
+              } else {
+                const dif = formatarNumeroMilhar(restamVal);
+                tdRest.style.color = "#b45309";
+                tdRest.textContent = dif;
+                tdRest.title = restamVal > estimativaVal
+                  ? `Valor acima da estimativa devido a ajuste negativo nos informados (${formatarNumeroMilhar(infVal)})`
+                  : `Ainda restam ${dif} imóvel(is) para atingir a estimativa (${formatarNumeroMilhar(estimativaVal)})`;
+              }
+            }
+            tr.appendChild(tdRest);
 
             tb.appendChild(tr);
           });
