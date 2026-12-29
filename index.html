@@ -7552,7 +7552,7 @@
           <div class="ocorr-filtros-grid">
             <div class="ocorr-campo">
               <label for="ocorrFiltroAgente">Agente</label>
-              <select id="ocorrFiltroAgente"><option value="">Todos os agentes</option></select>
+              <select id="ocorrFiltroAgente"><option value="">Selecione</option></select>
             </div>
             <div class="ocorr-campo">
               <label for="ocorrFiltroTipo">Situação / Ocorrência</label>
@@ -28378,8 +28378,65 @@
           `;
         }
       }
+      function removerAgenteTesteDeEstado(est) {
+        if (!est || typeof est !== "object") return false;
+        let alterou = false;
+        const agora = (typeof agoraSyncMs === "function") ? agoraSyncMs() : Date.now();
+        const ehAgenteTeste = (ag) => String(ag?.nome || "").trim().toLowerCase() === "agente teste";
+        if (Array.isArray(est.configEquipe?.agentes)) {
+          est.configEquipe.agentes.forEach(ag => {
+            if (ag && !ag._deleted && ehAgenteTeste(ag)) {
+              ag._deleted = true;
+              ag.ativo = false;
+              ag._deletedAtMs = agora;
+              ag.atualizadoEm = agora;
+              alterou = true;
+            }
+          });
+          if (alterou) est.configEquipe._ts = agora;
+        }
+        ["semanas", "semanasLiraa", "semanasBloqueio"].forEach(repoKey => {
+          const repo = est[repoKey];
+          if (!repo || typeof repo !== "object") return;
+          Object.keys(repo).forEach(sk => {
+            const sem = repo[sk];
+            if (!sem || sem._deleted || !sem.dias || typeof sem.dias !== "object") return;
+            let semAlterada = false;
+            const limparDia = (dia) => {
+              if (!dia || typeof dia !== "object" || !Array.isArray(dia.agentes)) return;
+              const idsRem = new Set();
+              let diaAlterado = false;
+              dia.agentes.forEach(ag => {
+                if (ag && !ag._deleted && ehAgenteTeste(ag)) {
+                  ag._deleted = true;
+                  ag.ativo = false;
+                  ag._deletedAtMs = agora;
+                  ag.atualizadoEm = agora;
+                  if (ag.id) idsRem.add(ag.id);
+                  diaAlterado = true;
+                }
+              });
+              if (idsRem.size > 0) {
+                if (Array.isArray(dia.programadosAgentes)) dia.programadosAgentes = dia.programadosAgentes.filter(id => !idsRem.has(id));
+                if (Array.isArray(dia.trabalhadosAgentes)) dia.trabalhadosAgentes = dia.trabalhadosAgentes.filter(id => !idsRem.has(id));
+              }
+              if (diaAlterado) {
+                dia._ts = agora;
+                semAlterada = true;
+                alterou = true;
+              }
+            };
+            Object.values(sem.dias).forEach(limparDia);
+            if (sem.diasExtras && typeof sem.diasExtras === "object") Object.values(sem.diasExtras).forEach(limparDia);
+            if (semAlterada) sem._ts = agora;
+          });
+        });
+        if (alterou && typeof window !== "undefined") window._agenteTesteRemovidoPendente = true;
+        return alterou;
+      }
       function autoCompletarConfigEquipeEEstrato(est) {
         if (!est || typeof est !== "object") return;
+        removerAgenteTesteDeEstado(est);
         if (!est.configEquipe || typeof est.configEquipe !== "object") est.configEquipe = {};
         if (!est.configEquipe._fieldTs || typeof est.configEquipe._fieldTs !== "object") est.configEquipe._fieldTs = {};
         if (!est.configEstrato || typeof est.configEstrato !== "object") est.configEstrato = {};
@@ -34191,7 +34248,12 @@
 
       document.addEventListener("DOMContentLoaded", () => {
         try {
-          inicializarFirebase(); carregar(); autoCarregarSeedCicloSeNecessario(); iniciarSincronizacaoNuvem();
+          inicializarFirebase(); carregar();
+          if (typeof removerAgenteTesteDeEstado === "function" && (removerAgenteTesteDeEstado(estado) || window._agenteTesteRemovidoPendente)) {
+            window._agenteTesteRemovidoPendente = false;
+            salvar("tudo");
+          }
+          autoCarregarSeedCicloSeNecessario(); iniciarSincronizacaoNuvem();
           const btnSeedEscolha = document.getElementById("btnAplicarSeedCicloEscolha");
           if (btnSeedEscolha) {
             btnSeedEscolha.addEventListener("click", async () => {
@@ -35874,7 +35936,7 @@
                 }
               });
               const listaAg = Array.from(mapaAg.entries()).sort((a, b) => a[1].nome.localeCompare(b[1].nome, "pt-BR"));
-              selAg.innerHTML = `<option value="">Todos os agentes</option>` + listaAg.map(([ch, info]) =>
+              selAg.innerHTML = `<option value="">Selecione</option>` + listaAg.map(([ch, info]) =>
                 `<option value="${escaparHtmlSegura(ch)}">${escaparHtmlSegura(info.nome)}${info.ativo ? "" : " (inativo)"}</option>`
               ).join("");
               if (prevAg && mapaAg.has(prevAg)) selAg.value = prevAg;
@@ -35926,6 +35988,8 @@
             const semAtiva = String(estado?.semanaAtiva || "");
             const sAtual = (typeof repoAtivo === "function") ? repoAtivo(atAtiva)?.[semAtiva] : null;
             const cicloAtivo = sAtual ? normalizarNumeroCiclo(sAtual.cabecalho?.ciclo || "1") : "1";
+
+            if (!f.agente) return [];
 
             const filtrados = todos.filter(r => {
               if (f.agente && r.agenteChave !== f.agente) return false;
@@ -36082,10 +36146,28 @@
             return lista;
           }
 
-          function renderizarTabelaHistoricoOcorrencias(filtrados) {
+          function renderizarTabelaHistoricoOcorrencias(filtrados, aguardandoAgente = false) {
             const wrap = document.getElementById("ocorrHistoricoContainer");
             const pag = document.getElementById("ocorrPaginacaoContainer");
             if (!wrap) return;
+            if (aguardandoAgente) {
+              wrap.innerHTML = `
+                <table class="ocorr-tabela">
+                  <thead>
+                    <tr>
+                      <th>Agente</th>
+                      <th>Data</th>
+                      <th>Situação / Ocorrência</th>
+                      <th class="num">Produção</th>
+                      <th class="num col-acao-ocorr">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              `;
+              if (pag) pag.innerHTML = "";
+              return;
+            }
             if (filtrados.length === 0) {
               wrap.innerHTML = `<div class="ocorr-vazio">Nenhuma ocorrência encontrada para os filtros selecionados.</div>`;
               if (pag) pag.innerHTML = "";
@@ -36165,9 +36247,13 @@
             }
           }
 
-          function renderizarTabelaResumoPorAgente(filtrados) {
+          function renderizarTabelaResumoPorAgente(filtrados, aguardandoAgente = false) {
             const wrap = document.getElementById("ocorrResumoAgentesContainer");
             if (!wrap) return;
+            if (aguardandoAgente) {
+              wrap.innerHTML = `<div class="ocorr-vazio">Selecione um agente para visualizar o resumo.</div>`;
+              return;
+            }
             if (filtrados.length === 0) {
               wrap.innerHTML = `<div class="ocorr-vazio">Nenhum dado encontrado para os filtros selecionados.</div>`;
               return;
@@ -36347,11 +36433,16 @@
             const todos = coletarTodosRegistrosOcorrencias();
             if (repopularOpcoes) popularOpcoesFiltrosOcorrencias(todos);
             const f = obterFiltrosOcorrencias();
-            const filtrados = filtrarRegistrosOcorrencias(todos, f);
+            const aguardandoAgente = !f.agente;
+            const filtrados = aguardandoAgente ? [] : filtrarRegistrosOcorrencias(todos, f);
             _ocorrUltimosFiltrados = filtrados;
 
             const cnt = document.getElementById("ocorrContagemFiltro");
-            if (cnt) cnt.textContent = `${filtrados.length} ${filtrados.length === 1 ? "registro encontrado" : "registros encontrados"}`;
+            if (cnt) {
+              cnt.textContent = aguardandoAgente
+                ? "Selecione um agente"
+                : `${filtrados.length} ${filtrados.length === 1 ? "registro encontrado" : "registros encontrados"}`;
+            }
 
             const resumoFiltros = document.getElementById("ocorrPrintResumoFiltros");
             if (resumoFiltros) {
@@ -36360,7 +36451,7 @@
                 return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].textContent : "";
               };
               const partes = [
-                `Agente: ${txtSel("ocorrFiltroAgente") || "Todos"}`,
+                `Agente: ${f.agente ? (txtSel("ocorrFiltroAgente") || "—") : "Não selecionado"}`,
                 `Tipo: ${txtSel("ocorrFiltroTipo") || "Todas"}`,
                 `Atividade: ${txtSel("ocorrFiltroAtividade") || "Todas"}`,
                 `Período: ${f.periodo === "personalizado" ? `${f.dataIni ? formatarDataBR(f.dataIni) : "início"} a ${f.dataFim ? formatarDataBR(f.dataFim) : "hoje"}` : (txtSel("ocorrFiltroPeriodo") || "Mês atual")}`
@@ -36369,8 +36460,8 @@
             }
 
             renderizarKpisOcorrencias(filtrados);
-            renderizarTabelaHistoricoOcorrencias(filtrados);
-            renderizarTabelaResumoPorAgente(filtrados);
+            renderizarTabelaHistoricoOcorrencias(filtrados, aguardandoAgente);
+            renderizarTabelaResumoPorAgente(filtrados, aguardandoAgente);
           }
           
           function fecharModalDiagnostico() {

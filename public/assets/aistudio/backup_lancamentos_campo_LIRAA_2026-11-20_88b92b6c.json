@@ -1506,19 +1506,6 @@
           "programados": "20",
           "agentes": [
             {
-              "nome": "Agente Teste",
-              "id": "ag1",
-              "valores": {
-                "supDireta": "0",
-                "supTotal": "0",
-                "b1-r1-c1": "Sim",
-                "b1-r2-c1": "10",
-                "b1-r0-c1": "10",
-                "supIndireta": "0"
-              },
-              "ativo": true
-            },
-            {
               "ativo": true,
               "nome": "Augusta Rocha",
               "id": "ag_1792254715655_xwd7",
@@ -1728,16 +1715,6 @@
           "programados": "20",
           "data": "2026-01-19",
           "agentes": [
-            {
-              "valores": {
-                "b1-r0-c1": "10",
-                "b1-r2-c1": "99",
-                "b1-r1-c1": "Sim"
-              },
-              "nome": "Agente Teste",
-              "id": "ag1",
-              "ativo": true
-            },
             {
               "nome": "Augusta Rocha",
               "id": "ag_1792254715279_pepa",
