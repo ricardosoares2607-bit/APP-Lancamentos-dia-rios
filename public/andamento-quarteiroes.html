@@ -1180,6 +1180,24 @@
   .dia.sem-producao.motivo-chuvas { border-color: #2563eb; background: #f8fbff; }
   .dia.sem-producao.motivo-paralisacao { border-color: #db2777; background: #fff8fc; }
   .dia.sem-producao.sem-lancamento table { opacity: 0.72; }
+  .dia-just-auto-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.08);
+    color: inherit;
+    opacity: 0.9;
+    vertical-align: middle;
+  }
+  .semana-dias-tabela td.cel-sem-dia-justificada.auto-justificada {
+    border-style: dashed;
+  }
+  .dia-justificativa-banner.auto-justificada {
+    border-style: dashed;
+  }
   .semana-justificativas-resumo {
     max-width: 700px;
     margin: 10px auto 0;
@@ -4630,8 +4648,11 @@
   window.atualizarComparativosLancamentosDiarios = function() {
     try {
       const mapaLanc = construirMapaInformadosLancamentosPorData();
+      const ctxAuto = typeof construirMapaJustificativasAutomaticasPorData === "function"
+        ? construirMapaJustificativasAutomaticasPorData()
+        : null;
       document.querySelectorAll("#semanas .semana").forEach(divSem => {
-        atualizarTabelaDiasSemana(divSem, mapaLanc);
+        atualizarTabelaDiasSemana(divSem, mapaLanc, ctxAuto);
       });
     } catch (e) {}
   };
@@ -5639,16 +5660,32 @@
           inpData.value = novaData;
         }
         const vals = dadosSemana.valores || {};
-        const selJust = document.getElementById(`just-motivo-${idSemana}-${dIdx}`);
-        const inpObs = document.getElementById(`just-obs-${idSemana}-${dIdx}`);
-        const novoMotivo = vals[`just-motivo-${idSemana}-${dIdx}`] !== undefined ? String(vals[`just-motivo-${idSemana}-${dIdx}`]) : "";
-        const novaObs = vals[`just-obs-${idSemana}-${dIdx}`] !== undefined ? String(vals[`just-obs-${idSemana}-${dIdx}`]) : "";
+        const valsTs = dadosSemana.valoresTs || {};
+        const kMotRem = `just-motivo-${idSemana}-${dIdx}`;
+        const kObsRem = `just-obs-${idSemana}-${dIdx}`;
+        const selJust = document.getElementById(kMotRem);
+        const inpObs = document.getElementById(kObsRem);
+        const novoMotivo = vals[kMotRem] !== undefined ? String(vals[kMotRem]) : "";
+        const novaObs = vals[kObsRem] !== undefined ? String(vals[kObsRem]) : "";
+        const temManualRem = Boolean(novoMotivo || novaObs || Number(valsTs[kMotRem]) > 0 || Number(valsTs[kObsRem]) > 0);
         if (selJust && document.activeElement !== selJust) {
-          garantirOpcaoSelectJustificativa(selJust, novoMotivo);
-          if (selJust.value !== novoMotivo) selJust.value = novoMotivo;
+          if (temManualRem) {
+            delete selJust.dataset.autoJust;
+            delete selJust.dataset.autoOrigem;
+            delete selJust.dataset.autoFonte;
+            garantirOpcaoSelectJustificativa(selJust, novoMotivo);
+            if (selJust.value !== novoMotivo) selJust.value = novoMotivo;
+          } else if (selJust.dataset.autoJust !== "1" && selJust.value !== "") {
+            selJust.value = "";
+          }
         }
-        if (inpObs && document.activeElement !== inpObs && inpObs.value !== novaObs) {
-          inpObs.value = novaObs;
+        if (inpObs && document.activeElement !== inpObs) {
+          if (temManualRem) {
+            delete inpObs.dataset.autoJust;
+            if (inpObs.value !== novaObs) inpObs.value = novaObs;
+          } else if (inpObs.dataset.autoJust !== "1" && inpObs.value !== "") {
+            inpObs.value = "";
+          }
         }
         bloco.querySelectorAll("tbody input:not([data-formula])").forEach(inp => {
           if (!inp.id || document.activeElement === inp) return;
@@ -6465,11 +6502,11 @@
     }
     const selsJust = divSemana.querySelectorAll(".select-justificativa-dia");
     for (const sel of selsJust) {
-      if (String(sel.value || "").trim() !== "") return true;
+      if (sel.dataset.autoJust !== "1" && String(sel.value || "").trim() !== "") return true;
     }
     const inpsObs = divSemana.querySelectorAll(".input-justificativa-obs");
     for (const inpO of inpsObs) {
-      if (String(inpO.value || "").trim() !== "") return true;
+      if (inpO.dataset.autoJust !== "1" && String(inpO.value || "").trim() !== "") return true;
     }
     return false;
   }
@@ -6780,6 +6817,7 @@
     { value: "Ponto Facultativo", label: "🟠 Ponto Facultativo" },
     { value: "Chuvas", label: "🌧️ Chuvas" },
     { value: "Paralisação", label: "⛔ Paralisação" },
+    { value: "Greve", label: "⛔ Greve" },
     { value: "Reunião / Capacitação", label: "📋 Reunião / Capacitação" },
     { value: "Folga / Compensação", label: "🗓️ Folga / Compensação" },
     { value: "Outro", label: "✏️ Outro motivo..." }
@@ -6820,7 +6858,7 @@
     if (m.includes("feriado")) return "motivo-feriado";
     if (m.includes("ponto") || m.includes("facultativo")) return "motivo-pf";
     if (m.includes("chuva")) return "motivo-chuvas";
-    if (m.includes("paralis")) return "motivo-paralisacao";
+    if (m.includes("paralis") || m.includes("greve")) return "motivo-paralisacao";
     return "motivo-outro";
   }
 
@@ -6830,7 +6868,7 @@
     if (m.includes("feriado")) return "🔴";
     if (m.includes("ponto") || m.includes("facultativo")) return "🟠";
     if (m.includes("chuva")) return "🌧️";
-    if (m.includes("paralis")) return "⛔";
+    if (m.includes("paralis") || m.includes("greve")) return "⛔";
     if (m.includes("reuni") || m.includes("capacit")) return "📋";
     if (m.includes("folga") || m.includes("compens")) return "🗓️";
     return "📝";
@@ -6845,14 +6883,330 @@
     return m || o;
   }
 
+  const _cacheFeriadosOficiaisAuto = new Map();
+
+  function _ehDataISOValidaAuto(iso) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(iso || "").trim());
+  }
+
+  function _ehTipoCalendarioOficialAuto(v) {
+    const t = String(v || "").trim().toLowerCase();
+    return t === "feriado" || t === "ponto facultativo";
+  }
+
+  function _normalizarTipoCalendarioOficialAuto(v) {
+    const t = String(v || "").trim().toLowerCase();
+    if (t === "feriado") return "Feriado";
+    if (t === "ponto facultativo") return "Ponto Facultativo";
+    return "";
+  }
+
+  function _calcularPascoaISOAuto(ano) {
+    const y = Number(ano) || new Date().getFullYear();
+    const a = y % 19;
+    const b = Math.floor(y / 100);
+    const c = y % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mes = Math.floor((h + l - 7 * m + 114) / 31);
+    const dia = ((h + l - 7 * m + 114) % 31) + 1;
+    return `${y}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+  }
+
+  function _obterMapaFeriadosOficiaisAnoAuto(ano) {
+    const y = Number(ano);
+    if (!y || y < 1900 || y > 2200) return new Map();
+    if (_cacheFeriadosOficiaisAuto.has(y)) return _cacheFeriadosOficiaisAuto.get(y);
+    const mapa = new Map();
+    let lista = null;
+    try {
+      if (window.parent && window.parent !== window && typeof window.parent.gerarFeriadosOficiaisAno === "function") {
+        lista = window.parent.gerarFeriadosOficiaisAno(y);
+      }
+    } catch (e) {}
+    if (!Array.isArray(lista) || lista.length === 0) {
+      const pascoa = _calcularPascoaISOAuto(y);
+      lista = [
+        { iso: `${y}-01-01`, descricao: "Confraternização Universal", tipoSugerido: "Feriado" },
+        { iso: adicionarDiasISOLocal(pascoa, -48), descricao: "Carnaval (Segunda-feira)", tipoSugerido: "Ponto Facultativo" },
+        { iso: adicionarDiasISOLocal(pascoa, -47), descricao: "Carnaval (Terça-feira)", tipoSugerido: "Ponto Facultativo" },
+        { iso: adicionarDiasISOLocal(pascoa, -46), descricao: "Quarta-feira de Cinzas", tipoSugerido: "Ponto Facultativo" },
+        { iso: adicionarDiasISOLocal(pascoa, -2), descricao: "Paixão de Cristo (Sexta-Feira Santa)", tipoSugerido: "Feriado" },
+        { iso: `${y}-04-21`, descricao: "Tiradentes", tipoSugerido: "Feriado" },
+        { iso: `${y}-05-01`, descricao: "Dia Mundial do Trabalho", tipoSugerido: "Feriado" },
+        { iso: adicionarDiasISOLocal(pascoa, 60), descricao: "Corpus Christi", tipoSugerido: "Ponto Facultativo" },
+        { iso: `${y}-06-24`, descricao: "São João", tipoSugerido: "Feriado" },
+        { iso: `${y}-07-02`, descricao: "Independência da Bahia", tipoSugerido: "Feriado" },
+        { iso: `${y}-09-07`, descricao: "Independência do Brasil", tipoSugerido: "Feriado" },
+        { iso: `${y}-10-12`, descricao: "Nossa Senhora Aparecida", tipoSugerido: "Feriado" },
+        { iso: `${y}-10-28`, descricao: "Dia do Servidor Público", tipoSugerido: "Ponto Facultativo" },
+        { iso: `${y}-11-02`, descricao: "Finados", tipoSugerido: "Feriado" },
+        { iso: `${y}-11-15`, descricao: "Proclamação da República", tipoSugerido: "Feriado" },
+        { iso: `${y}-11-20`, descricao: "Dia Nacional de Zumbi e da Consciência Negra", tipoSugerido: "Feriado" },
+        { iso: `${y}-12-08`, descricao: "Nossa Senhora da Conceição da Praia", tipoSugerido: "Feriado" },
+        { iso: `${y}-12-25`, descricao: "Natal", tipoSugerido: "Feriado" }
+      ];
+    }
+    lista.forEach(item => {
+      if (item && _ehDataISOValidaAuto(item.iso)) {
+        mapa.set(String(item.iso).trim(), {
+          tipo: _normalizarTipoCalendarioOficialAuto(item.tipoSugerido) || "Feriado",
+          descricao: String(item.descricao || "").trim()
+        });
+      }
+    });
+    _cacheFeriadosOficiaisAuto.set(y, mapa);
+    return mapa;
+  }
+
+  function _obterDescricaoFeriadoOficialAuto(iso) {
+    if (!_ehDataISOValidaAuto(iso)) return "";
+    const ano = Number(String(iso).slice(0, 4));
+    const ofc = _obterMapaFeriadosOficiaisAnoAuto(ano).get(iso);
+    return ofc ? String(ofc.descricao || "").trim() : "";
+  }
+
+  function _normalizarMotivoAutoSemProducao(rawTipo, rawDesc = "") {
+    const tipoLimpo = String(rawTipo || "").trim();
+    const descLimpa = String(rawDesc || "").trim();
+    const t = tipoLimpo.toLowerCase();
+    if (!t) return null;
+    if (t === "feriado") return { motivo: "Feriado", obs: descLimpa };
+    if (t === "ponto facultativo" || t === "ponto fac.") return { motivo: "Ponto Facultativo", obs: descLimpa };
+    if (t.includes("chuva")) return { motivo: "Chuvas", obs: descLimpa };
+    if (t.includes("paralis")) return { motivo: "Paralisação", obs: descLimpa };
+    if (t.includes("greve")) {
+      const obsGreve = descLimpa || (t !== "greve" ? tipoLimpo : "");
+      return { motivo: "Greve", obs: obsGreve };
+    }
+    if (t.includes("capacit") || t.includes("reuni") || t.includes("assembleia") || t.includes("assembléia")) {
+      return { motivo: "Reunião / Capacitação", obs: descLimpa || tipoLimpo };
+    }
+    if (t === "outro" || t === "outros") {
+      return { motivo: "Outro", obs: descLimpa || "Ocorrência geral da equipe" };
+    }
+    return { motivo: "Outro", obs: descLimpa ? `${tipoLimpo} — ${descLimpa}` : tipoLimpo };
+  }
+
+  function _lerExcecaoCalendarioAuto(est, iso) {
+    if (!est || !est.calendarioExcecoes || !_ehDataISOValidaAuto(iso)) return null;
+    const raw = est.calendarioExcecoes[iso];
+    if (raw === undefined || raw === null) return null;
+    if (typeof raw === "string") {
+      const tipo = _normalizarTipoCalendarioOficialAuto(raw);
+      return { tipo, descricao: "", transferidoPara: "", atualizadoEm: 0, explicito: true };
+    }
+    if (typeof raw !== "object") return null;
+    const tipo = _normalizarTipoCalendarioOficialAuto(raw.tipo);
+    const transferidoPara = _ehDataISOValidaAuto(raw.transferidoPara) ? String(raw.transferidoPara).trim() : "";
+    const atualizadoEm = Number(raw.atualizadoEm) || 0;
+    const descricao = (tipo || transferidoPara) ? String(raw.descricao || "").trim() : "";
+    const explicito = Boolean(tipo || transferidoPara || atualizadoEm > 0);
+    return { tipo, descricao, transferidoPara, atualizadoEm, explicito };
+  }
+
+  function construirMapaJustificativasAutomaticasPorData() {
+    const mapa = new Map();
+    const excPorData = new Map();
+    const lancPrincipalPorData = new Map();
+    const lancOficialPorData = new Map();
+    const est = lerEstadoPrincipalParaComparativo();
+    if (!est || typeof est !== "object") {
+      return { mapa, excPorData };
+    }
+
+    if (est.calendarioExcecoes && typeof est.calendarioExcecoes === "object") {
+      Object.keys(est.calendarioExcecoes).forEach(isoRaw => {
+        const iso = String(isoRaw || "").trim();
+        if (!_ehDataISOValidaAuto(iso)) return;
+        const exc = _lerExcecaoCalendarioAuto(est, iso);
+        if (exc && exc.explicito) excPorData.set(iso, exc);
+      });
+    }
+
+    const colPrincipal = V2_ANDAMENTO_TIPO === "liraa" ? est.semanasLiraa : est.semanas;
+    const colsExtras = V2_ANDAMENTO_TIPO === "liraa"
+      ? [est.semanas, est.semanasBloqueio]
+      : [est.semanasLiraa, est.semanasBloqueio];
+
+    const varrerColecao = (colecao, destino, apenasOficial) => {
+      if (!colecao || typeof colecao !== "object") return;
+      Object.values(colecao).forEach(sem => {
+        if (!sem || sem._deleted) return;
+        const diasList = [
+          ...Object.values(sem.dias || {}),
+          ...Object.values(sem.diasExtras || {})
+        ];
+        diasList.forEach(diaObj => {
+          if (!diaObj || diaObj._deleted) return;
+          const iso = String(diaObj.data || "").trim();
+          if (!_ehDataISOValidaAuto(iso)) return;
+          let rawOc = diaObj.ocorrenciaDiaGeral !== undefined ? String(diaObj.ocorrenciaDiaGeral || "").trim() : "";
+          let descOc = String(diaObj.ocorrenciaDiaGeralDesc || "").trim();
+          if (!rawOc && diaObj.ocorrenciaDiaGeral === undefined && Array.isArray(diaObj.agentes)) {
+            for (const ag of diaObj.agentes) {
+              if (!ag || ag._deleted || ag.ativo === false) continue;
+              const arr = Array.isArray(ag.ocorrencias)
+                ? ag.ocorrencias
+                : (ag.ocorrencia ? [ag.ocorrencia] : []);
+              const achada = arr.find(o => _ehTipoCalendarioOficialAuto(o));
+              if (achada) {
+                rawOc = _normalizarTipoCalendarioOficialAuto(achada);
+                break;
+              }
+            }
+          }
+          if (apenasOficial && !_ehTipoCalendarioOficialAuto(rawOc)) return;
+          const tsDia = Number(diaObj._fieldTs?.ocorrenciaDiaGeral || diaObj._ts) || 0;
+          const prev = destino.get(iso);
+          if (!prev || tsDia > prev.ts || (tsDia === prev.ts && rawOc && !prev.rawOc)) {
+            destino.set(iso, { rawOc, descOc, ts: tsDia });
+          }
+        });
+      });
+    };
+
+    varrerColecao(colPrincipal, lancPrincipalPorData, false);
+    colsExtras.forEach(c => varrerColecao(c, lancOficialPorData, true));
+
+    const todasDatas = new Set([
+      ...excPorData.keys(),
+      ...lancPrincipalPorData.keys(),
+      ...lancOficialPorData.keys()
+    ]);
+
+    todasDatas.forEach(iso => {
+      const exc = excPorData.get(iso) || null;
+      const lp = lancPrincipalPorData.get(iso) || null;
+      const lo = lancOficialPorData.get(iso) || null;
+      const ocDia = (lp && lp.rawOc) ? lp : ((lo && lo.rawOc) ? lo : null);
+      const tsExc = exc ? exc.atualizadoEm : -1;
+      const tsDia = ocDia ? ocDia.ts : -1;
+      const ocEhOficial = Boolean(ocDia && _ehTipoCalendarioOficialAuto(ocDia.rawOc));
+
+      if (exc && exc.tipo && (!ocDia || ocEhOficial || tsExc >= tsDia)) {
+        const descCal = exc.descricao || _obterDescricaoFeriadoOficialAuto(iso);
+        const norm = _normalizarMotivoAutoSemProducao(exc.tipo, descCal);
+        if (norm) {
+          mapa.set(iso, {
+            motivo: norm.motivo,
+            obs: norm.obs,
+            origem: "calendario",
+            fonteTxt: "Calendário",
+            texto: formatarTextoJustificativaDia(norm.motivo, norm.obs)
+          });
+        }
+        return;
+      }
+
+      if (ocDia && ocDia.rawOc) {
+        const descFinal = ocEhOficial
+          ? (exc?.descricao || _obterDescricaoFeriadoOficialAuto(iso) || ocDia.descOc)
+          : ocDia.descOc;
+        const norm = _normalizarMotivoAutoSemProducao(ocDia.rawOc, descFinal);
+        if (norm) {
+          mapa.set(iso, {
+            motivo: norm.motivo,
+            obs: norm.obs,
+            origem: ocEhOficial ? "calendario" : "lancamentos",
+            fonteTxt: ocEhOficial ? "Calendário" : "Lançamentos Diários",
+            texto: formatarTextoJustificativaDia(norm.motivo, norm.obs)
+          });
+        }
+        return;
+      }
+    });
+
+    return { mapa, excPorData };
+  }
+
+  function obterJustificativaAutomaticaPorData(iso, ctxAutoOpt = null) {
+    const dataISO = String(iso || "").trim();
+    if (!_ehDataISOValidaAuto(dataISO)) return null;
+    const ctx = ctxAutoOpt || construirMapaJustificativasAutomaticasPorData();
+    if (ctx.mapa && ctx.mapa.has(dataISO)) return ctx.mapa.get(dataISO);
+    const exc = ctx.excPorData ? ctx.excPorData.get(dataISO) : null;
+    if (exc && exc.explicito && !exc.tipo) return null;
+    const ano = Number(dataISO.slice(0, 4));
+    const ofc = _obterMapaFeriadosOficiaisAnoAuto(ano).get(dataISO);
+    if (ofc) {
+      return {
+        motivo: ofc.tipo,
+        obs: ofc.descricao,
+        origem: "calendario",
+        fonteTxt: "Calendário oficial",
+        texto: formatarTextoJustificativaDia(ofc.tipo, ofc.descricao)
+      };
+    }
+    return null;
+  }
+
+  function sincronizarJustificativasAutomaticasSemana(divSemana, ctxAutoOpt = null) {
+    if (!divSemana) return;
+    const idSemana = divSemana.dataset.semana;
+    const sm = _v2Meta?.diarioSemanaMeta?.[String(idSemana)] || null;
+    const ctx = ctxAutoOpt || construirMapaJustificativasAutomaticasPorData();
+    dias.forEach((_, dIdx) => {
+      const bloco = divSemana.querySelector(`.dia[data-dia-index="${dIdx}"]`);
+      if (!bloco) return;
+      const kMot = `just-motivo-${idSemana}-${dIdx}`;
+      const kObs = `just-obs-${idSemana}-${dIdx}`;
+      const selJust = document.getElementById(kMot);
+      const inpObs = document.getElementById(kObs);
+      if (!selJust || !inpObs) return;
+      if (document.activeElement === selJust || document.activeElement === inpObs) return;
+
+      const temCarimboManual = Boolean(sm?.valoresTs && (Number(sm.valoresTs[kMot]) > 0 || Number(sm.valoresTs[kObs]) > 0));
+      const jaEhAuto = selJust.dataset.autoJust === "1";
+      const temValorManual = !jaEhAuto && (selJust.value.trim() !== "" || inpObs.value.trim() !== "");
+      if (temCarimboManual || temValorManual) return;
+
+      const dataISO = String(bloco.querySelector('input[type="date"]')?.value || "").trim();
+      const auto = dataISO ? obterJustificativaAutomaticaPorData(dataISO, ctx) : null;
+      if (auto) {
+        garantirOpcaoSelectJustificativa(selJust, auto.motivo);
+        selJust.value = auto.motivo;
+        inpObs.value = auto.obs || "";
+        selJust.dataset.autoJust = "1";
+        selJust.dataset.autoOrigem = auto.origem;
+        selJust.dataset.autoFonte = auto.fonteTxt;
+        inpObs.dataset.autoJust = "1";
+        atualizarEstadoVisualJustificativaDia(bloco, divSemana);
+      } else if (jaEhAuto) {
+        selJust.value = "";
+        inpObs.value = "";
+        delete selJust.dataset.autoJust;
+        delete selJust.dataset.autoOrigem;
+        delete selJust.dataset.autoFonte;
+        delete inpObs.dataset.autoJust;
+        atualizarEstadoVisualJustificativaDia(bloco, divSemana);
+      }
+    });
+  }
+
   function obterJustificativaDiaDom(divSemana, dIdx) {
-    if (!divSemana) return { motivo: "", obs: "", texto: "" };
+    if (!divSemana) return { motivo: "", obs: "", texto: "", auto: false, autoOrigem: "", autoFonte: "" };
     const idSemana = divSemana.dataset.semana;
     const sel = document.getElementById(`just-motivo-${idSemana}-${dIdx}`);
     const inp = document.getElementById(`just-obs-${idSemana}-${dIdx}`);
     const motivo = sel ? sel.value.trim() : "";
     const obs = inp ? inp.value.trim() : "";
-    return { motivo, obs, texto: formatarTextoJustificativaDia(motivo, obs) };
+    const auto = Boolean(sel && sel.dataset.autoJust === "1");
+    return {
+      motivo,
+      obs,
+      texto: formatarTextoJustificativaDia(motivo, obs),
+      auto,
+      autoOrigem: auto ? (sel.dataset.autoOrigem || "") : "",
+      autoFonte: auto ? (sel.dataset.autoFonte || "") : ""
+    };
   }
 
   function diaTemLancamentoProducaoDom(blocoDia) {
@@ -6905,7 +7259,7 @@
     if (!divSemana) return;
     const idSemana = divSemana.dataset.semana;
     const dIdx = Number(blocoDia.dataset.diaIndex);
-    const { motivo, obs, texto } = obterJustificativaDiaDom(divSemana, dIdx);
+    const { motivo, obs, texto, auto, autoFonte } = obterJustificativaDiaDom(divSemana, dIdx);
     const temJust = Boolean(texto);
     const clsMotivo = obterClasseMotivoSemProducao(motivo);
     const temLancamento = diaTemLancamentoProducaoDom(blocoDia);
@@ -6924,13 +7278,23 @@
 
     const banner = blocoDia.querySelector(".dia-justificativa-banner");
     if (banner) {
-      banner.className = "dia-justificativa-banner" + (clsMotivo ? ` ${clsMotivo}` : "");
+      banner.className = "dia-justificativa-banner" + (clsMotivo ? ` ${clsMotivo}` : "") + (auto ? " auto-justificada" : "");
       if (temJust) {
         const icone = obterIconeMotivoSemProducao(motivo);
         banner.textContent = `${icone} Sem produção: ${texto}`;
+        if (auto && autoFonte) {
+          const tag = document.createElement("span");
+          tag.className = "dia-just-auto-tag";
+          tag.textContent = `Auto · ${autoFonte}`;
+          banner.appendChild(tag);
+          banner.title = `Aplicado automaticamente de ${autoFonte}. Você pode alterar ou limpar manualmente.`;
+        } else {
+          banner.title = "";
+        }
         banner.style.display = "block";
       } else {
         banner.textContent = "";
+        banner.title = "";
         banner.style.display = "none";
       }
     }
@@ -6939,6 +7303,9 @@
     if (selSemDia && document.activeElement !== selSemDia) {
       garantirOpcaoSelectJustificativa(selSemDia, motivo);
       if (selSemDia.value !== motivo) selSemDia.value = motivo;
+      selSemDia.title = auto && autoFonte
+        ? `Automático de ${autoFonte}: ${texto}`
+        : `Justificar porque não houve produção em ${dias[dIdx] || "este dia"}`;
     }
     const inpSemObs = divSemana.querySelector(`.semana-dia-just-obs[data-dia-index="${dIdx}"]`);
     if (inpSemObs) {
@@ -6951,9 +7318,11 @@
     if (btnSemLimpar) btnSemLimpar.style.display = temJust ? "inline-block" : "none";
   }
 
-  function atualizarTabelaDiasSemana(divSemana, mapaLancOpt = null) {
+  function atualizarTabelaDiasSemana(divSemana, mapaLancOpt = null, ctxAutoOpt = null) {
     if (!divSemana) return;
     const idSemana = divSemana.dataset.semana;
+    const ctxAuto = ctxAutoOpt || construirMapaJustificativasAutomaticasPorData();
+    sincronizarJustificativasAutomaticasSemana(divSemana, ctxAuto);
     const mapaLanc = mapaLancOpt || construirMapaInformadosLancamentosPorData();
     let qtdJust = 0;
     let qtdCompConformes = 0;
@@ -6966,16 +7335,17 @@
       if (thEl) {
         thEl.textContent = dataBR ? `${dia.slice(0, 3)} · ${dataBR.slice(0, 5)}` : dia;
       }
-      const { motivo, obs, texto } = obterJustificativaDiaDom(divSemana, dIdx);
+      const { motivo, obs, texto, auto, autoFonte } = obterJustificativaDiaDom(divSemana, dIdx);
       const clsMotivo = obterClasseMotivoSemProducao(motivo);
       const temJust = Boolean(texto);
       if (temJust) qtdJust++;
 
       const tdEl = divSemana.querySelector(`[data-sem-dia-td="${idSemana}-${dIdx}"]`);
       if (tdEl) {
-        tdEl.classList.remove("cel-sem-dia-justificada", "motivo-feriado", "motivo-pf", "motivo-chuvas", "motivo-paralisacao", "motivo-outro");
+        tdEl.classList.remove("cel-sem-dia-justificada", "auto-justificada", "motivo-feriado", "motivo-pf", "motivo-chuvas", "motivo-paralisacao", "motivo-outro");
         if (temJust) {
           tdEl.classList.add("cel-sem-dia-justificada");
+          if (auto) tdEl.classList.add("auto-justificada");
           if (clsMotivo) tdEl.classList.add(clsMotivo);
         }
       }
@@ -6990,7 +7360,9 @@
           if (clsMotivo) statusEl.classList.add(clsMotivo);
           const icone = obterIconeMotivoSemProducao(motivo);
           statusEl.textContent = `${icone} ${texto}`;
-          statusEl.title = `Sem produção: ${texto}`;
+          statusEl.title = auto && autoFonte
+            ? `Automático (${autoFonte}): ${texto}`
+            : `Sem produção: ${texto}`;
         } else if (temLanc || totDia > 0) {
           statusEl.classList.add("com-producao");
           statusEl.textContent = `🟢 Produção: ${formatarInteiro2Digitos(totDia)}`;
@@ -7079,9 +7451,17 @@
     if (selJust) {
       garantirOpcaoSelectJustificativa(selJust, mVal);
       selJust.value = mVal;
+      if (opcoes.carimbar !== false) {
+        delete selJust.dataset.autoJust;
+        delete selJust.dataset.autoOrigem;
+        delete selJust.dataset.autoFonte;
+      }
     }
     if (inpObs) {
       inpObs.value = oVal;
+      if (opcoes.carimbar !== false) {
+        delete inpObs.dataset.autoJust;
+      }
     }
 
     if (opcoes.carimbar !== false) {
@@ -7146,6 +7526,9 @@
         if (selJ) {
           garantirOpcaoSelectJustificativa(selJ, justInfo.motivo);
           selJ.value = justInfo.motivo;
+          selJ.dataset.origEraAuto = justInfo.auto ? "1" : "0";
+          selJ.dataset.origMotivo = justInfo.motivo;
+          selJ.dataset.origObs = justInfo.obs;
         }
         if (inpJO) inpJO.value = justInfo.obs;
         aoAlterarJustModalConfigSemana(i);
@@ -7162,7 +7545,12 @@
         if (el) el.value = sug.datas[i] || "";
         const selJ = document.getElementById(`cfgSemJust${i}`);
         const inpJO = document.getElementById(`cfgSemJustObs${i}`);
-        if (selJ) selJ.value = "";
+        if (selJ) {
+          selJ.value = "";
+          delete selJ.dataset.origEraAuto;
+          delete selJ.dataset.origMotivo;
+          delete selJ.dataset.origObs;
+        }
         if (inpJO) inpJO.value = "";
         aoAlterarJustModalConfigSemana(i);
       }
@@ -7220,7 +7608,16 @@
           marcarCarimboDiario(_cfgSemEdicaoId, "data", idx, agora);
         });
         for (let idx = 0; idx < 5; idx++) {
-          definirJustificativaDiaDom(divSem, idx, justs[idx], justObs[idx], { garantirData: false, ts: agora, salvar: false });
+          const selJ = document.getElementById(`cfgSemJust${idx}`);
+          const eraAutoSemMudanca = Boolean(
+            selJ &&
+            selJ.dataset.origEraAuto === "1" &&
+            String(selJ.dataset.origMotivo || "") === justs[idx] &&
+            String(selJ.dataset.origObs || "") === justObs[idx]
+          );
+          if (!eraAutoSemMudanca) {
+            definirJustificativaDiaDom(divSem, idx, justs[idx], justObs[idx], { garantirData: false, ts: agora, salvar: false });
+          }
         }
         _estadoManualRecolhidoSemanas.set(String(_cfgSemEdicaoId), false);
         verificarBloqueioSemana(divSem);
@@ -14776,8 +15173,12 @@
         });
         const kMot = `just-motivo-${idSemana}-${dIdx}`;
         const kObs = `just-obs-${idSemana}-${dIdx}`;
-        const vMot = document.getElementById(kMot)?.value?.trim() || "";
-        const vObs = document.getElementById(kObs)?.value?.trim() || "";
+        const elMot = document.getElementById(kMot);
+        const elObs = document.getElementById(kObs);
+        const ehAutoMot = Boolean(elMot && elMot.dataset.autoJust === "1");
+        const ehAutoObs = Boolean(elObs && elObs.dataset.autoJust === "1");
+        const vMot = ehAutoMot ? "" : (elMot?.value?.trim() || "");
+        const vObs = ehAutoObs ? "" : (elObs?.value?.trim() || "");
         if (vMot || (sm.valoresTs && sm.valoresTs[kMot])) valores[kMot] = vMot;
         if (vObs || (sm.valoresTs && sm.valoresTs[kObs])) valores[kObs] = vObs;
       });

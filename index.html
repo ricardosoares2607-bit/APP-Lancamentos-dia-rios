@@ -12509,6 +12509,7 @@
         try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
         try { if (abaEstaAtiva("ciclo")) renderizarCiclo(); } catch(e) {}
         try { if (abaEstaAtiva("resumo")) { renderizarCabecalhoResumo(); renderizarRodape(); renderizarResumo(); } } catch(e) {}
+        try { document.getElementById("iframeAndamentoQuarteiroes")?.contentWindow?.atualizarComparativosLancamentosDiarios?.(); } catch(e) {}
       }
       const CAL_EPI_MARCADORES = {
         observacao: { label: "Observação", icone: "📌", cor: "#0284c7" },
@@ -19231,6 +19232,7 @@
           try { renderizar(); atualizarTotais(); } catch(e) {}
           try { if (abaEstaAtiva("resumo")) { renderizarRodape(); renderizarResumo(); } } catch(e) {}
           try { if (abaEstaAtiva("producao-individual")) renderizarProducaoIndividual(); } catch(e) {}
+          try { document.getElementById("iframeAndamentoQuarteiroes")?.contentWindow?.atualizarComparativosLancamentosDiarios?.(); } catch(e) {}
         }
       }
       function diaTemOcorrenciaSemExpediente(dia) {
