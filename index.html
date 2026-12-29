@@ -8779,13 +8779,13 @@
             <div>
               <label style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Motivo da inatividade:</label>
               <div class="motivo-opcoes-lista" id="grupoMotivoInatividade">
-                <label class="motivo-opcao-card selecionado"><input type="radio" name="motivoInatividade" value="Férias" checked /><span>Férias</span></label>
-                <label class="motivo-opcao-card"><input type="radio" name="motivoInatividade" value="Licença-prêmio" /><span>Licença-prêmio</span></label>
+                <label class="motivo-opcao-card selecionado"><input type="radio" name="motivoInatividade" value="Código 39 - Férias" checked /><span>Código 39 - Férias</span></label>
+                <label class="motivo-opcao-card"><input type="radio" name="motivoInatividade" value="Código 34 - Licença especial" /><span>Código 34 - Licença especial</span></label>
                 <label class="motivo-opcao-card"><input type="radio" name="motivoInatividade" value="Outros motivos" /><span>Outros motivos</span></label>
               </div>
             </div>
             <div id="grupoDescricaoOutrosMotivos" style="display: none;">
-              <label for="inputDescricaoInatividade" style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Descrição do motivo <span style="color: #dc2626;">*</span>:</label>
+              <label id="labelDescricaoInatividade" for="inputDescricaoInatividade" style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Descrição do motivo <span style="color: #dc2626;">*</span>:</label>
               <input type="text" id="inputDescricaoInatividade" maxlength="160" placeholder="Informe o motivo da inatividade..." style="width: 100%; min-height: 40px; padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem;" />
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
@@ -29637,7 +29637,7 @@
           cont.appendChild(card);
         });
       }
-      const MOTIVOS_INATIVIDADE_PADRAO = ["Férias", "Licença-prêmio", "Outros motivos"];
+      const MOTIVOS_INATIVIDADE_PADRAO = ["Código 39 - Férias", "Código 34 - Licença especial", "Outros motivos"];
       function escaparHtmlSegura(val) {
         return String(val ?? "")
           .replace(/&/g, "&amp;")
@@ -29663,6 +29663,9 @@
         const desc = String(reg.descricao || "").trim();
         if (mot === "Outros motivos") {
           return desc ? `Outros motivos — ${desc}` : "Outros motivos";
+        }
+        if (mot === "Código 34 - Licença especial") {
+          return desc ? `Código 34 - Licença especial — ${desc}` : "Código 34 - Licença especial";
         }
         return mot || desc || "Inativo";
       }
@@ -30147,13 +30150,23 @@
         const cont = document.getElementById("grupoMotivoInatividade");
         const grpDesc = document.getElementById("grupoDescricaoOutrosMotivos");
         if (!cont) return;
-        let selVal = "Férias";
+        let selVal = "Código 39 - Férias";
         cont.querySelectorAll('input[name="motivoInatividade"]').forEach(r => {
           const card = r.closest(".motivo-opcao-card");
           if (card) card.classList.toggle("selecionado", r.checked);
           if (r.checked) selVal = r.value;
         });
-        if (grpDesc) grpDesc.style.display = (selVal === "Outros motivos") ? "block" : "none";
+        const precisaDesc = selVal === "Código 34 - Licença especial" || selVal === "Outros motivos";
+        if (grpDesc) grpDesc.style.display = precisaDesc ? "block" : "none";
+        const lblDesc = document.getElementById("labelDescricaoInatividade");
+        const inpDesc = document.getElementById("inputDescricaoInatividade");
+        if (selVal === "Código 34 - Licença especial") {
+          if (lblDesc) lblDesc.innerHTML = 'Discriminar licença especial <span style="color: #dc2626;">*</span>:';
+          if (inpDesc) inpDesc.placeholder = "Discrimine a licença especial...";
+        } else {
+          if (lblDesc) lblDesc.innerHTML = 'Descrição do motivo <span style="color: #dc2626;">*</span>:';
+          if (inpDesc) inpDesc.placeholder = "Informe o motivo da inatividade...";
+        }
       }
       function fecharModalInatividadeAgente() {
         const m = document.getElementById("modalInatividadeAgente");
@@ -30180,7 +30193,7 @@
         if (blReat) blReat.style.display = "none";
         if (btnConf) { btnConf.className = "btn btn-pdf"; btnConf.style.background = "#b45309"; btnConf.textContent = "✓ Confirmar Inativação"; }
         if (err) { err.style.display = "none"; err.textContent = ""; }
-        const rPadrao = m.querySelector('input[name="motivoInatividade"][value="Férias"]');
+        const rPadrao = m.querySelector('input[name="motivoInatividade"][value="Código 39 - Férias"]');
         if (rPadrao) rPadrao.checked = true;
         const inpDesc = document.getElementById("inputDescricaoInatividade");
         const inpIni = document.getElementById("inputInicioInatividade");
@@ -30239,10 +30252,15 @@
         const agora = agoraSyncMs(Math.max(Number(ag.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0));
         if (_ctxModalInatividade.modo === "inativar") {
           const rSel = document.querySelector('#grupoMotivoInatividade input[name="motivoInatividade"]:checked');
-          const motivo = rSel ? rSel.value : "Férias";
+          const motivo = rSel ? rSel.value : "Código 39 - Férias";
           const descricao = String(document.getElementById("inputDescricaoInatividade")?.value || "").trim();
           const dataInicio = String(document.getElementById("inputInicioInatividade")?.value || "").trim();
           const dataFimPrevista = String(document.getElementById("inputFimPrevistoInatividade")?.value || "").trim();
+          if (motivo === "Código 34 - Licença especial" && !descricao) {
+            mostrarErro("Discrimine o motivo para 'Código 34 - Licença especial'.");
+            document.getElementById("inputDescricaoInatividade")?.focus();
+            return;
+          }
           if (motivo === "Outros motivos" && !descricao) {
             mostrarErro("Informe a descrição para 'Outros motivos'.");
             document.getElementById("inputDescricaoInatividade")?.focus();
@@ -30261,7 +30279,7 @@
           const regInat = {
             id: "inat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
             motivo,
-            descricao: motivo === "Outros motivos" ? descricao : "",
+            descricao: (motivo === "Outros motivos" || motivo === "Código 34 - Licença especial") ? descricao : "",
             dataInicio,
             dataFimPrevista,
             criadoEm: agora,
