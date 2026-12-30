@@ -31956,16 +31956,16 @@
             sub.total = sub.r + sub.c + sub.tb + sub.o;
             return sub;
           };
-          const renderTabelaHtml = (slice) => {
+          const renderTabelaHtml = (slice, offsetIdx = 0) => {
             const sub = calcularSub(slice);
             let rowsHtml = "";
             for (let i = 0; i < LINHAS_POR_TAB; i++) {
               const l = slice[i];
               if (!l) {
-                rowsHtml += `<tr class="pq-blank"><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+                rowsHtml += `<tr class="pq-blank"><td class="pq-idx">&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
               } else {
                 const fv = (n) => l.preenchido ? formatarTotalQuartEstrato(n) : "—";
-                rowsHtml += `<tr><td class="pq-q">${escaparHtmlSegura(l.qNum)}</td><td>${fv(l.r)}</td><td>${fv(l.c)}</td><td>${fv(l.tb)}</td><td>${fv(l.pe)}</td><td>${fv(l.o)}</td><td class="pq-tot-col">${fv(l.total)}</td></tr>`;
+                rowsHtml += `<tr><td class="pq-idx">${offsetIdx + i + 1}</td><td class="pq-q">${escaparHtmlSegura(l.qNum)}</td><td>${fv(l.r)}</td><td>${fv(l.c)}</td><td>${fv(l.tb)}</td><td>${fv(l.pe)}</td><td>${fv(l.o)}</td><td class="pq-tot-col">${fv(l.total)}</td></tr>`;
               }
             }
             const ftVal = (n) => sub.temDados ? formatarTotalQuartEstrato(n) : "—";
@@ -31973,6 +31973,7 @@
               <table>
                 <thead>
                   <tr>
+                    <th class="pq-col-idx">Nº</th>
                     <th class="pq-col-q">Quarteirão</th>
                     <th class="pq-col-n">R</th>
                     <th class="pq-col-n">C</th>
@@ -31985,7 +31986,7 @@
                 <tbody>${rowsHtml}</tbody>
                 <tfoot>
                   <tr>
-                    <td>TOTAL</td>
+                    <td colspan="2">TOTAL</td>
                     <td>${ftVal(sub.r)}</td>
                     <td>${ftVal(sub.c)}</td>
                     <td>${ftVal(sub.tb)}</td>
@@ -32015,11 +32016,13 @@
               #pmcdPrintQuartEstratoArea .pq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
               #pmcdPrintQuartEstratoArea table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7.2pt; font-variant-numeric: tabular-nums; }
               #pmcdPrintQuartEstratoArea th { background: ${dados.cor.bg}; color: #fff; font-weight: 700; height: 6.2mm; padding: 0 1mm; border: 0.25mm solid ${dados.cor.bg}; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-              #pmcdPrintQuartEstratoArea th.pq-col-q { width: 22.6%; }
-              #pmcdPrintQuartEstratoArea th.pq-col-n { width: 11.8%; }
-              #pmcdPrintQuartEstratoArea th.pq-col-t { width: 18.4%; }
+              #pmcdPrintQuartEstratoArea th.pq-col-idx { width: 6.5%; font-size: 6.2pt; }
+              #pmcdPrintQuartEstratoArea th.pq-col-q { width: 21.5%; }
+              #pmcdPrintQuartEstratoArea th.pq-col-n { width: 11.3%; }
+              #pmcdPrintQuartEstratoArea th.pq-col-t { width: 15.5%; }
               #pmcdPrintQuartEstratoArea th.pq-left, #pmcdPrintQuartEstratoArea td.pq-left { text-align: left; padding-left: 1.8mm; }
               #pmcdPrintQuartEstratoArea td { height: 5.85mm; line-height: 5.85mm; padding: 0 0.8mm; border: 0.2mm solid #cbd5e1; text-align: center; color: #0f172a; box-sizing: border-box; overflow: hidden; white-space: nowrap; }
+              #pmcdPrintQuartEstratoArea td.pq-idx { font-size: 6pt; font-weight: 400; color: #94a3b8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
               #pmcdPrintQuartEstratoArea td.pq-q { font-weight: 700; }
               #pmcdPrintQuartEstratoArea td.pq-tot-col { font-weight: 700; background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
               #pmcdPrintQuartEstratoArea tbody tr:nth-child(even) td { background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -32075,8 +32078,8 @@
                 </div>
                 ${metaHtml}
                 <div class="pq-grid">
-                  ${renderTabelaHtml(leftSlice)}
-                  ${renderTabelaHtml(rightSlice)}
+                  ${renderTabelaHtml(leftSlice, start)}
+                  ${renderTabelaHtml(rightSlice, start + LINHAS_POR_TAB)}
                 </div>
                 ${grandHtml}
                 <div class="pq-foot">
@@ -32183,13 +32186,14 @@
             const [rTxt, gTxt, bTxt] = hexParaRgb(dados.cor.text);
 
             const cols = [
-              { k: "qNum", lbl: "Quarteirão", w: 21, align: "center" },
-              { k: "r", lbl: "R", w: 11, align: "center" },
-              { k: "c", lbl: "C", w: 11, align: "center" },
-              { k: "tb", lbl: "Tb", w: 11, align: "center" },
-              { k: "pe", lbl: "Pe", w: 11, align: "center" },
-              { k: "o", lbl: "O", w: 11, align: "center" },
-              { k: "total", lbl: "TOTAL", w: 17, align: "center" }
+              { k: "idx", lbl: "Nº", w: 6, align: "center" },
+              { k: "qNum", lbl: "Quarteirão", w: 20, align: "center" },
+              { k: "r", lbl: "R", w: 10.5, align: "center" },
+              { k: "c", lbl: "C", w: 10.5, align: "center" },
+              { k: "tb", lbl: "Tb", w: 10.5, align: "center" },
+              { k: "pe", lbl: "Pe", w: 10.5, align: "center" },
+              { k: "o", lbl: "O", w: 10.5, align: "center" },
+              { k: "total", lbl: "TOTAL", w: 14.5, align: "center" }
             ];
 
             const drawPageHeader = (primeira) => {
@@ -32223,7 +32227,7 @@
               return y;
             };
 
-            const drawSingleTable = (startX, startY, slice) => {
+            const drawSingleTable = (startX, startY, slice, offsetIdx = 0) => {
               const headH = 6.5;
               const rowH = 6.3;
               const totH = 6.5;
@@ -32239,6 +32243,7 @@
               let x = startX;
               cols.forEach(c => {
                 pdf.rect(x, y, c.w, headH);
+                pdf.setFontSize(c.k === "idx" ? 6.2 : 7);
                 const tx = c.align === "left" ? x + 1.6 : x + c.w / 2;
                 pdf.text(c.lbl, tx, y + 4.4, { align: c.align === "left" ? "left" : "center" });
                 x += c.w;
@@ -32263,7 +32268,12 @@
                   pdf.rect(x, y, c.w, rowH);
                   if (l) {
                     let txt = "";
-                    if (c.k === "qNum") {
+                    if (c.k === "idx") {
+                      txt = String(offsetIdx + i + 1);
+                      pdf.setFont("helvetica", "normal");
+                      pdf.setTextColor(148, 163, 184);
+                      pdf.setFontSize(6);
+                    } else if (c.k === "qNum") {
                       txt = String(l.qNum);
                       pdf.setFont("helvetica", "bold");
                       pdf.setTextColor(15, 23, 42);
@@ -32297,13 +32307,14 @@
               pdf.setFontSize(7.2);
               pdf.setTextColor(rTxt, gTxt, bTxt);
               x = startX;
-              cols.forEach(c => {
+              cols.forEach((c, cIdx) => {
                 pdf.setDrawColor(203, 213, 225);
                 pdf.setLineWidth(0.15);
-                pdf.line(x, y, x, y + totH);
-                if (c.k === "qNum") {
-                  pdf.text("TOTAL", x + c.w / 2, y + 4.4, { align: "center" });
-                } else {
+                if (c.k !== "qNum") pdf.line(x, y, x, y + totH);
+                if (c.k === "idx") {
+                  const nextW = cols[cIdx + 1]?.w || 0;
+                  pdf.text("TOTAL", x + (c.w + nextW) / 2, y + 4.4, { align: "center" });
+                } else if (c.k !== "qNum") {
                   const valTxt = sub.temDados ? formatarTotalQuartEstrato(sub[c.k]) : "—";
                   pdf.text(valTxt, x + c.w / 2, y + 4.4, { align: "center" });
                 }
@@ -32319,8 +32330,8 @@
               const startIdx = p * LINHAS_POR_PAG;
               const leftSlice = dados.linhas.slice(startIdx, startIdx + LINHAS_POR_TAB);
               const rightSlice = dados.linhas.slice(startIdx + LINHAS_POR_TAB, startIdx + LINHAS_POR_PAG);
-              const endLeftY = drawSingleTable(marginX, startY, leftSlice);
-              drawSingleTable(marginX + tableW + gapX, startY, rightSlice);
+              const endLeftY = drawSingleTable(marginX, startY, leftSlice, startIdx);
+              drawSingleTable(marginX + tableW + gapX, startY, rightSlice, startIdx + LINHAS_POR_TAB);
 
               let afterContentY = endLeftY;
               if (p === numPaginas - 1) {
