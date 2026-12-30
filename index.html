@@ -223,7 +223,6 @@
       .btn-aba-nav[data-aba="ciclo"] { --tab-bg: #0f766e; --tab-accent: #5eead4; --tab-text-active: #115e59; --tab-active-bg: #f0fdfa; }
       .btn-aba-nav[data-aba="indices-liraa"] { --tab-bg: #6d28d9; --tab-accent: #c4b5fd; --tab-text-active: #5b21b6; --tab-active-bg: #f5f3ff; }
       .btn-aba-nav[data-aba="indices-ciclo"] { --tab-bg: #4d7c0f; --tab-accent: #bef264; --tab-text-active: #3f6212; --tab-active-bg: #f7fee7; }
-      .btn-aba-nav[data-aba="producao-individual"] { --tab-bg: #c2410c; --tab-accent: #fdba74; --tab-text-active: #9a3412; --tab-active-bg: #fff7ed; }
       .btn-aba-nav[data-aba="ocorrencias"] { --tab-bg: #a16207; --tab-accent: #fde047; --tab-text-active: #713f12; --tab-active-bg: #fefce8; }
       .btn-aba-nav[data-aba="quarteiroes-designados"] { --tab-bg: #be123c; --tab-accent: #fda4af; --tab-text-active: #9f1239; --tab-active-bg: #fff1f2; }
       .btn-aba-nav[data-aba="resumo-reconhecimento"] { --tab-bg: #7e22ce; --tab-accent: #d8b4fe; --tab-text-active: #6b21a8; --tab-active-bg: #faf5ff; }
@@ -389,6 +388,8 @@
       table.ocorr-tabela thead th.num,
       table.ocorr-tabela tbody td.num { text-align: center; }
       table.ocorr-tabela tbody tr { border-bottom: 1px solid #e2e8f0; }
+      table.ocorr-tabela tbody tr.nova-semana { border-top: 2.5px solid #64748b; }
+      table.ocorr-tabela tbody tr.nova-semana td { border-top: 2.5px solid #64748b; }
       table.ocorr-tabela tbody tr:nth-child(even) { background: #f8fafc; }
       table.ocorr-tabela tbody tr:hover { background: #fefce8; }
       table.ocorr-tabela tbody td {
@@ -602,39 +603,6 @@
       .ocorrencias-outros-box.visivel { display: flex; }
       .ocorrencias-outros-input { flex: 1; min-width: 180px; min-height: 32px; padding: 4px 8px; border: 1.5px solid #16a34a; border-radius: 5px; background: #ffffff; font-size: 0.82rem; font-weight: 600; color: #14532d; outline: none; }
       .ocorrencias-outros-input:focus { border-color: #15803d; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); background: #fefce8; }
-      #prodIndWrapper .resumo-tabela th { white-space: normal; overflow: visible; text-overflow: initial; line-height: 1.2; padding: 6px 4px; text-align: center; vertical-align: middle; }
-      #prodIndWrapper .resumo-tabela td { white-space: normal; overflow: visible; text-overflow: initial; text-align: center; vertical-align: middle; padding: 5px 5px; }
-      #prodIndWrapper .resumo-tabela td.prod-cel-com-topo { height: 1px; vertical-align: top !important; padding: 0 !important; }
-      .prod-cel-topo-wrap { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; padding: 4px 5px 5px; }
-      .prod-cel-corpo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; text-align: center; }
-      .prod-th-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-      .prod-td-dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px 4px; text-align: center; }
-      .prod-th-dia-nome { font-weight: 800; font-size: 0.76rem; color: #14532d; }
-      .prod-th-dia-data { font-weight: 700; font-size: 0.68rem; color: #166534; }
-      .prod-td-dia-extra-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; color: #ffffff; background: #1e40af; padding: 1px 5px; border-radius: 3px; letter-spacing: 0.2px; margin-left: 4px; vertical-align: middle; }
-      .prod-cel-dia-data { display: block; flex-shrink: 0; width: 100%; font-size: 0.67rem; font-weight: 700; color: #166534; line-height: 1.2; padding-bottom: 3px; margin-bottom: 3px; border-bottom: 1px dashed rgba(22, 101, 52, 0.22); white-space: normal; text-align: center; }
-      .prod-cel-dia-data.extra { color: #1e40af; border-bottom-color: rgba(30, 64, 175, 0.25); }
-      .prod-cel-valor { display: block; font-size: 0.84rem; font-weight: 800; color: #0f172a; line-height: 1.25; font-variant-numeric: tabular-nums; }
-      .prod-cel-vazio { display: block; font-size: 0.78rem; font-weight: 600; color: #64748b; line-height: 1.2; }
-      .prod-cel-status { display: block; font-weight: 700; font-size: 0.69rem; line-height: 1.18; white-space: normal; word-break: break-word; }
-      .prod-cel-tot-rotulo { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; color: #166534; opacity: 0.85; margin-bottom: 2px; }
-      .prod-cel-tot-valor { display: block; font-size: 0.86rem; font-weight: 800; color: #14532d; font-variant-numeric: tabular-nums; }
-      .col-total .prod-cel-tot-rotulo { color: #92400e; }
-      .col-total .prod-cel-tot-valor { color: #92400e; }
-      .prod-celula-calendario .prod-cel-dia-data { color: #92400e; border-bottom-color: rgba(146, 64, 14, 0.24); }
-      .prod-celula-licenca { background: #eff6ff !important; color: #1d4ed8 !important; }
-      .prod-celula-licenca .prod-cel-dia-data { color: #1e40af; border-bottom-color: rgba(29, 78, 216, 0.24); }
-      .prod-celula-ocorrencia .prod-cel-dia-data { color: #166534; border-bottom-color: rgba(22, 101, 52, 0.24); }
-      .col-total .prod-cel-dia-data { color: #92400e; border-bottom-color: rgba(146, 64, 14, 0.24); }
-      .td-prod-obs .prod-cel-dia-data { text-align: center; }
-      #prodIndWrapper .resumo-tabela td.td-prod-obs { white-space: normal !important; overflow: visible !important; text-overflow: initial !important; text-align: center !important; vertical-align: middle !important; padding: 5px 7px !important; }
-      #prodIndWrapper .resumo-tabela td.td-prod-obs.prod-cel-com-topo { padding: 0 !important; vertical-align: top !important; }
-      #prodIndWrapper .resumo-tabela td.td-prod-obs.prod-cel-com-topo .prod-cel-topo-wrap { padding: 4px 7px 5px; }
-      .prod-obs-ocorrencias { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; margin-bottom: 4px; }
-      .prod-obs-ocorrencia-item { font-size: 0.75rem; line-height: 1.32; color: #14532d; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 6px; word-break: break-word; text-align: center; width: 100%; box-sizing: border-box; }
-      .prod-obs-data { font-weight: 800; color: #166534; }
-      .prod-obs-desc { font-weight: 600; color: #1e293b; }
-      .prod-obs-input { width: 100%; border: none; background: transparent; padding: 4px 2px; font-size: 0.78rem; outline: none; text-align: center; color: #1e293b; }
       .grupo-calendario-dia { background: #ffffff; border: 1px solid #cbd5e1; }
       .grupo-calendario-dia.tem-ocorrencia { background: #fffbeb; border: 1.5px solid #f59e0b; }
       .grupo-calendario-dia.tem-ocorrencia label { color: #92400e; }
@@ -692,17 +660,6 @@
       .lic-edit-inline label { display: flex; flex-direction: column; gap: 2px; font-weight: 700; color: #1e40af; }
       .lic-edit-inline input[type="date"] { padding: 3px 6px; border: 1px solid #93c5fd; border-radius: 4px; font-size: 0.74rem; font-weight: 700; background: #fff; color: #0f172a; }
       .lic-edit-inline-check { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 5px; color: #991b1b !important; cursor: pointer; padding-bottom: 4px; }
-      .prod-celula-calendario { background: #fffbeb !important; color: #92400e !important; font-weight: 700; font-size: 0.7rem !important; white-space: normal !important; word-break: break-word; line-height: 1.15; padding: 4px 3px !important; }
-      .prod-celula-equipe { background: #eff6ff !important; color: #1e40af !important; font-weight: 700; font-size: 0.7rem !important; white-space: normal !important; word-break: break-word; line-height: 1.15; padding: 4px 3px !important; }
-      .prod-celula-equipe .prod-cel-dia-data { color: #1e40af; border-bottom-color: rgba(30, 64, 175, 0.22); }
-      .prod-celula-ocorrencia { background: #f0fdf4 !important; color: #166534 !important; font-weight: 700; font-size: 0.68rem !important; white-space: normal !important; word-break: break-word; line-height: 1.18; padding: 4px 3px !important; }
-      .prod-celula-subocorr { display: block; margin-top: 2px; font-size: 0.62rem; font-weight: 700; color: #166534; background: #dcfce7; border: 1px solid #86efac; border-radius: 3px; padding: 1px 3px; white-space: normal; word-break: break-word; line-height: 1.15; }
-      .prod-obs-ocorrencia-item.calendario { background: #fffbeb; border-color: #fde68a; color: #92400e; }
-      .prod-obs-ocorrencia-item.calendario .prod-obs-data { color: #b45309; }
-      .prod-obs-ocorrencia-item.equipe { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
-      .prod-obs-ocorrencia-item.equipe .prod-obs-data { color: #1d4ed8; }
-      .prod-obs-ocorrencia-item.licenca { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
-      .prod-obs-ocorrencia-item.licenca .prod-obs-data { color: #1d4ed8; }
       .sublabel-dia-calendario { display: block; font-size: 0.65rem; font-weight: 800; color: #b45309; }
       .coluna-agente.tema-0 { border: 2px solid #86efac; border-top: 5px solid #16a34a; background: #ffffff; }
       .coluna-agente.tema-0 .cabecalho-agente { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-radius: 6px 6px 0 0; padding: 6px 10px; border-bottom: 2px solid #bbf7d0; }
@@ -1632,7 +1589,7 @@
         body.autenticacao-pendente *, body.atividade-pendente * { display: none !important; }
         main { padding: 0 !important; }
         .conteudo-aba { display: none !important; }
-        #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-producao-individual.ativo, #aba-ocorrencias.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-configuracao.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo, #aba-calendario.ativo { display: block !important; }
+        #aba-resumo.ativo, #aba-ciclo.ativo, #aba-indices-liraa.ativo, #aba-indices-ciclo.ativo, #aba-ocorrencias.ativo, #aba-relatorio-campo.ativo, #aba-quarteiroes-designados.ativo, #aba-configuracao.ativo, #aba-config-estrato.ativo, #aba-quarteiroes-liraa.ativo, #aba-resumo-reconhecimento.ativo, #aba-calendario.ativo { display: block !important; }
         #aba-ocorrencias.ativo > h2,
         #aba-ocorrencias.ativo .ocorr-toolbar,
         #aba-ocorrencias.ativo #ocorrViewNav,
@@ -1693,13 +1650,10 @@
         #aba-relatorio-campo.ativo .area-impressao { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
         #aba-relatorio-campo.ativo .rc-grid > * { min-width: 0 !important; }
         #aba-relatorio-campo.ativo .rc-secao { break-inside: avoid; page-break-inside: avoid; }
-        #aba-resumo.ativo .resumo-wrapper, #aba-ciclo.ativo .resumo-wrapper, #aba-producao-individual.ativo .resumo-wrapper, #aba-quarteiroes-designados.ativo .resumo-wrapper { overflow: visible !important; width: 100% !important; }
-        #aba-resumo.ativo .resumo-tabela, #aba-ciclo.ativo .resumo-tabela, #aba-producao-individual.ativo .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; font-size: 0.56rem !important; }
+        #aba-resumo.ativo .resumo-wrapper, #aba-ciclo.ativo .resumo-wrapper, #aba-quarteiroes-designados.ativo .resumo-wrapper { overflow: visible !important; width: 100% !important; }
+        #aba-resumo.ativo .resumo-tabela, #aba-ciclo.ativo .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; font-size: 0.56rem !important; }
         #aba-resumo.ativo .resumo-tabela th, #aba-resumo.ativo .resumo-tabela td,
-        #aba-ciclo.ativo .resumo-tabela th, #aba-ciclo.ativo .resumo-tabela td,
-        #aba-producao-individual.ativo .resumo-tabela th, #aba-producao-individual.ativo .resumo-tabela td { padding: 2px 1px !important; font-size: 0.56rem !important; white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-word !important; text-align: center !important; vertical-align: middle !important; }
-        #aba-producao-individual.ativo .resumo-tabela td.prod-cel-com-topo { padding: 0 !important; vertical-align: top !important; height: 1px !important; }
-        #aba-producao-individual.ativo .resumo-tabela td.prod-cel-com-topo .prod-cel-topo-wrap { padding: 2px 1px !important; }
+        #aba-ciclo.ativo .resumo-tabela th, #aba-ciclo.ativo .resumo-tabela td { padding: 3px 3px !important; font-size: 0.6rem !important; white-space: normal !important; overflow-wrap: break-word !important; word-break: break-word !important; vertical-align: middle !important; }
         #aba-quarteiroes-designados.ativo .qd-aviso-revisao-topo, #aba-quarteiroes-designados.ativo .qd-btn-regularizar, #aba-quarteiroes-designados.ativo .qd-badge-auto { display: none !important; }
         #aba-quarteiroes-designados.ativo .resumo-tabela { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; font-size: 0.72rem !important; border-collapse: collapse !important; }
         #aba-quarteiroes-designados.ativo .resumo-tabela thead { display: table-header-group; }
@@ -1713,10 +1667,8 @@
       .area-impressao.capturando-pdf .resumo-wrapper { overflow: visible !important; max-width: none !important; width: 100% !important; }
       .area-impressao.capturando-pdf .resumo-tabela { width: 100% !important; min-width: 1660px !important; table-layout: fixed !important; border-collapse: collapse !important; }
       #aba-ciclo .area-impressao.capturando-pdf .resumo-tabela { min-width: 1760px !important; }
-      #aba-producao-individual .area-impressao.capturando-pdf .resumo-tabela { min-width: 1410px !important; }
       .area-impressao.capturando-pdf .resumo-tabela th,
       .area-impressao.capturando-pdf .resumo-tabela td { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word !important; word-break: normal !important; line-height: 1.25 !important; vertical-align: middle !important; }
-      #aba-producao-individual .area-impressao.capturando-pdf .resumo-tabela td.prod-cel-com-topo { vertical-align: top !important; padding: 0 !important; height: 1px !important; }
       #aba-resumo .area-impressao.capturando-pdf .resumo-tabela th,
       #aba-ciclo .area-impressao.capturando-pdf .resumo-tabela th { font-size: 11.5px !important; padding: 8px 2px !important; }
       #aba-resumo .area-impressao.capturando-pdf .resumo-tabela td,
@@ -6207,7 +6159,6 @@
         <button type="button" class="btn-aba-nav" data-aba="calendario" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📅</span><span class="aba-rotulo" id="rotuloAbaCalendario">Calendário</span><span id="badgeAbaPE" class="badge-aba-pe" style="display:none;" title="Semana de inspeção aos Pontos Estratégicos (PE)">PE</span></button>
         <button type="button" class="btn-aba-nav" data-aba="sugarbo" data-atividades="ciclo,liraa" data-integrado-calendario="true" style="display:none;"><span class="aba-icone">🍬</span><span class="aba-rotulo" id="rotuloAbaSugarbo">SUGARBO</span></button>
         <button type="button" class="btn-aba-nav" data-aba="lancamentos" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📝</span><span class="aba-rotulo">Lançamentos Diários</span></button>
-        <button type="button" class="btn-aba-nav" data-aba="producao-individual" data-atividades="ciclo,liraa"><span class="aba-icone">👤</span><span class="aba-rotulo">Produção Individual</span></button>
         <button type="button" class="btn-aba-nav" data-aba="resumo" data-atividades="ciclo,liraa"><span class="aba-icone">📊</span><span class="aba-rotulo">Resumo da Semana</span></button>
         <button type="button" class="btn-aba-nav" data-aba="ocorrencias" data-atividades="ciclo,liraa,bloqueio"><span class="aba-icone">📋</span><span class="aba-rotulo">Ocorrências</span></button>
         <button type="button" class="btn-aba-nav" data-aba="quarteiroes-designados" data-atividades="ciclo,liraa"><span class="aba-icone">🧱</span><span class="aba-rotulo">Quarteirões Designados</span></button>
@@ -7519,27 +7470,6 @@
 
             </div>
           </div>
-        </div>
-      </section>
-      <section id="aba-producao-individual" class="conteudo-aba">
-        <h2>👤 Produção Individual</h2>
-        <div class="barra-semanas">
-          <div class="nav-semana">
-            <button class="btn-semana" id="btnSemanaAnteriorProdInd">◀</button>
-            <span class="label-semana" id="labelSemanaProdInd">Semana 01</span>
-            <button class="btn-semana" id="btnSemanaProximaProdInd">▶</button>
-          </div>
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <span id="badgeProdIndAtividade" class="badge-aviso-atividade ciclo">🏡 Ciclo de Visita</span>
-            <button class="btn btn-pdf" id="btnImprimirPDFProdInd">🖨️ Baixar PDF</button>
-          </div>
-        </div>
-        <div class="area-impressao" id="areaProducaoIndividual">
-          <div class="cabecalho-resumo">
-            <div class="titulo-doc">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div>
-            <div class="subtitulo-doc">PRODUÇÃO INDIVIDUAL DOS AGENTES</div>
-          </div>
-          <div class="resumo-wrapper" id="prodIndWrapper"></div>
         </div>
       </section>
       <section id="aba-ocorrencias" class="conteudo-aba">
@@ -10882,7 +10812,6 @@
         let fw;
         if (elementoId === "areaImpressao") { const baseW = Math.round(el.getBoundingClientRect().width); const wrapEl = el.querySelector(".resumo-wrapper"); const tableW = wrapEl ? wrapEl.scrollWidth : 0; fw = Math.max(1710, baseW, tableW + 48); }
         else if (elementoId === "areaImpressaoCiclo") { const wrapEl = el.querySelector(".resumo-wrapper"); const tableW = wrapEl ? wrapEl.scrollWidth : 0; fw = Math.max(1810, tableW + 48); }
-        else if (elementoId === "areaProducaoIndividual") { const wrapEl = el.querySelector(".resumo-wrapper"); const tableW = wrapEl ? wrapEl.scrollWidth : 0; fw = Math.max(1460, tableW + 48); }
         else if (elementoId === "areaRelatorioCampo") { fw = 1400; }
         else if (elementoId === "areaQuarteiroesDesignados") { fw = 1050; }
         else if (elementoId === "areaConfigEstrato") { fw = 1100; }
@@ -10921,7 +10850,6 @@
               c.querySelectorAll('.resumo-tabela').forEach(tb => {
                 tb.style.width = '100%';
                 tb.style.minWidth = Math.max(1380, fw - 48) + 'px';
-                if (elementoId === "areaProducaoIndividual") tb.style.minWidth = Math.max(1360, fw - 48) + 'px';
               });
             }
             const cont = c || cd;
@@ -10951,18 +10879,13 @@
                 inp.parentNode.replaceChild(rep, inp);
                 return;
               }
-              const ehProdObs = inp.classList.contains("prod-obs-input");
               const ehDateInput = inp.type === "date";
               let rawVal = (inp.value !== undefined && inp.value !== null) ? String(inp.value) : "";
               if (ehDateInput && /^\d{4}-\d{2}-\d{2}$/.test(rawVal.trim())) {
                 rawVal = (typeof formatarDataBR === "function") ? formatarDataBR(rawVal.trim()) : rawVal.trim().split("-").reverse().join("/");
               }
               const temValor = rawVal !== "";
-              const v = temValor ? rawVal : (ehProdObs || ehDateInput ? "" : (inp.placeholder || ""));
-              if (ehProdObs && !v) {
-                inp.remove();
-                return;
-              }
+              const v = temValor ? rawVal : (ehDateInput ? "" : (inp.placeholder || ""));
               const rep = cd.createElement('div'); rep.textContent = v; rep.className = inp.className;
               const ff = inp.style.getPropertyValue("font-family"); const fs = inp.style.getPropertyValue("font-size"); const lh = inp.style.getPropertyValue("line-height");
               const ptd = inp.closest('td');
@@ -10981,16 +10904,10 @@
                   rep.style.cssText = `width:100%;text-align:center;font-weight:700;font-size:0.65rem;line-height:1.2;padding:0;color:#14532d;display:block;`;
                   ptd.style.padding = '1.5px 1px';
                   ptd.style.verticalAlign = 'middle';
-                } else if (ehProdObs) {
-                  rep.style.cssText = `width:100%;text-align:center;font-weight:600;font-size:0.76rem;line-height:1.3;padding:2px 0 0;color:#334155;display:block;white-space:normal;word-break:break-word;`;
-                  ptd.style.textAlign = 'center';
-                  if (!ptd.classList.contains('prod-cel-com-topo')) ptd.style.verticalAlign = 'middle';
                 } else {
-                  rep.style.cssText = `width:100%;text-align:center;font-weight:700;font-size:0.78rem;line-height:1.3;padding:0;color:#14532d;display:block;`;
-                  if (!ptd.classList.contains('prod-cel-com-topo')) {
-                    ptd.style.padding = '4px 2px';
-                    ptd.style.verticalAlign = 'middle';
-                  }
+                  rep.style.cssText = `width:100%;text-align:center;font-weight:700;font-size:0.82rem;line-height:1.3;padding:0;color:#14532d;display:block;`;
+                  ptd.style.padding = '5px 4px';
+                  ptd.style.verticalAlign = 'middle';
                 }
               }
               else if (inp.classList.contains("input-pequeno")) {
@@ -11836,11 +11753,11 @@
           titAnt = `Nenhuma semana programada para ${nomeAt} na SUGARBO`;
           titProx = `Nenhuma semana programada para ${nomeAt} na SUGARBO`;
         }
-        ["btnSemanaAnterior", "btnSemanaAnteriorResumo", "btnSemanaAnteriorProdInd"].forEach(id => {
+        ["btnSemanaAnterior", "btnSemanaAnteriorResumo"].forEach(id => {
           const el = document.getElementById(id);
           if (el) { el.disabled = !temAnt; el.title = titAnt; }
         });
-        ["btnSemanaProxima", "btnSemanaProximaResumo", "btnSemanaProximaProdInd"].forEach(id => {
+        ["btnSemanaProxima", "btnSemanaProximaResumo"].forEach(id => {
           const el = document.getElementById(id);
           if (el) { el.disabled = !temProx; el.title = titProx; }
         });
@@ -15751,7 +15668,6 @@
         if (abaEstaAtiva("resumo-reconhecimento")) renderizarResumoReconhecimento();
         try { if (abaEstaAtiva("indices-liraa")) renderizarIndicesLiraa(); } catch(e) {}
         try { if (abaEstaAtiva("indices-ciclo")) renderizarIndicesCiclo(); } catch(e) {}
-        try { if (abaEstaAtiva("producao-individual")) renderizarProducaoIndividual(); } catch(e) {}
         try { if (abaEstaAtiva("dashboard")) renderizarDashboard(); } catch(e) {}
         validarSessaoAposSync();
         if (typeof atualizarEstatisticasEscolhaAtividade === "function") atualizarEstatisticasEscolhaAtividade();
@@ -19231,7 +19147,6 @@
           atualizarBannerCalendarioDia();
           try { renderizar(); atualizarTotais(); } catch(e) {}
           try { if (abaEstaAtiva("resumo")) { renderizarRodape(); renderizarResumo(); } } catch(e) {}
-          try { if (abaEstaAtiva("producao-individual")) renderizarProducaoIndividual(); } catch(e) {}
           try { document.getElementById("iframeAndamentoQuarteiroes")?.contentWindow?.atualizarComparativosLancamentosDiarios?.(); } catch(e) {}
         }
       }
@@ -22728,9 +22643,6 @@
         renderizarCabecalhoResumo();
         renderizarRodape();
         atualizarEstadoCampoProg();
-        if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) {
-          try { renderizarProducaoIndividual(); } catch (e) {}
-        }
         if (document.getElementById("aba-ocorrencias")?.classList.contains("ativo")) {
           try { if (typeof renderizarAbaOcorrencias === "function") renderizarAbaOcorrencias(true); } catch (e) {}
         }
@@ -22752,9 +22664,6 @@
         salvar("semana");
         renderizarCabecalhoResumo();
         renderizarRodape();
-        if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) {
-          try { renderizarProducaoIndividual(); } catch (e) {}
-        }
         try { if (typeof atualizarAlertaSemanaPE === "function") atualizarAlertaSemanaPE(); } catch (e) {}
         return valFinal;
       }
@@ -22770,9 +22679,6 @@
         ag._valoresTs[cfg.campo] = agora;
         ag._ts = agora;
         salvar("semana");
-        if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) {
-          try { renderizarProducaoIndividual(); } catch (e) {}
-        }
         return valFinal;
       }
       function salvarDescOutrosOcorrenciaAgenteDia(ag, rawDesc) {
@@ -22842,9 +22748,6 @@
         atualizarBadgesLicencaNoDom();
         renderizarCabecalhoResumo();
         renderizarRodape();
-        if (abaEstaAtiva("producao-individual")) {
-          try { renderizarProducaoIndividual(); } catch (e) {}
-        }
         if (abaEstaAtiva("config-equipe")) {
           try { renderizarConfigEquipe(); } catch (e) {}
         }
@@ -22861,9 +22764,6 @@
         atualizarBadgesLicencaNoDom();
         renderizarCabecalhoResumo();
         renderizarRodape();
-        if (abaEstaAtiva("producao-individual")) {
-          try { renderizarProducaoIndividual(); } catch (e) {}
-        }
         if (abaEstaAtiva("config-equipe")) {
           try { renderizarConfigEquipe(); } catch (e) {}
         }
@@ -27633,402 +27533,6 @@
         window.atualizarPainelConcluidosCiclo = atualizarPainelConcluidosCiclo;
       }
       function calcularProducaoAgenteDia(ag) { if (!ag || !ag.valores) return 0; const v = ag.valores; let s = 0; for (let c = 1; c <= 7; c++) s += num(v[`b1-r2-c${c}`]) + num(v[`b1-r3-c${c}`]) + num(v[`b1-r4-c${c}`]) + num(v[`b1-r6-c${c}`]); return s; }
-      function renderizarProducaoIndividual() {
-        const at = (estado && estado.atividadeAtiva) || "ciclo";
-        const ehLiraa = at === "liraa";
-        const w = document.getElementById("prodIndWrapper"); if (!w) return; w.innerHTML = "";
-        const s = semana(); if (!s) return;
-        const l = document.getElementById("labelSemanaProdInd"); if (l) l.textContent = `Semana ${pad2(estado.semanaAtiva)}`;
-        const b = document.getElementById("badgeProdIndAtividade"); if (b) { b.textContent = ehLiraa ? "🔬 LIRAa" : "🏡 Ciclo de Visita"; b.className = `badge-aviso-atividade ${ehLiraa ? "liraa" : "ciclo"}`; }
-        let ags = [];
-        if (estado.configEquipe?.agentes?.length > 0) ags = estado.configEquipe.agentes.filter(a => a && !a._deleted).map(a => ({ id: a.id, nome: (a.nome || "Agente").trim(), ativo: a.ativo !== false }));
-        else { const u = new Map(); obterTodosDiasSemanaOrdenados(s).forEach(({ dia: d }) => { if (d?.agentes) d.agentes.forEach(a => { if (!a || a._deleted || !a.nome) return; const ch = String(a.nome).trim().toLowerCase(); if (!u.has(ch)) u.set(ch, { id: a.id, nome: a.nome.trim(), ativo: a.ativo !== false }); }); }); ags = Array.from(u.values()); }
-        if (ags.length === 0) { w.innerHTML = `<p style="text-align:center; padding: 30px; color: #64748b; font-weight: 600;">Nenhum agente cadastrado.</p>`; return; }
-        const pSem = obterPeriodoDaSemana(estado.semanaAtiva, obterAnoSemana(s), normalizarNumeroCiclo(s.cabecalho?.ciclo || "1"), at);
-        const rotulosDiasCurto = { segunda: "Segunda", terca: "Terça", quarta: "Quarta", quinta: "Quinta", sexta: "Sexta" };
-        const diasCurtoPorIdx = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
-        const obterRotuloCurtoPorISO = (iso, fallbackKey) => {
-          if (iso) {
-            const p = String(iso).split("-").map(Number);
-            if (p.length === 3 && !p.some(isNaN)) {
-              const dt = new Date(p[0], p[1] - 1, p[2]);
-              if (!isNaN(dt.getTime())) return diasCurtoPorIdx[dt.getDay()] || fallbackKey;
-            }
-          }
-          return rotulosDiasCurto[fallbackKey] || fallbackKey;
-        };
-        const colunasDias = [];
-        if (!ehLiraa) {
-          obterDiasExtrasOrdenados(s).forEach(({ key, dia }) => {
-            const dISO = dia?.data || "";
-            colunasDias.push({ key, diaObj: dia, dataISO: dISO, rotulo: obterRotuloCurtoPorISO(dISO, key), isExtra: true });
-          });
-        }
-        DIAS_SEMANA.forEach((dk, idxDia) => {
-          const dObj = s.dias?.[dk] || null;
-          const dISO = dObj?.data || adicionarDiasISO(pSem.inicioISO, idxDia);
-          colunasDias.push({ key: dk, diaObj: dObj, dataISO: dISO, rotulo: rotulosDiasCurto[dk] || dk, isExtra: false });
-        });
-        const LP = [...ags.map(() => "142px"), "128px", "280px"];
-        const MP = `${ags.length * 142 + 128 + 280}px`;
-        const acg = (t, widths = LP) => { const c = document.createElement("colgroup"); widths.forEach(x => { const cc = document.createElement("col"); cc.style.width = x; c.appendChild(cc); }); t.appendChild(c); };
-        const criarCabecalhoDiaCelula = (colDia) => {
-          const dBR = formatarDataBR(colDia.dataISO);
-          const divDia = document.createElement("div");
-          divDia.className = "prod-cel-dia-data" + (colDia.isExtra ? " extra" : "");
-          divDia.textContent = dBR ? `${colDia.rotulo} - ${dBR}` : colDia.rotulo;
-          if (colDia.isExtra) {
-            const spExtra = document.createElement("span");
-            spExtra.className = "prod-td-dia-extra-tag";
-            spExtra.textContent = "Pós-LIRAa";
-            divDia.appendChild(spExtra);
-          }
-          return divDia;
-        };
-        const montarCelulaComTopo = (td, topoEl, corpoEls) => {
-          td.classList.add("prod-cel-com-topo");
-          const wrap = document.createElement("div");
-          wrap.className = "prod-cel-topo-wrap";
-          wrap.appendChild(topoEl);
-          const corpo = document.createElement("div");
-          corpo.className = "prod-cel-corpo";
-          (Array.isArray(corpoEls) ? corpoEls : [corpoEls]).forEach(el => {
-            if (el) corpo.appendChild(el);
-          });
-          wrap.appendChild(corpo);
-          td.appendChild(wrap);
-        };
-        const obterOcorrenciasDoDiaParaProdInd = (colDia) => {
-          const registros = [];
-          const chavesVistas = new Set();
-          const d = colDia.diaObj;
-          const dataISO = colDia.dataISO || d?.data || "";
-          const ocorrCalendario = obterOcorrenciaCalendarioDia(d);
-          if (ocorrCalendario) {
-            const ehOficialProd = ehOcorrenciaCalendarioOficial(ocorrCalendario);
-            registros.push({ prefixo: ehOficialProd ? "Calendário" : "Equipe", descricao: obterRotuloOcorrenciaDia(d, ocorrCalendario), tipo: ehOficialProd ? "calendario" : "equipe" });
-          }
-          ags.forEach(ag => {
-            const licDia = obterLicencaMedicaAgenteNaData(ag, dataISO);
-            if (licDia) {
-              const diasLic = licDia.diasTotais || calcularDiasPeriodoInclusivoISO(licDia.dataInicio, licDia.dataFim);
-              const iniBR = formatarDataBR(licDia.dataInicio);
-              const fimBR = formatarDataBR(licDia.dataFim);
-              const diasTxt = diasLic > 0 ? ` (${diasLic} ${diasLic === 1 ? "dia" : "dias"})` : "";
-              const descLic = `Licença Médica — ${iniBR} a ${fimBR}${diasTxt}`;
-              const chLic = `${ag.id}::licença médica`;
-              if (!chavesVistas.has(chLic)) {
-                chavesVistas.add(chLic);
-                registros.push({ prefixo: ag.nome, descricao: descLic, tipo: "licenca" });
-              }
-            }
-            const aD = encontrarAgenteNoDia(d, ag);
-            if (!aD) return;
-            lerOcorrenciasAgenteDia(aD).forEach(desc => {
-              const chLower = desc.toLowerCase();
-              if (ocorrCalendario && chLower === ocorrCalendario.toLowerCase()) return;
-              if (chLower === "licença médica" && licDia) return;
-              let descFinal = desc;
-              if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
-                const qtdPE = lerQtdOcorrenciaPEAgenteDia(aD);
-                if (qtdPE > 0) descFinal = `${desc} — ${qtdPE} ${qtdPE === 1 ? "PE" : "PE's"}`;
-              } else {
-                const descExtra = lerDescOcorrenciaAgenteDia(aD, desc);
-                if (descExtra) descFinal = `${desc} — ${descExtra}`;
-              }
-              const chAg = `${ag.id}::${chLower}`;
-              if (chavesVistas.has(chAg)) return;
-              chavesVistas.add(chAg);
-              registros.push({ prefixo: ag.nome, descricao: descFinal, tipo: "agente" });
-            });
-          });
-          return registros;
-        };
-        const criarTheadProd = () => {
-          const thEl = document.createElement("thead");
-          const trEl = document.createElement("tr");
-          ags.forEach(ag => {
-            const thAg = document.createElement("th");
-            thAg.className = "cabecalho-titulo";
-            thAg.textContent = ag.nome;
-            trEl.appendChild(thAg);
-          });
-          const thTot = document.createElement("th"); thTot.className = "cabecalho-destaque"; thTot.textContent = "Total"; trEl.appendChild(thTot);
-          const thObs = document.createElement("th"); thObs.className = "cabecalho-titulo"; thObs.textContent = "Observação"; trEl.appendChild(thObs);
-          thEl.appendChild(trEl);
-          return thEl;
-        };
-        const t = document.createElement("table"); t.className = "resumo-tabela"; t.style.minWidth = MP; t.style.width = "100%"; t.style.tableLayout = "fixed"; acg(t, LP);
-        t.appendChild(criarTheadProd());
-        const tb = document.createElement("tbody");
-        const tA = {}; ags.forEach(ag => { tA[ag.id] = 0; });
-        let tg = 0;
-        colunasDias.forEach(colDia => {
-          const tr = document.createElement("tr");
-          const d = colDia.diaObj;
-          const ocorrCalDia = obterOcorrenciaCalendarioDia(d);
-          let diaTotal = 0;
-          ags.forEach(ag => {
-            const aD = encontrarAgenteNoDia(d, ag);
-            const p = aD ? calcularProducaoAgenteDia(aD) : 0;
-            const licDia = obterLicencaMedicaAgenteNaData(ag, colDia.dataISO);
-            const ocorrsAgente = [];
-            if (aD) {
-              lerOcorrenciasAgenteDia(aD).forEach(desc => {
-                const chLower = desc.toLowerCase();
-                if (ocorrCalDia && chLower === ocorrCalDia.toLowerCase()) return;
-                if (chLower === "licença médica" && licDia) return;
-                let descCel = desc;
-                if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
-                  const qtdPE = lerQtdOcorrenciaPEAgenteDia(aD);
-                  descCel = qtdPE > 0 ? `PE (${qtdPE})` : "PE";
-                } else {
-                  const descExtra = lerDescOcorrenciaAgenteDia(aD, desc);
-                  descCel = descExtra ? `${desc}: ${descExtra}` : desc;
-                }
-                if (!ocorrsAgente.includes(descCel)) ocorrsAgente.push(descCel);
-              });
-            }
-            tA[ag.id] += p;
-            diaTotal += p;
-            const td = document.createElement("td");
-            td.style.textAlign = "center";
-            const partesTitle = [];
-            if (ocorrCalDia) partesTitle.push(`${obterRotuloOcorrenciaDia(d, ocorrCalDia)} (${formatarDataBR(colDia.dataISO)})`);
-            if (licDia) partesTitle.push(`Licença Médica (${formatarDataBR(licDia.dataInicio)} a ${formatarDataBR(licDia.dataFim)})`);
-            if (ocorrsAgente.length > 0) partesTitle.push(ocorrsAgente.join(" · "));
-            if (partesTitle.length > 0) td.title = partesTitle.join(" | ");
-
-            const corpoAg = [];
-            if (p > 0) {
-              if (colDia.isExtra) td.style.background = "#eff6ff";
-              const spNum = document.createElement("span");
-              spNum.className = "prod-cel-valor";
-              spNum.textContent = fmtIntCell(p);
-              corpoAg.push(spNum);
-              if (ocorrsAgente.length > 0 || licDia || ocorrCalDia) {
-                const extrasTxt = [];
-                if (ocorrCalDia) extrasTxt.push(obterRotuloCurtoOcorrenciaDia(d, ocorrCalDia));
-                if (licDia) extrasTxt.push("Lic. Méd.");
-                ocorrsAgente.forEach(txt => extrasTxt.push(txt));
-                const spOcorr = document.createElement("span");
-                spOcorr.className = "prod-celula-subocorr";
-                spOcorr.textContent = extrasTxt.join(" · ");
-                corpoAg.push(spOcorr);
-              }
-            } else if (ocorrCalDia) {
-              td.classList.add(ehOcorrenciaCalendarioOficial(ocorrCalDia) ? "prod-celula-calendario" : "prod-celula-equipe");
-              const baseCal = obterRotuloCurtoOcorrenciaDia(d, ocorrCalDia);
-              const spCal = document.createElement("span");
-              spCal.className = "prod-cel-status";
-              spCal.textContent = ocorrsAgente.length > 0 ? `${baseCal} · ${ocorrsAgente.join(" · ")}` : baseCal;
-              corpoAg.push(spCal);
-            } else if (licDia) {
-              td.classList.add("prod-celula-licenca");
-              const spLic = document.createElement("span");
-              spLic.className = "prod-cel-status";
-              spLic.textContent = ocorrsAgente.length > 0 ? `Lic. Méd. · ${ocorrsAgente.join(" · ")}` : "Lic. Méd.";
-              corpoAg.push(spLic);
-            } else if (ocorrsAgente.length > 0) {
-              td.classList.add("prod-celula-ocorrencia");
-              const spOcorr = document.createElement("span");
-              spOcorr.className = "prod-cel-status";
-              spOcorr.textContent = ocorrsAgente.join(" · ");
-              corpoAg.push(spOcorr);
-            } else {
-              const spVazio = document.createElement("span");
-              spVazio.className = "prod-cel-vazio";
-              spVazio.textContent = "—";
-              corpoAg.push(spVazio);
-              if (colDia.isExtra) td.style.background = "#eff6ff";
-            }
-            montarCelulaComTopo(td, criarCabecalhoDiaCelula(colDia), corpoAg);
-            tr.appendChild(td);
-          });
-          const tT = document.createElement("td"); tT.className = "col-total";
-          const spDiaTot = document.createElement("span"); spDiaTot.className = "prod-cel-valor"; spDiaTot.textContent = fmtIntCell(diaTotal);
-          montarCelulaComTopo(tT, criarCabecalhoDiaCelula(colDia), spDiaTot);
-          tr.appendChild(tT);
-          tg += diaTotal;
-          const tO = document.createElement("td"); tO.className = "td-prod-obs";
-          if (colDia.isExtra) tO.style.background = "#eff6ff";
-          const corpoObs = [];
-          const ocorrDiaLista = obterOcorrenciasDoDiaParaProdInd(colDia);
-          if (ocorrDiaLista.length > 0) {
-            const listaEl = document.createElement("div");
-            listaEl.className = "prod-obs-ocorrencias";
-            ocorrDiaLista.forEach(reg => {
-              const itemEl = document.createElement("div");
-              const extraCls = reg.tipo === "calendario" ? " calendario" : (reg.tipo === "equipe" ? " equipe" : (reg.tipo === "licenca" ? " licenca" : ""));
-              itemEl.className = "prod-obs-ocorrencia-item" + extraCls;
-              const spPref = document.createElement("span");
-              spPref.className = "prod-obs-data";
-              spPref.textContent = reg.prefixo;
-              const spDesc = document.createElement("span");
-              spDesc.className = "prod-obs-desc";
-              spDesc.textContent = reg.descricao;
-              itemEl.appendChild(spPref);
-              itemEl.appendChild(document.createTextNode(" — "));
-              itemEl.appendChild(spDesc);
-              listaEl.appendChild(itemEl);
-            });
-            corpoObs.push(listaEl);
-          }
-          const inp = document.createElement("input"); inp.type = "text"; inp.className = "prod-obs-input"; inp.placeholder = ocorrDiaLista.length > 0 ? "Observação adicional..." : "Observação..."; const ok = `prod-obs-dia-${colDia.key}`; inp.value = getResumoValor(ok, ""); inp.addEventListener("input", () => setResumoValor(ok, inp.value)); inp.addEventListener("focus", () => { inp.style.background = "#fef9c3"; }); inp.addEventListener("blur", () => { inp.style.background = "transparent"; });
-          corpoObs.push(inp);
-          montarCelulaComTopo(tO, criarCabecalhoDiaCelula(colDia), corpoObs);
-          tr.appendChild(tO);
-          tb.appendChild(tr);
-        });
-        const trT = document.createElement("tr"); trT.className = "linha-total-resumo";
-        ags.forEach(ag => {
-          const td = document.createElement("td");
-          const spRot = document.createElement("span"); spRot.className = "prod-cel-tot-rotulo"; spRot.textContent = "TOTAL";
-          const spVal = document.createElement("span"); spVal.className = "prod-cel-tot-valor"; spVal.textContent = fmtIntCell(tA[ag.id]);
-          td.appendChild(spRot); td.appendChild(spVal);
-          trT.appendChild(td);
-        });
-        const ttd = document.createElement("td"); ttd.className = "col-total";
-        const spRotTot = document.createElement("span"); spRotTot.className = "prod-cel-tot-rotulo"; spRotTot.textContent = "TOTAL EQUIPE";
-        const spValTot = document.createElement("span"); spValTot.className = "prod-cel-tot-valor"; spValTot.textContent = fmtIntCell(tg);
-        ttd.appendChild(spRotTot); ttd.appendChild(spValTot);
-        trT.appendChild(ttd);
-        const tdObsTotal = document.createElement("td"); tdObsTotal.className = "td-prod-obs";
-        const spRotObsTot = document.createElement("span"); spRotObsTot.className = "prod-cel-tot-rotulo"; spRotObsTot.textContent = "Observação Geral";
-        tdObsTotal.appendChild(spRotObsTot);
-        const notasLegadasAg = ags.map(ag => ({ nome: ag.nome, txt: String(getResumoValor(`prod-obs-${ag.id}`, "") || "").trim() })).filter(x => x.txt !== "");
-        if (notasLegadasAg.length > 0) {
-          const listaLeg = document.createElement("div");
-          listaLeg.className = "prod-obs-ocorrencias";
-          notasLegadasAg.forEach(n => {
-            const itemEl = document.createElement("div");
-            itemEl.className = "prod-obs-ocorrencia-item";
-            const spN = document.createElement("span"); spN.className = "prod-obs-data"; spN.textContent = n.nome;
-            const spD = document.createElement("span"); spD.className = "prod-obs-desc"; spD.textContent = n.txt;
-            itemEl.appendChild(spN); itemEl.appendChild(document.createTextNode(" — ")); itemEl.appendChild(spD);
-            listaLeg.appendChild(itemEl);
-          });
-          tdObsTotal.appendChild(listaLeg);
-        }
-        const inpObsSem = document.createElement("input"); inpObsSem.type = "text"; inpObsSem.className = "prod-obs-input"; inpObsSem.placeholder = "Observação geral da semana..."; inpObsSem.value = getResumoValor("prod-obs-semana", ""); inpObsSem.addEventListener("input", () => setResumoValor("prod-obs-semana", inpObsSem.value)); inpObsSem.addEventListener("focus", () => { inpObsSem.style.background = "#fef9c3"; }); inpObsSem.addEventListener("blur", () => { inpObsSem.style.background = "transparent"; });
-        tdObsTotal.appendChild(inpObsSem);
-        trT.appendChild(tdObsTotal);
-        tb.appendChild(trT);
-        t.appendChild(tb); w.appendChild(t);
-
-        const funcoesAux = [
-          { key: "prod-supervisor", rotulo: "Supervisor", p: "Nome do supervisor..." },
-          { key: "prod-responsavel", rotulo: "Responsável", p: "Nome do responsável..." }
-        ];
-        const tA_El = document.createElement("table");
-        tA_El.className = "resumo-tabela";
-        tA_El.style.minWidth = "560px";
-        tA_El.style.width = "100%";
-        tA_El.style.tableLayout = "fixed";
-        tA_El.style.marginTop = "20px";
-        acg(tA_El, ["50%", "50%"]);
-        const theadAux = document.createElement("thead");
-        const trHeadAux = document.createElement("tr");
-        funcoesAux.forEach(f => {
-          const thF = document.createElement("th");
-          thF.className = "cabecalho-titulo";
-          thF.textContent = f.rotulo;
-          trHeadAux.appendChild(thF);
-        });
-        theadAux.appendChild(trHeadAux);
-        tA_El.appendChild(theadAux);
-
-        const tbA = document.createElement("tbody");
-        const trNomeAux = document.createElement("tr");
-        const celulasTotaisAux = {};
-        funcoesAux.forEach(({ key, p }) => {
-          const tdNome = document.createElement("td"); tdNome.style.textAlign = "center";
-          const lbNome = document.createElement("div"); lbNome.className = "prod-cel-dia-data"; lbNome.textContent = "Nome";
-          const inpNome = document.createElement("input"); inpNome.type = "text"; inpNome.placeholder = p;
-          inpNome.style.cssText = "width:100%; border:none; background:transparent; padding:4px 8px; font-size:0.82rem; font-weight:700; color:#14532d; outline:none; text-align:center;";
-          const valSalvoAux = getResumoValor(key, "");
-          if (key === "prod-supervisor") {
-            const subProd = obterSubstituicaoSupervisorParaIntervalo(pSem.inicioISO, pSem.terminoISO, "semana");
-            const valEfAux = obterSupervisorEfetivoNoPeriodo(
-              pSem.inicioISO,
-              pSem.terminoISO,
-              valSalvoAux,
-              Boolean(valSalvoAux && !(subProd && ehNomeSupervisorTitular(valSalvoAux, subProd))),
-              "semana"
-            );
-            inpNome.value = valEfAux;
-          } else if (key === "prod-responsavel") {
-            const subRespProd = obterSubstituicaoResponsavelParaIntervalo(pSem.inicioISO, pSem.terminoISO, "semana");
-            const valEfRespAux = obterResponsavelEfetivoNoPeriodo(
-              pSem.inicioISO,
-              pSem.terminoISO,
-              valSalvoAux,
-              Boolean(valSalvoAux && !(subRespProd && ehNomeResponsavelTitular(valSalvoAux, subRespProd))),
-              "semana"
-            );
-            inpNome.value = valEfRespAux;
-          } else {
-            inpNome.value = valSalvoAux;
-          }
-          inpNome.addEventListener("input", () => setResumoValor(key, inpNome.value));
-          inpNome.addEventListener("focus", () => { inpNome.style.background = "#fef9c3"; });
-          inpNome.addEventListener("blur", () => { inpNome.style.background = "transparent"; });
-          montarCelulaComTopo(tdNome, lbNome, inpNome);
-          trNomeAux.appendChild(tdNome);
-        });
-        tbA.appendChild(trNomeAux);
-
-        colunasDias.forEach(colDia => {
-          const trAuxDia = document.createElement("tr");
-          const dk = colDia.key;
-          funcoesAux.forEach(({ key }) => {
-            const td = document.createElement("td");
-            if (colDia.isExtra) td.style.background = "#eff6ff";
-            const inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric";
-            inp.style.cssText = "width:100%; border:none; background:transparent; padding:4px; font-size:0.82rem; outline:none; text-align:center; font-weight:700; color:#14532d;";
-            const ch = `${key}-${dk}`;
-            inp.value = getResumoValor(ch, "");
-            const recalcularTotal = () => {
-              let soma = 0;
-              colunasDias.forEach(cd => { soma += num(getResumoValor(`${key}-${cd.key}`, "")); });
-              if (celulasTotaisAux[key]) celulasTotaisAux[key].textContent = fmtIntCell(soma);
-              setResumoValor(`${key}-total`, String(soma));
-            };
-            inp.addEventListener("input", () => { setResumoValor(ch, inp.value); recalcularTotal(); });
-            inp.addEventListener("blur", () => { const v = getResumoValor(ch, ""); if (v !== "" && v !== undefined) { const f = fmtIntCell(v); setResumoValor(ch, f); inp.value = f; } recalcularTotal(); inp.style.background = "transparent"; });
-            inp.addEventListener("focus", () => { inp.style.background = "#fef9c3"; });
-            montarCelulaComTopo(td, criarCabecalhoDiaCelula(colDia), inp);
-            trAuxDia.appendChild(td);
-          });
-          tbA.appendChild(trAuxDia);
-        });
-
-        const trTotAux = document.createElement("tr"); trTotAux.className = "linha-total-resumo";
-        funcoesAux.forEach(({ key }) => {
-          const tdTot = document.createElement("td"); tdTot.className = "col-total"; tdTot.style.textAlign = "center";
-          const spRotAux = document.createElement("span"); spRotAux.className = "prod-cel-tot-rotulo"; spRotAux.textContent = "TOTAL";
-          const spValAux = document.createElement("span"); spValAux.className = "prod-cel-tot-valor"; spValAux.textContent = fmtIntCell(num(getResumoValor(`${key}-total`, "")));
-          tdTot.appendChild(spRotAux); tdTot.appendChild(spValAux);
-          celulasTotaisAux[key] = spValAux; trTotAux.appendChild(tdTot);
-        });
-        tbA.appendChild(trTotAux);
-
-        const trObsAux = document.createElement("tr");
-        funcoesAux.forEach(({ key }) => {
-          const tdObs = document.createElement("td"); tdObs.className = "td-prod-obs";
-          const lbObsAux = document.createElement("div"); lbObsAux.className = "prod-cel-dia-data"; lbObsAux.textContent = "Observação";
-          const inpObs = document.createElement("input"); inpObs.type = "text"; inpObs.className = "prod-obs-input"; inpObs.placeholder = "Observação...";
-          inpObs.style.cssText = "width:100%; border:none; background:transparent; padding:4px 2px; font-size:0.78rem; outline:none; text-align:center;";
-          const chObs = `${key}-obs`;
-          inpObs.value = getResumoValor(chObs, "");
-          inpObs.addEventListener("input", () => setResumoValor(chObs, inpObs.value));
-          inpObs.addEventListener("focus", () => { inpObs.style.background = "#fef9c3"; });
-          inpObs.addEventListener("blur", () => { inpObs.style.background = "transparent"; });
-          montarCelulaComTopo(tdObs, lbObsAux, inpObs); trObsAux.appendChild(tdObs);
-        });
-        tbA.appendChild(trObsAux);
-        tA_El.appendChild(tbA); w.appendChild(tA_El);
-      }
       function obterContextoCicloVigente() {
         const s = semana(); if (!s) return { ano: new Date().getFullYear(), ciclo: "1", atividade: estado.atividadeAtiva };
         const ano = obterAnoSemana(s);
@@ -28945,15 +28449,6 @@
               s._cabTs.supervisor = agoraTs;
               mudou = true;
             }
-            if (s.resumo?.valores && supEf) {
-              const prodSupAtual = String(s.resumo.valores["prod-supervisor"] || "").trim();
-              if (subSem && (!prodSupAtual || ehNomeSupervisorTitular(prodSupAtual, subSem)) && prodSupAtual !== supEf) {
-                s.resumo.valores["prod-supervisor"] = supEf;
-                if (!s.resumo._valoresTs) s.resumo._valoresTs = {};
-                s.resumo._valoresTs["prod-supervisor"] = agoraTs;
-                mudou = true;
-              }
-            }
             if (mudou) s._ts = Math.max(Number(s._ts) || 0, agoraTs);
           });
         });
@@ -29407,15 +28902,6 @@
               if (!s._rodTs) s._rodTs = {};
               s._rodTs.responsavel = agoraTs;
               mudou = true;
-            }
-            if (s.resumo?.valores && respEf) {
-              const prodRespAtual = String(s.resumo.valores["prod-responsavel"] || "").trim();
-              if (subSem && (!prodRespAtual || ehNomeResponsavelTitular(prodRespAtual, subSem)) && prodRespAtual !== respEf) {
-                s.resumo.valores["prod-responsavel"] = respEf;
-                if (!s.resumo._valoresTs) s.resumo._valoresTs = {};
-                s.resumo._valoresTs["prod-responsavel"] = agoraTs;
-                mudou = true;
-              }
             }
             if (mudou) s._ts = Math.max(Number(s._ts) || 0, agoraTs);
           });
@@ -30598,7 +30084,6 @@
                 renderizarListaConsultaAfastamentos();
                 renderizar();
                 renderizarConfigEquipe();
-                if (abaEstaAtiva("producao-individual")) renderizarProducaoIndividual();
               });
               card.appendChild(btnRm);
             }
@@ -32887,7 +32372,6 @@
         estado._ultimaSemanaPorAtividade[at] = String(alvo.se);
         _lancamentosDomDirty = true;
         salvar(); renderizar(); atualizarTotais();
-        if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) { try { renderizarProducaoIndividual(); } catch(e) {} }
       }
       function irParaSemana(num) {
         const at = normalizarAtividade();
@@ -32940,7 +32424,6 @@
         estado._ultimaSemanaPorAtividade[at] = String(alvo.se);
         _lancamentosDomDirty = true;
         salvar(); renderizar(); atualizarTotais();
-        if (document.getElementById("aba-producao-individual")?.classList.contains("ativo")) { try { renderizarProducaoIndividual(); } catch(e) {} }
         return true;
       }
       function novaSemana() {
@@ -34540,7 +34023,7 @@
           aplicarFonte(fS);
           const selF = document.getElementById("selectFonte"); if (selF) selF.addEventListener("change", e => aplicarFonte(e.target.value));
           const inPA = document.getElementById("progAno"); if (inPA && !inPA.value) inPA.value = new Date().getFullYear();
-          const MAPA = { "dashboard": { icone: "📈", titulo: "Dashboard" }, "calendario": { icone: "📅", titulo: "Calendário" }, "sugarbo": { icone: "🍬", titulo: "SUGARBO" }, "configuracao": { icone: "⚙️", titulo: "Configuração" }, "config-equipe": { icone: "⚙️", titulo: "Configuração da Equipe" }, "config-estrato": { icone: "🗺️", titulo: "Configuração do Estrato" }, "quarteiroes-liraa": { icone: "🏘️", titulo: "Quarteirões para o LIRAa" }, "lancamentos": { icone: "📝", titulo: "Lançamentos Diários" }, "resumo": { icone: "📊", titulo: "Resumo da Semana" }, "ciclo": { icone: "🔄", titulo: "Ciclo" }, "indices-liraa": { icone: "🔬", titulo: "Índices LIRAa" }, "indices-ciclo": { icone: "📋", titulo: "Índices do Ciclo" }, "producao-individual": { icone: "👤", titulo: "Produção Individual" }, "ocorrencias": { icone: "📋", titulo: "Ocorrências" }, "quarteiroes-designados": { icone: "🧱", titulo: "Quarteirões Designados" }, "andamento-quarteiroes": { icone: "🏘️", titulo: "Andamento dos Quarteirões" }, "relatorio-campo": { icone: "📄", titulo: "Relatório de Campo" } };
+          const MAPA = { "dashboard": { icone: "📈", titulo: "Dashboard" }, "calendario": { icone: "📅", titulo: "Calendário" }, "sugarbo": { icone: "🍬", titulo: "SUGARBO" }, "configuracao": { icone: "⚙️", titulo: "Configuração" }, "config-equipe": { icone: "⚙️", titulo: "Configuração da Equipe" }, "config-estrato": { icone: "🗺️", titulo: "Configuração do Estrato" }, "quarteiroes-liraa": { icone: "🏘️", titulo: "Quarteirões para o LIRAa" }, "lancamentos": { icone: "📝", titulo: "Lançamentos Diários" }, "resumo": { icone: "📊", titulo: "Resumo da Semana" }, "ciclo": { icone: "🔄", titulo: "Ciclo" }, "indices-liraa": { icone: "🔬", titulo: "Índices LIRAa" }, "indices-ciclo": { icone: "📋", titulo: "Índices do Ciclo" }, "ocorrencias": { icone: "📋", titulo: "Ocorrências" }, "quarteiroes-designados": { icone: "🧱", titulo: "Quarteirões Designados" }, "andamento-quarteiroes": { icone: "🏘️", titulo: "Andamento dos Quarteirões" }, "relatorio-campo": { icone: "📄", titulo: "Relatório de Campo" } };
           let _cicloSubabaAtiva = "resumo";
           function ativarSubabaCiclo(chave) {
             const atAtual = normalizarAtividade();
@@ -34612,7 +34095,7 @@
               const ativa = document.querySelector(".conteudo-aba.ativo");
               if (ativa && ativa.id) alvoId = ativa.id.replace(/^aba-/, "");
             }
-            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "producao-individual" || alvoId === "dashboard");
+            const paisagem = (alvoId === "resumo" || alvoId === "ciclo" || alvoId === "dashboard");
             let st = document.getElementById("pmcd-print-orientacao-style");
             if (!st) {
               st = document.createElement("style");
@@ -34807,13 +34290,6 @@
               if (_tabRenderSig["quarteiroes-liraa"] !== sigQL) {
                 window._sincronizarQuarteiroesLiraaComBoletins();
                 _tabRenderSig["quarteiroes-liraa"] = sigQL;
-              }
-            }
-            if (id === "producao-individual") {
-              const sigPI = `${_estadoMutacaoSeq}|${atAtual}|${estado.semanaAtiva}`;
-              if (_tabRenderSig["producao-individual"] !== sigPI) {
-                renderizarProducaoIndividual();
-                _tabRenderSig["producao-individual"] = sigPI;
               }
             }
             if (id === "ocorrencias") {
@@ -35380,14 +34856,6 @@
             delete _tabRenderSig["indices-ciclo"];
             renderizarIndicesCiclo();
             renderizarCiclo();
-          });
-          const bPA = document.getElementById("btnSemanaAnteriorProdInd"); if (bPA) bPA.addEventListener("click", () => { navegarSemana(-1); renderizarProducaoIndividual(); });
-          const bPP = document.getElementById("btnSemanaProximaProdInd"); if (bPP) bPP.addEventListener("click", () => { navegarSemana(1); renderizarProducaoIndividual(); });
-          const bPPI = document.getElementById("btnImprimirPDFProdInd");
-          if (bPPI) bPPI.addEventListener("click", () => {
-            const sAtiva = semana();
-            if (sAtiva && semanaTemProgPendente(sAtiva)) { alert("⚠️ Preencha o campo 👥 Prog. antes de gerar o PDF desta semana."); return; }
-            gerarPDF("areaProducaoIndividual", `PMCD_Producao_Individual_SE${pad2(estado.semanaAtiva)}_${hojeISO()}.pdf`).catch(e => alert("❌ " + (e?.message || e)));
           });
           const bQdPdf = document.getElementById("btnImprimirPDFQuarteiroes"); if (bQdPdf) bQdPdf.addEventListener("click", () => gerarPDF("areaQuarteiroesDesignados", `PMCD_Quarteiroes_Designados_${hojeISO()}.pdf`, { orientacao: "portrait" }).catch(e => alert("❌ " + (e?.message || e))));
 
@@ -36274,7 +35742,28 @@
               return;
             }
             const visiveis = filtrados.slice(0, _ocorrLimiteExibido);
+            const obterSemLabelLinhaOcorr = (reg) => {
+              if (!reg) return "";
+              if (reg.seLabel && reg.seLabel !== "—") return String(reg.seLabel).trim();
+              if (reg.dataISO && /^\d{4}-\d{2}-\d{2}$/.test(reg.dataISO) && typeof obterSemanaEpidemiologicaDeISO === "function") {
+                const se = obterSemanaEpidemiologicaDeISO(reg.dataISO);
+                if (se) return `SE ${String(se).padStart(2, "0")}`;
+              }
+              return reg.semKey ? String(reg.semKey).trim() : "";
+            };
+            const mesmoGrupoSemanaOcorr = (a, b) => {
+              const sa = obterSemLabelLinhaOcorr(a);
+              const sb = obterSemLabelLinhaOcorr(b);
+              if (!sa || !sb || sa !== sb) return false;
+              const da = Date.parse(String(a?.dataISO || "") + "T00:00:00Z");
+              const db = Date.parse(String(b?.dataISO || "") + "T00:00:00Z");
+              if (Number.isFinite(da) && Number.isFinite(db)) {
+                return Math.abs(da - db) <= 7 * 86400000;
+              }
+              return true;
+            };
             const linhas = visiveis.map((r, idx) => {
+              const ehNovaSemana = idx > 0 && !mesmoGrupoSemanaOcorr(visiveis[idx - 1], r);
               const tagsHtml = r.itens.map(it =>
                 `<span class="ocorr-tag ${escaparHtmlSegura(it.classe)}">${escaparHtmlSegura(it.label)}</span>`
               ).join("");
@@ -36288,7 +35777,7 @@
                 ? `<button type="button" class="ocorr-btn-ver-dia" data-ocorr-idx="${idx}">✏️ Ver dia</button>`
                 : `<span style="font-size:0.7rem; color:#64748b;">Config.</span>`;
               return `
-                <tr>
+                <tr${ehNovaSemana ? ' class="nova-semana"' : ""}>
                   <td>
                     <span class="ocorr-agente-nome">${escaparHtmlSegura(r.agenteNome)}</span>
                     ${r.agenteAtivo ? "" : `<span class="ocorr-agente-inativo">(inativo)</span>`}
