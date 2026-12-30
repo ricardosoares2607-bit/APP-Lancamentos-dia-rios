@@ -719,6 +719,11 @@
       .linha-identificacao input.nome-agente { width: 100%; border: none; background: transparent; text-align: center; font-size: 0.74rem; font-weight: 700; color: #14532d; outline: none; touch-action: manipulation; }
 
       .wrap-nome-agente { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; padding: 2px 4px; border-radius: 4px; transition: background-color 0.15s ease; box-sizing: border-box; }
+      .cabecalho-agente .wrap-matricula-agente { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 5px; border: 1px solid #cbd5e1; background: rgba(255, 255, 255, 0.92); box-sizing: border-box; cursor: text; transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
+      .cabecalho-agente .wrap-matricula-agente:focus-within { border-color: #16a34a; background: #ffffff; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16); }
+      .cabecalho-agente .matricula-rotulo { font-size: 0.7rem; font-weight: 800; color: #475569; white-space: nowrap; user-select: none; line-height: 1; }
+      .cabecalho-agente input.matricula-agente { width: 88px; min-width: 60px; border: none; background: transparent; text-align: left; font-size: 0.76rem; font-weight: 700; font-variant-numeric: tabular-nums; color: #0f172a; outline: none; padding: 0; touch-action: manipulation; }
+      .cabecalho-agente input.matricula-agente::placeholder { color: #94a3b8; font-weight: 600; }
       .icone-lancando-agente { display: none; font-size: 0.85rem; line-height: 1; flex-shrink: 0; }
 
       @keyframes pulsoBadgeLancando {
@@ -7916,10 +7921,10 @@
                   <div class="sub-sup-campo">
                     <label for="selectSubSupMotivo">Motivo</label>
                     <select id="selectSubSupMotivo">
-                      <option value="Férias">Férias</option>
+                      <option value="Código 39 - Férias">Código 39 - Férias</option>
                       <option value="Licença">Licença</option>
                       <option value="Licença Médica">Licença Médica</option>
-                      <option value="Licença-prêmio">Licença-prêmio</option>
+                      <option value="Código 34 - Licença especial">Código 34 - Licença especial</option>
                       <option value="Afastamento">Afastamento</option>
                       <option value="Outros motivos">Outros motivos</option>
                     </select>
@@ -7966,10 +7971,10 @@
                   <div class="sub-sup-campo">
                     <label for="selectSubRespMotivo">Motivo</label>
                     <select id="selectSubRespMotivo">
-                      <option value="Férias">Férias</option>
+                      <option value="Código 39 - Férias">Código 39 - Férias</option>
                       <option value="Licença">Licença</option>
                       <option value="Licença Médica">Licença Médica</option>
-                      <option value="Licença-prêmio">Licença-prêmio</option>
+                      <option value="Código 34 - Licença especial">Código 34 - Licença especial</option>
                       <option value="Afastamento">Afastamento</option>
                       <option value="Outros motivos">Outros motivos</option>
                     </select>
@@ -22225,6 +22230,14 @@
           if (cabInfo) {
             const h3 = cabInfo.querySelector("h3");
             if (h3) h3.textContent = ag.nome || "Agente";
+            const inpMat = cabInfo.querySelector("input.matricula-agente");
+            if (inpMat && document.activeElement !== inpMat) {
+              const cfgAgMat = encontrarAgenteConfigPorReferencia(ag);
+              const matVal = (ag.matricula !== undefined && ag.matricula !== null && String(ag.matricula).trim() !== "")
+                ? String(ag.matricula).trim()
+                : String(cfgAgMat?.matricula || "").trim();
+              inpMat.value = matVal;
+            }
             const badgeTema = cabInfo.querySelector(".badge-tema-agente");
             if (badgeTema) {
               const tm = TEMAS_CORES_AGENTES[idx % 5];
@@ -22443,6 +22456,10 @@
         "falta": OCORRENCIA_FALTA_LABEL,
         "licença especial": OCORRENCIA_LICENCA_ESPECIAL_LABEL,
         "licenca especial": OCORRENCIA_LICENCA_ESPECIAL_LABEL,
+        "licença-prêmio": OCORRENCIA_LICENCA_ESPECIAL_LABEL,
+        "licenca-premio": OCORRENCIA_LICENCA_ESPECIAL_LABEL,
+        "licença prêmio": OCORRENCIA_LICENCA_ESPECIAL_LABEL,
+        "licenca premio": OCORRENCIA_LICENCA_ESPECIAL_LABEL,
         "acidente de trabalho": OCORRENCIA_ACIDENTE_TRAB_LABEL,
         "férias": OCORRENCIA_FERIAS_LABEL,
         "ferias": OCORRENCIA_FERIAS_LABEL,
@@ -23376,7 +23393,45 @@
         const cab = document.createElement("div"); cab.className = "cabecalho-agente";
         const tm = TEMAS_CORES_AGENTES[t];
         const info = document.createElement("div"); info.style.display = "flex"; info.style.alignItems = "center"; info.style.gap = "8px"; info.style.flexWrap = "wrap";
-        info.innerHTML = `<h3>${escaparHtmlSegura(ag.nome || "Agente")}</h3><span class="badge-tema-agente" title="Identificação visual do agente">${tm.icone} ${tm.nome}</span><span class="badge-em-lancamento">✍️ LANÇANDO NESTE AGENTE</span>`;
+        info.innerHTML = `<h3>${escaparHtmlSegura(ag.nome || "Agente")}</h3><label class="wrap-matricula-agente" title="Número da matrícula do agente"><span class="matricula-rotulo">Mat.:</span><input type="text" class="matricula-agente" maxlength="40" placeholder="Nº matrícula" aria-label="Número da matrícula" /></label><span class="badge-tema-agente" title="Identificação visual do agente">${tm.icone} ${tm.nome}</span><span class="badge-em-lancamento">✍️ LANÇANDO NESTE AGENTE</span>`;
+        const inpMatCab = info.querySelector("input.matricula-agente");
+        if (inpMatCab) {
+          const cfgAgMatInit = encontrarAgenteConfigPorReferencia(ag);
+          inpMatCab.value = String(ag.matricula || cfgAgMatInit?.matricula || "").trim();
+          inpMatCab.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inpMatCab.blur(); } });
+          inpMatCab.addEventListener("input", e => {
+            const agV = resolverAgenteVivo(ag);
+            const agora = agoraSyncMs();
+            const nv = String(e.target.value || "").slice(0, 40);
+            agV.matricula = nv;
+            agV._ts = agora;
+            const cfgAg = encontrarAgenteConfigPorReferencia(agV);
+            if (cfgAg) {
+              cfgAg.matricula = nv.trim();
+              cfgAg.atualizadoEm = agora;
+              if (estado.configEquipe) estado.configEquipe._ts = agora;
+            }
+            salvar("tudo", { adiar: true });
+          });
+          inpMatCab.addEventListener("blur", e => {
+            const agV = resolverAgenteVivo(ag);
+            const nv = String(e.target.value || "").trim().slice(0, 40);
+            if (e.target.value !== nv) e.target.value = nv;
+            if ((agV.matricula || "") !== nv) {
+              const agora = agoraSyncMs();
+              agV.matricula = nv;
+              agV._ts = agora;
+              const cfgAg = encontrarAgenteConfigPorReferencia(agV);
+              if (cfgAg) {
+                cfgAg.matricula = nv;
+                cfgAg.atualizadoEm = agora;
+                if (estado.configEquipe) estado.configEquipe._ts = agora;
+              }
+              salvar("tudo", { adiar: true });
+            }
+            flushSalvarPendente();
+          });
+        }
         if (!ag.ativo) {
           const cfgAg = encontrarAgenteConfigPorReferencia(ag);
           const inAt = cfgAg?.inatividadeAtual || null;
@@ -23588,9 +23643,10 @@
       function criarBlocoQuarteirao(ag) {
         const w = document.createElement("div"); w.className = "bloco-tabela"; const v = valoresDoDia(ag); if (!ag._valoresTs) ag._valoresTs = {}; const t = document.createElement("table"); aplicarColgroupBloco(t);
         const dA = diaAtual(); const dS = dA ? dA.data : hojeISO(); const th = document.createElement("thead"); const trId = document.createElement("tr"); trId.className = "linha-identificacao";
-        trId.innerHTML = `<th colspan="2">📅 ${formatarDataBR(dS)}</th><th colspan="2">🗓 ${nomeDiaExibido(dS, estado.diaAtivo)}</th><th colspan="2" class="th-nome-agente" title="Agente do lançamento"><div class="wrap-nome-agente"><span class="icone-lancando-agente">✍️</span><input type="text" class="nome-agente" value="${ag.nome}" /></div></th><th colspan="3" style="padding:2px 3px;"><div class="sup-cab"><span class="sup-rotulo">👁️ Supervisão?</span><select class="sup-sim-nao"><option value="">Selecione...</option><option value="Sim">Sim</option><option value="Não">Não</option></select><div class="sup-detalhes" style="display:none;"><label>D:</label><input type="text" inputmode="numeric" class="sup-input sup-direta" placeholder="0" /><label>I:</label><input type="text" inputmode="numeric" class="sup-input sup-indireta" placeholder="0" /><span class="sup-total-wrap"><strong>T:</strong> <span class="sup-total">0</span></span></div></div></th>`;
+        trId.innerHTML = `<th colspan="2">📅 ${formatarDataBR(dS)}</th><th colspan="2">🗓 ${nomeDiaExibido(dS, estado.diaAtivo)}</th><th colspan="2" class="th-nome-agente" title="Agente do lançamento"><div class="wrap-nome-agente"><span class="icone-lancando-agente">✍️</span><input type="text" class="nome-agente" /></div></th><th colspan="3" style="padding:2px 3px;"><div class="sup-cab"><span class="sup-rotulo">👁️ Supervisão?</span><select class="sup-sim-nao"><option value="">Selecione...</option><option value="Sim">Sim</option><option value="Não">Não</option></select><div class="sup-detalhes" style="display:none;"><label>D:</label><input type="text" inputmode="numeric" class="sup-input sup-direta" placeholder="0" /><label>I:</label><input type="text" inputmode="numeric" class="sup-input sup-indireta" placeholder="0" /><span class="sup-total-wrap"><strong>T:</strong> <span class="sup-total">0</span></span></div></div></th>`;
         th.appendChild(trId);
         const inpNomeAg = trId.querySelector("input.nome-agente");
+        inpNomeAg.value = ag.nome || "";
         inpNomeAg.addEventListener("input", e => { const agV = resolverAgenteVivo(ag); const agora = agoraSyncMs(); agV.nome = e.target.value; agV._ts = agora; if (estado.configEquipe?.agentes) { const c = estado.configEquipe.agentes.find(a => a.id === agV.id); if (c) { c.nome = agV.nome; c.atualizadoEm = agora; } } const s = semana(); if (s?.cabecalho && !s._cabAgentesManual) { s.cabecalho.agentesEquipe = obterAgentesQueTrabalharamNaSemana(s).join(", "); if (!s._cabTs) s._cabTs = {}; s._cabTs.agentesEquipe = agora; const eq = document.querySelector('[data-cab="agentesEquipe"]'); if (eq) eq.value = s.cabecalho.agentesEquipe; } salvar("tudo", { adiar: true }); const h = document.querySelector(`.coluna-agente[data-agente-id="${agV.id}"] .cabecalho-agente h3`); if (h) h.textContent = agV.nome || "Agente"; agendarAtualizacaoPesadaLancamentos(); });
         inpNomeAg.addEventListener("blur", () => { flushSalvarPendente(); });
 
@@ -28304,7 +28360,7 @@
         const inatId = "inat_sub_" + sub.id;
         const hj = hojeISO();
         const encerrouNoPassado = Boolean(sub.dataFim && sub.dataFim < hj);
-        const motDesc = `Substituindo supervisão (${sub.motivo || "Férias"})`;
+        const motDesc = `Substituindo supervisão (${normalizarMotivoInatividadeCodigo(sub.motivo || "Código 39 - Férias")})`;
         if (!Array.isArray(ag.historicoInatividade)) ag.historicoInatividade = [];
         let hist = ag.historicoInatividade.find(h => h && h.id === inatId);
         if (!hist) {
@@ -28363,7 +28419,7 @@
         const err = document.getElementById("erroSubSupForm");
         if (inpId) inpId.value = "";
         if (inpSub) inpSub.value = "";
-        if (selMot) selMot.value = "Férias";
+        if (selMot) selMot.value = "Código 39 - Férias";
         if (inpDesc) inpDesc.value = "";
         if (inpIni) inpIni.value = hojeISO();
         if (inpFim) inpFim.value = "";
@@ -28417,7 +28473,7 @@
         const err = document.getElementById("erroSubSupForm");
         if (inpId) inpId.value = sub.id;
         if (inpSub) inpSub.value = sub.substituto || "";
-        if (selMot) selMot.value = sub.motivo || "Férias";
+        if (selMot) selMot.value = normalizarMotivoInatividadeCodigo(sub.motivo || "Código 39 - Férias");
         if (inpDesc) inpDesc.value = sub.descricao || "";
         if (inpIni) inpIni.value = sub.dataInicio || hojeISO();
         if (inpFim) inpFim.value = sub.dataFim || "";
@@ -28466,7 +28522,7 @@
         if (!Array.isArray(estado.configEquipe.substituicoesSupervisor)) estado.configEquipe.substituicoesSupervisor = [];
         const editId = String(document.getElementById("inputSubSupEditId")?.value || "").trim();
         const substituto = String(document.getElementById("inputSubSupSubstituto")?.value || "").trim();
-        const motivo = String(document.getElementById("selectSubSupMotivo")?.value || "Férias").trim();
+        const motivo = normalizarMotivoInatividadeCodigo(String(document.getElementById("selectSubSupMotivo")?.value || "Código 39 - Férias").trim());
         const descricao = String(document.getElementById("inputSubSupDescricao")?.value || "").trim();
         const dataInicio = String(document.getElementById("inputSubSupInicio")?.value || "").trim();
         const dataFim = String(document.getElementById("inputSubSupFim")?.value || "").trim();
@@ -28665,7 +28721,7 @@
             : (agMatchCard ? " · Supervisão + produção em campo ativa" : "");
           const card = document.createElement("div");
           card.className = `sub-sup-card ${classeCard}`;
-          card.innerHTML = `<div><div class="sub-sup-card-titulo">👔 ${escaparHtmlSegura(sub.substituto)} (${escaparHtmlSegura(rotuloStatus)})</div><div class="sub-sup-card-meta">${escaparHtmlSegura(sub.motivo || "Férias")}${escaparHtmlSegura(descTxt)}<br>Titular: ${escaparHtmlSegura(sub.titular || estado.configEquipe?.supervisor || "—")} · Período: ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}${escaparHtmlSegura(diasTxt)}${escaparHtmlSegura(agTxt)}</div></div><div class="sub-sup-card-acoes">${!sub.dataFim || sub.dataFim >= hj ? `<button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" data-sub-acao="retorno">✅ Retorno</button>` : ""}<button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" data-sub-acao="editar">✏️ Editar</button><button type="button" class="btn-acao-cfg excluir btn-sub-sup-acao" data-sub-acao="excluir">🗑️ Excluir</button></div>`;
+          card.innerHTML = `<div><div class="sub-sup-card-titulo">👔 ${escaparHtmlSegura(sub.substituto)} (${escaparHtmlSegura(rotuloStatus)})</div><div class="sub-sup-card-meta">${escaparHtmlSegura(normalizarMotivoInatividadeCodigo(sub.motivo || "Código 39 - Férias"))}${escaparHtmlSegura(descTxt)}<br>Titular: ${escaparHtmlSegura(sub.titular || estado.configEquipe?.supervisor || "—")} · Período: ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}${escaparHtmlSegura(diasTxt)}${escaparHtmlSegura(agTxt)}</div></div><div class="sub-sup-card-acoes">${!sub.dataFim || sub.dataFim >= hj ? `<button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" data-sub-acao="retorno">✅ Retorno</button>` : ""}<button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" data-sub-acao="editar">✏️ Editar</button><button type="button" class="btn-acao-cfg excluir btn-sub-sup-acao" data-sub-acao="excluir">🗑️ Excluir</button></div>`;
           card.querySelector('[data-sub-acao="retorno"]')?.addEventListener("click", () => encerrarSubstituicaoSupervisor(sub.id));
           card.querySelector('[data-sub-acao="editar"]')?.addEventListener("click", () => preencherFormularioEdicaoSubSup(sub.id));
           card.querySelector('[data-sub-acao="excluir"]')?.addEventListener("click", () => excluirSubstituicaoSupervisor(sub.id));
@@ -28786,7 +28842,7 @@
         const inatId = "inat_sub_resp_" + sub.id;
         const hj = hojeISO();
         const encerrouNoPassado = Boolean(sub.dataFim && sub.dataFim < hj);
-        const motDesc = `Substituindo apoio/responsável (${sub.motivo || "Férias"})`;
+        const motDesc = `Substituindo apoio/responsável (${normalizarMotivoInatividadeCodigo(sub.motivo || "Código 39 - Férias")})`;
         if (!Array.isArray(ag.historicoInatividade)) ag.historicoInatividade = [];
         let hist = ag.historicoInatividade.find(h => h && h.id === inatId);
         if (!hist) {
@@ -28845,7 +28901,7 @@
         const err = document.getElementById("erroSubRespForm");
         if (inpId) inpId.value = "";
         if (inpSub) inpSub.value = "";
-        if (selMot) selMot.value = "Férias";
+        if (selMot) selMot.value = "Código 39 - Férias";
         if (inpDesc) inpDesc.value = "";
         if (inpIni) inpIni.value = hojeISO();
         if (inpFim) inpFim.value = "";
@@ -28871,7 +28927,7 @@
         const err = document.getElementById("erroSubRespForm");
         if (inpId) inpId.value = sub.id;
         if (inpSub) inpSub.value = sub.substituto || "";
-        if (selMot) selMot.value = sub.motivo || "Férias";
+        if (selMot) selMot.value = normalizarMotivoInatividadeCodigo(sub.motivo || "Código 39 - Férias");
         if (inpDesc) inpDesc.value = sub.descricao || "";
         if (inpIni) inpIni.value = sub.dataInicio || hojeISO();
         if (inpFim) inpFim.value = sub.dataFim || "";
@@ -28920,7 +28976,7 @@
         if (!Array.isArray(estado.configEquipe.substituicoesResponsavel)) estado.configEquipe.substituicoesResponsavel = [];
         const editId = String(document.getElementById("inputSubRespEditId")?.value || "").trim();
         const substituto = String(document.getElementById("inputSubRespSubstituto")?.value || "").trim();
-        const motivo = String(document.getElementById("selectSubRespMotivo")?.value || "Férias").trim();
+        const motivo = normalizarMotivoInatividadeCodigo(String(document.getElementById("selectSubRespMotivo")?.value || "Código 39 - Férias").trim());
         const descricao = String(document.getElementById("inputSubRespDescricao")?.value || "").trim();
         const dataInicio = String(document.getElementById("inputSubRespInicio")?.value || "").trim();
         const dataFim = String(document.getElementById("inputSubRespFim")?.value || "").trim();
@@ -29116,7 +29172,7 @@
             : (agMatchCard ? " · Apoio/responsável + produção em campo ativa" : "");
           const card = document.createElement("div");
           card.className = `sub-sup-card ${classeCard}`;
-          card.innerHTML = `<div><div class="sub-sup-card-titulo">✍️ ${escaparHtmlSegura(sub.substituto)} (${escaparHtmlSegura(rotuloStatus)})</div><div class="sub-sup-card-meta">${escaparHtmlSegura(sub.motivo || "Férias")}${escaparHtmlSegura(descTxt)}<br>Titular: ${escaparHtmlSegura(sub.titular || estado.configEquipe?.responsavel || "—")} · Período: ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}${escaparHtmlSegura(diasTxt)}${escaparHtmlSegura(agTxt)}</div></div><div class="sub-sup-card-acoes">${!sub.dataFim || sub.dataFim >= hj ? `<button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" data-sub-acao="retorno">✅ Retorno</button>` : ""}<button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" data-sub-acao="editar">✏️ Editar</button><button type="button" class="btn-acao-cfg excluir btn-sub-sup-acao" data-sub-acao="excluir">🗑️ Excluir</button></div>`;
+          card.innerHTML = `<div><div class="sub-sup-card-titulo">✍️ ${escaparHtmlSegura(sub.substituto)} (${escaparHtmlSegura(rotuloStatus)})</div><div class="sub-sup-card-meta">${escaparHtmlSegura(normalizarMotivoInatividadeCodigo(sub.motivo || "Código 39 - Férias"))}${escaparHtmlSegura(descTxt)}<br>Titular: ${escaparHtmlSegura(sub.titular || estado.configEquipe?.responsavel || "—")} · Período: ${escaparHtmlSegura(iniTxt)} até ${escaparHtmlSegura(fimTxt)}${escaparHtmlSegura(diasTxt)}${escaparHtmlSegura(agTxt)}</div></div><div class="sub-sup-card-acoes">${!sub.dataFim || sub.dataFim >= hj ? `<button type="button" class="btn-acao-cfg reativar btn-sub-sup-acao" data-sub-acao="retorno">✅ Retorno</button>` : ""}<button type="button" class="btn-acao-cfg historico btn-sub-sup-acao" data-sub-acao="editar">✏️ Editar</button><button type="button" class="btn-acao-cfg excluir btn-sub-sup-acao" data-sub-acao="excluir">🗑️ Excluir</button></div>`;
           card.querySelector('[data-sub-acao="retorno"]')?.addEventListener("click", () => encerrarSubstituicaoResponsavel(sub.id));
           card.querySelector('[data-sub-acao="editar"]')?.addEventListener("click", () => preencherFormularioEdicaoSubResp(sub.id));
           card.querySelector('[data-sub-acao="excluir"]')?.addEventListener("click", () => excluirSubstituicaoResponsavel(sub.id));
@@ -29143,15 +29199,22 @@
         if (!Number.isFinite(utc1) || !Number.isFinite(utc2) || utc2 < utc1) return 0;
         return Math.round((utc2 - utc1) / 86400000) + 1;
       }
+      function normalizarMotivoInatividadeCodigo(motivoRaw) {
+        const mot = String(motivoRaw || "").trim();
+        const low = mot.toLowerCase();
+        if (low === "férias" || low === "ferias") return OCORRENCIA_FERIAS_LABEL;
+        if (low === "licença-prêmio" || low === "licenca-premio" || low === "licença prêmio" || low === "licenca premio" || low === "licença especial" || low === "licenca especial") return OCORRENCIA_LICENCA_ESPECIAL_LABEL;
+        return mot;
+      }
       function formatarRotuloMotivoInatividade(reg) {
         if (!reg || typeof reg !== "object") return "Inativo";
-        const mot = String(reg.motivo || "").trim();
+        const mot = normalizarMotivoInatividadeCodigo(reg.motivo);
         const desc = String(reg.descricao || "").trim();
         if (mot === "Outros motivos") {
           return desc ? `Outros motivos — ${desc}` : "Outros motivos";
         }
-        if (mot === "Código 34 - Licença especial") {
-          return desc ? `Código 34 - Licença especial — ${desc}` : "Código 34 - Licença especial";
+        if (mot === OCORRENCIA_LICENCA_ESPECIAL_LABEL) {
+          return desc ? `${OCORRENCIA_LICENCA_ESPECIAL_LABEL} — ${desc}` : OCORRENCIA_LICENCA_ESPECIAL_LABEL;
         }
         return mot || desc || "Inativo";
       }
@@ -29538,13 +29601,15 @@
                     }
                   }
                   if (ex.nome !== a.nome) { ex.nome = a.nome; mudouAg = true; }
+                  const matCfg = String(a.matricula || "").trim().slice(0, 40);
+                  if (String(ex.matricula || "").trim() !== matCfg) { ex.matricula = matCfg; mudouAg = true; }
                   const temLanc = agentePossuiLancamentoRegistradoNoDia(ex, atSem);
                   const novoAtivo = temLanc ? true : (atualizarStatusPorData ? ativoNaData : ex.ativo);
                   if (ex.ativo !== novoAtivo) { ex.ativo = novoAtivo; mudouAg = true; }
                   if (ex._deleted) { ex._deleted = false; delete ex._deletedAtMs; mudouAg = true; }
                   if (mudouAg) { ex._ts = agora; mudouDia = true; }
                 } else {
-                  d.agentes.push({ id: a.id, nome: a.nome, ativo: ativoNaData, valores: {}, _valoresTs: {}, _ts: agora });
+                  d.agentes.push({ id: a.id, nome: a.nome, matricula: String(a.matricula || "").trim().slice(0, 40), ativo: ativoNaData, valores: {}, _valoresTs: {}, _ts: agora });
                   mudouDia = true;
                 }
               });
@@ -30423,7 +30488,9 @@
             agAlvo.matricula = nv;
             agAlvo.atualizadoEm = agora;
             estado.configEquipe._ts = agora;
-            salvar("config_geral", { dirtyKeys: ["configEquipe"], imediato: true });
+            sincronizarAgentesComSemanaAtiva(agora, false);
+            salvar("tudo", { dirtyKeys: ["configEquipe"], imediato: true });
+            renderizar();
             renderizarConfigEquipe();
           });
           tr.querySelector('[data-acao="toggle"]')?.addEventListener("click", () => {
@@ -35360,7 +35427,7 @@
                 if (!sub || !sub.dataInicio || !ehDataISOValidaLicenca(sub.dataInicio)) return;
                 const supNome = String(sub.titular || estado.configEquipe?.supervisor || "Supervisor Titular").trim();
                 const chSup = `sup:${supNome.toLowerCase()}`;
-                const motSup = String(sub.motivo || "Afastamento").trim() || "Afastamento";
+                const motSup = normalizarMotivoInatividadeCodigo(sub.motivo || "Afastamento") || "Afastamento";
                 const fimInclusivo = ehDataISOValidaLicenca(sub.dataFim) ? sub.dataFim : hoje;
                 if (!fimInclusivo || fimInclusivo < sub.dataInicio) return;
                 const classeSupRaw = classificarTagOcorrencia(motSup);
@@ -35423,7 +35490,7 @@
                 if (!sub || !sub.dataInicio || !ehDataISOValidaLicenca(sub.dataInicio)) return;
                 const respNome = String(sub.titular || estado.configEquipe?.responsavel || "Responsável Titular").trim();
                 const chResp = `resp:${respNome.toLowerCase()}`;
-                const motResp = String(sub.motivo || "Afastamento").trim() || "Afastamento";
+                const motResp = normalizarMotivoInatividadeCodigo(sub.motivo || "Afastamento") || "Afastamento";
                 const fimInclusivo = ehDataISOValidaLicenca(sub.dataFim) ? sub.dataFim : hoje;
                 if (!fimInclusivo || fimInclusivo < sub.dataInicio) return;
                 const classeRespRaw = classificarTagOcorrencia(motResp);
