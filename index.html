@@ -7652,7 +7652,8 @@
         <div class="area-impressao" id="areaQuarteiroesDesignados">
           <div class="cabecalho-resumo">
             <div class="titulo-doc">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div>
-            <div class="subtitulo-doc">QUARTEIRÕES DESIGNADOS POR AGENTE (CICLO VIGENTE)</div>
+            <div class="subtitulo-doc" style="margin-bottom: 2px;">QUARTEIRÕES DESIGNADOS POR AGENTE</div>
+            <div id="qdCicloAnoDoc" class="subtitulo-doc" style="font-size: 0.92rem; font-weight: 700; color: #166534; margin-bottom: 6px;">—</div>
           </div>
           <div id="qdResumoCards"></div>
           <div id="qdRestantesBloco" class="qd-restantes-bloco"></div>
@@ -11141,7 +11142,8 @@
               const cabCont = document.createElement("div");
               cabCont.className = "cabecalho-resumo";
               cabCont.style.cssText = "margin-bottom:6px;padding-bottom:6px;";
-              cabCont.innerHTML = `<div class="titulo-doc" style="font-size:0.9rem;">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div><div class="subtitulo-doc" style="font-size:0.76rem;margin-bottom:0;">QUARTEIRÕES DESIGNADOS POR AGENTE — CONTINUAÇÃO (PÁGINA ${numPag})</div>`;
+              const cicloAnoOrig = sourceClone.querySelector("#qdCicloAnoDoc")?.textContent?.trim() || "";
+              cabCont.innerHTML = `<div class="titulo-doc" style="font-size:0.9rem;">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div><div class="subtitulo-doc" style="font-size:0.76rem;margin-bottom:0;">QUARTEIRÕES DESIGNADOS POR AGENTE${cicloAnoOrig ? ` · ${escaparHtmlSegura(cicloAnoOrig)}` : ""} — CONTINUAÇÃO (PÁGINA ${numPag})</div>`;
               host.appendChild(cabCont);
             }
             const wrap = document.createElement("div");
@@ -27865,6 +27867,11 @@
         const dc = obterDatasCicloEfetivas(ctx.ano, ctx.ciclo, ctx.atividade);
         const terminoCicloISO = /^\d{4}-\d{2}-\d{2}$/.test(String(dc?.termino || "").trim()) ? String(dc.termino).trim() : "";
         const cicloEncerrado = Boolean(terminoCicloISO && hojeISO() > terminoCicloISO);
+        const cicloAnoDocEl = document.getElementById("qdCicloAnoDoc");
+        if (cicloAnoDocEl) {
+          const tipoCicloLbl = ctx.atividade === "liraa" ? "LIRAa" : (ctx.atividade === "bloqueio" ? "Bloqueio" : "ciclo");
+          cicloAnoDocEl.textContent = `${normalizarNumeroCiclo(ctx.ciclo)}º ${tipoCicloLbl} ${ctx.ano}`;
+        }
         if (info) {
           const badgeClass = ctx.atividade === "liraa" ? "liraa" : "ciclo";
           if (dc.inicio && dc.termino) { info.className = `badge-aviso-atividade ${badgeClass}`; info.textContent = `${formatarCicloTexto(ctx.ciclo)} • ${formatarDataBR(dc.inicio)} a ${formatarDataBR(dc.termino)}`; }
