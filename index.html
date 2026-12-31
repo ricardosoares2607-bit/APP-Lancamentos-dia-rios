@@ -548,7 +548,8 @@
       .barra-lancamento-dia .grupo-campos { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .barra-lancamento-equipe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; border-top: 1px solid #e2e8f0; padding-top: 8px; }
       .barra-lancamento-equipe .grupo-data { flex: 1 1 380px; align-items: center; gap: 6px; border-width: 1.5px; }
-      .barra-lancamento-equipe .grupo-data input[type="text"]:not(.sup-input) { min-width: 150px; flex: 1 1 160px; }
+      .barra-lancamento-equipe .grupo-data input[type="text"]:not(.sup-input):not(.input-matricula-equipe) { min-width: 150px; flex: 1 1 160px; }
+      .barra-lancamento-equipe .grupo-data input.input-matricula-equipe { width: 110px; min-width: 84px; flex: 0 1 112px; font-variant-numeric: tabular-nums; }
       .barra-lancamento-equipe .grupo-data input.sup-input { width: 52px; min-width: 44px; flex: 0 0 auto; }
       .barra-lancamento-equipe .grupo-data select { min-width: 170px; max-width: 240px; flex: 1 1 170px; background: #fff; }
       .barra-lancamento-equipe .grupo-data input.input-ocorr-equipe-desc { min-width: 150px; flex: 1 1 170px; }
@@ -6711,6 +6712,8 @@
             <div class="grupo-data" id="grupoSupervisorDia">
               <label for="supervisorDia">👔 Supervisor:</label>
               <input type="text" id="supervisorDia" list="listaEquipeSugestoesDia" maxlength="80" placeholder="Nome do supervisor" title="Supervisor responsável neste dia" />
+              <label for="supervisorMatriculaDia" class="label-ocorr-equipe">Mat.:</label>
+              <input type="text" id="supervisorMatriculaDia" class="input-matricula-equipe" maxlength="40" placeholder="Nº matrícula" title="Número da matrícula do supervisor neste dia" />
               <label for="supervisorOcorrenciaDia" class="label-ocorr-equipe">📋 Ocorrência:</label>
               <select id="supervisorOcorrenciaDia" title="Ocorrência do supervisor neste dia">
                 <option value="">Sem ocorrência</option>
@@ -6728,6 +6731,8 @@
             <div class="grupo-data" id="grupoApoioDia">
               <label for="apoioDia">🤝 Apoio:</label>
               <input type="text" id="apoioDia" list="listaEquipeSugestoesDia" maxlength="80" placeholder="Nome do apoio" title="Apoio/responsável neste dia" />
+              <label for="apoioMatriculaDia" class="label-ocorr-equipe">Mat.:</label>
+              <input type="text" id="apoioMatriculaDia" class="input-matricula-equipe" maxlength="40" placeholder="Nº matrícula" title="Número da matrícula do apoio neste dia" />
               <label for="apoioOcorrenciaDia" class="label-ocorr-equipe">📋 Ocorrência:</label>
               <select id="apoioOcorrenciaDia" title="Ocorrência do apoio neste dia">
                 <option value="">Sem ocorrência</option>
@@ -15241,7 +15246,7 @@
         const agora = agoraSyncMs();
         if (!rd[ns]) rd[ns] = criarSemana(nd, ns, na, nc);
         const sd = rd[ns];
-        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", ocorrenciaDiaGeral: "", agentes: [] }; const fTs = { ...(sd.dias[d]._fieldTs || {}), data: agora }; if (so?.dias?.[d]) { const orig = so.dias[d]; sd.dias[d].programados = orig.programados; if (orig.programados !== undefined && String(orig.programados ?? "").trim() !== "") fTs.programados = agora; if (Array.isArray(orig.programadosAgentes)) { sd.dias[d].programadosAgentes = orig.programadosAgentes.slice(); if (orig.programadosAgentes.length > 0 || Number(orig._fieldTs?.programadosAgentes) > 0) fTs.programadosAgentes = agora; } if (Array.isArray(orig.trabalhadosAgentes)) { sd.dias[d].trabalhadosAgentes = orig.trabalhadosAgentes.slice(); if (orig.trabalhadosAgentes.length > 0 || Number(orig._fieldTs?.trabalhadosAgentes) > 0) fTs.trabalhadosAgentes = agora; } if (orig.ocorrenciaDiaGeral !== undefined) { sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaDiaGeral(orig.ocorrenciaDiaGeral); if (sd.dias[d].ocorrenciaDiaGeral || Number(orig._fieldTs?.ocorrenciaDiaGeral) > 0) fTs.ocorrenciaDiaGeral = agora; } if (orig.ocorrenciaDiaGeralDesc !== undefined) { sd.dias[d].ocorrenciaDiaGeralDesc = String(orig.ocorrenciaDiaGeralDesc || "").trim(); if (sd.dias[d].ocorrenciaDiaGeralDesc || Number(orig._fieldTs?.ocorrenciaDiaGeralDesc) > 0) fTs.ocorrenciaDiaGeralDesc = agora; } ["supervisor","apoio","supervisorOcorrencia","supervisorOcorrenciaDesc","supervisorSupDireta","supervisorSupIndireta","apoioOcorrencia","apoioOcorrenciaDesc"].forEach(kEq => { if (orig[kEq] !== undefined) { sd.dias[d][kEq] = String(orig[kEq] || "").trim(); if (sd.dias[d][kEq] || Number(orig._fieldTs?.[kEq]) > 0) fTs[kEq] = agora; } }); sd.dias[d].agentes = JSON.parse(JSON.stringify(orig.agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = fTs; });
+        DIAS_SEMANA.forEach((d, i) => { if (!sd.dias) sd.dias = {}; if (!sd.dias[d]) sd.dias[d] = { data: "", programados: "", ocorrenciaDiaGeral: "", agentes: [] }; const fTs = { ...(sd.dias[d]._fieldTs || {}), data: agora }; if (so?.dias?.[d]) { const orig = so.dias[d]; sd.dias[d].programados = orig.programados; if (orig.programados !== undefined && String(orig.programados ?? "").trim() !== "") fTs.programados = agora; if (Array.isArray(orig.programadosAgentes)) { sd.dias[d].programadosAgentes = orig.programadosAgentes.slice(); if (orig.programadosAgentes.length > 0 || Number(orig._fieldTs?.programadosAgentes) > 0) fTs.programadosAgentes = agora; } if (Array.isArray(orig.trabalhadosAgentes)) { sd.dias[d].trabalhadosAgentes = orig.trabalhadosAgentes.slice(); if (orig.trabalhadosAgentes.length > 0 || Number(orig._fieldTs?.trabalhadosAgentes) > 0) fTs.trabalhadosAgentes = agora; } if (orig.ocorrenciaDiaGeral !== undefined) { sd.dias[d].ocorrenciaDiaGeral = normalizarOcorrenciaDiaGeral(orig.ocorrenciaDiaGeral); if (sd.dias[d].ocorrenciaDiaGeral || Number(orig._fieldTs?.ocorrenciaDiaGeral) > 0) fTs.ocorrenciaDiaGeral = agora; } if (orig.ocorrenciaDiaGeralDesc !== undefined) { sd.dias[d].ocorrenciaDiaGeralDesc = String(orig.ocorrenciaDiaGeralDesc || "").trim(); if (sd.dias[d].ocorrenciaDiaGeralDesc || Number(orig._fieldTs?.ocorrenciaDiaGeralDesc) > 0) fTs.ocorrenciaDiaGeralDesc = agora; } ["supervisor","supervisorMatricula","apoio","apoioMatricula","supervisorOcorrencia","supervisorOcorrenciaDesc","supervisorSupDireta","supervisorSupIndireta","apoioOcorrencia","apoioOcorrenciaDesc"].forEach(kEq => { if (orig[kEq] !== undefined) { sd.dias[d][kEq] = String(orig[kEq] || "").trim(); if (sd.dias[d][kEq] || Number(orig._fieldTs?.[kEq]) > 0) fTs[kEq] = agora; } }); sd.dias[d].agentes = JSON.parse(JSON.stringify(orig.agentes || [])); sd.dias[d]._ts = agora; } sd.dias[d].data = adicionarDiasISO(nd, i); sd.dias[d]._fieldTs = fTs; });
         if (so?.diasExtras && typeof so.diasExtras === "object" && Object.keys(so.diasExtras).length > 0) {
           if (!sd.diasExtras) sd.diasExtras = {};
           Object.keys(so.diasExtras).forEach(ek => {
@@ -19183,11 +19188,25 @@
         }).join("");
         sel.dataset.populado = "1";
       }
+      function obterMatriculaFallbackPorNome(nome, campoTitular, campoCfgMat) {
+        const nomeNorm = String(nome || "").trim().toLowerCase();
+        const titularNorm = String(estado?.configEquipe?.[campoTitular] || "").trim().toLowerCase();
+        if (!nomeNorm || (titularNorm && nomeNorm === titularNorm)) {
+          return String(estado?.configEquipe?.[campoCfgMat] || "").trim();
+        }
+        const agMatch = (estado?.configEquipe?.agentes || []).find(a => a && !a._deleted && String(a.nome || "").trim().toLowerCase() === nomeNorm);
+        if (agMatch && String(agMatch.matricula || "").trim() !== "") {
+          return String(agMatch.matricula).trim();
+        }
+        return "";
+      }
       function atualizarCamposEquipeDia() {
         const d = diaAtual();
         const s = semana();
         const inpSup = document.getElementById("supervisorDia");
+        const inpSupMat = document.getElementById("supervisorMatriculaDia");
         const inpApoio = document.getElementById("apoioDia");
+        const inpApoioMat = document.getElementById("apoioMatriculaDia");
         const selSupOc = document.getElementById("supervisorOcorrenciaDia");
         const inpSupOcDesc = document.getElementById("supervisorOcorrenciaDescDia");
         const detSupDia = document.getElementById("supervisorSupDetalhesDia");
@@ -19226,6 +19245,14 @@
             inpSup.value = temValorSalvo ? String(d.supervisor || "") : fallbackSup;
           }
         }
+        if (inpSupMat) {
+          inpSupMat.readOnly = modoLeitura;
+          if (document.activeElement !== inpSupMat) {
+            const temValorSalvo = d && d.supervisorMatricula !== undefined && (String(d.supervisorMatricula).trim() !== "" || Number(d._fieldTs?.supervisorMatricula) > 0);
+            const nomeSupAtual = inpSup ? inpSup.value : String(d?.supervisor || estado?.configEquipe?.supervisor || "");
+            inpSupMat.value = temValorSalvo ? String(d.supervisorMatricula || "") : obterMatriculaFallbackPorNome(nomeSupAtual, "supervisor", "supervisorMatricula");
+          }
+        }
         if (inpApoio) {
           inpApoio.readOnly = modoLeitura;
           if (document.activeElement !== inpApoio) {
@@ -19234,6 +19261,14 @@
               ? obterResponsavelEfetivoNaData(d?.data || "", s?.rodape?.responsavel || "")
               : String(estado?.configEquipe?.responsavel || s?.rodape?.responsavel || "").trim();
             inpApoio.value = temValorSalvo ? String(d.apoio || "") : fallbackApoio;
+          }
+        }
+        if (inpApoioMat) {
+          inpApoioMat.readOnly = modoLeitura;
+          if (document.activeElement !== inpApoioMat) {
+            const temValorSalvo = d && d.apoioMatricula !== undefined && (String(d.apoioMatricula).trim() !== "" || Number(d._fieldTs?.apoioMatricula) > 0);
+            const nomeApoioAtual = inpApoio ? inpApoio.value : String(d?.apoio || estado?.configEquipe?.responsavel || "");
+            inpApoioMat.value = temValorSalvo ? String(d.apoioMatricula || "") : obterMatriculaFallbackPorNome(nomeApoioAtual, "responsavel", "responsavelMatricula");
           }
         }
         const syncOcPar = (sel, inpDesc, grp, campoOc, campoDesc, incluirSup = false) => {
@@ -19277,11 +19312,12 @@
       }
       function definirEquipeDia(campo, valor, salvarAgora = true) {
         if (estaModoLeitura()) return;
-        const permitidos = new Set(["supervisor", "apoio", "supervisorOcorrencia", "supervisorOcorrenciaDesc", "supervisorSupDireta", "supervisorSupIndireta", "apoioOcorrencia", "apoioOcorrenciaDesc"]);
+        const permitidos = new Set(["supervisor", "supervisorMatricula", "apoio", "apoioMatricula", "supervisorOcorrencia", "supervisorOcorrenciaDesc", "supervisorSupDireta", "supervisorSupIndireta", "apoioOcorrencia", "apoioOcorrenciaDesc"]);
         if (!permitidos.has(campo)) return;
         const d = diaAtual();
         if (!d) return;
-        const maxLen = campo.endsWith("Desc") ? 120 : 80;
+        const ehMat = campo === "supervisorMatricula" || campo === "apoioMatricula";
+        const maxLen = ehMat ? 40 : (campo.endsWith("Desc") ? 120 : 80);
         const ehSupNum = campo === "supervisorSupDireta" || campo === "supervisorSupIndireta";
         const limpo = ehSupNum
           ? String(valor || "").replace(/\D+/g, "").slice(0, 6)
@@ -19292,6 +19328,22 @@
         d[campo] = limpo;
         if (!d._fieldTs) d._fieldTs = {};
         d._fieldTs[campo] = agora;
+        let mudouConfigEquipe = false;
+        if (ehMat && estado?.configEquipe) {
+          const ehSup = campo === "supervisorMatricula";
+          const campoNomeCfg = ehSup ? "supervisor" : "responsavel";
+          const campoMatCfg = ehSup ? "supervisorMatricula" : "responsavelMatricula";
+          const idNomeDia = ehSup ? "supervisorDia" : "apoioDia";
+          const nomeDia = String(document.getElementById(idNomeDia)?.value || d[ehSup ? "supervisor" : "apoio"] || estado.configEquipe[campoNomeCfg] || "").trim().toLowerCase();
+          const nomeTitular = String(estado.configEquipe[campoNomeCfg] || "").trim().toLowerCase();
+          if (nomeDia && nomeTitular && nomeDia === nomeTitular && String(estado.configEquipe[campoMatCfg] || "") !== limpo) {
+            estado.configEquipe[campoMatCfg] = limpo;
+            if (!estado.configEquipe._fieldTs) estado.configEquipe._fieldTs = {};
+            estado.configEquipe._fieldTs[campoMatCfg] = agora;
+            estado.configEquipe._ts = agora;
+            mudouConfigEquipe = true;
+          }
+        }
         if ((campo === "supervisorOcorrencia" || campo === "apoioOcorrencia") && !ocorrenciaEquipePrecisaDesc(limpo)) {
           const campoDesc = campo + "Desc";
           if (d[campoDesc]) {
@@ -19311,8 +19363,16 @@
         }
         d._ts = agora;
         if (typeof _estadoMutacaoSeq === "number") _estadoMutacaoSeq++;
-        salvar("semana", salvarAgora ? undefined : { adiar: true });
-        if (campo === "supervisorOcorrencia" || campo === "apoioOcorrencia") {
+        salvar(mudouConfigEquipe ? "tudo" : "semana", salvarAgora ? undefined : { adiar: true });
+        if (campo === "supervisor" || campo === "apoio") {
+          const ehSup = campo === "supervisor";
+          const campoMat = ehSup ? "supervisorMatricula" : "apoioMatricula";
+          const inpMat = document.getElementById(ehSup ? "supervisorMatriculaDia" : "apoioMatriculaDia");
+          const temMatSalva = d[campoMat] !== undefined && (String(d[campoMat]).trim() !== "" || Number(d._fieldTs?.[campoMat]) > 0);
+          if (inpMat && document.activeElement !== inpMat && !temMatSalva) {
+            inpMat.value = obterMatriculaFallbackPorNome(limpo, ehSup ? "supervisor" : "responsavel", ehSup ? "supervisorMatricula" : "responsavelMatricula");
+          }
+        } else if (campo === "supervisorOcorrencia" || campo === "apoioOcorrencia") {
           atualizarCamposEquipeDia();
           if (campo === "supervisorOcorrencia") {
             atualizarTotais();
@@ -23624,35 +23684,49 @@
           const cfgAgMatInit = encontrarAgenteConfigPorReferencia(ag);
           inpMatCab.value = String(ag.matricula || cfgAgMatInit?.matricula || "").trim();
           inpMatCab.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inpMatCab.blur(); } });
+          inpMatCab.readOnly = estaModoLeitura();
           inpMatCab.addEventListener("input", e => {
+            if (estaModoLeitura()) return;
             const agV = resolverAgenteVivo(ag);
             const agora = agoraSyncMs();
             const nv = String(e.target.value || "").slice(0, 40);
-            agV.matricula = nv;
+            const nvTrim = nv.trim();
+            agV.matricula = nvTrim;
+            agV._matriculaTs = agora;
             agV._ts = agora;
+            let mudouCfg = false;
             const cfgAg = encontrarAgenteConfigPorReferencia(agV);
             if (cfgAg) {
-              cfgAg.matricula = nv.trim();
+              cfgAg.matricula = nvTrim;
+              cfgAg._matriculaTs = agora;
               cfgAg.atualizadoEm = agora;
               if (estado.configEquipe) estado.configEquipe._ts = agora;
+              mudouCfg = true;
             }
-            salvar("tudo", { adiar: true });
+            if (mudouCfg) salvar("config_geral", { dirtyKeys: ["configEquipe"], adiar: true });
+            salvar("semana", { adiar: true });
           });
           inpMatCab.addEventListener("blur", e => {
+            if (estaModoLeitura()) return;
             const agV = resolverAgenteVivo(ag);
             const nv = String(e.target.value || "").trim().slice(0, 40);
             if (e.target.value !== nv) e.target.value = nv;
-            if ((agV.matricula || "") !== nv) {
+            if ((agV.matricula || "") !== nv || !Number(agV._matriculaTs)) {
               const agora = agoraSyncMs();
               agV.matricula = nv;
+              agV._matriculaTs = agora;
               agV._ts = agora;
+              let mudouCfg = false;
               const cfgAg = encontrarAgenteConfigPorReferencia(agV);
               if (cfgAg) {
                 cfgAg.matricula = nv;
+                cfgAg._matriculaTs = agora;
                 cfgAg.atualizadoEm = agora;
                 if (estado.configEquipe) estado.configEquipe._ts = agora;
+                mudouCfg = true;
               }
-              salvar("tudo", { adiar: true });
+              if (mudouCfg) salvar("config_geral", { dirtyKeys: ["configEquipe"], adiar: true });
+              salvar("semana", { adiar: true });
             }
             flushSalvarPendente();
           });
@@ -29767,14 +29841,23 @@
                   }
                   if (ex.nome !== a.nome) { ex.nome = a.nome; mudouAg = true; }
                   const matCfg = String(a.matricula || "").trim().slice(0, 40);
-                  if (String(ex.matricula || "").trim() !== matCfg) { ex.matricula = matCfg; mudouAg = true; }
+                  const matEx = String(ex.matricula || "").trim();
+                  const tMatCfg = Number(a._matriculaTs) || 0;
+                  const tMatEx = Number(ex._matriculaTs) || 0;
+                  if (matEx !== matCfg && (matCfg !== "" || tMatCfg > tMatEx)) {
+                    ex.matricula = matCfg;
+                    if (tMatCfg > 0) ex._matriculaTs = tMatCfg;
+                    else if (matCfg !== "") ex._matriculaTs = agora;
+                    mudouAg = true;
+                  }
                   const temLanc = agentePossuiLancamentoRegistradoNoDia(ex, atSem);
                   const novoAtivo = temLanc ? true : (atualizarStatusPorData ? ativoNaData : ex.ativo);
                   if (ex.ativo !== novoAtivo) { ex.ativo = novoAtivo; mudouAg = true; }
                   if (ex._deleted) { ex._deleted = false; delete ex._deletedAtMs; mudouAg = true; }
                   if (mudouAg) { ex._ts = agora; mudouDia = true; }
                 } else {
-                  d.agentes.push({ id: a.id, nome: a.nome, matricula: String(a.matricula || "").trim().slice(0, 40), ativo: ativoNaData, valores: {}, _valoresTs: {}, _ts: agora });
+                  const matCfg = String(a.matricula || "").trim().slice(0, 40);
+                  d.agentes.push({ id: a.id, nome: a.nome, matricula: matCfg, _matriculaTs: Number(a._matriculaTs) || (matCfg ? agora : 0), ativo: ativoNaData, valores: {}, _valoresTs: {}, _ts: agora });
                   mudouDia = true;
                 }
               });
@@ -29826,8 +29909,15 @@
             semObj._cabTs.agentesEquipe = agora;
           }
         };
+        let alterouSemanaAtiva = false;
         const s = semana();
-        if (s) sincronizarSemanaObj(s, true, true);
+        if (s) {
+          const tsAntes = Number(s._ts) || 0;
+          const diasAntes = JSON.stringify((obterTodosDiasSemanaOrdenados(s) || []).map(x => [x.dia?.id, x.dia?._ts]));
+          sincronizarSemanaObj(s, true, true);
+          const diasDepois = JSON.stringify((obterTodosDiasSemanaOrdenados(s) || []).map(x => [x.dia?.id, x.dia?._ts]));
+          if ((Number(s._ts) || 0) !== tsAntes || diasAntes !== diasDepois) alterouSemanaAtiva = true;
+        }
         if (propagarExclusoesTodasSemanas) {
           [estado.semanas, estado.semanasLiraa, estado.semanasBloqueio].forEach(col => {
             if (!col || typeof col !== "object") return;
@@ -29839,6 +29929,7 @@
             });
           });
         }
+        return alterouSemanaAtiva;
       }
       function gerarHtmlStatusAgenteConfig(ag) {
         if (!ag || ag.ativo !== false) {
@@ -30334,7 +30425,7 @@
         if (!Array.isArray(estado.configEquipe.agentes)) estado.configEquipe.agentes = [];
         if (estado.configEquipe.agentes.some(a => a && !a._deleted && a.nome && a.nome.trim().toLowerCase() === n.toLowerCase())) { alert(`Agente "${n}" já existe.`); return; }
         const agora = agoraSyncMs();
-        estado.configEquipe.agentes.push({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome: n, matricula: mat, ativo: true, inatividadeAtual: null, historicoInatividade: [], _deleted: false, atualizadoEm: agora });
+        estado.configEquipe.agentes.push({ id: "ag_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), nome: n, matricula: mat, _matriculaTs: mat ? agora : 0, ativo: true, inatividadeAtual: null, historicoInatividade: [], _deleted: false, atualizadoEm: agora });
         estado.configEquipe._ts = agora;
         sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe();
       }
@@ -30632,7 +30723,20 @@
         }
         tb.innerHTML = "";
         a.forEach((ag, i) => {
-          const resolverAgCfg = () => (estado.configEquipe?.agentes || []).find(x => x && !x._deleted && x.id === ag.id) || ag;
+          const resolverAgCfg = (elAlvo) => {
+            const lista = Array.isArray(estado.configEquipe?.agentes) ? estado.configEquipe.agentes : [];
+            const idBusca = String(elAlvo?.dataset?.id || ag.id || "");
+            if (idBusca) {
+              const porId = lista.find(x => x && !x._deleted && x.id === idBusca);
+              if (porId) return porId;
+            }
+            const nomeBusca = String(ag.nome || "").trim().toLowerCase();
+            if (nomeBusca) {
+              const porNome = lista.find(x => x && !x._deleted && String(x.nome || "").trim().toLowerCase() === nomeBusca);
+              if (porNome) return porNome;
+            }
+            return ag;
+          };
           const tr = document.createElement("tr"); if (ag.ativo === false) tr.className = "linha-inativo";
           const ehAtivo = ag.ativo !== false;
           const agIdEsc = escaparHtmlSegura(ag.id);
@@ -30640,24 +30744,43 @@
           tr.innerHTML = `<td style="font-weight: 700; color: #64748b; text-align: center;">${pad2(i+1)}</td><td><input type="text" class="input-nome-ag-cfg" data-id="${agIdEsc}" aria-label="Nome de ${agNomeEsc}" style="border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 8px; font-weight: 600; width: 100%; max-width: 280px; font-size: 0.84rem;" /></td><td><input type="text" class="input-matricula-ag-cfg" data-id="${agIdEsc}" maxlength="40" placeholder="Nº matrícula" aria-label="Matrícula de ${agNomeEsc}" /></td><td>${gerarHtmlStatusAgenteConfig(ag)}</td><td><div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">${ehAtivo ? `<button type="button" class="btn-acao-cfg inativar" data-acao="toggle" data-id="${agIdEsc}">⏸️ Inativar</button>` : `<button type="button" class="btn-acao-cfg reativar" data-acao="toggle" data-id="${agIdEsc}">▶️ Reativar</button>`}<button type="button" class="btn-acao-cfg historico" data-acao="historico" data-id="${agIdEsc}">📋 Histórico</button><button type="button" class="btn-acao-cfg excluir" data-acao="excluir" data-id="${agIdEsc}">🗑️ Excluir</button></div></td>`;
           const inpNomeEl = tr.querySelector(".input-nome-ag-cfg");
           if (inpNomeEl) inpNomeEl.value = ag.nome || "";
-          inpNomeEl?.addEventListener("change", e => { const agAlvo = resolverAgCfg(); const nv = e.target.value.trim(); if (nv) { const agora = agoraSyncMs(agAlvo.atualizadoEm); agAlvo.nome = nv; agAlvo.atualizadoEm = agora; estado.configEquipe._ts = agora; sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe(); } });
+          inpNomeEl?.addEventListener("change", e => { const agAlvo = resolverAgCfg(inpNomeEl); const nv = e.target.value.trim(); if (nv) { const agora = agoraSyncMs(agAlvo.atualizadoEm); agAlvo.nome = nv; agAlvo.atualizadoEm = agora; estado.configEquipe._ts = agora; sincronizarAgentesComSemanaAtiva(agora, false); salvar("tudo"); renderizar(); atualizarTotais(); renderizarConfigEquipe(); } });
           const inpMatEl = tr.querySelector(".input-matricula-ag-cfg");
-          if (inpMatEl) inpMatEl.value = ag.matricula || "";
-          inpMatEl?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inpMatEl.blur(); } });
-          inpMatEl?.addEventListener("change", e => {
-            const agAlvo = resolverAgCfg();
-            const nv = e.target.value.trim().slice(0, 40);
+          if (inpMatEl) {
+            inpMatEl.value = ag.matricula || "";
+            inpMatEl.readOnly = estaModoLeitura();
+          }
+          const salvarMatriculaAgCfg = (imediato = false, normalizarInput = false) => {
+            if (estaModoLeitura() || !inpMatEl) return;
+            const agAlvo = resolverAgCfg(inpMatEl);
+            const nv = String(inpMatEl.value || "").trim().slice(0, 40);
+            if (normalizarInput && inpMatEl.value !== nv) inpMatEl.value = nv;
             const atual = String(agAlvo.matricula || "").trim();
-            if (nv === atual) return;
-            const agora = agoraSyncMs(agAlvo.atualizadoEm);
-            agAlvo.matricula = nv;
-            agAlvo.atualizadoEm = agora;
-            estado.configEquipe._ts = agora;
-            sincronizarAgentesComSemanaAtiva(agora, false);
-            salvar("tudo", { dirtyKeys: ["configEquipe"], imediato: true });
-            renderizar();
-            renderizarConfigEquipe();
-          });
+            const jaTemTs = Number(agAlvo._matriculaTs) > 0;
+            const mudouValor = nv !== atual || (!jaTemTs && nv !== "");
+            let agora = Math.max(Number(agAlvo._matriculaTs) || 0, Number(agAlvo.atualizadoEm) || 0, Number(estado.configEquipe?._ts) || 0);
+            if (mudouValor) {
+              agora = agoraSyncMs(agora);
+              agAlvo.matricula = nv;
+              agAlvo._matriculaTs = agora;
+              agAlvo.atualizadoEm = agora;
+              if (estado.configEquipe) estado.configEquipe._ts = agora;
+              salvar("config_geral", { dirtyKeys: ["configEquipe"], adiar: true });
+            }
+            if (imediato) {
+              const mudouSem = sincronizarAgentesComSemanaAtiva(agora, false);
+              if (mudouSem) salvar("semana", { adiar: true });
+              const salvou = flushSalvarPendente({ imediato: true });
+              if (mudouValor || mudouSem || salvou) {
+                try { atualizarCamposEquipeDia(); } catch (errEq) {}
+                if (mudouSem) renderizar();
+              }
+            }
+          };
+          inpMatEl?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); inpMatEl.blur(); } });
+          inpMatEl?.addEventListener("input", () => { salvarMatriculaAgCfg(false, false); });
+          inpMatEl?.addEventListener("change", () => { salvarMatriculaAgCfg(true, true); });
+          inpMatEl?.addEventListener("blur", () => { salvarMatriculaAgCfg(true, true); });
           tr.querySelector('[data-acao="toggle"]')?.addEventListener("click", () => {
             const agAlvo = resolverAgCfg();
             if (agAlvo.ativo !== false) abrirModalInativarAgente(agAlvo.id, { origem: "config", dataSugerida: hojeISO() });
@@ -34890,7 +35013,9 @@
           const sOC = document.getElementById("ocorrenciaCalendarioDia"); if (sOC) sOC.addEventListener("change", e => { if (estaModoLeitura()) { e.target.value = obterOcorrenciaCalendarioDia(diaAtual()); return; } definirOcorrenciaCalendarioDia(e.target.value); });
           const iOCD = document.getElementById("ocorrenciaCalendarioDiaDesc"); if (iOCD) { iOCD.addEventListener("input", e => { if (estaModoLeitura()) return; definirDescricaoOcorrenciaDiaGeral(e.target.value, false); }); iOCD.addEventListener("change", e => { if (estaModoLeitura()) { e.target.value = String(diaAtual()?.ocorrenciaDiaGeralDesc || ""); return; } definirDescricaoOcorrenciaDiaGeral(e.target.value, true); }); }
           const iSupDia = document.getElementById("supervisorDia"); if (iSupDia) { iSupDia.addEventListener("input", e => { if (estaModoLeitura()) return; definirEquipeDia("supervisor", e.target.value, false); }); iSupDia.addEventListener("change", e => { if (estaModoLeitura()) { atualizarCamposEquipeDia(); return; } definirEquipeDia("supervisor", e.target.value, true); }); iSupDia.addEventListener("blur", () => { flushSalvarPendente(); }); }
+          const iSupMatDia = document.getElementById("supervisorMatriculaDia"); if (iSupMatDia) { iSupMatDia.addEventListener("input", e => { if (estaModoLeitura()) return; definirEquipeDia("supervisorMatricula", e.target.value, false); }); iSupMatDia.addEventListener("change", e => { if (estaModoLeitura()) { atualizarCamposEquipeDia(); return; } definirEquipeDia("supervisorMatricula", e.target.value, true); }); iSupMatDia.addEventListener("blur", () => { flushSalvarPendente(); }); }
           const iApoioDia = document.getElementById("apoioDia"); if (iApoioDia) { iApoioDia.addEventListener("input", e => { if (estaModoLeitura()) return; definirEquipeDia("apoio", e.target.value, false); }); iApoioDia.addEventListener("change", e => { if (estaModoLeitura()) { atualizarCamposEquipeDia(); return; } definirEquipeDia("apoio", e.target.value, true); }); iApoioDia.addEventListener("blur", () => { flushSalvarPendente(); }); }
+          const iApoioMatDia = document.getElementById("apoioMatriculaDia"); if (iApoioMatDia) { iApoioMatDia.addEventListener("input", e => { if (estaModoLeitura()) return; definirEquipeDia("apoioMatricula", e.target.value, false); }); iApoioMatDia.addEventListener("change", e => { if (estaModoLeitura()) { atualizarCamposEquipeDia(); return; } definirEquipeDia("apoioMatricula", e.target.value, true); }); iApoioMatDia.addEventListener("blur", () => { flushSalvarPendente(); }); }
           const sSupOcDia = document.getElementById("supervisorOcorrenciaDia"); if (sSupOcDia) { sSupOcDia.addEventListener("change", e => { if (estaModoLeitura()) { atualizarCamposEquipeDia(); return; } definirEquipeDia("supervisorOcorrencia", e.target.value, true); }); }
           const iSupDirDia = document.getElementById("supervisorSupDiretaDia"); if (iSupDirDia) { iSupDirDia.addEventListener("input", e => { if (estaModoLeitura()) return; const lim = String(e.target.value || "").replace(/\D+/g, ""); if (e.target.value !== lim) e.target.value = lim; definirEquipeDia("supervisorSupDireta", lim, false); }); iSupDirDia.addEventListener("blur", e => { if (e.target.value.trim() !== "") e.target.value = fmtIntCell(e.target.value); flushSalvarPendente(); }); }
           const iSupIndDia = document.getElementById("supervisorSupIndiretaDia"); if (iSupIndDia) { iSupIndDia.addEventListener("input", e => { if (estaModoLeitura()) return; const lim = String(e.target.value || "").replace(/\D+/g, ""); if (e.target.value !== lim) e.target.value = lim; definirEquipeDia("supervisorSupIndireta", lim, false); }); iSupIndDia.addEventListener("blur", e => { if (e.target.value.trim() !== "") e.target.value = fmtIntCell(e.target.value); flushSalvarPendente(); }); }

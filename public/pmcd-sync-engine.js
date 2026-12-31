@@ -542,7 +542,7 @@
         delete out._deletedAtMs;
       }
       out._fieldTs = { ...(out._fieldTs || {}) };
-      ['data', 'programados', 'programadosAgentes', 'trabalhadosAgentes', '_dataConfirmada', 'origem', 'ocorrenciaDiaGeral', 'ocorrenciaDiaGeralDesc', 'supervisor', 'apoio', 'supervisorOcorrencia', 'supervisorOcorrenciaDesc', 'supervisorSupDireta', 'supervisorSupIndireta', 'apoioOcorrencia', 'apoioOcorrenciaDesc'].forEach((fk) => {
+      ['data', 'programados', 'programadosAgentes', 'trabalhadosAgentes', '_dataConfirmada', 'origem', 'ocorrenciaDiaGeral', 'ocorrenciaDiaGeralDesc', 'supervisor', 'supervisorMatricula', 'apoio', 'apoioMatricula', 'supervisorOcorrencia', 'supervisorOcorrenciaDesc', 'supervisorSupDireta', 'supervisorSupIndireta', 'apoioOcorrencia', 'apoioOcorrenciaDesc'].forEach((fk) => {
         if (dL[fk] === undefined) return;
         const tL = effectiveFieldTs(dL[fk], dL._fieldTs?.[fk], dLBase);
         const hasR = out[fk] !== undefined || out._fieldTs?.[fk] !== undefined;
@@ -590,6 +590,26 @@
           if (agL.nome) agR.nome = agL.nome;
           if (agL.ativo !== undefined) agR.ativo = agL.ativo;
           agR._ts = aLTs;
+        }
+        {
+          const matL = agL.matricula !== undefined ? String(agL.matricula || '').trim() : '';
+          const matR = agR.matricula !== undefined ? String(agR.matricula || '').trim() : '';
+          const tMatL = toMs(agL._matriculaTs, 0);
+          const tMatR = toMs(agR._matriculaTs, 0);
+          if (tMatL > 0 || tMatR > 0) {
+            if (tMatL > tMatR) {
+              agR.matricula = matL;
+              agR._matriculaTs = tMatL;
+            } else if (tMatR > tMatL) {
+              agR.matricula = matR;
+              agR._matriculaTs = tMatR;
+            } else {
+              agR.matricula = matR || matL;
+              agR._matriculaTs = Math.max(tMatL, tMatR);
+            }
+          } else if (matR === '' && matL !== '') {
+            agR.matricula = matL;
+          }
         }
         agR.valores = agR.valores || {};
         agR._valoresTs = { ...(agR._valoresTs || {}) };
@@ -737,6 +757,26 @@
           if (!agM || isRecordDeleted(agM)) return agM;
           const agL = findAgIn(origAgL, agM);
           const agR = findAgIn(origAgR, agM);
+          {
+            const matL = agL && agL.matricula !== undefined ? String(agL.matricula || '').trim() : '';
+            const matR = agR && agR.matricula !== undefined ? String(agR.matricula || '').trim() : '';
+            const tMatL = toMs(agL?._matriculaTs, 0);
+            const tMatR = toMs(agR?._matriculaTs, 0);
+            if (tMatL > 0 || tMatR > 0) {
+              if (tMatL > tMatR) {
+                agM.matricula = matL;
+                agM._matriculaTs = tMatL;
+              } else if (tMatR > tMatL) {
+                agM.matricula = matR;
+                agM._matriculaTs = tMatR;
+              } else {
+                if (String(agM.matricula || '').trim() === '') agM.matricula = matR || matL;
+                agM._matriculaTs = Math.max(tMatL, tMatR);
+              }
+            } else if (String(agM.matricula || '').trim() === '' && (matR !== '' || matL !== '')) {
+              agM.matricula = matR || matL;
+            }
+          }
           const histMerged = mergeArrayByIdWithTombstones(
             agL?.historicoInatividade,
             agR?.historicoInatividade,
