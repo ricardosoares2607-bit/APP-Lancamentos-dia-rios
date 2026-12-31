@@ -1928,6 +1928,24 @@
       .qd-restantes-lista { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
       .qd-restante-item { display: inline-block; background: #ede9fe; border: 1px solid #ddd6fe; color: #5b21b6; font-weight: 800; font-size: 0.82rem; padding: 3px 9px; border-radius: 6px; font-variant-numeric: tabular-nums; }
       .qd-restante-item.parcial { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+      .qd-concluidos-bloco { background: #f0fdf4; border-color: #86efac; }
+      .qd-concluidos-bloco .qd-restantes-topo { border-bottom-color: #bbf7d0; }
+      .qd-concluidos-bloco .qd-restantes-titulo { color: #166534; }
+      .qd-concluidos-bloco .qd-restantes-total { color: #15803d; }
+      .qd-concluidos-bloco .qd-restante-item { background: #dcfce7; border-color: #86efac; color: #166534; }
+      .qd-concluidos-bloco .qd-restante-item.parcial { background: #dcfce7; border-color: #86efac; color: #166534; box-shadow: inset 3px 0 0 #d97706; }
+      .qd-andamento-bloco { background: #fffbeb; border-color: #fcd34d; }
+      .qd-andamento-bloco .qd-restantes-topo { border-bottom-color: #fde68a; }
+      .qd-andamento-bloco .qd-restantes-titulo { color: #92400e; }
+      .qd-andamento-bloco .qd-restantes-total { color: #b45309; }
+      .qd-andamento-bloco .qd-restante-item { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+      .qd-andamento-bloco .qd-restante-item.parcial { box-shadow: inset 3px 0 0 #d97706; }
+      .qd-nao-concluidos-bloco { background: #fef2f2; border-color: #fca5a5; }
+      .qd-nao-concluidos-bloco .qd-restantes-topo { border-bottom-color: #fecaca; }
+      .qd-nao-concluidos-bloco .qd-restantes-titulo { color: #991b1b; }
+      .qd-nao-concluidos-bloco .qd-restantes-total { color: #b91c1c; }
+      .qd-nao-concluidos-bloco .qd-restante-item { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+      .qd-nao-concluidos-bloco .qd-restante-item.parcial { box-shadow: inset 3px 0 0 #d97706; }
       .qd-legenda-parcial { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 2px 7px; }
       .qd-legenda-parcial-dot { width: 8px; height: 8px; border-radius: 2px; background: #f59e0b; border: 1px solid #d97706; display: inline-block; flex-shrink: 0; }
       #qdWrapper .resumo-tabela td.qd-celula-parcial,
@@ -7638,6 +7656,8 @@
           </div>
           <div id="qdResumoCards"></div>
           <div id="qdRestantesBloco" class="qd-restantes-bloco"></div>
+          <div id="qdConcluidosBloco" class="qd-restantes-bloco qd-concluidos-bloco"></div>
+          <div id="qdAndamentoBloco" class="qd-restantes-bloco qd-andamento-bloco"></div>
           <div class="resumo-wrapper" id="qdWrapper"></div>
         </div>
       </section>
@@ -11101,6 +11121,8 @@
           const cardsOrig = sourceClone.querySelector("#qdResumoCards");
           const tabelaOrig = sourceClone.querySelector(".resumo-tabela");
           const restantesOrig = sourceClone.querySelector("#qdRestantesBloco");
+          const concluidosOrig = sourceClone.querySelector("#qdConcluidosBloco");
+          const andamentoOrig = sourceClone.querySelector("#qdAndamentoBloco");
           const colgroupOrig = tabelaOrig ? tabelaOrig.querySelector("colgroup") : null;
           const theadOrig = tabelaOrig ? tabelaOrig.querySelector("thead") : null;
           const rowsOrig = tabelaOrig ? Array.from(tabelaOrig.querySelectorAll("tbody > tr")) : [];
@@ -11113,6 +11135,8 @@
               if (cabecalhoOrig) host.appendChild(cabecalhoOrig.cloneNode(true));
               if (cardsOrig) host.appendChild(cardsOrig.cloneNode(true));
               if (restantesOrig && restantesOrig.innerHTML.trim()) host.appendChild(restantesOrig.cloneNode(true));
+              if (concluidosOrig && concluidosOrig.innerHTML.trim()) host.appendChild(concluidosOrig.cloneNode(true));
+              if (andamentoOrig && andamentoOrig.innerHTML.trim()) host.appendChild(andamentoOrig.cloneNode(true));
             } else {
               const cabCont = document.createElement("div");
               cabCont.className = "cabecalho-resumo";
@@ -27838,8 +27862,10 @@
         const w = document.getElementById("qdWrapper"); if (!w) return;
         const info = document.getElementById("qdCicloInfo");
         const ctx = obterContextoCicloVigente();
+        const dc = obterDatasCicloEfetivas(ctx.ano, ctx.ciclo, ctx.atividade);
+        const terminoCicloISO = /^\d{4}-\d{2}-\d{2}$/.test(String(dc?.termino || "").trim()) ? String(dc.termino).trim() : "";
+        const cicloEncerrado = Boolean(terminoCicloISO && hojeISO() > terminoCicloISO);
         if (info) {
-          const dc = obterDatasCicloEfetivas(ctx.ano, ctx.ciclo, ctx.atividade);
           const badgeClass = ctx.atividade === "liraa" ? "liraa" : "ciclo";
           if (dc.inicio && dc.termino) { info.className = `badge-aviso-atividade ${badgeClass}`; info.textContent = `${formatarCicloTexto(ctx.ciclo)} • ${formatarDataBR(dc.inicio)} a ${formatarDataBR(dc.termino)}`; }
           else { info.className = "badge-aviso-atividade alerta"; info.textContent = `${formatarCicloTexto(ctx.ciclo)} • sem programação cadastrada`; }
@@ -27919,18 +27945,20 @@
                 </div>
               </div>` : "";
           const naoDesignadosLiraa = Math.max(0, st.programados - st.concluidos - st.emAndamento);
+          const rotuloPendenteCard = cicloEncerrado ? "Não concluídos" : "Em andamento";
+          const corPendenteCard = cicloEncerrado ? "#b91c1c" : "#b45309";
           const itensQuarteiroesQd = ehLiraaQd
             ? `
                 <div class="qd-total-item" data-qd-campo="quarteiroes-programados"><span class="qd-total-label">Programados</span><span class="qd-total-valor">${fmtIntCell(st.programados)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-concluidos"><span class="qd-total-label">Concluídos</span><span class="qd-total-valor" style="color:#166534">${fmtIntCell(st.concluidos)}</span></div>
-                <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">Em andamento</span><span class="qd-total-valor" style="color:#b45309">${fmtIntCell(st.emAndamento)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">${rotuloPendenteCard}</span><span class="qd-total-valor" style="color:${corPendenteCard}">${fmtIntCell(st.emAndamento)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-nao-designados"><span class="qd-total-label">Não designados</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(naoDesignadosLiraa)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-progresso"><span class="qd-total-label">Progresso</span><span class="qd-total-valor">${pct.toFixed(1).replace(".", ",")}%</span></div>`
             : `
                 <div class="qd-total-item" data-qd-campo="quarteiroes-programados"><span class="qd-total-label">Programados</span><span class="qd-total-valor">${fmtIntCell(st.programados)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-trabalhados"><span class="qd-total-label">Designados</span><span class="qd-total-valor">${fmtIntCell(st.totalTrabalhados)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-concluidos"><span class="qd-total-label">Concluídos</span><span class="qd-total-valor" style="color:#166534">${fmtIntCell(st.concluidos)}</span></div>
-                <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">Em andamento</span><span class="qd-total-valor" style="color:#b45309">${fmtIntCell(st.emAndamento)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">${rotuloPendenteCard}</span><span class="qd-total-valor" style="color:${corPendenteCard}">${fmtIntCell(st.emAndamento)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-restantes"><span class="qd-total-label">Restam</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(st.restantes)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-progresso"><span class="qd-total-label">Progresso</span><span class="qd-total-valor">${pct.toFixed(1).replace(".", ",")}%</span></div>`;
           cardsEl.innerHTML = `
@@ -28126,6 +28154,8 @@
               tdSt.appendChild(btnReg);
             } else if (l.concluido) {
               tdSt.innerHTML = `<span style="color:#166534; font-weight:800;">✅ Concluído</span>${l.auto ? ' <small class="qd-badge-auto" style="color:#64748b">(auto)</small>' : ""}${l.regularizado ? ' <small class="qd-badge-regularizado" title="Lançamentos adicionais regularizados mantendo a data original de conclusão">regularizado</small>' : ""}`;
+            } else if (cicloEncerrado) {
+              tdSt.innerHTML = `<span style="color:#b91c1c; font-weight:700;" title="Ciclo encerrado em ${escaparHtmlSegura(formatarDataBR(terminoCicloISO))} sem conclusão registrada">❌ Não concluído</span>`;
             } else {
               tdSt.innerHTML = `<span style="color:#b45309; font-weight:700;">⏳ Em andamento</span>`;
             }
@@ -28191,6 +28221,17 @@
           w.appendChild(notaCiclo);
         }
 
+        const ordenarQGlobal = (a, b) => {
+          const na = Number(a), nb = Number(b);
+          if (!isNaN(na) && !isNaN(nb)) return na - nb;
+          return String(a).localeCompare(String(b));
+        };
+        const parciaisRestSet = ctx.atividade === "liraa" ? new Set() : obterSetQuarteiroesParciais("ciclo");
+        const renderChipsQ = (lista) => lista.map(q => {
+          const ehP = parciaisRestSet.has(q);
+          return `<span class="qd-restante-item${ehP ? " parcial" : ""}"${ehP ? ' title="Quarteirão parcialmente conflagrado"' : ""}>${escaparHtmlSegura(q)}</span>`;
+        }).join("");
+
         const restEl = document.getElementById("qdRestantesBloco");
         if (restEl) {
           const planejadosSet = new Set();
@@ -28217,15 +28258,9 @@
           }
 
           const trabalhadosSet = new Set((st.detalhes || []).map(d => normalizarQuarteirao(d.quarteirao)).filter(Boolean));
-          const ordenarQ = (a, b) => {
-            const na = Number(a), nb = Number(b);
-            if (!isNaN(na) && !isNaN(nb)) return na - nb;
-            return String(a).localeCompare(String(b));
-          };
-          const restantesLista = Array.from(planejadosSet).filter(q => !trabalhadosSet.has(q)).sort(ordenarQ);
+          const restantesLista = Array.from(planejadosSet).filter(q => !trabalhadosSet.has(q)).sort(ordenarQGlobal);
           const totalRestExibir = planejadosSet.size > 0 ? restantesLista.length : st.restantes;
 
-          const parciaisRestSet = ctx.atividade === "liraa" ? new Set() : obterSetQuarteiroesParciais("ciclo");
           const temParcialNosRestantes = restantesLista.some(q => parciaisRestSet.has(q));
           const temParcialNaTabela = (st.detalhes || []).some(d => parciaisRestSet.has(normalizarQuarteirao(d.quarteirao)));
           const legendaParcialHtml = (temParcialNosRestantes || temParcialNaTabela)
@@ -28235,27 +28270,73 @@
           let corpoHtml = "";
           if (planejadosSet.size > 0) {
             corpoHtml = restantesLista.length > 0
-              ? `<div class="qd-restantes-lista">${restantesLista.map(q => {
-                  const ehP = parciaisRestSet.has(q);
-                  return `<span class="qd-restante-item${ehP ? " parcial" : ""}"${ehP ? ' title="Quarteirão parcialmente conflagrado"' : ""}>${escaparHtmlSegura(q)}</span>`;
-                }).join("")}</div>`
-              : `<div class="qd-restantes-vazio">Nenhum quarteirão restante no ciclo vigente.</div>`;
+              ? `<div class="qd-restantes-lista">${renderChipsQ(restantesLista)}</div>`
+              : `<div class="qd-restantes-vazio">Nenhum quarteirão não designado no ciclo vigente.</div>`;
           } else {
             const msg = st.restantes > 0
               ? "Lista de quarteirões não informada no Estrato."
-              : "Nenhum quarteirão restante no ciclo vigente.";
+              : "Nenhum quarteirão não designado no ciclo vigente.";
             corpoHtml = `<div class="qd-restantes-vazio">${msg}</div>`;
           }
 
           restEl.innerHTML = `
             <div class="qd-restantes-topo">
-              <div class="qd-restantes-titulo">📌 Quarteirões Restantes</div>
+              <div class="qd-restantes-titulo">📌 Quarteirões não designados</div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 ${legendaParcialHtml}
                 <div class="qd-restantes-total">Total: ${fmtIntCell(totalRestExibir)}</div>
               </div>
             </div>
             ${corpoHtml}
+          `;
+        }
+
+        const concluidosEl = document.getElementById("qdConcluidosBloco");
+        if (concluidosEl) {
+          const concluidosSet = new Set();
+          (st.detalhes || []).forEach(d => {
+            if (!d || !d.concluido) return;
+            const qNorm = normalizarQuarteirao(d.quarteirao);
+            if (qNorm) concluidosSet.add(qNorm);
+          });
+          const concluidosLista = Array.from(concluidosSet).sort(ordenarQGlobal);
+          const corpoConcluidos = concluidosLista.length > 0
+            ? `<div class="qd-restantes-lista">${renderChipsQ(concluidosLista)}</div>`
+            : `<div class="qd-restantes-vazio">Nenhum quarteirão concluído no ciclo vigente.</div>`;
+          concluidosEl.innerHTML = `
+            <div class="qd-restantes-topo">
+              <div class="qd-restantes-titulo">✅ Quarteirões concluídos</div>
+              <div class="qd-restantes-total">Total: ${fmtIntCell(concluidosLista.length)}</div>
+            </div>
+            ${corpoConcluidos}
+          `;
+        }
+
+        const andamentoEl = document.getElementById("qdAndamentoBloco");
+        if (andamentoEl) {
+          const andamentoSet = new Set();
+          (st.detalhes || []).forEach(d => {
+            if (!d || d.concluido) return;
+            const qNorm = normalizarQuarteirao(d.quarteirao);
+            if (qNorm) andamentoSet.add(qNorm);
+          });
+          const andamentoLista = Array.from(andamentoSet).sort(ordenarQGlobal);
+          andamentoEl.className = cicloEncerrado
+            ? "qd-restantes-bloco qd-nao-concluidos-bloco"
+            : "qd-restantes-bloco qd-andamento-bloco";
+          const tituloAnd = cicloEncerrado ? "❌ Não concluído" : "⏳ Quarteirões em andamento";
+          const vazioAnd = cicloEncerrado
+            ? "Nenhum quarteirão não concluído no ciclo vigente."
+            : "Nenhum quarteirão em andamento no ciclo vigente.";
+          const corpoAnd = andamentoLista.length > 0
+            ? `<div class="qd-restantes-lista">${renderChipsQ(andamentoLista)}</div>`
+            : `<div class="qd-restantes-vazio">${vazioAnd}</div>`;
+          andamentoEl.innerHTML = `
+            <div class="qd-restantes-topo">
+              <div class="qd-restantes-titulo">${tituloAnd}</div>
+              <div class="qd-restantes-total">Total: ${fmtIntCell(andamentoLista.length)}</div>
+            </div>
+            ${corpoAnd}
           `;
         }
       }
