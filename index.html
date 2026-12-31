@@ -7653,7 +7653,8 @@
           <div class="cabecalho-resumo">
             <div class="titulo-doc">PROGRAMA MUNICIPAL DE CONTROLE DA DENGUE - PMCD</div>
             <div class="subtitulo-doc" style="margin-bottom: 2px;">QUARTEIRÕES DESIGNADOS POR AGENTE</div>
-            <div id="qdCicloAnoDoc" class="subtitulo-doc" style="font-size: 0.92rem; font-weight: 700; color: #166534; margin-bottom: 6px;">—</div>
+            <div id="qdCicloAnoDoc" class="subtitulo-doc" style="font-size: 0.92rem; font-weight: 700; color: #166534; margin-bottom: 4px;">—</div>
+            <div id="qdAvisoCicloFinalizado" style="display: none; margin: 2px auto 6px auto; padding: 4px 12px; border-radius: 6px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.3px;"></div>
           </div>
           <div id="qdResumoCards"></div>
           <div id="qdRestantesBloco" class="qd-restantes-bloco"></div>
@@ -27872,10 +27873,25 @@
           const tipoCicloLbl = ctx.atividade === "liraa" ? "LIRAa" : (ctx.atividade === "bloqueio" ? "Bloqueio" : "ciclo");
           cicloAnoDocEl.textContent = `${normalizarNumeroCiclo(ctx.ciclo)}º ${tipoCicloLbl} ${ctx.ano}`;
         }
+        const avisoFinEl = document.getElementById("qdAvisoCicloFinalizado");
+        if (avisoFinEl) {
+          if (cicloEncerrado) {
+            avisoFinEl.textContent = `🏁 Ciclo finalizado em ${formatarDataBR(terminoCicloISO)}`;
+            avisoFinEl.style.display = "inline-block";
+          } else {
+            avisoFinEl.textContent = "";
+            avisoFinEl.style.display = "none";
+          }
+        }
         if (info) {
           const badgeClass = ctx.atividade === "liraa" ? "liraa" : "ciclo";
-          if (dc.inicio && dc.termino) { info.className = `badge-aviso-atividade ${badgeClass}`; info.textContent = `${formatarCicloTexto(ctx.ciclo)} • ${formatarDataBR(dc.inicio)} a ${formatarDataBR(dc.termino)}`; }
-          else { info.className = "badge-aviso-atividade alerta"; info.textContent = `${formatarCicloTexto(ctx.ciclo)} • sem programação cadastrada`; }
+          if (dc.inicio && dc.termino) {
+            info.className = cicloEncerrado ? "badge-aviso-atividade alerta" : `badge-aviso-atividade ${badgeClass}`;
+            info.textContent = `${formatarCicloTexto(ctx.ciclo)} • ${formatarDataBR(dc.inicio)} a ${formatarDataBR(dc.termino)}${cicloEncerrado ? " • Ciclo finalizado" : ""}`;
+          } else {
+            info.className = "badge-aviso-atividade alerta";
+            info.textContent = `${formatarCicloTexto(ctx.ciclo)} • sem programação cadastrada`;
+          }
         }
         const st = calcularStatusQuarteiroes();
         const agg = dashAgregarCiclo(ctx.ano, ctx.ciclo);
@@ -27954,6 +27970,7 @@
           const naoDesignadosLiraa = Math.max(0, st.programados - st.concluidos - st.emAndamento);
           const rotuloPendenteCard = cicloEncerrado ? "Não concluídos" : "Em andamento";
           const corPendenteCard = cicloEncerrado ? "#b91c1c" : "#b45309";
+          const rotuloRestam = cicloEncerrado ? "Restaram" : "Restam";
           const itensQuarteiroesQd = ehLiraaQd
             ? `
                 <div class="qd-total-item" data-qd-campo="quarteiroes-programados"><span class="qd-total-label">Programados</span><span class="qd-total-valor">${fmtIntCell(st.programados)}</span></div>
@@ -27966,7 +27983,7 @@
                 <div class="qd-total-item" data-qd-campo="quarteiroes-trabalhados"><span class="qd-total-label">Designados</span><span class="qd-total-valor">${fmtIntCell(st.totalTrabalhados)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-concluidos"><span class="qd-total-label">Concluídos</span><span class="qd-total-valor" style="color:#166534">${fmtIntCell(st.concluidos)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-em-andamento"><span class="qd-total-label">${rotuloPendenteCard}</span><span class="qd-total-valor" style="color:${corPendenteCard}">${fmtIntCell(st.emAndamento)}</span></div>
-                <div class="qd-total-item" data-qd-campo="quarteiroes-restantes"><span class="qd-total-label">Restam</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(st.restantes)}</span></div>
+                <div class="qd-total-item" data-qd-campo="quarteiroes-restantes"><span class="qd-total-label">${rotuloRestam}</span><span class="qd-total-valor" style="color:#7c3aed">${fmtIntCell(st.restantes)}</span></div>
                 <div class="qd-total-item" data-qd-campo="quarteiroes-progresso"><span class="qd-total-label">Progresso</span><span class="qd-total-valor">${pct.toFixed(1).replace(".", ",")}%</span></div>`;
           cardsEl.innerHTML = `
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
@@ -27997,7 +28014,7 @@
                   <span class="qd-total-valor" style="color:#7c3aed">${formatarNumeroMilhar(agg.TOTAL)}</span>
                 </div>${blocoRecuperadosQd}${blocosPendenciaQd}
                 <div class="qd-total-item" data-qd-campo="restam">
-                  <span class="qd-total-label">Restam</span>
+                  <span class="qd-total-label">${rotuloRestam}</span>
                   <span class="qd-total-valor" style="color:#d97706">${restamImoveis != null ? formatarNumeroMilhar(restamImoveis) : "—"}</span>
                 </div>
               </div>${blocoFocosLiraaQd}
@@ -28029,7 +28046,7 @@
         t.appendChild(cg);
         const th = document.createElement("thead");
         const trH = document.createElement("tr");
-        ["✓","Quarteirão","Estimativa de imóveis","Agente(s)","Data do Primeiro Lançamento","Data de Conclusão","Data do Último Lançamento","Informados","Status","Restam"].forEach(x => { const e = document.createElement("th"); e.className = "cabecalho-titulo"; e.textContent = x; trH.appendChild(e); });
+        ["✓","Quarteirão","Estimativa de imóveis","Agente(s)","Data do Primeiro Lançamento","Data de Conclusão","Data do Último Lançamento","Informados","Status",cicloEncerrado ? "Restaram" : "Restam"].forEach(x => { const e = document.createElement("th"); e.className = "cabecalho-titulo"; e.textContent = x; trH.appendChild(e); });
         th.appendChild(trH); t.appendChild(th);
         const tb = document.createElement("tbody");
         if (st.detalhes.length === 0) {
@@ -28204,7 +28221,9 @@
                 tdRest.textContent = dif;
                 tdRest.title = restamVal > estimativaVal
                   ? `Valor acima da estimativa devido a ajuste negativo nos informados (${formatarNumeroMilhar(infVal)})`
-                  : `Ainda restam ${dif} imóvel(is) para atingir a estimativa (${formatarNumeroMilhar(estimativaVal)})`;
+                  : (cicloEncerrado
+                    ? `Restaram ${dif} imóvel(is) sem atingir a estimativa (${formatarNumeroMilhar(estimativaVal)}) após o término do ciclo`
+                    : `Ainda restam ${dif} imóvel(is) para atingir a estimativa (${formatarNumeroMilhar(estimativaVal)})`);
               }
             }
             tr.appendChild(tdRest);
@@ -35499,7 +35518,7 @@
                       if (chLower === OCORRENCIA_PE_LABEL.toLowerCase()) {
                         const qPE = lerQtdOcorrenciaPEAgenteDia(aD);
                         peQtdDia += qPE;
-                        if (qPE > 0) labelFinal = `${desc} — ${qPE} ${qPE === 1 ? "PE" : "PE's"}`;
+                        labelFinal = desc;
                       } else {
                         const descExtra = lerDescOcorrenciaAgenteDia(aD, desc);
                         if (descExtra) labelFinal = `${desc} — ${descExtra}`;
@@ -35619,6 +35638,7 @@
               });
               dest.itens = dest.itens.filter(it => !(it.origem === "vazio" && dest.temOcorrenciaEspecial));
               dest.categorias = Array.from(catsDest);
+              if (Number(src.peQtd) > 0) dest.peQtd = (Number(dest.peQtd) || 0) + Number(src.peQtd);
               if (src.temLicenca) dest.temLicenca = true;
               if (src.temFeriadoOuPF && !inatPrevaleceDest) dest.temFeriadoOuPF = true;
               dest.buscaTexto = `${dest.agenteNome} ${dest.dataBR} ${dest.diaSem} ${dest.seLabel} ${dest.atividadeLabel} ${(dest.quarteiroes || []).join(" ")} ${dest.itens.map(i => i.label).join(" ")}`.toLowerCase();
@@ -35977,11 +35997,24 @@
                     let label = oc;
                     let trabalhou = false;
                     let classe = "outros";
+                    let ehSupervisao = false;
+                    let supDireta = 0;
+                    let supIndireta = 0;
+                    let supTotal = 0;
                     if (oc === "Supervisão") {
-                      const dir = num(d.supervisorSupDireta);
-                      const ind = num(d.supervisorSupIndireta);
-                      const tot = dir + ind;
-                      label = `Supervisão (Diretas: ${fmtIntCell(dir)} · Indiretas: ${fmtIntCell(ind)} · Total: ${fmtIntCell(tot)})`;
+                      ehSupervisao = true;
+                      supDireta = num(d.supervisorSupDireta);
+                      supIndireta = num(d.supervisorSupIndireta);
+                      supTotal = supDireta + supIndireta;
+                      if (supDireta > 0 && supIndireta > 0) {
+                        label = "Supervisão (Diretas e Indiretas)";
+                      } else if (supDireta > 0) {
+                        label = "Supervisão (Diretas)";
+                      } else if (supIndireta > 0) {
+                        label = "Supervisão (Indiretas)";
+                      } else {
+                        label = "Supervisão";
+                      }
                       trabalhou = true;
                       classe = "acao";
                     } else {
@@ -36013,6 +36046,10 @@
                       producao: 0,
                       quarteiroes: [],
                       peQtd: 0,
+                      ehSupervisao,
+                      supDireta,
+                      supIndireta,
+                      supTotal,
                       temLicenca: oc.toLowerCase().includes("licença médica") || oc.toLowerCase().includes("licenca medica"),
                       temFeriadoOuPF: oc === "Feriado" || oc === "Ponto Facultativo",
                       categorias: [oc.toLowerCase()],
@@ -36336,9 +36373,28 @@
               const quarteiroesTxt = (r.quarteiroes && r.quarteiroes.length > 0)
                 ? `<div class="ocorr-quarteiroes-dia">Q: ${escaparHtmlSegura(r.quarteiroes.join(", "))}</div>`
                 : "";
-              const prodHtml = r.trabalhou
-                ? `<div class="ocorr-num-forte">${r.producao > 0 ? `${r.producao} imóveis` : "Ativo"}</div>${quarteiroesTxt}`
-                : `<span class="ocorr-num-zero">—</span>`;
+              const peQtdLinha = Number(r.peQtd) || 0;
+              const peTxtLinha = peQtdLinha > 0 ? `${fmtIntCell(peQtdLinha)} ${peQtdLinha === 1 ? "PE" : "PE's"}` : "";
+              let prodHtml = `<span class="ocorr-num-zero">—</span>`;
+              if (r.ehSupervisao) {
+                const dirS = Number(r.supDireta) || 0;
+                const indS = Number(r.supIndireta) || 0;
+                const totS = Number(r.supTotal) || 0;
+                const detSup = [];
+                if (dirS > 0) detSup.push(`Diretas: ${fmtIntCell(dirS)}`);
+                if (indS > 0) detSup.push(`Indiretas: ${fmtIntCell(indS)}`);
+                prodHtml = totS > 0
+                  ? `<div class="ocorr-num-forte">Total: ${fmtIntCell(totS)}</div>${detSup.length ? `<div class="ocorr-quarteiroes-dia">${detSup.join(" · ")}</div>` : ""}`
+                  : `<span class="ocorr-num-zero">0</span>`;
+              } else if (peQtdLinha > 0) {
+                if (r.trabalhou && r.producao > 0) {
+                  prodHtml = `<div class="ocorr-num-forte">${r.producao} imóveis</div><div class="ocorr-num-forte" style="color:#0f766e;font-size:0.78rem;">${peTxtLinha}</div>${quarteiroesTxt}`;
+                } else {
+                  prodHtml = `<div class="ocorr-num-forte" style="color:#0f766e;">${peTxtLinha}</div>${quarteiroesTxt}`;
+                }
+              } else if (r.trabalhou) {
+                prodHtml = `<div class="ocorr-num-forte">${r.producao > 0 ? `${r.producao} imóveis` : "Ativo"}</div>${quarteiroesTxt}`;
+              }
               const acaoHtml = r.semKey
                 ? `<button type="button" class="ocorr-btn-ver-dia" data-ocorr-idx="${idx}">✏️ Ver dia</button>`
                 : `<span style="font-size:0.7rem; color:#64748b;">Config.</span>`;
@@ -36543,17 +36599,35 @@
               const dados = _ocorrUltimosFiltrados || [];
               if (dados.length === 0) { alert("Não há registros para exportar com os filtros atuais."); return; }
               const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-              const cab = ["Agente", "Data", "Dia", "SE", "Ciclo", "Situação / Ocorrências", "Produção (imóveis)", "Quarteirões trabalhados"];
-              const linhas = dados.map(r => [
-                r.agenteNome,
-                r.dataBR,
-                r.diaSem,
-                r.seLabel,
-                r.cicloNum || "",
-                r.itens.map(i => i.label).join(" | "),
-                r.trabalhou ? r.producao : "",
-                (r.quarteiroes && r.quarteiroes.length > 0) ? r.quarteiroes.join(", ") : ""
-              ].map(escCsv).join(";"));
+              const cab = ["Agente", "Data", "Dia", "SE", "Ciclo", "Situação / Ocorrências", "Produção", "Quarteirões trabalhados"];
+              const linhas = dados.map(r => {
+                let prodCsv = "";
+                if (r.ehSupervisao) {
+                  const totS = Number(r.supTotal) || 0;
+                  const dirS = Number(r.supDireta) || 0;
+                  const indS = Number(r.supIndireta) || 0;
+                  const detS = [];
+                  if (dirS > 0) detS.push(`Diretas: ${fmtIntCell(dirS)}`);
+                  if (indS > 0) detS.push(`Indiretas: ${fmtIntCell(indS)}`);
+                  prodCsv = totS > 0 ? `Total: ${fmtIntCell(totS)}${detS.length ? ` (${detS.join(" · ")})` : ""}` : "0";
+                } else {
+                  const partesProd = [];
+                  if (r.trabalhou && r.producao > 0) partesProd.push(`${r.producao} imóveis`);
+                  const peQ = Number(r.peQtd) || 0;
+                  if (peQ > 0) partesProd.push(`${fmtIntCell(peQ)} ${peQ === 1 ? "PE" : "PE's"}`);
+                  prodCsv = partesProd.join(" | ");
+                }
+                return [
+                  r.agenteNome,
+                  r.dataBR,
+                  r.diaSem,
+                  r.seLabel,
+                  r.cicloNum || "",
+                  r.itens.map(i => i.label).join(" | "),
+                  prodCsv,
+                  (r.quarteiroes && r.quarteiroes.length > 0) ? r.quarteiroes.join(", ") : ""
+                ].map(escCsv).join(";");
+              });
               const csv = "\uFEFF" + [cab.map(escCsv).join(";"), ...linhas].join("\r\n");
               const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
               const url = URL.createObjectURL(blob);
