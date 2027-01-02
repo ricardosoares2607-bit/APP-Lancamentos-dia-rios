@@ -33400,8 +33400,8 @@
           const qn = normalizarQuarteirao(qs);
           if (todosStatusEspExact.has(qs) || diarioQSet.has(qs)) return true;
           if (qn && (todosStatusEspNorm.has(qn) || diarioQNormSet.has(qn))) return true;
-          if (pQ[qs] && !pQ[qs]._deleted) return true;
-          return Boolean(qn && Object.keys(pQ).some(pk => pQ[pk] && !pQ[pk]._deleted && normalizarQuarteirao(pk) === qn));
+          if (pQ[qs] && !pQ[qs]._deleted && !pQ[qs]._origemEstrato) return true;
+          return Boolean(qn && Object.keys(pQ).some(pk => pQ[pk] && !pQ[pk]._deleted && !pQ[pk]._origemEstrato && normalizarQuarteirao(pk) === qn));
         };
         Object.keys(pQ).forEach(q => {
           const form = pQ[q];

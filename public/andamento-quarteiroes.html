@@ -256,7 +256,8 @@
   #painel-parciais .tabela-dupla td.col-n,
   #painel-coflagrados .tabela-dupla td.col-q,
   #painel-coflagrados .tabela-dupla td.col-n,
-  #painel-boletins .tabela-dupla td { padding: 0; }
+  #painel-boletins .tabela-dupla td,
+  #painel-boletins-estrato .tabela-dupla td { padding: 0; }
   .tabela-dupla td input { width: 100%; height: 100%; display: block; border: none; outline: none; text-align: center; font-size: 10px; background: transparent; padding: 0; margin: 0; box-sizing: border-box; font-family: inherit; touch-action: manipulation; }
   .tabela-dupla td.col-q input { text-align: center; padding-left: 0; }
   .tabela-dupla thead th { background: #e0e0e0; font-size: 9px; font-weight: bold; }
@@ -2196,6 +2197,7 @@
   /* Contêiner com rolagem horizontal suave e barra de rolagem estilizada */
   #painel-concluidos .tabela-dupla,
   #painel-boletins .tabela-dupla,
+  #painel-boletins-estrato .tabela-dupla,
   #painel-resumo .tabela-dupla,
   #painel-bases .tabela-dupla,
   #painel-basesliraa .tabela-dupla,
@@ -2211,6 +2213,7 @@
   }
   #painel-concluidos .tabela-dupla::-webkit-scrollbar,
   #painel-boletins .tabela-dupla::-webkit-scrollbar,
+  #painel-boletins-estrato .tabela-dupla::-webkit-scrollbar,
   #painel-resumo .tabela-dupla::-webkit-scrollbar,
   #painel-bases .tabela-dupla::-webkit-scrollbar,
   #painel-basesliraa .tabela-dupla::-webkit-scrollbar,
@@ -2223,6 +2226,7 @@
   }
   #painel-concluidos .tabela-dupla::-webkit-scrollbar-track,
   #painel-boletins .tabela-dupla::-webkit-scrollbar-track,
+  #painel-boletins-estrato .tabela-dupla::-webkit-scrollbar-track,
   #painel-resumo .tabela-dupla::-webkit-scrollbar-track,
   #painel-bases .tabela-dupla::-webkit-scrollbar-track,
   #painel-basesliraa .tabela-dupla::-webkit-scrollbar-track,
@@ -2236,6 +2240,7 @@
   }
   #painel-concluidos .tabela-dupla::-webkit-scrollbar-thumb,
   #painel-boletins .tabela-dupla::-webkit-scrollbar-thumb,
+  #painel-boletins-estrato .tabela-dupla::-webkit-scrollbar-thumb,
   #painel-resumo .tabela-dupla::-webkit-scrollbar-thumb,
   #painel-bases .tabela-dupla::-webkit-scrollbar-thumb,
   #painel-basesliraa .tabela-dupla::-webkit-scrollbar-thumb,
@@ -2251,6 +2256,7 @@
   /* Cabeçalho fixo no topo ao rolar verticalmente na tela */
   #painel-concluidos .tabela-dupla thead th,
   #painel-boletins .tabela-dupla thead th,
+  #painel-boletins-estrato .tabela-dupla thead th,
   #painel-resumo .tabela-dupla thead th,
   #painel-bases .tabela-dupla thead th,
   #painel-basesliraa .tabela-dupla thead th,
@@ -2326,6 +2332,7 @@
   /* Espaçamento aprimorado para linhas e células */
   #painel-concluidos .tabela-dupla th,
   #painel-boletins .tabela-dupla th,
+  #painel-boletins-estrato .tabela-dupla th,
   #painel-resumo .tabela-dupla th,
   #painel-bases .tabela-dupla th,
   #painel-basesliraa .tabela-dupla th,
@@ -2340,6 +2347,7 @@
   }
   #painel-concluidos .tabela-dupla td,
   #painel-boletins .tabela-dupla td,
+  #painel-boletins-estrato .tabela-dupla td,
   #painel-resumo .tabela-dupla td,
   #painel-bases .tabela-dupla td,
   #painel-basesliraa .tabela-dupla td,
@@ -2355,6 +2363,7 @@
   }
   #painel-concluidos .tabela-dupla td input,
   #painel-boletins .tabela-dupla td input,
+  #painel-boletins-estrato .tabela-dupla td input,
   #painel-resumo .tabela-dupla td input,
   #painel-bases .tabela-dupla td input,
   #painel-basesliraa .tabela-dupla td input,
@@ -2394,6 +2403,7 @@
     #painel-andamento .dupla-tabelas,
     #painel-concluidos .dupla-tabelas,
     #painel-boletins .dupla-tabelas,
+    #painel-boletins-estrato .dupla-tabelas,
     #painel-resumo .dupla-tabelas,
     #painel-bases .dupla-tabelas,
     #painel-basesliraa .dupla-tabelas,
@@ -2410,6 +2420,7 @@
     #painel-andamento .tabela-dupla,
     #painel-concluidos .tabela-dupla,
     #painel-boletins .tabela-dupla,
+    #painel-boletins-estrato .tabela-dupla,
     #painel-resumo .tabela-dupla,
     #painel-bases .tabela-dupla,
     #painel-basesliraa .tabela-dupla,
@@ -2445,11 +2456,13 @@
       min-width: 500px;
       width: 100%;
     }
-    #painel-boletins .tabela-boletins-imoveis {
+    #painel-boletins .tabela-boletins-imoveis,
+    #painel-boletins-estrato .tabela-boletins-imoveis {
       min-width: 530px;
       width: 100%;
     }
     #painel-boletins .tabela-boletins-resumo,
+    #painel-boletins-estrato .tabela-boletins-resumo,
     .painel .tabela-dupla-resumo-imoveis table.tabela-boletins-resumo {
       min-width: 260px !important;
       width: 100% !important;
@@ -2459,6 +2472,7 @@
     #painel-andamento .pagina-a4,
     #painel-concluidos .pagina-a4,
     #painel-boletins .pagina-a4,
+    #painel-boletins-estrato .pagina-a4,
     #painel-resumo .pagina-a4,
     #painel-bases .pagina-a4,
     #painel-basesliraa .pagina-a4,
@@ -2470,7 +2484,8 @@
       margin-bottom: 16px !important;
       min-height: auto !important;
     }
-    #painel-boletins .bloco-quarteirao .pagina-a4 {
+    #painel-boletins .bloco-quarteirao .pagina-a4,
+    #painel-boletins-estrato .bloco-quarteirao .pagina-a4 {
       min-height: auto !important;
     }
 
@@ -2478,6 +2493,7 @@
     #painel-andamento .tabela-dupla th,
     #painel-concluidos .tabela-dupla th,
     #painel-boletins .tabela-dupla th,
+    #painel-boletins-estrato .tabela-dupla th,
     #painel-resumo .tabela-dupla th,
     #painel-bases .tabela-dupla th,
     #painel-basesliraa .tabela-dupla th,
@@ -2493,6 +2509,7 @@
     #painel-andamento .tabela-dupla td,
     #painel-concluidos .tabela-dupla td,
     #painel-boletins .tabela-dupla td,
+    #painel-boletins-estrato .tabela-dupla td,
     #painel-resumo .tabela-dupla td,
     #painel-bases .tabela-dupla td,
     #painel-basesliraa .tabela-dupla td,
@@ -2506,6 +2523,7 @@
       font-size: 11.5px !important;
     }
     #painel-boletins .tabela-boletins-imoveis td,
+    #painel-boletins-estrato .tabela-boletins-imoveis td,
     #painel-livres .tabela-dupla td.col-q,
     #painel-livres .tabela-dupla td.col-n,
     #painel-parciais .tabela-dupla td.col-q,
@@ -2518,6 +2536,7 @@
     #painel-andamento .tabela-dupla td input,
     #painel-concluidos .tabela-dupla td input,
     #painel-boletins .tabela-dupla td input,
+    #painel-boletins-estrato .tabela-dupla td input,
     #painel-resumo .tabela-dupla td input,
     #painel-bases .tabela-dupla td input,
     #painel-basesliraa .tabela-dupla td input,
@@ -2556,7 +2575,8 @@
       width: 100%;
       height: 36px;
     }
-    #painel-boletins .tabela-dupla tr:focus-within td.col-rua input {
+    #painel-boletins .tabela-dupla tr:focus-within td.col-rua input,
+    #painel-boletins-estrato .tabela-dupla tr:focus-within td.col-rua input {
       padding-right: 50px !important;
     }
     .tabela-boletins-imoveis tbody tr:focus-within .btn-inserir-linha-inline,
@@ -2735,38 +2755,46 @@
     }
 
     /* Boletim de Reconhecimento no mobile */
-    #painel-boletins .tabela-boletins-imoveis .col-rua {
+    #painel-boletins .tabela-boletins-imoveis .col-rua,
+    #painel-boletins-estrato .tabela-boletins-imoveis .col-rua {
       min-width: 170px !important;
       font-size: 12px !important;
     }
-    #painel-boletins .tabela-boletins-imoveis .col-numero {
+    #painel-boletins .tabela-boletins-imoveis .col-numero,
+    #painel-boletins-estrato .tabela-boletins-imoveis .col-numero {
       min-width: 60px !important;
       width: 60px !important;
     }
-    #painel-boletins .tabela-boletins-imoveis .col-comp {
+    #painel-boletins .tabela-boletins-imoveis .col-comp,
+    #painel-boletins-estrato .tabela-boletins-imoveis .col-comp {
       min-width: 120px !important;
     }
-    #painel-boletins .tabela-boletins-imoveis .col-seq {
+    #painel-boletins .tabela-boletins-imoveis .col-seq,
+    #painel-boletins-estrato .tabela-boletins-imoveis .col-seq {
       min-width: 60px !important;
       width: 60px !important;
     }
-    #painel-boletins .tabela-boletins-imoveis .col-tipo {
+    #painel-boletins .tabela-boletins-imoveis .col-tipo,
+    #painel-boletins-estrato .tabela-boletins-imoveis .col-tipo {
       min-width: 55px !important;
       width: 55px !important;
     }
-    #painel-boletins .tabela-boletins-imoveis td input {
+    #painel-boletins .tabela-boletins-imoveis td input,
+    #painel-boletins-estrato .tabela-boletins-imoveis td input {
       height: 28px !important;
       padding: 2px 4px !important;
       font-size: 12px !important;
     }
 
     /* Cabeçalhos de formulário nos celulares */
-    #painel-boletins .cabecalho-tabelas {
+    #painel-boletins .cabecalho-tabelas,
+    #painel-boletins-estrato .cabecalho-tabelas {
       grid-template-columns: repeat(2, 1fr) !important;
       gap: 8px !important;
       padding: 8px !important;
     }
-    #painel-boletins .cabecalho-tabelas .campo-total {
+    #painel-boletins .cabecalho-tabelas .campo-total,
+    #painel-boletins-estrato .cabecalho-tabelas .campo-total {
       grid-column: span 2 !important;
     }
     table.tabela-identificacao,
@@ -2812,6 +2840,7 @@
     #painel-andamento .rodape-pagina,
     #painel-concluidos .rodape-pagina,
     #painel-boletins .rodape-pagina,
+    #painel-boletins-estrato .rodape-pagina,
     #painel-resumo .rodape-pagina,
     #painel-bases .rodape-pagina,
     #painel-basesliraa .rodape-pagina,
@@ -2825,6 +2854,7 @@
     #painel-andamento .rodape-pagina .campo-rodape,
     #painel-concluidos .rodape-pagina .campo-rodape,
     #painel-boletins .rodape-pagina .campo-rodape,
+    #painel-boletins-estrato .rodape-pagina .campo-rodape,
     #painel-resumo .rodape-pagina .campo-rodape,
     #painel-bases .rodape-pagina .campo-rodape,
     #painel-basesliraa .rodape-pagina .campo-rodape,
@@ -2834,15 +2864,18 @@
     #painel-resumogeral .rodape-pagina .campo-rodape {
       flex: 1 1 100% !important;
     }
-    #painel-boletins .rodape-info-quarteirao {
+    #painel-boletins .rodape-info-quarteirao,
+    #painel-boletins-estrato .rodape-info-quarteirao {
       flex-direction: column !important;
       gap: 5px !important;
       padding: 7px 9px !important;
     }
-    #painel-boletins .campo-rodape-agentes {
+    #painel-boletins .campo-rodape-agentes,
+    #painel-boletins-estrato .campo-rodape-agentes {
       flex: 1 1 auto !important;
     }
-    #painel-boletins .rodape-assinaturas {
+    #painel-boletins .rodape-assinaturas,
+    #painel-boletins-estrato .rodape-assinaturas {
       gap: 10px !important;
     }
 
@@ -3027,10 +3060,12 @@
   }
 
   @media screen and (max-width: 480px) {
-    #painel-boletins .cabecalho-tabelas {
+    #painel-boletins .cabecalho-tabelas,
+    #painel-boletins-estrato .cabecalho-tabelas {
       grid-template-columns: 1fr !important;
     }
-    #painel-boletins .cabecalho-tabelas .campo-total {
+    #painel-boletins .cabecalho-tabelas .campo-total,
+    #painel-boletins-estrato .cabecalho-tabelas .campo-total {
       grid-column: span 1 !important;
     }
     .barra-filtro {
@@ -3473,6 +3508,7 @@
   /* ===== SELEÇÃO MÚLTIPLA E AÇÕES ESTILO PLANILHA (DIÁRIO, BOLETINS E RESUMOS MANUAIS) ===== */
   #painel-diario table tbody td,
   #painel-boletins table tbody td,
+  #painel-boletins-estrato table tbody td,
   #painel-livres table tbody td,
   #painel-parciais table tbody td,
   #painel-coflagrados table tbody td {
@@ -3684,6 +3720,23 @@
     border: 1px solid #e2e8f0;
     font-family: monospace;
   }
+  .badge-categoria-estrato { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.2px; }
+  .badge-categoria-estrato.livre { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .badge-categoria-estrato.parcial { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+  .badge-categoria-estrato.adicional { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+  .badge-status-estrato-vazio { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .modal-estrato-card { background: #fff; border-radius: 10px; max-width: 440px; width: 92%; padding: 18px 20px; box-shadow: 0 20px 40px rgba(15,23,42,0.28); text-align: left; }
+  .modal-estrato-card h3 { margin: 0 0 6px 0; color: #0f172a; font-size: 16px; }
+  .modal-estrato-card p { margin: 0 0 12px 0; color: #475569; font-size: 13px; line-height: 1.4; }
+  .modal-estrato-card input[type="text"] { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 14px; outline: none; }
+  .modal-estrato-card input[type="text"]:focus { border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2,132,199,0.18); }
+  .modal-estrato-acoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .aviso-estrato-migracao { margin-top: 6px; font-size: 12px; color: #0369a1; font-weight: 600; }
+  .barra-selecao-quarteirao select.opt-estrato-selecionado { border-color: #0284c7; }
+  #painel-boletins-estrato .bloco-quarteirao .titulo-bloco-quarteirao.estrato-pendente { background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%); }
+  .btn-filtro-q-estrato { padding: 5px 10px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+  .btn-filtro-q-estrato:hover { background: rgba(255,255,255,0.25); }
+  .btn-filtro-q-estrato.ativo { background: #fff; color: #0369a1; border-color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
 </style>
 </head>
 <body>
@@ -3707,7 +3760,8 @@
   <button class="aba" data-aba="informados" onclick="trocarAba('informados')">📌 Informados</button>
   <button class="aba" data-aba="andamento" onclick="trocarAba('andamento')">⏳ Em Andamento</button>
   <button class="aba" data-aba="concluidos" onclick="trocarAba('concluidos')">✅ Concluídos</button>
-  <button class="aba" data-aba="boletins" onclick="trocarAba('boletins')">📄 Boletins de Reconhecimento</button>
+  <button class="aba" data-aba="boletins" onclick="trocarAba('boletins')">📄 Boletins de Reconhecimento do Ciclo</button>
+  <button class="aba" data-aba="boletins-estrato" onclick="trocarAba('boletins-estrato')">🗂️ Boletins de Reconhecimento do Estrato</button>
   <button class="aba" data-aba="resumos" onclick="trocarAba('resumos')">📑 Resumos</button>
 </div>
 <div class="subabas-resumos no-print" id="subabasResumos" style="display: none;" role="tablist" aria-label="Subabas de Resumos">
@@ -3899,6 +3953,55 @@
   </div>
 </div>
 
+<div class="painel oculto" id="painel-boletins-estrato">
+  <div class="contador" id="contadorBoletinsEstrato"></div>
+  <div class="barra-selecao-quarteirao" style="background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);">
+    <div class="linha-seletor-quarteirao">
+      <label for="selectQuarteiraoBoletinsEstrato">🔍 Selecionar quarteirão do estrato:</label>
+      <select id="selectQuarteiraoBoletinsEstrato" onchange="selecionarQuarteiraoBoletinsEstrato(this.value)">
+        <option value="">-- Selecione um quarteirão do estrato --</option>
+      </select>
+    </div>
+    <div id="badgeResumoQuarteiraoEstratoSelecionado" class="badge-resumo-quarteirao neutro">
+      <span>Selecione um quarteirão acima para preencher ou consultar o resumo de reconhecimento antes da designação no ciclo.</span>
+    </div>
+    <div class="filtros-quarteiroes-boletins">
+      <span id="contadorStatusQuarteiroesEstrato" class="contador-status-quarteiroes"></span>
+      <div class="botoes-filtro-quarteirao">
+        <button type="button" class="btn-filtro-q-estrato ativo" data-filtro-estrato="todos" onclick="filtrarListaQuarteiroesEstrato('todos')">Todos</button>
+        <button type="button" class="btn-filtro-q-estrato" data-filtro-estrato="com" onclick="filtrarListaQuarteiroesEstrato('com')">🟢 Com resumo</button>
+        <button type="button" class="btn-filtro-q-estrato" data-filtro-estrato="sem" onclick="filtrarListaQuarteiroesEstrato('sem')">⚪ Pendentes</button>
+        <button type="button" class="btn-filtro-q-estrato" id="btnFiltroEstratoCiclo2026" data-filtro-estrato="ciclo2026" onclick="filtrarListaQuarteiroesEstrato('ciclo2026')" style="display:none;">📅 4º ciclo 2026</button>
+        <button type="button" class="btn-filtro-q-estrato" data-filtro-estrato="livres" onclick="filtrarListaQuarteiroesEstrato('livres')">🟢 Livres</button>
+        <button type="button" class="btn-filtro-q-estrato" data-filtro-estrato="parciais" onclick="filtrarListaQuarteiroesEstrato('parciais')">🟡 Parciais</button>
+      </div>
+    </div>
+  </div>
+  <div class="barra-botoes-tabelas">
+    <button type="button" class="acao info" onclick="abrirModalAdicionarQuarteiraoEstrato()">➕ Adicionar Quarteirão</button>
+    <button type="button" class="acao info" onclick="atualizarAbaBoletinsEstratoManual()">🔄 Atualizar Lista</button>
+    <button type="button" class="acao info btn-toggle-selecao" id="btnModoSelecaoBoletinsEstrato" onclick="alternarModoSelecao('boletins-estrato')">🔲 Selecionar Células</button>
+    <button type="button" class="acao sucesso" onclick="gerarPDF('boletins-estrato')">📄 PDF (preenchidos)</button>
+    <button type="button" class="acao" onclick="imprimir()">🖨️ Imprimir (selecionado)</button>
+  </div>
+  <div id="bannerTransicaoCiclo4_2026" style="display:none; background:#e0f2fe; border:1px solid #7dd3fc; color:#0c4a6e; border-radius:6px; padding:8px 12px; margin:8px 0; font-size:12.5px; line-height:1.4; text-align:center;"></div>
+  <div class="aviso-sincronizacao" id="avisoSincronizacaoEstrato" style="color:#0369a1;"></div>
+  <div class="dica-scroll-tabela no-print">↔️ Deslize a tabela para o lado para visualizar todas as colunas</div>
+  <div id="tabelaBoletinsEstrato"></div>
+  <div id="modalAdicionarQuarteiraoEstrato" class="modal-divergencia-overlay no-print" role="dialog" aria-modal="true" aria-labelledby="tituloModalAddQuartEstrato" style="display:none;" onclick="if (event.target === this) fecharModalAdicionarQuarteiraoEstrato();">
+    <div class="modal-estrato-card">
+      <h3 id="tituloModalAddQuartEstrato">➕ Adicionar quarteirão ao estrato</h3>
+      <p>Informe um ou mais números de quarteirão (separados por vírgula ou espaço) para criar um formulário de reconhecimento ainda não designado no ciclo.</p>
+      <input type="text" id="inputAddQuarteiraoEstrato" placeholder="Ex.: 369 ou 245, 246" onkeydown="if (event.key === 'Enter') confirmarAdicionarQuarteiraoEstrato(); if (event.key === 'Escape') fecharModalAdicionarQuarteiraoEstrato();" />
+      <div id="erroAddQuarteiraoEstrato" style="color:#b91c1c; font-size:12px; font-weight:700; margin-top:6px; display:none;"></div>
+      <div class="modal-estrato-acoes">
+        <button type="button" class="acao" style="background:#64748b;" onclick="fecharModalAdicionarQuarteiraoEstrato()">Cancelar</button>
+        <button type="button" class="acao sucesso" onclick="confirmarAdicionarQuarteiraoEstrato()">✅ Adicionar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="painel oculto" id="painel-resumo">
   <div class="contador" id="contadorResumo"></div>
   <div class="barra-botoes-tabelas">
@@ -4053,6 +4156,7 @@
   const STORAGE_RODAPES = keyCtx("diario_rodapes_v1");
   const STORAGE_FORMULARIOS = keyCtx("diario_formularios_novos_v1");
   const STORAGE_SELECAO_BOLETINS = keyCtx("diario_boletins_selecao");
+  const STORAGE_SELECAO_BOLETINS_ESTRATO = keyCtx("diario_boletins_estrato_selecao");
   const STORAGE_LIRAA_SELECIONADOS = keyCtx("diario_liraa_selecionados_v1");
   const STORAGE_PENDENTE_NUVEM = keyCtx("diario_pendente_nuvem_v1");
   const STORAGE_ULTIMO_TS = keyCtx("diario_ultimo_timestamp_v1");
@@ -4110,6 +4214,14 @@
       return saved !== null ? saved : null;
     } catch (e) { return null; }
   })();
+
+  let quarteiraoBoletinsEstratoSelecionado = (function() {
+    try {
+      const saved = localStorage.getItem(STORAGE_SELECAO_BOLETINS_ESTRATO);
+      return saved !== null ? saved : null;
+    } catch (e) { return null; }
+  })();
+  let filtroQuarteiroesEstratoAtivo = "todos";
 
   let quarteiroesLiraaSelecionados = (function() {
     try {
@@ -4660,7 +4772,7 @@
   window.atualizarDestaquesParciaisEstrato = function() {
     try {
       if (typeof marcarAbasSujas === "function") {
-        marcarAbasSujas(["resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"], true);
+        marcarAbasSujas(["boletins", "boletins-estrato", "resumo", "bases", "basesliraa", "livres", "parciais", "resumogeral"], true);
       }
       if (typeof window.atualizarComparativosLancamentosDiarios === "function") {
         window.atualizarComparativosLancamentosDiarios();
@@ -5403,7 +5515,8 @@
         cabecalho: cabsB[qKey] || {},
         _cabecalhoTs: Number(f._cabecalhoTs) || qTs,
         rodape: rodsB[qKey] || {},
-        _rodapeTs: Number(f._rodapeTs) || qTs
+        _rodapeTs: Number(f._rodapeTs) || qTs,
+        ...(f._origemEstrato ? { _origemEstrato: true } : {})
       };
     });
 
@@ -5450,7 +5563,8 @@
           _resumoTs: Number(item._resumoTs || item._ts) || 0,
           _cabecalhoTs: Number(item._cabecalhoTs || item._ts) || 0,
           _rodapeTs: Number(item._rodapeTs || item._ts) || 0,
-          _ts: Number(item._ts) || 0
+          _ts: Number(item._ts) || 0,
+          ...(item._origemEstrato ? { _origemEstrato: true } : {})
         };
         if (item.cabecalho) cabsBoletins[qKey] = item.cabecalho;
         if (item.rodape) rodsBoletins[qKey] = item.rodape;
@@ -5555,7 +5669,7 @@
 
       garantirEstruturaBoletins();
       preencherCabecalhosPadrao({ salvarLocal: false });
-      if (!document.getElementById("tabelaBoletins")?.contains(document.activeElement)) {
+      if (!document.getElementById("tabelaBoletins")?.contains(document.activeElement) && !document.getElementById("tabelaBoletinsEstrato")?.contains(document.activeElement)) {
         ordenarTodosBoletinsPorNumero({ salvar: false, syncTimestamps: false, atualizarDom: false, preservarFoco: false });
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(semsAtivas));
@@ -5906,7 +6020,7 @@
           semanasTombstones: {}, boletinsTombstones: {}, versoesDoc: {}, diarioSemanaMeta: {}
         };
         ultimoTimestampLocal = 0;
-        [STORAGE_KEY, STORAGE_STATUS, STORAGE_PAGINAS, STORAGE_CABECALHOS, STORAGE_RODAPES, STORAGE_FORMULARIOS, STORAGE_SELECAO_BOLETINS, STORAGE_LIRAA_SELECIONADOS, STORAGE_V2_META, STORAGE_PENDENTE_NUVEM, STORAGE_BACKUP_COMPLETO, STORAGE_ULTIMO_TS, STORAGE_BACKUP_EMERGENCIA].forEach(k => {
+        [STORAGE_KEY, STORAGE_STATUS, STORAGE_PAGINAS, STORAGE_CABECALHOS, STORAGE_RODAPES, STORAGE_FORMULARIOS, STORAGE_SELECAO_BOLETINS, STORAGE_SELECAO_BOLETINS_ESTRATO, STORAGE_LIRAA_SELECIONADOS, STORAGE_V2_META, STORAGE_PENDENTE_NUVEM, STORAGE_BACKUP_COMPLETO, STORAGE_ULTIMO_TS, STORAGE_BACKUP_EMERGENCIA].forEach(k => {
           try { localStorage.removeItem(k); } catch (e) {}
         });
         try { localStorage.setItem(SEED_ANDAMENTO_CICLO_FLAG, "remote_epoch_" + res.remoteEpoch); } catch (e) {}
@@ -6328,7 +6442,7 @@
   }
 
   let _abaAtivaAtual = "diario";
-  const _TODAS_ABAS_SECUNDARIAS = ["semanal", "total", "informados", "andamento", "concluidos", "boletins", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"];
+  const _TODAS_ABAS_SECUNDARIAS = ["semanal", "total", "informados", "andamento", "concluidos", "boletins", "boletins-estrato", "resumo", "bases", "basesliraa", "livres", "parciais", "coflagrados", "resumogeral"];
   const _abasSujas = new Set(_TODAS_ABAS_SECUNDARIAS);
 
   function abaEstaVisivel(nome) {
@@ -6338,7 +6452,7 @@
 
   function renderizarAbaPorNome(nome) {
     if (!nome || nome === "diario") return;
-    if (["boletins", "resumo", "bases", "basesliraa", "resumogeral"].includes(nome) && typeof sincronizarQuarteiroesInformados === "function") {
+    if (["boletins", "boletins-estrato", "resumo", "bases", "basesliraa", "resumogeral"].includes(nome) && typeof sincronizarQuarteiroesInformados === "function") {
       sincronizarQuarteiroesInformados();
     }
     _abasSujas.delete(nome);
@@ -6355,6 +6469,9 @@
         _suprimirAvisoDivergenciaTransicao = false;
         sincronizarEstadoDivergenciaObservado(quarteiraoBoletinsSelecionado);
       }
+    }
+    else if (nome === "boletins-estrato") {
+      renderizarFormularioBoletinsEstrato();
     }
     else if (nome === "resumo") renderizarResumoIntegrado();
     else if (nome === "bases") renderizarBasesIntegrado();
@@ -9377,8 +9494,8 @@
     if (Object.prototype.hasOwnProperty.call(mapa, qStr)) return true;
     if (norm && Object.keys(mapa).some(k => normalizarChaveQuarteirao(k) === norm)) return true;
     const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
-    if (pQ[qStr] && !pQ[qStr]._deleted) return true;
-    if (norm && Object.keys(pQ).some(k => pQ[k] && !pQ[k]._deleted && normalizarChaveQuarteirao(k) === norm)) return true;
+    if (pQ[qStr] && !pQ[qStr]._deleted && !quarteiraoEhEstratoSemDesignacao(qStr)) return true;
+    if (norm && Object.keys(pQ).some(k => pQ[k] && !pQ[k]._deleted && normalizarChaveQuarteirao(k) === norm && !quarteiraoEhEstratoSemDesignacao(k))) return true;
     return false;
   }
 
@@ -10988,6 +11105,211 @@
     return false;
   }
 
+  function estamosNoCiclo4De2026() {
+    if (typeof ARQ_ANO_ATIVO !== "undefined" && ARQ_ANO_ATIVO) {
+      return String(ARQ_ANO_ATIVO) === "2026";
+    }
+    let datas = [];
+    try {
+      datas = Array.from(document.querySelectorAll('#semanas .dia input[type="date"]'))
+        .map(i => String(i.value || "").trim())
+        .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+        .sort();
+      // Se o Diário já tiver lançamentos a partir de 04/01/2027 (início do ciclo de 2027), encerra o modo de transição de 2026
+      if (datas.length > 0 && datas[datas.length - 1] >= "2027-01-04") {
+        return false;
+      }
+    } catch (e) {}
+    try {
+      if (window.parent && window.parent !== window && typeof window.parent.obterContextoCicloVigente === "function") {
+        const ctx = window.parent.obterContextoCicloVigente();
+        if (ctx && ctx.atividade && ctx.atividade !== "ciclo") return false;
+        if (ctx && Number(ctx.ano) === 2026 && Number(ctx.ciclo) === 4) return true;
+      }
+    } catch (e) {}
+    // Fallback / transição: se o Diário contém apenas datas do 4º ciclo de 2026 (encerrado em 02/01/2027), mantém os boletins de 2026 visíveis no Estrato
+    if (datas.length > 0) {
+      const minData = datas[0];
+      const maxData = datas[datas.length - 1];
+      if (minData >= "2026-09-01" && maxData <= "2027-01-02") return true;
+    }
+    return false;
+  }
+
+  function encontrarChaveBoletimPorNorm(qKey) {
+    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const s = String(qKey || "").trim();
+    if (!s) return "";
+    if (pQ[s] && !pQ[s]._deleted) return s;
+    const normAlvo = normalizarQuarteiraoEstrato(s) || normalizarChaveQuarteirao(s);
+    if (!normAlvo) return "";
+    const candidatos = Object.keys(pQ).filter(k => {
+      const f = pQ[k];
+      if (!f || f._deleted || k === "_legacy") return false;
+      const nk = normalizarQuarteiraoEstrato(k) || normalizarChaveQuarteirao(k);
+      return nk === normAlvo;
+    });
+    if (candidatos.length === 0) return "";
+    const comConteudo = candidatos.find(k => boletimQuarteiraoTemConteudoReal(k));
+    return comConteudo || candidatos[0];
+  }
+
+  function obterStatusCicloQuarteiraoEstrato(qKey, desigCtx = null) {
+    const s = String(qKey || "").trim();
+    const noCiclo = quarteiraoEhDesignadoNoCiclo(s, desigCtx);
+    if (!noCiclo) return "nao_designado";
+    if (typeof quarteiraoEstaConcluido === "function" && quarteiraoEstaConcluido(s)) return "concluido";
+    const stVal = statusQuarteiroes && statusQuarteiroes[s];
+    if (stVal === "concluido") return "concluido";
+    return estamosNoCiclo4De2026() ? "nao_concluido" : "em_andamento";
+  }
+
+  function obterMapaDesignadosNoCiclo() {
+    const exact = new Set();
+    const norm = new Set();
+    const add = (k) => {
+      const s = String(k || "").trim();
+      if (!s || s === "_legacy") return;
+      exact.add(s);
+      const n = normalizarChaveQuarteirao(s);
+      if (n) norm.add(n);
+    };
+    const mapaDiario = coletarQuarteiroesAgrupados();
+    Object.keys(mapaDiario || {}).forEach(add);
+    Object.keys(statusQuarteiroes || {}).forEach(k => {
+      const st = statusQuarteiroes[k];
+      if (st && st !== "_deleted") add(k);
+    });
+    return { exact, norm };
+  }
+
+  function quarteiraoEhDesignadoNoCiclo(qKey, desigCtx = null) {
+    const s = String(qKey || "").trim();
+    if (!s) return false;
+    if (s === "_legacy") return true;
+    const ctx = desigCtx || obterMapaDesignadosNoCiclo();
+    if (ctx.exact.has(s)) return true;
+    const n = normalizarChaveQuarteirao(s);
+    return Boolean(n && ctx.norm.has(n));
+  }
+
+  function obterInfoEstratoParaBoletins() {
+    const livresSet = obterSetQuarteiroesLivresEstrato();
+    const parciaisSet = obterSetQuarteiroesParciaisEstrato();
+    const categoriaPorNorm = {};
+    const todosSet = new Set();
+    livresSet.forEach(n => {
+      if (!n) return;
+      todosSet.add(n);
+      categoriaPorNorm[n] = "livre";
+    });
+    parciaisSet.forEach(n => {
+      if (!n) return;
+      todosSet.add(n);
+      categoriaPorNorm[n] = "parcial";
+    });
+    const todosEstratoList = Array.from(todosSet).sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
+    return { livresSet, parciaisSet, todosEstratoList, categoriaPorNorm };
+  }
+
+  function obterCategoriaEstratoQuarteirao(qKey, estratoInfo = null) {
+    const info = estratoInfo || obterInfoEstratoParaBoletins();
+    const n = normalizarQuarteiraoEstrato(qKey);
+    if (n && info.categoriaPorNorm[n]) return info.categoriaPorNorm[n];
+    return "adicional";
+  }
+
+  function quarteiraoEhEstratoSemDesignacao(qKey, desigCtx = null, estratoInfo = null) {
+    const s = String(qKey || "").trim();
+    if (!s || s === "_legacy") return false;
+    if (quarteiraoEhDesignadoNoCiclo(s, desigCtx)) return false;
+    const info = estratoInfo || obterInfoEstratoParaBoletins();
+    const n = normalizarQuarteiraoEstrato(s);
+    if (n && info.categoriaPorNorm[n]) return true;
+    const form = dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao && dadosFormularios.boletins.porQuarteirao[s];
+    return Boolean(form && !form._deleted && form._origemEstrato);
+  }
+
+  function obterChavesBoletinsCiclo() {
+    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const desigCtx = obterMapaDesignadosNoCiclo();
+    const estratoInfo = obterInfoEstratoParaBoletins();
+    return Object.keys(pQ)
+      .filter(k => {
+        const f = pQ[k];
+        if (!f || f._deleted) return false;
+        if (k === "_legacy") return true;
+        if (quarteiraoEhDesignadoNoCiclo(k, desigCtx)) return true;
+        if (quarteiraoEhEstratoSemDesignacao(k, desigCtx, estratoInfo)) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        if (a === "_legacy") return 1;
+        if (b === "_legacy") return -1;
+        return a.localeCompare(b, "pt-BR", { numeric: true });
+      });
+  }
+
+  function obterChavesBoletinsEstrato() {
+    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const desigCtx = obterMapaDesignadosNoCiclo();
+    const estratoInfo = obterInfoEstratoParaBoletins();
+    const incluirCiclo4_2026 = estamosNoCiclo4De2026();
+    const porNorm = new Map();
+
+    Object.keys(pQ).forEach(k => {
+      const f = pQ[k];
+      if (!f || f._deleted || k === "_legacy") return;
+      if (!incluirCiclo4_2026 && !quarteiraoEhEstratoSemDesignacao(k, desigCtx, estratoInfo)) return;
+      const n = normalizarQuarteiraoEstrato(k) || k;
+      if (!porNorm.has(n)) {
+        porNorm.set(n, k);
+      } else {
+        const atual = porNorm.get(n);
+        if (!boletimQuarteiraoTemConteudoReal(atual) && boletimQuarteiraoTemConteudoReal(k)) {
+          porNorm.set(n, k);
+        }
+      }
+    });
+
+    estratoInfo.todosEstratoList.forEach(n => {
+      if (!incluirCiclo4_2026 && quarteiraoEhDesignadoNoCiclo(n, desigCtx)) return;
+      if (!porNorm.has(n)) porNorm.set(n, n);
+    });
+
+    return Array.from(porNorm.values()).sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
+  }
+
+  function garantirFormBoletimEstrato(qKey, opcoes = {}) {
+    garantirEstruturaBoletins();
+    const { marcarOrigem = true, salvarLocal = false } = opcoes;
+    const pQ = dadosFormularios.boletins.porQuarteirao;
+    const s = String(qKey || "").trim();
+    if (!s || s === "_legacy") return null;
+    if (!pQ[s] || pQ[s]._deleted) {
+      const agora = salvarLocal ? agoraSyncMs() : 0;
+      pQ[s] = {
+        paginas: 1,
+        paginasExtra: 1,
+        _paginasTs: agora,
+        _ts: agora,
+        imoveis: {},
+        _imoveisTs: {},
+        resumo: {},
+        ...(marcarOrigem ? { _origemEstrato: true } : {})
+      };
+      garantirCabecalhoBoletimQuarteirao(s);
+      if (salvarLocal) {
+        if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[s];
+        salvarFormularios();
+        salvarCabecalhos();
+      }
+    } else if (marcarOrigem && !quarteiraoEhDesignadoNoCiclo(s) && !pQ[s]._origemEstrato) {
+      pQ[s]._origemEstrato = true;
+    }
+    return pQ[s];
+  }
+
   function sincronizarQuarteiroesInformados() {
     garantirEstruturaBoletins();
     const mapaTodos = coletarQuarteiroesAgrupados();
@@ -11008,12 +11330,46 @@
       }
     });
 
+    const estratoInfoSync = obterInfoEstratoParaBoletins();
+    let migradosEstrato = 0;
     Object.keys(mapaEstaveis).forEach(q => {
       const v = mapaEstaveis[q];
       const totalImoveis = v.R + v.C + v.TB + v.PE + v.O;
       const paginasNecessarias = Math.max(1, Math.ceil(totalImoveis / 50));
 
       if (!porQuart[q]) {
+        const qNorm = normalizarChaveQuarteirao(q);
+        const chaveEquiv = qNorm ? Object.keys(porQuart).find(pk => pk !== q && pk !== "_legacy" && porQuart[pk] && !porQuart[pk]._deleted && normalizarChaveQuarteirao(pk) === qNorm) : null;
+        if (chaveEquiv && porQuart[chaveEquiv]) {
+          const origem = porQuart[chaveEquiv];
+          const agoraMig = agoraSyncMs();
+          const pagMig = Math.max(paginasNecessarias, Number(origem.paginas) || 1);
+          porQuart[q] = Object.assign({}, origem, {
+            paginas: pagMig,
+            paginasExtra: pagMig,
+            _paginasTs: agoraMig,
+            _ts: agoraMig
+          });
+          delete porQuart[q]._origemEstrato;
+          if (cabecalhos.boletins?.porQuarteirao?.[chaveEquiv]) {
+            if (!cabecalhos.boletins.porQuarteirao[q]) cabecalhos.boletins.porQuarteirao[q] = cabecalhos.boletins.porQuarteirao[chaveEquiv];
+            delete cabecalhos.boletins.porQuarteirao[chaveEquiv];
+          }
+          if (rodapes.boletins?.porQuarteirao?.[chaveEquiv]) {
+            if (!rodapes.boletins.porQuarteirao[q]) rodapes.boletins.porQuarteirao[q] = rodapes.boletins.porQuarteirao[chaveEquiv];
+            delete rodapes.boletins.porQuarteirao[chaveEquiv];
+          }
+          delete porQuart[chaveEquiv];
+          if (!_v2Meta.boletinsTombstones) _v2Meta.boletinsTombstones = {};
+          _v2Meta.boletinsTombstones[chaveEquiv] = { _ts: agoraMig, _deleted: true, _deletedAtMs: agoraMig, imoveis: {}, _imoveisTs: {} };
+          orfaosRemovidosKeys.push(chaveEquiv);
+          if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[q];
+          invalidarMemoBoletim(chaveEquiv);
+          invalidarMemoBoletim(q);
+          migradosEstrato++;
+          atualizados++;
+          return;
+        }
         if (totalImoveis <= 0 && statusQuarteiroes[q] !== "concluido") return;
         const agoraInf = agoraSyncMs();
         porQuart[q] = { paginas: paginasNecessarias, paginasExtra: paginasNecessarias, _paginasTs: agoraInf, _ts: agoraInf, imoveis: {}, _imoveisTs: {}, resumo: {} };
@@ -11021,6 +11377,10 @@
         if (_v2Meta.boletinsTombstones) delete _v2Meta.boletinsTombstones[q];
         criados++;
       } else {
+        if (porQuart[q]._origemEstrato) {
+          delete porQuart[q]._origemEstrato;
+          migradosEstrato++;
+        }
         if ((porQuart[q].paginas || 1) < paginasNecessarias) {
           const agoraInf = agoraSyncMs();
           porQuart[q].paginas = paginasNecessarias;
@@ -11036,6 +11396,8 @@
     if (podePodarOrfaos) {
       Object.keys(porQuart).forEach(q => {
         if (Object.prototype.hasOwnProperty.call(mapaTodos, q)) return;
+        if (porQuart[q] && porQuart[q]._origemEstrato) return;
+        if (estratoInfoSync.categoriaPorNorm[normalizarQuarteiraoEstrato(q)]) return;
         if (boletimQuarteiraoTemConteudoReal(q)) return;
 
         const oldForm = porQuart[q] || {};
@@ -11064,17 +11426,19 @@
       });
     }
 
-    if (criados > 0 || atualizados > 0 || removidos > 0) {
+    if (criados > 0 || atualizados > 0 || removidos > 0 || migradosEstrato > 0) {
       salvarFormularios();
-      if (criados > 0) {
+      if (criados > 0 || migradosEstrato > 0) {
         salvarCabecalhos();
+        salvarRodapes();
+        marcarAbasSujas(["boletins", "boletins-estrato"]);
       }
-      if (removidos > 0) {
+      if (removidos > 0 || migradosEstrato > 0) {
         salvarV2Meta();
         salvarCabecalhos();
         salvarRodapes();
         invalidarMemoBoletim();
-        marcarAbasSujas(["boletins", "resumo", "bases", "basesliraa", "resumogeral"]);
+        marcarAbasSujas(["boletins", "boletins-estrato", "resumo", "bases", "basesliraa", "resumogeral"]);
         try {
           if (window.parent && window.parent !== window && typeof window.parent._notificarAtualizacaoResumoAndamento === "function") {
             window.parent._notificarAtualizacaoResumoAndamento();
@@ -11104,15 +11468,16 @@
         avisoEl.textContent = "";
       }
     }
-    return criados > 0 || atualizados > 0 || removidos > 0;
+    return criados > 0 || atualizados > 0 || removidos > 0 || migradosEstrato > 0;
   }
 
   function sincronizarAgora() {
     invalidarCacheDiario();
     const houveMudanca = Boolean(sincronizarQuarteiroesInformados());
     if (houveMudanca) invalidarMemoBoletim();
-    marcarAbasSujas(["boletins", "resumo", "bases", "basesliraa", "resumogeral"]);
+    marcarAbasSujas(["boletins", "boletins-estrato", "resumo", "bases", "basesliraa", "resumogeral"]);
     if (abaEstaVisivel("boletins")) renderizarAbaPorNome("boletins");
+    if (abaEstaVisivel("boletins-estrato")) renderizarAbaPorNome("boletins-estrato");
     if (abaEstaVisivel("resumo")) renderizarAbaPorNome("resumo");
     if (abaEstaVisivel("bases")) renderizarAbaPorNome("bases");
     if (abaEstaVisivel("resumogeral")) renderizarAbaPorNome("resumogeral");
@@ -11918,12 +12283,7 @@
   }
 
   function auditarTodosBoletins() {
-    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
-    const chaves = Object.keys(pQ).sort((a, b) => {
-      if (a === "_legacy") return 1;
-      if (b === "_legacy") return -1;
-      return a.localeCompare(b, "pt-BR", { numeric: true });
-    });
+    const chaves = obterChavesBoletinsCiclo();
     const porQuarteirao = {};
     let quarteiroesComIncoerencias = 0;
     let totalIncoerenciasAtivas = 0;
@@ -12188,12 +12548,7 @@
     }
     const sel = document.getElementById("selectQuarteiraoBoletins");
     if (!sel) return;
-    const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
-    const todasChaves = Object.keys(pQ).sort((a, b) => {
-      if (a === "_legacy") return 1;
-      if (b === "_legacy") return -1;
-      return a.localeCompare(b, "pt-BR", { numeric: true });
-    });
+    const todasChaves = obterChavesBoletinsCiclo();
 
     let comImoveisCount = 0;
     let semImoveisCount = 0;
@@ -12400,20 +12755,25 @@
     const contadorEl = document.getElementById("contadorBoletins");
     if (!contadorEl) return;
     const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
-    const chaves = Object.keys(pQ);
+    const chaves = obterChavesBoletinsCiclo();
     const numQuarteiroes = chaves.filter(k => k !== "_legacy").length;
-    const temLegacy = pQ._legacy ? 1 : 0;
+    const temLegacy = chaves.includes("_legacy") ? 1 : 0;
 
     let totalPaginas = 0;
     let totalPreenchidos = 0;
     chaves.forEach(q => {
       const form = pQ[q];
-      totalPaginas += form.paginas || 1;
+      totalPaginas += (form && form.paginas) || 1;
       const rc = calcularResumoQuarteiraoBoletins(q);
       totalPreenchidos += rc.preenchidos || 0;
     });
-
-    contadorEl.textContent = `${numQuarteiroes} quarteirão(ões)${temLegacy ? " + 1 legado" : ""} | ${totalPaginas} página(s) | ${totalPreenchidos} imóvel(is) preenchido(s)`;
+    const qtdEstratoPendentes = estamosNoCiclo4De2026()
+      ? obterChavesBoletinsEstrato().filter(k => !calcularResumoQuarteiraoBoletins(k).temImoveis).length
+      : obterChavesBoletinsEstrato().length;
+    const sufixoEst = estamosNoCiclo4De2026()
+      ? (qtdEstratoPendentes > 0 ? ` · ${qtdEstratoPendentes} pendente(s) no Estrato` : "")
+      : (qtdEstratoPendentes > 0 ? ` · ${qtdEstratoPendentes} aguardando no Estrato` : "");
+    contadorEl.textContent = `${numQuarteiroes} quarteirão(ões) no ciclo${temLegacy ? " + 1 legado" : ""} | ${totalPaginas} página(s) | ${totalPreenchidos} imóvel(is) preenchido(s)${sufixoEst}`;
   }
 
   function recalcularResumoBoletins(qKey, paginaIdx, blocoOpt = null) {
@@ -12477,11 +12837,11 @@
       totals.total += parseInt(r.total || "0", 10) || 0;
     }
     const escopoTotais = blocoOpt || document;
-    let el = null;
-    try { el = escopoTotais.querySelector(`.totais-quarteirao[data-quarteirao="${CSS.escape(qKey)}"]`); }
-    catch (e) { el = Array.from(escopoTotais.querySelectorAll(".totais-quarteirao")).find(e => e.dataset.quarteirao === qKey); }
-    if (el) {
-      el.innerHTML = `
+    let elsTotais = [];
+    try { elsTotais = Array.from(escopoTotais.querySelectorAll(`.totais-quarteirao[data-quarteirao="${CSS.escape(qKey)}"]`)); }
+    catch (e) { elsTotais = Array.from(escopoTotais.querySelectorAll(".totais-quarteirao")).filter(e => e.dataset.quarteirao === qKey); }
+    if (elsTotais.length > 0) {
+      const htmlTotais = `
         <b>Total do Quarteirão ${qKey === "_legacy" ? "(legado)" : qKey}:</b>
         R: ${String(totals.R).padStart(2, "0")} |
         C: ${String(totals.C).padStart(2, "0")} |
@@ -12490,14 +12850,25 @@
         O: ${String(totals.O).padStart(2, "0")} |
         <b>Total: ${String(totals.total).padStart(2, "0")}</b>
       `;
+      elsTotais.forEach(el => { el.innerHTML = htmlTotais; });
     }
     if (blocoOpt && blocoOpt !== document) return;
     const executarComparativo = () => {
-      atualizarOptionQuarteirao(qKey);
-      if (quarteiraoBoletinsSelecionado === qKey) {
-        atualizarBadgeResumoQuarteiraoSelecionado(qKey);
-        verificarTransicaoDivergenciaResolvida(qKey);
-        agendarAtualizacaoAuditoriaBoletins();
+      const ehSharedCiclo2026 = estamosNoCiclo4De2026();
+      if (quarteiraoEhEstratoSemDesignacao(qKey) || ehSharedCiclo2026) {
+        if (typeof atualizarOptionQuarteiraoEstrato === "function") atualizarOptionQuarteiraoEstrato(qKey);
+        if (quarteiraoBoletinsEstratoSelecionado === qKey && typeof atualizarBadgeResumoQuarteiraoEstratoSelecionado === "function") {
+          atualizarBadgeResumoQuarteiraoEstratoSelecionado(qKey);
+        }
+        if (typeof atualizarContadorBoletinsEstrato === "function") atualizarContadorBoletinsEstrato();
+      }
+      if (!quarteiraoEhEstratoSemDesignacao(qKey)) {
+        atualizarOptionQuarteirao(qKey);
+        if (quarteiraoBoletinsSelecionado === qKey) {
+          atualizarBadgeResumoQuarteiraoSelecionado(qKey);
+          if (_abaAtivaAtual === "boletins") verificarTransicaoDivergenciaResolvida(qKey);
+          agendarAtualizacaoAuditoriaBoletins();
+        }
       }
     };
     if (imediato) {
@@ -12519,21 +12890,27 @@
     divQuarteirao.dataset.quarteirao = q;
 
     if (!opcoes.somenteImpressao) {
+      const ehEstratoOrigem = opcoes.abaOrigem === "boletins-estrato";
       const tituloQ = document.createElement("div");
-      tituloQ.className = "titulo-bloco-quarteirao" + (q === "_legacy" ? " legado" : "");
+      tituloQ.className = "titulo-bloco-quarteirao" + (q === "_legacy" ? " legado" : (ehEstratoOrigem ? " estrato-pendente" : ""));
       const rotulo = q === "_legacy" ? "Sem quarteirão (legado)" : `Quarteirão ${formatarIdentificador2Digitos(q)}`;
-      tituloQ.innerHTML = `${rotulo} <span class="badge-paginas">${numPaginas} página${numPaginas > 1 ? "s" : ""}</span>`;
+      const stOrigBloco = ehEstratoOrigem ? obterStatusCicloQuarteiraoEstrato(q) : "nao_designado";
+      const lblTagEst = stOrigBloco === "concluido" ? "Estrato · 4º ciclo 2026 (Concluído)" : (stOrigBloco === "nao_concluido" ? "Estrato · 4º ciclo 2026 (Não concluído)" : "Estrato · Aguardando designação");
+      const tagEstrato = ehEstratoOrigem ? ` <span class="badge-paginas" style="background:rgba(255,255,255,0.22);">${lblTagEst}</span>` : "";
+      tituloQ.innerHTML = `${rotulo}${tagEstrato} <span class="badge-paginas">${numPaginas} página${numPaginas > 1 ? "s" : ""}</span>`;
       divQuarteirao.appendChild(tituloQ);
 
       const barraQ = document.createElement("div");
       barraQ.className = "barra-botoes-quarteirao";
+      const btnExcluirLabel = ehEstratoOrigem ? "🗑️ Limpar / Excluir" : "🗑️ Excluir Quarteirão";
+      const btnExcluirTitle = ehEstratoOrigem ? "Limpar os dados preenchidos deste resumo (ou excluir se foi adicionado manualmente)" : "Excluir este quarteirão de Boletins, Resumo, Bases e Bases + LIRAa";
       barraQ.innerHTML = `
         <button class="acao info" onclick="adicionarPaginaQuarteirao('${escapeAttr(q)}')">➕ Adicionar Página</button>
         ${numPaginas > 1 ? `<button class="acao perigo" onclick="removerPaginaQuarteirao('${escapeAttr(q)}')">🗑️ Remover Última Página</button>` : ""}
         <button class="acao info" onclick="ordenarBoletinsPorNumeroBotao('${escapeAttr(q)}')" title="Organizar as linhas em ordem crescente pelo Nº do imóvel">🔢 Ordenar por Nº</button>
         <button class="acao sucesso" onclick="gerarPDFQuarteirao('${escapeAttr(q)}')">📄 PDF deste Quarteirão</button>
         <button class="acao" onclick="imprimirQuarteirao('${escapeAttr(q)}')">🖨️ Imprimir este Quarteirão</button>
-        <button class="acao perigo" onclick="excluirQuarteiraoBoletim('${escapeAttr(q)}')" title="Excluir este quarteirão de Boletins, Resumo, Bases e Bases + LIRAa">🗑️ Excluir Quarteirão</button>
+        <button class="acao perigo" onclick="excluirQuarteiraoBoletim('${escapeAttr(q)}')" title="${btnExcluirTitle}">${btnExcluirLabel}</button>
       `;
       divQuarteirao.appendChild(barraQ);
 
@@ -12550,13 +12927,15 @@
     const container = document.getElementById("tabelaBoletins");
     if (!container) return;
     const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const chavesCiclo = obterChavesBoletinsCiclo();
     const qAtivo = quarteiraoBoletinsSelecionado;
 
-    if (!qAtivo || !pQ[qAtivo] || pQ[qAtivo]._deleted) {
-      const temQuarteiroes = Object.keys(pQ).some(k => pQ[k] && !pQ[k]._deleted);
+    if (!qAtivo || !pQ[qAtivo] || pQ[qAtivo]._deleted || !chavesCiclo.includes(qAtivo)) {
+      const temQuarteiroes = chavesCiclo.length > 0;
+      const qtdEst = obterChavesBoletinsEstrato().length;
       container.innerHTML = temQuarteiroes
-        ? `<div class="info-vazia">🔍 Selecione um quarteirão na lista acima para visualizar ou preencher o Boletim de Reconhecimento.</div>`
-        : `<div class="info-vazia">Nenhum quarteirão encontrado na aba Informados.<br>Lance quarteirões no Diário para gerar os formulários automaticamente.</div>`;
+        ? `<div class="info-vazia">🔍 Selecione um quarteirão na lista acima para visualizar ou preencher o Boletim de Reconhecimento do Ciclo.</div>`
+        : `<div class="info-vazia">Nenhum quarteirão designado no ciclo ainda.<br>Assim que os quarteirões forem lançados no <b>Diário</b>, eles sairão automaticamente de <b>Boletins de Reconhecimento do Estrato</b> (${qtdEst} disponível(is)) e aparecerão aqui.</div>`;
       return;
     }
 
@@ -12620,8 +12999,7 @@
     garantirEstruturaBoletins();
     sincronizarQuarteiroesInformados();
 
-    const pQ = dadosFormularios.boletins.porQuarteirao || {};
-    const quarteiroes = Object.keys(pQ).filter(k => pQ[k] && !pQ[k]._deleted);
+    const quarteiroes = obterChavesBoletinsCiclo();
 
     if (!forcarReconstrucao && container.contains(document.activeElement)) {
       _reconstrucaoBoletinsPendente = true;
@@ -12642,7 +13020,8 @@
     _reconstrucaoBoletinsPendente = false;
 
     if (quarteiroes.length === 0) {
-      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão encontrado na aba Informados.<br>Lance quarteirões no Diário para gerar os formulários automaticamente.</div>`;
+      const qtdEst = obterChavesBoletinsEstrato().length;
+      container.innerHTML = `<div class="info-vazia">Nenhum quarteirão designado no ciclo ainda.<br>Assim que os quarteirões forem lançados no <b>Diário</b>, eles sairão automaticamente de <b>Boletins de Reconhecimento do Estrato</b> (${qtdEst} disponível(is)) e aparecerão aqui.</div>`;
       atualizarContadorBoletins();
       popularSelectQuarteiroes();
       return;
@@ -12653,6 +13032,495 @@
     atualizarContadorBoletins();
     if (quarteiraoBoletinsSelecionado) aplicarDestaquesAuditoriaNoBoletim(quarteiraoBoletinsSelecionado);
     if (_auditoriaBoletinsAberta) renderizarPainelAuditoriaBoletins();
+  }
+
+
+  let _reconstrucaoBoletinsEstratoPendente = false;
+
+  function formatarTextoOptionEstrato(qKey, r, categoria, statusCiclo = null) {
+    const nomeQ = `Quarteirão ${formatarIdentificador2Digitos(qKey)}`;
+    const catTxt = categoria === "parcial" ? "Parcial" : (categoria === "livre" ? "Livre" : "Adicional");
+    const stTxt = statusCiclo === "concluido"
+      ? " · 4º ciclo 2026 (Concluído)"
+      : (statusCiclo === "nao_concluido"
+        ? " · 4º ciclo 2026 (Não concluído)"
+        : (statusCiclo === "nao_designado" && estamosNoCiclo4De2026() ? " · Não designado" : ""));
+    const tagCat = ` [${catTxt}${stTxt}]`;
+    if (r.temImoveis) {
+      const partes = [];
+      if (r.R > 0) partes.push(`R:${String(r.R).padStart(2, "0")}`);
+      if (r.C > 0) partes.push(`C:${String(r.C).padStart(2, "0")}`);
+      if (r.TB > 0) partes.push(`TB:${String(r.TB).padStart(2, "0")}`);
+      if (r.PE > 0) partes.push(`PE:${String(r.PE).padStart(2, "0")}`);
+      if (r.O > 0) partes.push(`O:${String(r.O).padStart(2, "0")}`);
+      const det = partes.length > 0 ? ` (${partes.join(" | ")})` : "";
+      const icone = statusCiclo === "nao_concluido" ? "🟡" : "🟢";
+      return `${icone} ${nomeQ} – ${r.total} imóvel(is)${det}${tagCat}`;
+    }
+    const iconeVazio = statusCiclo === "nao_concluido" ? "🟡" : "⚪";
+    return `${iconeVazio} ${nomeQ} – Sem resumo preenchido${tagCat}`;
+  }
+
+  function atualizarContadorBoletinsEstrato() {
+    const contadorEl = document.getElementById("contadorBoletinsEstrato");
+    if (!contadorEl) return;
+    const chavesEstrato = obterChavesBoletinsEstrato();
+    const estratoInfo = obterInfoEstratoParaBoletins();
+    const desigCtx = obterMapaDesignadosNoCiclo();
+
+    let noCicloDoEstrato = 0;
+    estratoInfo.todosEstratoList.forEach(n => {
+      if (quarteiraoEhDesignadoNoCiclo(n, desigCtx)) noCicloDoEstrato++;
+    });
+
+    let comResumo = 0;
+    let totalImoveis = 0;
+    chavesEstrato.forEach(q => {
+      const r = calcularResumoQuarteiraoBoletins(q);
+      if (r.temImoveis) comResumo++;
+      totalImoveis += r.preenchidos || 0;
+    });
+    const totalBaseEstrato = estratoInfo.todosEstratoList.length || (chavesEstrato.length + noCicloDoEstrato);
+    const pendentes = Math.max(0, chavesEstrato.length - comResumo);
+    if (estamosNoCiclo4De2026()) {
+      let doCiclo2026 = 0;
+      let concl2026 = 0;
+      chavesEstrato.forEach(q => {
+        const st = obterStatusCicloQuarteiraoEstrato(q, desigCtx);
+        if (st !== "nao_designado") {
+          doCiclo2026++;
+          if (st === "concluido") concl2026++;
+        }
+      });
+      const naoConcl2026 = doCiclo2026 - concl2026;
+      contadorEl.textContent = `${chavesEstrato.length} no estrato (${totalBaseEstrato} base) | ${comResumo} com resumo | ${pendentes} pendente(s) | ${doCiclo2026} do 4º ciclo 2026 (${concl2026} concluído(s), ${naoConcl2026} não concluído(s)) | ${totalImoveis} imóvel(is)`;
+    } else {
+      contadorEl.textContent = `${chavesEstrato.length} aguardando designação | ${comResumo} com resumo preenchido | ${totalImoveis} imóvel(is) lançado(s) | ${noCicloDoEstrato} já no ciclo (estrato: ${totalBaseEstrato})`;
+    }
+  }
+
+  function atualizarOptionQuarteiraoEstrato(qKey) {
+    const sel = document.getElementById("selectQuarteiraoBoletinsEstrato");
+    if (!sel) return;
+    const opt = Array.from(sel.options).find(o => o.value === qKey);
+    if (!opt) return;
+    const r = calcularResumoQuarteiraoBoletins(qKey);
+    const cat = obterCategoriaEstratoQuarteirao(qKey);
+    const stC = obterStatusCicloQuarteiraoEstrato(qKey);
+    opt.textContent = formatarTextoOptionEstrato(qKey, r, cat, stC);
+    if (r.temImoveis) {
+      opt.className = "opt-com-imoveis";
+      opt.style.color = "#15803d";
+      opt.style.fontWeight = "bold";
+      opt.style.backgroundColor = "#f0fdf4";
+    } else {
+      opt.className = "opt-sem-imoveis";
+      opt.style.color = "#64748b";
+      opt.style.fontStyle = "italic";
+      opt.style.backgroundColor = "#ffffff";
+    }
+  }
+
+  function atualizarBadgeResumoQuarteiraoEstratoSelecionado(qKey) {
+    const badge = document.getElementById("badgeResumoQuarteiraoEstratoSelecionado");
+    const sel = document.getElementById("selectQuarteiraoBoletinsEstrato");
+    if (!badge) return;
+    if (!qKey) {
+      badge.className = "badge-resumo-quarteirao neutro";
+      badge.innerHTML = `<span>🔍 Selecione um quarteirão do estrato acima para preencher ou consultar seu resumo de reconhecimento.</span>`;
+      if (sel) sel.classList.remove("com-imoveis", "sem-imoveis", "divergente");
+      return;
+    }
+    const r = calcularResumoQuarteiraoBoletins(qKey);
+    const cat = obterCategoriaEstratoQuarteirao(qKey);
+    const labelCat = cat === "parcial" ? "🟡 Parcialmente conflagrado" : (cat === "livre" ? "🟢 Livre" : "➕ Adicional");
+    const stC = obterStatusCicloQuarteiraoEstrato(qKey);
+    const badgeOrigem = stC === "concluido"
+      ? `<span class="badge-categoria-estrato livre">✅ 4º ciclo 2026 · Concluído</span>`
+      : (stC === "nao_concluido"
+        ? `<span class="badge-categoria-estrato parcial">⚠️ 4º ciclo 2026 · Não concluído</span>`
+        : (estamosNoCiclo4De2026() ? `<span class="badge-status-estrato-vazio">📌 Não designado no 4º ciclo 2026</span>` : ""));
+    const nomeQ = `Quarteirão ${formatarIdentificador2Digitos(qKey)}`;
+    if (sel) {
+      sel.classList.remove("com-imoveis", "sem-imoveis", "divergente");
+      sel.classList.add(r.temImoveis ? "com-imoveis" : "sem-imoveis");
+    }
+    badge.className = `badge-resumo-quarteirao ${r.temImoveis ? "conferido" : "neutro"}`;
+    const resumoHtml = r.temImoveis
+      ? `<span><b>${r.total} imóvel(is)</b> — R: <b>${String(r.R).padStart(2, "0")}</b> · C: <b>${String(r.C).padStart(2, "0")}</b> · TB: <b>${String(r.TB).padStart(2, "0")}</b> · PE: <b>${String(r.PE).padStart(2, "0")}</b> · O: <b>${String(r.O).padStart(2, "0")}</b></span>`
+      : `<span class="badge-status-estrato-vazio">⚪ Ainda sem resumo preenchido</span>`;
+    const msgRodape = stC !== "nao_designado" && estamosNoCiclo4De2026()
+      ? `📅 Este boletim também está em <b>Boletins de Reconhecimento do Ciclo</b> (4º ciclo de 2026). Qualquer ajuste aqui atualiza o mesmo registro.`
+      : `📌 Quando este quarteirão for designado/lançado no Diário do novo ciclo, ele sai automaticamente desta aba e vai para <b>Boletins de Reconhecimento do Ciclo</b> com todos os dados mantidos.`;
+    badge.innerHTML = `<div style="display:flex; flex-direction:column; gap:4px; align-items:center; width:100%;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <strong style="font-size:13.5px;">${nomeQ}</strong>
+        <span class="badge-categoria-estrato ${cat}">${labelCat}</span>
+        ${badgeOrigem}
+        ${resumoHtml}
+      </div>
+      <div class="aviso-estrato-migracao">${msgRodape}</div>
+    </div>`;
+  }
+
+  function popularSelectQuarteiroesEstrato(filtro = null) {
+    const filtroExplicitamenteAlterado = (filtro !== null);
+    if (filtroExplicitamenteAlterado) {
+      filtroQuarteiroesEstratoAtivo = filtro;
+    }
+    const sel = document.getElementById("selectQuarteiraoBoletinsEstrato");
+    if (!sel) return false;
+
+    const estratoInfo = obterInfoEstratoParaBoletins();
+    const desigCtx = obterMapaDesignadosNoCiclo();
+    const emCiclo4 = estamosNoCiclo4De2026();
+    const todasChaves = obterChavesBoletinsEstrato();
+
+    const bannerTrans = document.getElementById("bannerTransicaoCiclo4_2026");
+    if (bannerTrans) {
+      if (emCiclo4) {
+        bannerTrans.innerHTML = `📌 <b>4º ciclo de 2026 incluído:</b> todos os boletins de reconhecimento já feitos no 4º ciclo de 2026 também aparecem aqui para você completar os quarteirões não designados e os não concluídos. Quando o novo ciclo de 2027 iniciar, cada quarteirão designado sairá desta aba e irá para <b>Boletins de Reconhecimento do Ciclo</b>.`;
+        bannerTrans.style.display = "block";
+      } else {
+        bannerTrans.style.display = "none";
+      }
+    }
+    const btnC26 = document.getElementById("btnFiltroEstratoCiclo2026");
+    if (btnC26) btnC26.style.display = emCiclo4 ? "inline-block" : "none";
+    if (!emCiclo4 && filtroQuarteiroesEstratoAtivo === "ciclo2026") filtroQuarteiroesEstratoAtivo = "todos";
+
+    let comResumo = 0;
+    let semResumo = 0;
+    let livresCount = 0;
+    let parciaisCount = 0;
+    let ciclo2026Count = 0;
+    const resumos = {};
+    const categorias = {};
+    const statusCicloMap = {};
+
+    todasChaves.forEach(q => {
+      const r = calcularResumoQuarteiraoBoletins(q);
+      const cat = obterCategoriaEstratoQuarteirao(q, estratoInfo);
+      const stC = obterStatusCicloQuarteiraoEstrato(q, desigCtx);
+      resumos[q] = r;
+      categorias[q] = cat;
+      statusCicloMap[q] = stC;
+      if (r.temImoveis) comResumo++;
+      else semResumo++;
+      if (cat === "livre") livresCount++;
+      else if (cat === "parcial") parciaisCount++;
+      if (stC !== "nao_designado") ciclo2026Count++;
+    });
+
+    const contadorFiltroEl = document.getElementById("contadorStatusQuarteiroesEstrato");
+    if (contadorFiltroEl) {
+      const extraC26 = emCiclo4 ? ` · <b>${ciclo2026Count}</b> do 4º ciclo 2026` : "";
+      contadorFiltroEl.innerHTML = `📊 <b>${comResumo}</b> com resumo · <b>${semResumo}</b> pendente(s)${extraC26} · <b>${livresCount}</b> livre(s) · <b>${parciaisCount}</b> parcial(is) (total: <b>${todasChaves.length}</b>)`;
+    }
+
+    document.querySelectorAll(".btn-filtro-q-estrato").forEach(btn => {
+      const f = btn.dataset.filtroEstrato;
+      btn.classList.toggle("ativo", f === filtroQuarteiroesEstratoAtivo);
+      if (f === "todos") btn.innerHTML = `Todos (${todasChaves.length})`;
+      else if (f === "com") btn.innerHTML = `🟢 Com resumo (${comResumo})`;
+      else if (f === "sem") btn.innerHTML = `⚪ Pendentes (${semResumo})`;
+      else if (f === "ciclo2026") btn.innerHTML = `📅 4º ciclo 2026 (${ciclo2026Count})`;
+      else if (f === "livres") btn.innerHTML = `🟢 Livres (${livresCount})`;
+      else if (f === "parciais") btn.innerHTML = `🟡 Parciais (${parciaisCount})`;
+    });
+
+    const chavesFiltradas = todasChaves.filter(q => {
+      if (filtroQuarteiroesEstratoAtivo === "com") return resumos[q].temImoveis;
+      if (filtroQuarteiroesEstratoAtivo === "sem") return !resumos[q].temImoveis;
+      if (filtroQuarteiroesEstratoAtivo === "ciclo2026") return statusCicloMap[q] !== "nao_designado";
+      if (filtroQuarteiroesEstratoAtivo === "livres") return categorias[q] === "livre";
+      if (filtroQuarteiroesEstratoAtivo === "parciais") return categorias[q] === "parcial";
+      return true;
+    });
+
+    const manterSelecionado = (
+      !filtroExplicitamenteAlterado &&
+      Boolean(quarteiraoBoletinsEstratoSelecionado) &&
+      todasChaves.includes(quarteiraoBoletinsEstratoSelecionado) &&
+      !chavesFiltradas.includes(quarteiraoBoletinsEstratoSelecionado)
+    );
+    const chavesParaExibir = manterSelecionado
+      ? todasChaves.filter(q => q === quarteiraoBoletinsEstratoSelecionado || chavesFiltradas.includes(q))
+      : chavesFiltradas;
+
+    sel.innerHTML = `<option value="">-- Selecione um quarteirão do estrato --</option>`;
+    if (chavesParaExibir.length === 0) {
+      const optVazio = document.createElement("option");
+      optVazio.value = "";
+      optVazio.textContent = todasChaves.length === 0
+        ? "🎉 Todos os quarteirões do estrato já foram designados no ciclo!"
+        : "Nenhum quarteirão encontrado para este filtro.";
+      sel.appendChild(optVazio);
+    } else {
+      chavesParaExibir.forEach(q => {
+        const opt = document.createElement("option");
+        opt.value = q;
+        opt.textContent = formatarTextoOptionEstrato(q, resumos[q], categorias[q], statusCicloMap[q]);
+        if (resumos[q].temImoveis) {
+          opt.className = "opt-com-imoveis";
+          opt.style.color = "#15803d";
+          opt.style.fontWeight = "bold";
+          opt.style.backgroundColor = "#f0fdf4";
+        } else {
+          opt.className = "opt-sem-imoveis";
+          opt.style.color = "#64748b";
+          opt.style.fontStyle = "italic";
+          opt.style.backgroundColor = "#ffffff";
+        }
+        sel.appendChild(opt);
+      });
+    }
+
+    let selecaoMudou = false;
+    if (quarteiraoBoletinsEstratoSelecionado && chavesParaExibir.includes(quarteiraoBoletinsEstratoSelecionado)) {
+      sel.value = quarteiraoBoletinsEstratoSelecionado;
+    } else {
+      let saved = null;
+      try { saved = localStorage.getItem(STORAGE_SELECAO_BOLETINS_ESTRATO); } catch (e) {}
+      if (saved && chavesParaExibir.includes(saved)) {
+        quarteiraoBoletinsEstratoSelecionado = saved;
+        sel.value = saved;
+        selecaoMudou = true;
+      } else if (chavesParaExibir.length > 0) {
+        const primeiraComResumo = chavesParaExibir.find(q => resumos[q] && resumos[q].temImoveis);
+        const escolhaPadrao = (!saved && primeiraComResumo) ? primeiraComResumo : chavesParaExibir[0];
+        quarteiraoBoletinsEstratoSelecionado = escolhaPadrao;
+        sel.value = escolhaPadrao;
+        try { localStorage.setItem(STORAGE_SELECAO_BOLETINS_ESTRATO, escolhaPadrao); } catch (e) {}
+        selecaoMudou = true;
+      } else {
+        quarteiraoBoletinsEstratoSelecionado = "";
+        sel.value = "";
+        selecaoMudou = true;
+      }
+      if (filtroExplicitamenteAlterado) {
+        renderizarBlocoBoletimEstratoSelecionado(false);
+      }
+    }
+    atualizarBadgeResumoQuarteiraoEstratoSelecionado(quarteiraoBoletinsEstratoSelecionado);
+    return selecaoMudou;
+  }
+
+  function filtrarListaQuarteiroesEstrato(filtro) {
+    popularSelectQuarteiroesEstrato(filtro);
+  }
+
+  function selecionarQuarteiraoBoletinsEstrato(qKey) {
+    quarteiraoBoletinsEstratoSelecionado = String(qKey || "");
+    try { localStorage.setItem(STORAGE_SELECAO_BOLETINS_ESTRATO, quarteiraoBoletinsEstratoSelecionado); } catch (e) {}
+    if (quarteiraoBoletinsEstratoSelecionado) {
+      const chaveRealSel = encontrarChaveBoletimPorNorm(quarteiraoBoletinsEstratoSelecionado);
+      if (chaveRealSel) {
+        quarteiraoBoletinsEstratoSelecionado = chaveRealSel;
+        try { localStorage.setItem(STORAGE_SELECAO_BOLETINS_ESTRATO, chaveRealSel); } catch (e) {}
+      } else if (!quarteiraoEhDesignadoNoCiclo(quarteiraoBoletinsEstratoSelecionado)) {
+        garantirFormBoletimEstrato(quarteiraoBoletinsEstratoSelecionado, { marcarOrigem: true, salvarLocal: false });
+      }
+    }
+    renderizarBlocoBoletimEstratoSelecionado(true);
+    atualizarBadgeResumoQuarteiraoEstratoSelecionado(quarteiraoBoletinsEstratoSelecionado);
+    if (quarteiraoBoletinsEstratoSelecionado && filtroQuarteiroesEstratoAtivo !== "todos") {
+      popularSelectQuarteiroesEstrato();
+    }
+  }
+
+  function renderizarBlocoBoletimEstratoSelecionado(forcarReconstrucao = false) {
+    const container = document.getElementById("tabelaBoletinsEstrato");
+    if (!container) return;
+    const chavesEstrato = obterChavesBoletinsEstrato();
+    const qAtivo = quarteiraoBoletinsEstratoSelecionado;
+
+    if (!qAtivo || !chavesEstrato.includes(qAtivo)) {
+      container.innerHTML = chavesEstrato.length > 0
+        ? `<div class="info-vazia">🔍 Selecione um quarteirão do estrato na lista acima para preencher ou consultar o resumo de reconhecimento.</div>`
+        : `<div class="info-vazia">🎉 Todos os quarteirões do estrato já foram designados no ciclo!<br>Acompanhe-os na aba <b>Boletins de Reconhecimento do Ciclo</b> ou adicione novos em <b>➕ Adicionar Quarteirão</b>.</div>`;
+      return;
+    }
+
+    const pQEst = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+    const chaveReal = encontrarChaveBoletimPorNorm(qAtivo) || qAtivo;
+    const jaExisteComDados = Boolean(pQEst[chaveReal] && !pQEst[chaveReal]._deleted);
+    const form = jaExisteComDados
+      ? pQEst[chaveReal]
+      : garantirFormBoletimEstrato(chaveReal, { marcarOrigem: !quarteiraoEhDesignadoNoCiclo(chaveReal), salvarLocal: false });
+    if (!form) return;
+
+    const blocosAtuais = Array.from(container.querySelectorAll(".bloco-quarteirao"));
+    const mesmoBlocoUnico = !forcarReconstrucao &&
+      blocosAtuais.length === 1 &&
+      blocosAtuais[0].dataset.quarteirao === chaveReal &&
+      blocosAtuais[0].querySelectorAll(".pagina-a4").length === (form.paginas || 1);
+
+    if (mesmoBlocoUnico) {
+      const bloco = blocosAtuais[0];
+      const dadosCab = (cabecalhos.boletins && cabecalhos.boletins.porQuarteirao && cabecalhos.boletins.porQuarteirao[chaveReal]) || {};
+      bloco.querySelectorAll('.cabecalho-tabelas input:not([readonly])').forEach(inp => {
+        const campo = inp.dataset.campo;
+        if (campo && document.activeElement !== inp) {
+          const val = dadosCab[campo] || "";
+          if (inp.value !== val) inp.value = val;
+        }
+      });
+      const dadosRod = (rodapes.boletins && rodapes.boletins.porQuarteirao && rodapes.boletins.porQuarteirao[chaveReal]) || {};
+      bloco.querySelectorAll('.rodape-pagina input').forEach(inp => {
+        const campo = inp.dataset.campo;
+        if (campo && document.activeElement !== inp) {
+          const val = dadosRod[campo] || "";
+          if (inp.value !== val) inp.value = val;
+        }
+      });
+      bloco.querySelectorAll('input[data-boletins-imovel="1"]').forEach(inp => {
+        if (document.activeElement === inp) return;
+        const k = inp.dataset.key;
+        const campo = inp.dataset.campo;
+        const dadosLinha = (form.imoveis && form.imoveis[k]) || {};
+        const val = campo === "seq" ? formatarSeq2Digitos(dadosLinha.seq || "") : String(dadosLinha[campo] || "");
+        if (inp.value !== val) inp.value = val;
+        if (campo === "rua") {
+          inp.classList.toggle("rua-auto", Boolean(dadosLinha.ruaAuto && val.trim() !== ""));
+        } else if (campo === "tipo") {
+          if (val.trim() !== "" && !isTipoBoletimValido(val)) inp.classList.add("invalido");
+          else inp.classList.remove("invalido");
+        }
+      });
+      for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(chaveReal, p, bloco);
+      atualizarTotaisQuarteirao(chaveReal, null, true);
+      atualizarInfoRodapeBoletins(chaveReal);
+      return;
+    }
+
+    container.innerHTML = "";
+    const blocoNovo = criarBlocoQuarteiraoBoletim(chaveReal, form, { abaOrigem: "boletins-estrato" });
+    container.appendChild(blocoNovo);
+    vincularEventosCabecalhoRodapeBoletins();
+    for (let p = 0; p < (form.paginas || 1); p++) recalcularResumoBoletins(chaveReal, p, blocoNovo);
+    atualizarTotaisQuarteirao(chaveReal, null, true);
+  }
+
+  function renderizarFormularioBoletinsEstrato(forcarReconstrucao = false) {
+    const container = document.getElementById("tabelaBoletinsEstrato");
+    if (!container) return;
+
+    garantirEstruturaBoletins();
+    sincronizarQuarteiroesInformados();
+
+    if (!forcarReconstrucao && container.contains(document.activeElement)) {
+      _reconstrucaoBoletinsEstratoPendente = true;
+      if (!container.dataset.boundDeferRebuild) {
+        container.dataset.boundDeferRebuild = "1";
+        container.addEventListener("focusout", () => {
+          setTimeout(() => {
+            if (_reconstrucaoBoletinsEstratoPendente && !container.contains(document.activeElement)) {
+              _reconstrucaoBoletinsEstratoPendente = false;
+              renderizarFormularioBoletinsEstrato();
+            }
+          }, 60);
+        });
+      }
+      return;
+    }
+    _reconstrucaoBoletinsEstratoPendente = false;
+
+    const chavesEstrato = obterChavesBoletinsEstrato();
+    if (chavesEstrato.length === 0) {
+      container.innerHTML = `<div class="info-vazia">🎉 Todos os quarteirões do estrato já foram designados no ciclo!<br>Acompanhe-os na aba <b>Boletins de Reconhecimento do Ciclo</b> ou adicione novos em <b>➕ Adicionar Quarteirão</b>.</div>`;
+      popularSelectQuarteiroesEstrato();
+      atualizarContadorBoletinsEstrato();
+      return;
+    }
+
+    popularSelectQuarteiroesEstrato();
+    renderizarBlocoBoletimEstratoSelecionado(forcarReconstrucao);
+    atualizarContadorBoletinsEstrato();
+  }
+
+  function atualizarAbaBoletinsEstratoManual() {
+    invalidarCacheDiario();
+    const houve = Boolean(sincronizarQuarteiroesInformados());
+    if (houve) invalidarMemoBoletim();
+    marcarAbasSujas(["boletins", "boletins-estrato"]);
+    renderizarFormularioBoletinsEstrato(true);
+    if (abaEstaVisivel("boletins")) renderizarAbaPorNome("boletins");
+    const aviso = document.getElementById("avisoSincronizacaoEstrato");
+    if (aviso) {
+      const nEst = obterChavesBoletinsEstrato().length;
+      aviso.textContent = `🔄 Lista atualizada: ${nEst} quarteirão(ões) aguardando designação no ciclo.`;
+    }
+    mostrarAviso("🔄 Lista de Boletins de Reconhecimento do Estrato atualizada!");
+  }
+
+  function abrirModalAdicionarQuarteiraoEstrato() {
+    const modal = document.getElementById("modalAdicionarQuarteiraoEstrato");
+    const inp = document.getElementById("inputAddQuarteiraoEstrato");
+    const err = document.getElementById("erroAddQuarteiraoEstrato");
+    if (err) { err.style.display = "none"; err.textContent = ""; }
+    if (inp) inp.value = "";
+    if (modal) {
+      modal.style.display = "flex";
+      setTimeout(() => { if (inp) inp.focus(); }, 30);
+    }
+  }
+
+  function fecharModalAdicionarQuarteiraoEstrato() {
+    const modal = document.getElementById("modalAdicionarQuarteiraoEstrato");
+    if (modal) modal.style.display = "none";
+  }
+
+  function confirmarAdicionarQuarteiraoEstrato() {
+    const inp = document.getElementById("inputAddQuarteiraoEstrato");
+    const err = document.getElementById("erroAddQuarteiraoEstrato");
+    const raw = inp ? String(inp.value || "").trim() : "";
+    if (!raw) {
+      if (err) { err.textContent = "Informe pelo menos um número de quarteirão."; err.style.display = "block"; }
+      return;
+    }
+    const tokens = raw.split(/[,;\/\s]+/).map(normalizarQuarteiraoEstrato).filter(Boolean);
+    if (tokens.length === 0) {
+      if (err) { err.textContent = "Nenhum número de quarteirão válido informado."; err.style.display = "block"; }
+      return;
+    }
+    const desigCtx = obterMapaDesignadosNoCiclo();
+    const adicionados = [];
+    const jaNoCiclo = [];
+    tokens.forEach(tok => {
+      if (quarteiraoEhDesignadoNoCiclo(tok, desigCtx)) {
+        jaNoCiclo.push(tok);
+        return;
+      }
+      garantirFormBoletimEstrato(tok, { marcarOrigem: true, salvarLocal: true });
+      const f = dadosFormularios.boletins.porQuarteirao[tok];
+      if (f) {
+        const agora = agoraSyncMs();
+        f._ts = agora;
+        f._paginasTs = agora;
+        f._origemEstrato = true;
+      }
+      adicionados.push(tok);
+    });
+    if (adicionados.length > 0) {
+      salvarFormularios();
+      salvarCabecalhos();
+      salvarComAtraso({ scope: "bucket", qKeys: adicionados, resumo: false });
+      quarteiraoBoletinsEstratoSelecionado = adicionados[0];
+      try { localStorage.setItem(STORAGE_SELECAO_BOLETINS_ESTRATO, adicionados[0]); } catch (e) {}
+      fecharModalAdicionarQuarteiraoEstrato();
+      renderizarFormularioBoletinsEstrato(true);
+      atualizarContadorBoletins();
+      const msg = `✅ ${adicionados.length} quarteirão(ões) adicionado(s) ao Estrato: ${adicionados.join(", ")}${jaNoCiclo.length ? ` (${jaNoCiclo.join(", ")} já está no Ciclo)` : ""}`;
+      mostrarAviso(msg);
+    } else {
+      if (err) {
+        err.textContent = estamosNoCiclo4De2026()
+          ? `Os quarteirões informados (${jaNoCiclo.join(", ")}) já estão listados nesta aba (vindos do 4º ciclo de 2026).`
+          : `Os quarteirões informados (${jaNoCiclo.join(", ")}) já estão designados na aba Boletins de Reconhecimento do Ciclo.`;
+        err.style.display = "block";
+      }
+    }
   }
 
   function criarPaginaBoletim(qKey, paginaIdx, totalPaginas) {
@@ -12817,9 +13685,10 @@
   }
 
   function atualizarInfoRodapeBoletins(qKeyFiltro = null) {
+    const todosBlocos = Array.from(document.querySelectorAll("#tabelaBoletins .bloco-quarteirao, #tabelaBoletinsEstrato .bloco-quarteirao"));
     const blocos = qKeyFiltro
-      ? [obterBlocoQuarteiraoBoletim(qKeyFiltro)].filter(Boolean)
-      : Array.from(document.querySelectorAll("#tabelaBoletins .bloco-quarteirao"));
+      ? todosBlocos.filter(b => b.dataset.quarteirao === qKeyFiltro)
+      : todosBlocos;
     blocos.forEach(bloco => {
       const qKey = bloco.dataset.quarteirao;
       if (!qKey) return;
@@ -13119,6 +13988,7 @@
     _timerContadorBoletins = setTimeout(() => {
       _timerContadorBoletins = null;
       atualizarContadorBoletins();
+      if (typeof atualizarContadorBoletinsEstrato === "function") atualizarContadorBoletinsEstrato();
     }, 180);
     agendarAtualizacaoAuditoriaBoletins();
   }
@@ -13272,11 +14142,16 @@
   }
 
   function obterBlocoQuarteiraoBoletim(qKey) {
-    try {
-      return document.querySelector(`.bloco-quarteirao[data-quarteirao="${CSS.escape(qKey)}"]`);
-    } catch (e) {
-      return Array.from(document.querySelectorAll(".bloco-quarteirao")).find(b => b.dataset.quarteirao === qKey) || null;
-    }
+    const selContainer = _abaAtivaAtual === "boletins-estrato" ? "#tabelaBoletinsEstrato" : "#tabelaBoletins";
+    const outroContainer = _abaAtivaAtual === "boletins-estrato" ? "#tabelaBoletins" : "#tabelaBoletinsEstrato";
+    const buscar = (prefixo) => {
+      try {
+        return document.querySelector(`${prefixo} .bloco-quarteirao[data-quarteirao="${CSS.escape(qKey)}"]`);
+      } catch (e) {
+        return Array.from(document.querySelectorAll(`${prefixo} .bloco-quarteirao`)).find(b => b.dataset.quarteirao === qKey) || null;
+      }
+    };
+    return buscar(selContainer) || buscar(outroContainer);
   }
 
   function ordenarBoletinsPorNumero(qKey, opcoes = {}) {
@@ -14199,7 +15074,8 @@
     invalidarMemoBoletim(qKey);
     salvarFormularios();
     salvarComAtraso({ scope: "bucket", qKey, resumo: true });
-    renderizarFormularioBoletins(true);
+    if (_abaAtivaAtual === "boletins-estrato" || quarteiraoEhEstratoSemDesignacao(qKey)) renderizarFormularioBoletinsEstrato(true);
+    else renderizarFormularioBoletins(true);
     mostrarAviso(`➕ Página adicionada ao quarteirão ${qKey === "_legacy" ? "(legado)" : qKey}`);
   }
 
@@ -14230,7 +15106,8 @@
     salvarFormularios();
     clearTimeout(timeoutSalvar);
     salvar(true, { scope: "bucket", qKey, resumo: true });
-    renderizarFormularioBoletins();
+    if (_abaAtivaAtual === "boletins-estrato" || quarteiraoEhEstratoSemDesignacao(qKey)) renderizarFormularioBoletinsEstrato(true);
+    else renderizarFormularioBoletins();
     mostrarAviso(`🗑️ Página removida do quarteirão ${qKey === "_legacy" ? "(legado)" : qKey}`);
   }
 
@@ -14243,7 +15120,13 @@
     const existeNoDiario = qKey !== "_legacy" && Object.prototype.hasOwnProperty.call(mapaDiario, qKey);
     const rotulo = qKey === "_legacy" ? "(legado)" : formatarIdentificador2Digitos(qKey);
 
-    let msg = `Excluir definitivamente o Quarteirão ${rotulo} de Boletins de Reconhecimento, Resumo de Reconhecimento, Bases e Bases + LIRAa?`;
+    const ehNoEstrato = quarteiraoEhEstratoSemDesignacao(qKey);
+    const ehFixoEstrato = ehNoEstrato && Boolean(obterInfoEstratoParaBoletins().categoriaPorNorm[normalizarQuarteiraoEstrato(qKey)]);
+    let msg = ehFixoEstrato
+      ? `Limpar todos os dados preenchidos do Quarteirão ${rotulo} em Boletins de Reconhecimento do Estrato? (O quarteirão continuará disponível na lista do estrato.)`
+      : (ehNoEstrato
+        ? `Excluir o Quarteirão ${rotulo} de Boletins de Reconhecimento do Estrato?`
+        : `Excluir definitivamente o Quarteirão ${rotulo} de Boletins de Reconhecimento do Ciclo, Resumo de Reconhecimento, Bases e Bases + LIRAa?`);
     if (resumoQ.preenchidos > 0 || resumoQ.totalResumo > 0) {
       msg += `\n\n⚠️ Este quarteirão possui ${resumoQ.preenchidos} linha(s) preenchida(s) no boletim.`;
     }
@@ -14318,17 +15201,23 @@
       quarteiraoBoletinsSelecionado = "";
       try { localStorage.removeItem(STORAGE_SELECAO_BOLETINS); } catch (e) {}
     }
+    if (!ehFixoEstrato && quarteiraoBoletinsEstratoSelecionado === qKey) {
+      quarteiraoBoletinsEstratoSelecionado = "";
+      try { localStorage.removeItem(STORAGE_SELECAO_BOLETINS_ESTRATO); } catch (e) {}
+    }
 
     clearTimeout(timeoutSalvar);
     salvar(true, { scope: "bucket", qKey, meta: true, resumo: true });
 
     marcarTodasAbasSujas(true);
 
-    mostrarAviso(`🗑️ Quarteirão ${rotulo} excluído.`);
+    mostrarAviso(ehFixoEstrato
+      ? `🗑️ Dados do Quarteirão ${rotulo} limpos no Estrato.`
+      : `🗑️ Quarteirão ${rotulo} excluído.`);
   }
 
   function vincularEventosCabecalhoRodapeBoletins() {
-    document.querySelectorAll('#tabelaBoletins .cabecalho-tabelas input:not([readonly])').forEach(inp => {
+    document.querySelectorAll('#tabelaBoletins .cabecalho-tabelas input:not([readonly]), #tabelaBoletinsEstrato .cabecalho-tabelas input:not([readonly])').forEach(inp => {
       inp.oninput = () => {
         const q = inp.dataset.quarteirao;
         const campo = inp.dataset.campo;
@@ -14336,12 +15225,12 @@
         if (!cabecalhos.boletins.porQuarteirao) cabecalhos.boletins.porQuarteirao = {};
         if (!cabecalhos.boletins.porQuarteirao[q]) cabecalhos.boletins.porQuarteirao[q] = {};
         cabecalhos.boletins.porQuarteirao[q][campo] = inp.value;
-        const bloco = typeof obterBlocoQuarteiraoBoletim === "function" ? obterBlocoQuarteiraoBoletim(q) : null;
-        if (bloco) {
+        Array.from(document.querySelectorAll("#tabelaBoletins .bloco-quarteirao, #tabelaBoletinsEstrato .bloco-quarteirao")).forEach(bloco => {
+          if (bloco.dataset.quarteirao !== q) return;
           bloco.querySelectorAll(`.cabecalho-tabelas input[data-campo="${campo}"]:not([readonly])`).forEach(outro => {
             if (outro !== inp && outro.value !== inp.value) outro.value = inp.value;
           });
-        }
+        });
         const f = dadosFormularios.boletins?.porQuarteirao?.[q];
         if (f) {
           const agoraC = agoraSyncMs();
@@ -14352,7 +15241,7 @@
         salvarComAtraso({ scope: "bucket", qKey: q, somenteCabRod: true });
       };
     });
-    document.querySelectorAll('#tabelaBoletins .rodape-pagina input').forEach(inp => {
+    document.querySelectorAll('#tabelaBoletins .rodape-pagina input, #tabelaBoletinsEstrato .rodape-pagina input').forEach(inp => {
       inp.oninput = () => {
         const q = inp.dataset.quarteirao;
         const campo = inp.dataset.campo;
@@ -14360,12 +15249,12 @@
         if (!rodapes.boletins.porQuarteirao) rodapes.boletins.porQuarteirao = {};
         if (!rodapes.boletins.porQuarteirao[q]) rodapes.boletins.porQuarteirao[q] = {};
         rodapes.boletins.porQuarteirao[q][campo] = inp.value;
-        const bloco = typeof obterBlocoQuarteiraoBoletim === "function" ? obterBlocoQuarteiraoBoletim(q) : null;
-        if (bloco) {
+        Array.from(document.querySelectorAll("#tabelaBoletins .bloco-quarteirao, #tabelaBoletinsEstrato .bloco-quarteirao")).forEach(bloco => {
+          if (bloco.dataset.quarteirao !== q) return;
           bloco.querySelectorAll(`.rodape-pagina input[data-campo="${campo}"]`).forEach(outro => {
             if (outro !== inp && outro.value !== inp.value) outro.value = inp.value;
           });
-        }
+        });
         const f = dadosFormularios.boletins?.porQuarteirao?.[q];
         if (f) {
           const agoraR = agoraSyncMs();
@@ -14824,10 +15713,13 @@
 
   function imprimirQuarteirao(qKey) {
     flushOrdenacoesPendentesBoletins();
-    if (quarteiraoBoletinsSelecionado !== qKey) {
+    const ehEstratoImp = _abaAtivaAtual === "boletins-estrato" || quarteiraoEhEstratoSemDesignacao(qKey);
+    if (ehEstratoImp) {
+      if (quarteiraoBoletinsEstratoSelecionado !== qKey) selecionarQuarteiraoBoletinsEstrato(qKey);
+    } else if (quarteiraoBoletinsSelecionado !== qKey) {
       selecionarQuarteiraoBoletins(qKey);
     }
-    const blocos = document.querySelectorAll("#tabelaBoletins .bloco-quarteirao");
+    const blocos = document.querySelectorAll(ehEstratoImp ? "#tabelaBoletinsEstrato .bloco-quarteirao" : "#tabelaBoletins .bloco-quarteirao");
     const escondidos = [];
     let alvo = null;
 
@@ -14844,7 +15736,8 @@
     const paineis = document.querySelectorAll(".painel");
     const paineisEscondidos = [];
     paineis.forEach(p => {
-      if (p.id !== "painel-boletins" && !p.classList.contains("oculto")) {
+      const painelAlvoImp = ehEstratoImp ? "painel-boletins-estrato" : "painel-boletins";
+      if (p.id !== painelAlvoImp && !p.classList.contains("oculto")) {
         paineisEscondidos.push({ el: p, display: p.style.display });
         p.style.display = "none";
       }
@@ -15679,6 +16572,7 @@
       andamento: "tabelaAndamento",
       concluidos: "tabelaConcluidos",
       boletins: "tabelaBoletins",
+      "boletins-estrato": "tabelaBoletinsEstrato",
       resumo: "tabelaResumo",
       bases: "tabelaBases",
       basesliraa: "tabelaBasesLiraa",
@@ -15701,15 +16595,13 @@
     const tiposPadraoLiraa = new Set(["andamento", "concluidos", "resumo", "bases", "basesliraa", "basesliraaselecionados", "livres", "parciais", "coflagrados", "resumogeral"]);
     const nomeArquivo = `${tipo}_${new Date().toISOString().slice(0, 10)}.pdf`;
 
-    if (tipo === "boletins") {
+    if (tipo === "boletins" || tipo === "boletins-estrato") {
       garantirEstruturaBoletins();
       sincronizarQuarteiroesInformados();
       const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
-      const chaves = Object.keys(pQ).filter(k => pQ[k] && !pQ[k]._deleted).sort((a, b) => {
-        if (a === "_legacy") return 1;
-        if (b === "_legacy") return -1;
-        return a.localeCompare(b, "pt-BR", { numeric: true });
-      });
+      const chaves = tipo === "boletins-estrato"
+        ? obterChavesBoletinsEstrato().filter(k => pQ[k] && !pQ[k]._deleted && calcularResumoQuarteiraoBoletins(k).temImoveis)
+        : obterChavesBoletinsCiclo();
       if (chaves.length === 0) {
         alert("Não há dados para gerar PDF.");
         return;
@@ -15989,6 +16881,7 @@
     let aba = null;
     if (td.closest("#painel-diario")) aba = "diario";
     else if (td.closest("#painel-boletins")) aba = "boletins";
+    else if (td.closest("#painel-boletins-estrato")) aba = "boletins-estrato";
     else if (td.closest("#painel-coflagrados")) aba = "coflagrados";
     else return null;
 
@@ -17498,6 +18391,7 @@
     localStorage.removeItem(STORAGE_RODAPES);
     localStorage.removeItem(STORAGE_FORMULARIOS);
     localStorage.removeItem(STORAGE_SELECAO_BOLETINS);
+    localStorage.removeItem(STORAGE_SELECAO_BOLETINS_ESTRATO);
     localStorage.removeItem(STORAGE_LIRAA_SELECIONADOS);
     localStorage.removeItem(STORAGE_BACKUP_COMPLETO);
     localStorage.removeItem(STORAGE_BACKUP_EMERGENCIA);
@@ -17618,14 +18512,10 @@
       });
     }
 
-    csv += "\n\n=== BOLETINS DE RECONHECIMENTO (por quarteirão) ===\n\n";
+    csv += "\n\n=== BOLETINS DE RECONHECIMENTO DO CICLO (por quarteirão) ===\n\n";
     {
       const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
-      const chaves = Object.keys(pQ).sort((a, b) => {
-        if (a === "_legacy") return 1;
-        if (b === "_legacy") return -1;
-        return a.localeCompare(b, "pt-BR", { numeric: true });
-      });
+      const chaves = obterChavesBoletinsCiclo();
       chaves.forEach(q => {
         const form = pQ[q];
         const numPag = form.paginas || 1;
@@ -17648,6 +18538,29 @@
           csv += `"Ponto Estratégico (PE)","${r.ponto||""}"\n`;
           csv += `"Outros (O)","${r.outros||""}"\n`;
           csv += `"Total","${r.total||""}"\n\n`;
+        }
+      });
+    }
+
+    csv += "\n\n=== BOLETINS DE RECONHECIMENTO DO ESTRATO (aguardando designação) ===\n\n";
+    {
+      const pQ = (dadosFormularios.boletins && dadosFormularios.boletins.porQuarteirao) || {};
+      const chavesCicloCsvSet = new Set(obterChavesBoletinsCiclo());
+      const chavesEstCsv = obterChavesBoletinsEstrato().filter(k => !chavesCicloCsvSet.has(k) && pQ[k] && !pQ[k]._deleted && calcularResumoQuarteiraoBoletins(k).temImoveis);
+      chavesEstCsv.forEach(q => {
+        const form = pQ[q];
+        const numPag = form.paginas || 1;
+        csv += `\n--- Quarteirão ${q} (${numPag} página${numPag > 1 ? "s" : ""}) ---\n`;
+        for (let p = 0; p < numPag; p++) {
+          csv += `"Página ${p + 1}"\n`;
+          csv += "Rua / Logradouro,Nº,Complemento,Sequência,Tipo\n";
+          for (let t = 1; t <= 2; t++) {
+            for (let i = 0; i < LINHAS_IMOVEIS_BOLETINS; i++) {
+              const k = `${p}_${t}_${i}`;
+              const l = (form.imoveis && form.imoveis[k]) || {};
+              csv += `"${(l.rua||"").replace(/"/g,'""')}","${(l.numero||"").replace(/"/g,'""')}","${(l.comp||"").replace(/"/g,'""')}","${(formatarSeq2Digitos(l.seq||"")).replace(/"/g,'""')}","${(l.tipo||"").replace(/"/g,'""')}"\n`;
+            }
+          }
         }
       });
     }
